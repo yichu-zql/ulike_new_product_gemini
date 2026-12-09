@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>由莱集团 · 机会新品决策工作台 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Slim App Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-identity">
+        <div class="brand-mark">U</div>
+        <div class="brand-title-wrap">
+          <div class="brand-title">
+            由莱集团 · 机会新品库
+            <span class="batch-pill">2.0 战略对齐版 · 42品</span>
+          </div>
+          <div class="brand-subtitle">美丽与健康共融消费医疗 · 产品定义与视觉锤孵化工作台</div>
+        </div>
+      </div>
+
+      <!-- Primary Workspace Tabs -->
+      <nav class="main-nav" role="tablist" aria-label="主工作区切换">
+        <button class="nav-tab active" data-workspace="catalog" id="tab-catalog">
+          机会新品总库 <span class="nav-count" id="nav-total-count">42</span>
+        </button>
+        <button class="nav-tab intent-tab" data-workspace="intent" id="tab-intent">
+          ★ 意向品库 <span class="nav-count" id="nav-intent-count">17</span>
+        </button>
+        <button class="nav-tab" data-workspace="strategy" id="tab-strategy">
+          战略全景与角色指南
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="role-lens-wrap">
+          <span>视角</span>
+          <select id="role-lens" class="role-select" aria-label="切换角色阅读视角">
+            <option value="all">标准全览视角</option>
+            <option value="strategy">高管 / 战略看盘</option>
+            <option value="product">产品 / 体验定义</option>
+            <option value="marketing">营销 / 视觉锤</option>
+            <option value="rd">研发 / 法规预审</option>
+          </select>
+        </div>
+        <a class="gh-link" href="https://github.com/yichu-zql/ulike_new_product_gemini" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== WORKSPACE 1: 机会新品总库 (42) ==================== -->
+    <section id="panel-catalog" class="workspace-panel active">
+      <!-- 16 + 16 + 5 + 5 Tier Hero Strip -->
+      <div class="tier-strip" id="tier-strip">
+        <button class="tier-card active" data-tier="ALL">
+          <div class="tier-card-top">
+            <span class="tier-label"><span class="tier-dot" style="background:#14171F"></span>全部收录新品</span>
+            <span class="tier-num" id="cnt-tier-all">42</span>
+          </div>
+          <div class="tier-desc">17款既有已选意向 + 25款战略新挖</div>
+        </button>
+        <button class="tier-card" data-tier="S">
+          <div class="tier-card-top">
+            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-s)"></span>S级战略主推</span>
+            <span class="tier-num" id="cnt-tier-s">16</span>
+          </div>
+          <div class="tier-desc">单品破1亿潜力 · 核心技术强匹配</div>
+        </button>
+        <button class="tier-card" data-tier="EXT">
+          <div class="tier-card-top">
+            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-ext)"></span>延展品（非主推）</span>
+            <span class="tier-num" id="cnt-tier-ext">16</span>
+          </div>
+          <div class="tier-desc">耗材复购 / 入门拉新 / 存量用户连带</div>
+        </button>
+        <button class="tier-card" data-tier="A">
+          <div class="tier-card-top">
+            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-a)"></span>A级赛道机会</span>
+            <span class="tier-num" id="cnt-tier-a">5</span>
+          </div>
+          <div class="tier-desc">大盘跨界卡位 · 差异化形态验证</div>
+        </button>
+        <button class="tier-card" data-tier="B">
+          <div class="tier-card-top">
+            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-b)"></span>B级前沿雷达</span>
+            <span class="tier-num" id="cnt-tier-b">5</span>
+          </div>
+          <div class="tier-desc">前沿临床黑科技 · 法规与技术预研</div>
+        </button>
+      </div>
+
+      <!-- Single Clean Filter Toolbar -->
+      <div class="filter-bar">
+        <div class="filter-left">
+          <div class="brand-pills" id="brand-pills">
+            <button class="brand-pill active" data-brand="ALL">全部品牌</button>
+            <button class="brand-pill" data-brand="Ulike">Ulike</button>
+            <button class="brand-pill" data-brand="极萌">极萌</button>
+            <button class="brand-pill" data-brand="金茉">金茉</button>
+            <button class="brand-pill" data-brand="术原">术原</button>
+          </div>
+
+          <select id="f-category" class="f-select" aria-label="按赛道分类筛选">
+            <option value="ALL">全部赛道分类</option>
+          </select>
+
+          <select id="f-track" class="f-select" aria-label="按战略寻源通道筛选">
+            <option value="ALL">全部寻源方向</option>
+          </select>
+
+          <select id="f-market-level" class="f-select" aria-label="按市场数据口径筛选">
+            <option value="ALL">全部市场口径</option>
+            <option value="国内精准细分">国内精准细分</option>
+            <option value="国内需求测算">国内需求测算</option>
+            <option value="全球研报兜底">全球研报兜底</option>
+          </select>
+
+          <select id="f-origin" class="f-select" aria-label="按收录来源筛选">
+            <option value="ALL">全部来源</option>
+            <option value="picked17">既有17款已选意向品</option>
+            <option value="new25">本次战略新挖25品</option>
+          </select>
+
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="f-search" class="search-input" placeholder="搜品名、参考竞品、痛点、视觉锤…" />
+          </div>
+        </div>
+
+        <div class="filter-right">
+          <span class="result-stat">显示 <strong id="shown-count">42</strong> / 42 款</span>
+          <button class="btn-reset" id="btn-reset-filters">重置</button>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid">卡片画廊</button>
+            <button class="view-btn" data-view="table">精简清单</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Product Gallery / Compact Table Container -->
+      <div id="catalog-mount"></div>
+    </section>
+
+    <!-- ==================== WORKSPACE 2: ★ 意向品库 (独立模块) ==================== -->
+    <section id="panel-intent" class="workspace-panel">
+      <div class="intent-header-card">
+        <div class="intent-header-left">
+          <h2>★ 集团意向新品立项库 <span class="batch-pill" id="intent-hero-badge">已选 17 款</span></h2>
+          <p>默认已载入原看板标记的 17 款「已选意向品」（已补齐产品定义卡、可视化宣传锤与参考实拍价）。您可在任意卡片右上角随时勾选新增或移出，所有状态与跟进备注自动保存在本地。</p>
+        </div>
+        <div class="intent-actions">
+          <button class="btn-outline" id="btn-reset-intent">恢复默认 17 款意向品</button>
+          <button class="btn-outline" id="btn-export-md">导出立项简报 (.md)</button>
+          <button class="btn-primary" id="btn-export-csv">导出意向清单 (.csv)</button>
+        </div>
+      </div>
+
+      <!-- Intent Brand Distribution Cards -->
+      <div class="intent-brand-summary" id="intent-brand-strip"></div>
+
+      <!-- Intent Cards Mount -->
+      <div id="intent-mount"></div>
+    </section>
+
+    <!-- ==================== WORKSPACE 3: 战略全景与角色指南 ==================== -->
+    <section id="panel-strategy" class="workspace-panel">
+      <div class="strategy-grid">
+        <div class="panel-card">
+          <h3>国内市场/可切规模（亿¥）× 我方能力基础 战略分布气泡图</h3>
+          <p class="panel-sub">对齐《由莱集团-战略定位和产品规划》Sheet 3 判断标尺：点击图中任意产品气泡可直接打开其【产品定义卡】。</p>
+          <div id="bubble-chart-mount" style="width:100%;overflow-x:auto;"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>首期 42 品配比与三级市场口径规范</h3>
+          <p class="panel-sub">严格遵循集团「三准入、四不做」战略边界与市场规模三级降级取值法则</p>
+          <div id="tier-breakdown-mount" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px;margin:6px 0 12px;">四大品牌战略定位与选品分流标尺（点击品牌可一键筛选对应新品）</h3>
+      <div class="brand-matrix-grid" id="brand-matrix-mount"></div>
+
+      <h3 style="font-size:16px;margin:10px 0 12px;">周度选品协同 SOP：不同角色怎么用这张看板？（点击切换对应视角）</h3>
+      <div class="role-guide-grid" id="role-guide-mount"></div>
+    </section>
+  </main>
+
+  <!-- Floating PK Comparison Pill -->
+  <div class="pk-bar" id="pk-bar">
+    <span>已选 <strong id="pk-count">0</strong> / 3 款新品并排 PK</span>
+    <button class="btn-primary" id="btn-open-pk" style="padding:5px 14px;border-radius:999px;">开始立项对比</button>
+    <button class="btn-reset" id="btn-clear-pk" style="color:#CBD5E1;">清空</button>
+  </div>
+
+  <!-- PK Comparison Modal -->
+  <div class="pk-modal-backdrop" id="pk-modal-backdrop">
+    <div class="pk-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:18px;">机会新品并排立项 PK 对比表</h3>
+        <button class="icon-btn" id="btn-close-pk">✕ 关闭</button>
+      </div>
+      <div id="pk-table-mount"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Executive Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-topbar">
+      <div class="drawer-nav-btns">
+        <button class="icon-btn" id="btn-prev-item">← 上一款</button>
+        <button class="icon-btn" id="btn-next-item">下一款 →</button>
+        <span id="drawer-pos-indicator" style="font-size:12px;color:var(--fg-muted);margin-left:4px;"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="intent-btn" id="drawer-intent-btn">☆ 加入意向库</button>
+        <button class="icon-btn" id="btn-close-drawer">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="drawer-scroll" id="drawer-content"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
