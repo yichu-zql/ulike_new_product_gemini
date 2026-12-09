@@ -1,0 +1,55 @@
+name: Monday 09-10 Feishu Weekly Briefing
+
+on:
+  schedule:
+    # 01:10 UTC every Monday == 09:10 Asia/Shanghai (UTC+8) every Monday
+    - cron: '10 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      period_id:
+        description: 'Optional period ID (defaults to latest period, e.g. 2026-12-08-w3)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Run content quality audit only without sending live messages'
+        required: false
+        default: 'true'
+
+jobs:
+  audit-and-push-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify dataset build & Feishu card schema
+        run: |
+          python3 src/pipeline/build_dataset.py
+          python3 -m unittest discover -s tests -p "test_*.py"
+
+      - name: Execute Monday 09:10 Feishu Push (Auto Dry-Run if APP_ID is Empty)
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_TARGET_CHAT_IDS: ${{ secrets.FEISHU_TARGET_CHAT_IDS }}
+          FEISHU_TARGET_USER_EMAILS: ${{ secrets.FEISHU_TARGET_USER_EMAILS }}
+          FEISHU_TARGET_OPEN_IDS: ${{ secrets.FEISHU_TARGET_OPEN_IDS }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+        run: |
+          PERIOD_ARG=""
+          if [ -n "${{ github.event.inputs.period_id }}" ]; then
+            PERIOD_ARG="--period ${{ github.event.inputs.period_id }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "false" ]; then
+            python3 src/pipeline/feishu_push.py $PERIOD_ARG --send
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 src/pipeline/feishu_push.py $PERIOD_ARG --send
+          else
+            python3 src/pipeline/feishu_push.py $PERIOD_ARG --dry-run
+          fi

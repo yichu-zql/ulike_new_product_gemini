@@ -1,0 +1,27 @@
+{
+  "scheduleName": "ulike-weekly-opportunity-morning-brief",
+  "timezone": "Asia/Shanghai",
+  "cronShanghai": "10 9 * * 1",
+  "cronUtc": "10 1 * * 1",
+  "humanReadable": "每周一 09:10 (北京时间) 自动推送当期行业资讯与机会新品一页纸早报",
+  "deliveryChannels": {
+    "enterpriseCustomApp": {
+      "enabledWhenCredentialsPresent": true,
+      "supportsGroupChatIds": true,
+      "supportsUserEmails": true,
+      "supportsUserOpenIds": true
+    },
+    "groupWebhookFallback": {
+      "enabledWhenUrlPresent": true
+    }
+  },
+  "contentBudget": {
+    "maxIntelSignals": 3,
+    "maxStrategicHeroProducts": 3,
+    "maxNewTrackProducts": 2,
+    "minPlainChars": 300,
+    "maxPlainChars": 1400,
+    "maxPayloadBytes": 28672,
+    "targetReadingSeconds": "45-90"
+  }
+}

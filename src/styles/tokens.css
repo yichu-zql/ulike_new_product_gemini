@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Ulike Group New Product Decision Engine v3.0 — Design Tokens (Day & Night)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #F4F6FA;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --surface-muted: #EEF1F6;
+  --surface-hover: #F3F5FA;
+  --topbar-bg: rgba(255, 255, 255, 0.90);
+  --photo-stage-bg: linear-gradient(180deg, #FFFFFF 0%, #F6F8FC 100%);
+  --sticky-col-bg: #FFFFFF;
+
+  --fg: #121620;
+  --fg-secondary: #434B5E;
+  --fg-muted: #6E778C;
+  --border: #E2E7F0;
+  --border-strong: #CBD3E1;
+
+  /* Core Brand & Semantic Accents */
+  --primary: #8F1D58;
+  --primary-hover: #731546;
+  --primary-soft: #FDF2F8;
+  --primary-border: #F5C2DC;
+
+  --newtrack: #6D28D9;
+  --newtrack-soft: #F5F3FF;
+  --newtrack-border: #DDD6FE;
+
+  --tier-s: #9E1B5E;
+  --tier-s-bg: #FCEEF5;
+  --tier-nt: #6D28D9;
+  --tier-nt-bg: #F3E8FF;
+  --tier-ext: #2B4ACB;
+  --tier-ext-bg: #EEF2FF;
+  --tier-a: #0B7A5C;
+  --tier-a-bg: #ECFDF5;
+  --tier-b: #B45309;
+  --tier-b-bg: #FFFBEB;
+
+  --brand-ulike: #8F1D58;
+  --brand-ulike-bg: #FCEEF5;
+  --brand-jmoon: #C25700;
+  --brand-jmoon-bg: #FFF3E0;
+  --brand-gemo: #0D6E55;
+  --brand-gemo-bg: #E6F7F2;
+  --brand-shuyuan: #135D75;
+  --brand-shuyuan-bg: #E5F4F9;
+  --brand-nt: #6D28D9;
+  --brand-nt-bg: #F3E8FF;
+
+  --intent-gold: #D97706;
+  --intent-gold-bg: #FEF3C7;
+  --intent-gold-border: #F59E0B;
+
+  --ok: #15803D;
+  --ok-bg: #F0FDF4;
+  --ok-border: #BBF7D0;
+  --danger: #C53030;
+  --danger-bg: #FFF5F5;
+  --danger-border: #FED7D7;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --warn-fg: #92400E;
+
+  --chart-zone-bg: #ECFDF5;
+  --chart-grid: #E6EAF2;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 26px -6px rgba(15, 23, 42, 0.10);
+  --shadow-xl: 0 24px 52px -12px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="dark"] {
+  --bg: #0B0E14;
+  --bg-elevated: #141923;
+  --surface: #141923;
+  --surface-subtle: #1A2130;
+  --surface-muted: #21293B;
+  --surface-hover: #1E2636;
+  --topbar-bg: rgba(16, 20, 29, 0.88);
+  /* Refined dark studio spotlight so product cards feel cohesive in dark mode */
+  --photo-stage-bg: radial-gradient(circle at 50% 44%, #222B3E 0%, #151B27 100%);
+  --sticky-col-bg: #151B26;
+
+  --fg: #F1F4F9;
+  --fg-secondary: #B4BDD0;
+  --fg-muted: #8490A7;
+  --border: #262F42;
+  --border-strong: #37435C;
+
+  --primary: #F472B6;
+  --primary-hover: #F9A8D4;
+  --primary-soft: rgba(244, 114, 182, 0.14);
+  --primary-border: rgba(244, 114, 182, 0.35);
+
+  --newtrack: #C4B5FD;
+  --newtrack-soft: rgba(139, 92, 246, 0.18);
+  --newtrack-border: rgba(167, 139, 250, 0.38);
+
+  --tier-s: #EC4899;
+  --tier-s-bg: rgba(236, 72, 153, 0.18);
+  --tier-nt: #A78BFA;
+  --tier-nt-bg: rgba(139, 92, 246, 0.22);
+  --tier-ext: #818CF8;
+  --tier-ext-bg: rgba(99, 102, 241, 0.20);
+  --tier-a: #34D399;
+  --tier-a-bg: rgba(16, 185, 129, 0.18);
+  --tier-b: #FBBF24;
+  --tier-b-bg: rgba(245, 158, 11, 0.18);
+
+  --brand-ulike: #F472B6;
+  --brand-ulike-bg: rgba(236, 72, 153, 0.18);
+  --brand-jmoon: #FB923C;
+  --brand-jmoon-bg: rgba(249, 115, 22, 0.18);
+  --brand-gemo: #34D399;
+  --brand-gemo-bg: rgba(16, 185, 129, 0.18);
+  --brand-shuyuan: #38BDF8;
+  --brand-shuyuan-bg: rgba(14, 165, 233, 0.18);
+  --brand-nt: #C4B5FD;
+  --brand-nt-bg: rgba(139, 92, 246, 0.22);
+
+  --intent-gold: #FBBF24;
+  --intent-gold-bg: rgba(245, 158, 11, 0.20);
+  --intent-gold-border: rgba(251, 191, 36, 0.48);
+
+  --ok: #4ADE80;
+  --ok-bg: rgba(22, 163, 74, 0.16);
+  --ok-border: rgba(74, 222, 128, 0.32);
+  --danger: #F87171;
+  --danger-bg: rgba(220, 38, 38, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.32);
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.35);
+  --warn-fg: #FDE68A;
+
+  --chart-zone-bg: rgba(16, 185, 129, 0.12);
+  --chart-grid: #252E42;
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 14px 30px -6px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 28px 60px -12px rgba(0, 0, 0, 0.75);
+}
+
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
