@@ -16,14 +16,19 @@ class TestFeishuBriefingPipeline(unittest.TestCase):
         bundle_path = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
         cls.bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
 
-    def test_all_periods_pass_audit_and_size_limit(self):
+    def test_all_periods_pass_two_column_zero_ellipsis_audit(self):
         for period in self.bundle["industryIntel"]["periods"]:
             pid = period["id"]
             res = feishu_push.audit_period_digest(self.bundle, period_id=pid)
             self.assertEqual(res["periodId"], pid)
             self.assertLess(res["payloadBytes"], 28672)
-            self.assertGreater(res["plainCharCount"], 300)
-            self.assertLess(res["plainCharCount"], 2600)
+            self.assertGreater(res["plainCharCount"], 600)
+            self.assertLess(res["plainCharCount"], 4800)
+
+            raw_json = json.dumps(res["payload"], ensure_ascii=False)
+            self.assertIn('"column_set"', raw_json, "Must use Feishu two-column column_set layout")
+            self.assertNotIn("…", raw_json, "Zero ellipsis character allowed in Feishu card")
+            self.assertNotIn("...", raw_json, "Zero ASCII ellipsis allowed in Feishu card")
 
     def test_boundary_unknown_period_raises(self):
         with self.assertRaises(feishu_push.FeishuBriefError) as ctx:
@@ -39,12 +44,21 @@ class TestFeishuBriefingPipeline(unittest.TestCase):
             feishu_push.audit_period_digest(self.bundle, max_bytes=512)
         self.assertIn("exceeds Feishu byte limit", str(ctx.exception))
 
+    def test_boundary_ellipsis_truncation_raises(self):
+        mutated = copy.deepcopy(self.bundle)
+        latest_pid = mutated["industryIntel"]["periods"][0]["id"]
+        card = mutated["feishuDigests"][latest_pid]["feishuCardPayload"]["card"]
+        card["elements"][0]["text"]["content"] += " 被截断的半句话…"
+        with self.assertRaises(feishu_push.FeishuBriefError) as ctx:
+            feishu_push.audit_period_digest(mutated, period_id=latest_pid)
+        self.assertIn("ellipsis", str(ctx.exception).lower())
+
     def test_boundary_sparse_or_missing_section_raises(self):
         mutated = copy.deepcopy(self.bundle)
         latest_pid = mutated["industryIntel"]["periods"][0]["id"]
         card = mutated["feishuDigests"][latest_pid]["feishuCardPayload"]["card"]
         card["elements"] = [
-            {"tag": "div", "text": {"tag": "lark_md", "content": "x" * 220}},
+            {"tag": "div", "text": {"tag": "lark_md", "content": "x" * 260}},
             {"tag": "hr"},
             {"tag": "div", "text": {"tag": "lark_md", "content": "missing required semantic words"}},
         ]

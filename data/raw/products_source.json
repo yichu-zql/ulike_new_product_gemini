@@ -1,7 +1,7 @@
 [
   {
     "id": "sy-hydra-pen",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "卡匣式无针电穿孔安瓶水光导入笔",
@@ -43,7 +43,8 @@
       "detail": "【国内需求盘折算】据奥维云网与嘉世咨询数据，中国轻医美水光针项目及线上高端抗老精华需求盘超390亿元（极萌/金茉水光仪26年同比增速达79%~98%），按无创居家水光5%替代率测算国内可切市场约19.5亿元；全球自动水光导入笔细分约5.0亿美元（Emergen, 2024）。",
       "growth": "国内家用水光细分同比 +78%以上；全球CAGR 8.5%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机 ¥499 + 专研次抛安瓶卡匣 ¥199/盒(8支)；首年10万台主机+年均复购3盒耗材 ≈ 1.10亿元"
+      "revenueTarget": "主机 ¥499 + 专研次抛安瓶卡匣 ¥199/盒(8支)；首年10万台主机+年均复购3盒耗材 ≈ 1.10亿元",
+      "growthShort": "国内家用水光细分同比 +78%以上"
     },
     "targetAudience": {
       "persona": "25–40岁一二线职场女性与医美水光老客（家庭年入20–60W），眼馋院线水光透亮效果但怕破皮见血、怕恢复期及院线单次千元高成本。",
@@ -107,10 +108,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "海外家用储液水光笔代表单品；完美契合术原「器械开通道+专研卡匣耗材持续复购」商业闭环",
+      "recommendReason": "完美契合术原「器械开通道+专研卡匣耗材持续复购」商业闭环。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "钢笔式95g轻量化铝镁机身；导头轻贴脸部滑动，微负压阀门同步均匀吐出精华（用毕拔出空匣丢弃，导头无残留免水洗收纳）",
-      "targetAudienceShort": "25–40岁一二线职场女性与医美水光老客（家庭年入20–60W）",
+      "designAndUsage": "钢笔式95g轻量化铝镁机身；咔哒插入专属精华卡匣，机身亮起对应功效色环。",
+      "targetAudienceShort": "25–40岁一二线职场女性与医美水光老客（家庭年入20–60W）。",
       "sellingPoints": [
         "有针改无针合规",
         "插匣自动配波形",
@@ -118,18 +119,21 @@
       ],
       "growthRate": "国内家用水光细分同比 +78%以上；全球CAGR 8.5%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "海外储液微针笔验证了「边导入边自动出液」的极佳便利性，但有创金属微针在国内面临严苛医疗器械监管与"
+      "userDemandNote": "海外储液微针笔验证了「边导入边自动出液」的极佳便利性，但有创金属微针在国内面临严苛医疗器械监管与居家感染风险。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "3ml真空安瓶卡匣微负压定量出液阀防漏液控制，以及圆润微晶电极阵在高电导率精华下的防刺痛恒流脉冲调校。"
+    "techToCrack": "3ml真空安瓶卡匣微负压定量出液阀防漏液控制，以及圆润微晶电极阵在高电导率精华下的防刺痛恒流脉冲调校。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 499,
+    "priceBand": "band_entry"
   },
   {
     "id": "tria-smoothbeauty",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "蓝宝石冰点非剥脱点阵激光焕肤仪",
@@ -175,10 +179,11 @@
       "detail": "【国内需求盘折算】中国轻医美光电嫩肤/点阵焕肤院线规模超600亿元（沙利文2026光电抗衰白皮书），叠加上级中国家用美容仪市场148.7亿元（2025），射频退潮后高客单光电抗衰空出超24.8亿元家用替代空间；全球家用激光抗衰细分约6.0亿美元并向15亿美元扩容（FMI）。",
       "growth": "FDA家用光学器械年获批增速 +49%；全球家用激光细分CAGR 12.1%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机 ¥3,299（配冷敷修护次抛精华 ¥259/盒）；年销3.5万台即破 1.15亿元（海外跨境可先行抢跑）"
+      "revenueTarget": "主机 ¥3,299（配冷敷修护次抛精华 ¥259/盒）；年销3.5万台即破 1.15亿元（海外跨境可先行抢跑）",
+      "growthShort": "FDA家用光学器械年获批增速 +49%"
     },
     "targetAudience": {
-      "persona": "28–45岁一二线城市资深白领/轻医美尝鲜女性（家庭年入30W+），有毛孔粗大、陈旧痘坑、眼周法令纹困扰，心动院线点阵激光但畏惧结痂烂脸7天恢复期。",
+      "persona": "28–45岁一二线城市资深白领/轻医美尝鲜女性（家庭年入30W+）。",
       "searchKeywords": "搜产品：家用点阵激光美容仪 / 缩毛孔仪器 ｜ 搜效果：痘坑毛孔粗大怎么修复 / 细纹抗衰神器 ｜ 搜场景：点阵激光不结痂 / 医美平替家用"
     },
     "opportunityAndDemand": "国内射频仪受监管回落后，高客单抗衰人群急需真正有院线级皮下重塑力的光学设备。Tria原版最大的差评是「干打刺痛灼热、打完泛红拔干」，这恰恰是Ulike蓝宝石冰点技术的统治区！",
@@ -239,10 +244,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "美国FDA OTC许可家用非剥脱点阵激光标杆；点阵激光是院线毛孔/痘坑/细纹王牌项目",
+      "recommendReason": "点阵激光是院线毛孔/痘坑/细纹王牌项目。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "跑车流线立式机身，出光口环绕整块蓝宝石冷导晶体；蓝宝石冰头预冷表皮，沿两颊毛孔/细纹区平滑移动自动打点（立刻涂抹配套冰感修护次抛精华，锁水褪红促胶原）",
-      "targetAudienceShort": "28–45岁一二线城市资深白领/轻医美尝鲜女性（家庭年入30W+）",
+      "designAndUsage": "跑车流线立式机身，出光口环绕整块蓝宝石冷导晶体；洁面擦干，开机贴肤自动识别肤色匹配安全能量档。",
+      "targetAudienceShort": "28–45岁一二线城市资深白领/轻医美尝鲜女性（家庭年入30W+）。",
       "sellingPoints": [
         "蓝宝石冰点无痛化",
         "位移传感防重打",
@@ -250,18 +255,21 @@
       ],
       "growthRate": "FDA家用光学器械年获批增速 +49%；全球家用激光细分CAGR 12.1%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "国内射频仪受监管回落后，高客单抗衰人群急需真正有院线级皮下重塑力的光学设备"
+      "userDemandNote": "国内射频仪受监管回落后，高客单抗衰人群急需真正有院线级皮下重塑力的光学设备。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "1450/1550nm半导体点阵激光模组小型化散热，以及蓝宝石6℃环形冷导头与出光口的零冷凝水光学耦合。"
+    "techToCrack": "1450/1550nm半导体点阵激光模组小型化散热，以及蓝宝石6℃环形冷导头与出光口的零冷凝水光学耦合。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 3299,
+    "priceBand": "band_luxury"
   },
   {
     "id": "co2lift-carboxy",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "院线碳氧（CO2）波尔效应超导凝胶膜 + 温感离子导入头",
@@ -303,7 +311,8 @@
       "detail": "【国内需求盘折算】中国涂抹面膜与医美术后修护敷料线上市场超280亿元（魔镜洞察/青眼情报），中国家用美容仪148.7亿元；其中高客单急救焕亮与光电术后无创修护可切器械化耗材市场按6%测算约16.8亿元（全球美容仪大盘269亿美元，CAGR 29%）。",
       "growth": "医美术后居家修护需求年增速 >25%；高功效涂抹面膜CAGR 18%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「磁吸离子导入棒 + 6次双腔碳氧膜首发礼盒」¥399，月度复购耗材盒 ¥229/6次；年转化15万核心用户复购3次 ≈ 1.25亿元"
+      "revenueTarget": "「磁吸离子导入棒 + 6次双腔碳氧膜首发礼盒」¥399，月度复购耗材盒 ¥229/6次；年转化15万核心用户复购3次 ≈ 1.25亿元",
+      "growthShort": "医美术后居家修护需求年增速 >25%"
     },
     "targetAudience": {
       "persona": "23–40岁一二线熬夜职场白领、备婚/约会上镜女性及光电医美术后修护人群，急需15分钟肉眼可见扫除黄气浮肿的“大日子急救品”。",
@@ -367,10 +376,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "欧美医美诊所术后标配居家修护膜；高度匹配术原「高复购特殊剂型耗材+轻量化器械ID」双轮模型",
+      "recommendReason": "高度匹配术原「高复购特殊剂型耗材+轻量化器械ID」双轮模型；同时极度契合极萌「熬夜暗沉/重要聚会妆前急救」核心人群场景。",
       "formFactor": "耗材为主+轻器械",
-      "designAndUsage": "双腔定量真空按压管；直接均匀推涂全脸，肌肤即刻产生细密“苏打汽水微跳感”（静置10分钟凝胶自动凝固为Q弹软膜，整张无残）",
-      "targetAudienceShort": "23–40岁一二线熬夜职场白领、备婚/约会上镜女性及光电医美术后修护人群",
+      "designAndUsage": "双腔定量真空按压管（一按1:1自动静态混合挤出绵密微泡CO2凝胶，彻底告别碗棒手调）+ 底部磁吸可拆洗温感微电流导入金属平头（主机≤299元，核心赚双腔耗材复购）。",
+      "targetAudienceShort": "23–40岁一二线熬夜职场白领、备婚/约会上镜女性及光电医美术后修护人群。",
       "sellingPoints": [
         "双腔一按自动鲜混",
         "温感离子提速3倍",
@@ -378,18 +387,21 @@
       ],
       "growthRate": "医美术后居家修护需求年增速 >25%；高功效涂抹面膜CAGR 18%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "海外院线CO2碳氧膜效果惊艳但存在两大痛点：① A+B两袋手挤用刮棒在碗里搅半天极其狼狈；② 纯"
+      "userDemandNote": "海外院线CO2碳氧膜效果惊艳但存在两大痛点：① A+B两袋手挤用刮棒在碗里搅半天极其狼狈；② 纯敷凝胶成膜慢、清洗抠半天。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "双腔次抛包装内碳酸氢盐与凝胶基质混合后的微米级CO2缓释稳泡配方，确保30分钟内持续透皮释氧不流淌。"
+    "techToCrack": "双腔次抛包装内碳酸氢盐与凝胶基质混合后的微米级CO2缓释稳泡配方，确保30分钟内持续透皮释氧不流淌。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "ijoou-moxibustion",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "智能无烟控温艾灸红光暖宫腰带（艾片+精油双耗材）",
@@ -430,10 +442,11 @@
       "detail": "【国内权威报告+可切折算】据观研天下数据，中国艾灸行业市场规模从2020年495.7亿元增至2024年914.20亿元（CAGR 16.53%），目前90%以上仍为线下养生馆与传统明火艾条；居家无烟智能穿戴设备按仅3%科技替代率测算，可切规模高达27.4亿元。",
       "growth": "中国艾灸大盘CAGR 16.53%；年轻女性居家新中式轻养生线上增速 >35%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机礼盒 ¥699（含12枚浓缩艾精油饼）+ 耗材 ¥99/盒；年销12万套+耗材复购 ≈ 1.08亿元（亦极适合高端礼赠）"
+      "revenueTarget": "主机礼盒 ¥699（含12枚浓缩艾精油饼）+ 耗材 ¥99/盒；年销12万套+耗材复购 ≈ 1.08亿元（亦极适合高端礼赠）",
+      "growthShort": "中国艾灸大盘CAGR 16.53%"
     },
     "targetAudience": {
-      "persona": "22–42岁一至三线职场久坐空调房女性、痛经体寒女孩及产后调理妈妈（月消3K+），想在家艾灸温宫散寒但怕传统艾条满屋浓烟呛人、烫伤起泡、洗头沾味。",
+      "persona": "22–42岁一至三线职场久坐空调房女性、痛经体寒女孩及产后调理妈妈（月消3K+）。",
       "searchKeywords": "搜产品：无烟艾灸盒随身灸 / 暖宫腰带大姨妈神器 ｜ 搜效果：宫寒痛经怎么调理 / 手脚冰凉改善 ｜ 搜场景：办公室隐形暖宫 / 送女朋友实用礼物"
     },
     "opportunityAndDemand": "传统艾灸在都市公寓几乎无法使用（触发烟雾报警器、衣服头发全是烟油味），而市面百元普通发热暖宫带只是“电热丝烤肚皮”，没有真艾草挥发油透皮药理感与深层红外渗透。",
@@ -494,10 +507,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "海外众筹与健康买手店热销中式科技养生单品；对齐集团「美丽与健康共融的消费医疗集团」战略定位",
+      "recommendReason": "对齐集团「美丽与健康共融的消费医疗集团」战略定位。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "仅14mm超薄磁吸双舱主机+亲肤莱卡隐形弹力腰带；超薄弹力带贴小腹关元穴或后腰命门穴系紧，外穿衬衫完全隐形（30分钟自动关机，艾芯颜色由翠绿褪为浅黄提示）",
-      "targetAudienceShort": "22–42岁一至三线职场久坐空调房女性、痛经体寒女孩及产后调理妈妈（月消3K+）",
+      "designAndUsage": "仅14mm超薄磁吸双舱主机+亲肤莱卡隐形弹力腰带；磁吸舱盖弹开，放入一枚独立铝箔封装蕲艾精油凝香片。",
+      "targetAudienceShort": "22–42岁一至三线职场久坐空调房女性、痛经体寒女孩及产后调理妈妈（月消3K+）。",
       "sellingPoints": [
         "零焦烟不响报警器",
         "850nm近红外透热",
@@ -505,18 +518,21 @@
       ],
       "growthRate": "中国艾灸大盘CAGR 16.53%；年轻女性居家新中式轻养生线上增速 >35%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "传统艾灸在都市公寓几乎无法使用（触发烟雾报警器、衣服头发全是烟油味），而市面百元普通发热暖宫带只"
+      "userDemandNote": "传统艾灸在都市公寓几乎无法使用（触发烟雾报警器、衣服头发全是烟油味），而市面百元普通发热暖宫带只是“电热丝烤肚皮”，没有真艾草挥发油透皮药理感与深层红外渗透。"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-femtech-intimate",
     "opportunityTrackName": "女性盆底与无烟暖宫",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "超薄14mm柔性腔体内的艾片低温催化无烟释香结构，以及PID多点防低温烫伤恒温算法。"
+    "techToCrack": "超薄14mm柔性腔体内的艾片低温催化无烟释香结构，以及PID多点防低温烫伤恒温算法。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 699,
+    "priceBand": "band_mass"
   },
   {
     "id": "elitone-pelvic",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "免置入外贴式盆底肌神经电刺激修复仪",
@@ -561,10 +577,11 @@
       "detail": "【国内流行病学与需求折算】北京协和医院朱兰团队全国流调显示，中国成年女性压力性尿失禁（咳嗽/跳绳漏尿）患病率高达18.9%（超8000万人），就诊率不足25%；按其中一二线产后及轻中度高意愿女性0.15%年渗透×客单1800元测算，家用非置入器械可切市场超22亿元（全球女性SUI器械约8.5亿美元）。",
       "growth": "产后康复居家化线上搜索增速 >30%；全球SUI器械CAGR 6.4%",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "主机 ¥1,799 + 医用导电水凝胶贴 ¥129/盒(月耗材)；年销5万台+疗程贴片复购 ≈ 1.05亿元"
+      "revenueTarget": "主机 ¥1,799 + 医用导电水凝胶贴 ¥129/盒(月耗材)；年销5万台+疗程贴片复购 ≈ 1.05亿元",
+      "growthShort": "产后康复居家化线上搜索增速 >30%"
     },
     "targetAudience": {
-      "persona": "28–45岁产后6个月–5年宝妈及轻熟龄女性（家庭年入20W+），大笑、打喷嚏、跳帕梅拉时尴尬漏尿，没时间跑医院做万元产康，且极度排斥传统阴道置入式凯格尔球/探头。",
+      "persona": "28–45岁产后6个月–5年宝妈及轻熟龄女性（家庭年入20W+），大笑、打喷嚏、跳帕梅拉时尴尬漏尿。",
       "searchKeywords": "搜产品：盆底肌修复仪家用 / 产后漏尿恢复神器 ｜ 搜效果：打喷嚏漏尿怎么恢复 / 凯格尔运动找不到发力点 ｜ 搜场景：产后42天居家盆底康复 / 免置入盆底仪"
     },
     "opportunityAndDemand": "国内市面家用盆底仪95%是“阴道内置入金属/硅胶探头”，存在极强心理抗拒、恶露未净不能用、反复消毒怕妇科炎症三大死穴，买后闲置率超70%。外贴免置入彻底打破心理防线！",
@@ -626,10 +643,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "美国FDA非处方许可首款免置入外贴盆底仪；紧扣集团「美丽与健康共融消费医疗」核心战略",
+      "recommendReason": "紧扣集团「美丽与健康共融消费医疗」核心战略。",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "无线纽扣式磁吸微主机；28g纽扣微主机隔着贴片咔哒磁吸扣合，穿上日常内裤完全隐形（每天20分钟无需躺平，用毕撕下贴片即抛，6周）",
-      "targetAudienceShort": "28–45岁产后6个月–5年宝妈及轻熟龄女性（家庭年入20W+）",
+      "designAndUsage": "无线纽扣式磁吸微主机（仅28g，吸附于内裤外侧，摆脱Elitone有线挂腰累赘）！",
+      "targetAudienceShort": "28–45岁产后6个月–5年宝妈及轻熟龄女性（家庭年入20W+），大笑、打喷嚏、跳帕梅拉时尴尬漏尿。",
       "sellingPoints": [
         "100%免置入零感染",
         "去导线无线磁吸扣",
@@ -637,18 +654,21 @@
       ],
       "growthRate": "产后康复居家化线上搜索增速 >30%；全球SUI器械CAGR 6.4%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "国内市面家用盆底仪95%是“阴道内置入金属/硅胶探头”，存在极强心理抗拒、恶露未净不能用、反复消"
+      "userDemandNote": "国内市面家用盆底仪95%是“阴道内置入金属/硅胶探头”，存在极强心理抗拒、恶露未净不能用、反复消毒怕妇科炎症三大死穴，买后闲置率超70%。"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-femtech-intimate",
     "opportunityTrackName": "女性盆底与无烟暖宫",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "经会阴体表浅层贴片向深层盆底肌群高效耦合的双频调制NMES波形（规避表皮刺痛感）及国内二类械临床方案。"
+    "techToCrack": "经会阴体表浅层贴片向深层盆底肌群高效耦合的双频调制NMES波形（规避表皮刺痛感）及国内二类械临床方案。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1799,
+    "priceBand": "band_core"
   },
   {
     "id": "bear2body",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "IPX7防水四极微电流身体紧致塑形仪（配咖啡因导电凝露）",
@@ -690,7 +710,8 @@
       "detail": "【国内研报+可切规模】据GII身体塑形器械报告，全球身体塑形器械2024年约69亿美元（2030年达154亿美元，CAGR 14.3%），其中中国市场2030年预计达23亿美元（约166亿人民币，CAGR 13.4%）；当前国内居家非射频身体紧致仪线上可切市场超25亿元。",
       "growth": "中国身体塑形器械CAGR 13.4%；GLP-1减重后皮肤松弛紧致需求激增",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机 ¥1,399（赠200ml紧致导电身体凝露，耗材复购 ¥129/支）；年销6.5万台+凝露复购 ≈ 1.04亿元"
+      "revenueTarget": "主机 ¥1,399（赠200ml紧致导电身体凝露，耗材复购 ¥129/支）；年销6.5万台+凝露复购 ≈ 1.04亿元",
+      "growthShort": "中国身体塑形器械CAGR 13.4%"
     },
     "targetAudience": {
       "persona": "22–42岁爱穿吊带短裙（Ulike核心画像）及减重后/产后拜拜肉、大腿橘皮松弛女性（极萌核心画像），夏天露肤季前急需紧致线条。",
@@ -753,10 +774,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "欧美TikTok Shop身体塑形仪Q2单季热销4700万美元；直接贴合极萌战略表「面部&身体美容、身材管理类电子仪器」与Ulike",
+      "recommendReason": "直接贴合极萌战略表「面部&身体美容、身材管理类电子仪器」与Ulike「毛发+身体护理」定位。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "手掌人体工学握扣；手掌扣入握环，42℃暖感四极导头贴肤，沿淋巴向上提拉滑推（精华乳已被超导吸收化为清爽肤感，无需二次冲洗）",
-      "targetAudienceShort": "22–42岁爱穿吊带短裙（Ulike核心画像）及减重后/产后拜拜肉、大腿橘皮松弛女性",
+      "designAndUsage": "手掌人体工学握扣（久推大腿不脱手不累腕）+ 4颗3D贴合大金属微电流球（覆盖面积比面部仪大3倍）+ IPX7全机防水。",
+      "targetAudienceShort": "22–42岁爱穿吊带短裙（Ulike核心画像）及减重后/产后拜拜肉、大腿橘皮松弛女性（极萌核心画像）。",
       "sellingPoints": [
         "免二次冲洗身体精华耗材",
         "42℃暖感告别冰凝胶",
@@ -764,14 +785,17 @@
       ],
       "growthRate": "中国身体塑形器械CAGR 13.4%；GLP-1减重后皮肤松弛紧致需求激增",
       "userDemandLevel": "需求高",
-      "userDemandNote": "近年瘦身/减重人群暴增，随之而来的“减重后拜拜肉、大腿内侧与肚皮松垮”靠普通身体乳毫无办法，而院"
+      "userDemandNote": "近年瘦身/减重人群暴增，随之而来的“减重后拜拜肉、大腿内侧与肚皮松垮”靠普通身体乳毫无办法，而院线身体热玛吉单次过万。"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "IPX7全密封磁吸充电机身在大电流四极输出下的防短路架构，以及免洗型咖啡因导电精华露的清爽成膜配方。"
+    "techToCrack": "IPX7全密封磁吸充电机身在大电流四极输出下的防短路架构，以及免洗型咖啡因导电精华露的清爽成膜配方。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1399,
+    "priceBand": "band_mass"
   },
   {
     "id": "sy-light-serum",
@@ -818,10 +842,11 @@
       "detail": "【国内存量设备耗材折算】国内家用LED大排灯与面罩年销超150万台（极萌单系列年销近2亿元且增速57%），按存量300万活跃光疗用户仅10%转化购买年均2800元/4套光疗专用精华测算，可切耗材盘约8.5亿元；全球红光疗法约5.34亿美元（Grand View, 2025）。",
       "growth": "极萌LED大排灯同比 +57.4%；全球红光疗法CAGR 9.8%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "单套（前导精华+修护霜+¥99换购掌心导光灯）¥299，纯耗材复购 ¥199/30天；转化极萌私域5万老客复购3次 ≈ 3500万高毛利延展营收"
+      "revenueTarget": "单套（前导精华+修护霜+¥99换购掌心导光灯）¥299，纯耗材复购 ¥199/30天；转化极萌私域5万老客复购3次 ≈ 3500万高毛利延展营收",
+      "growthShort": "极萌LED大排灯同比 +57.4%"
     },
     "targetAudience": {
-      "persona": "20–38岁家里已买极萌大排灯/CurrentBody面罩的存量女性用户，常苦恼素颜干照刺绷拔干，乱涂普通精华又怕反光挡光或含A醇光敏烂脸。",
+      "persona": "20–38岁家里已买极萌大排灯/CurrentBody面罩的存量女性用户，常苦恼素颜干照刺绷拔干。",
       "searchKeywords": "搜产品：大排灯配套精华 / 照灯前涂什么护肤品 ｜ 搜效果：大排灯照完脸干泛红 / 光子嫩肤面罩搭配 ｜ 搜场景：大排灯美白最大化攻略"
     },
     "opportunityAndDemand": "小红书“大排灯照前到底能不能涂精华”笔记超10万篇！普通含二氧化钛/硅油面霜会反射掉40%红光能量，用户急需官方认证的“不挡光还能放大光效”专研耗材。",
@@ -867,7 +892,7 @@
       "抖音",
       "私域订阅"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货化妆品备案 + 迷你导光灯小家电",
     "categoryBreakthrough": {
       "oldBoundary": "大排灯用户长期处于“素颜干照刺绷拔干，涂普通硅油面霜又反射挡掉一半红光”的裸照窘境。",
@@ -881,11 +906,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "北美专业红光品牌推出的照灯专用前导+修护组合；极萌大排灯26年同比暴涨57.4%积累海量存量用户",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【锁死「极萌大排灯/激光面罩」存量耗材复购】极萌大排灯26年同比暴涨57.4%积累海量存量用户，但“照灯前涂什么不挡光、照完拔干泛红涂什么”完全空白，是零获客成本的黄金耗材延展品。",
       "formFactor": "耗材为主+轻器械",
-      "designAndUsage": "双仓早晚定量真空瓶；开启家中大排灯照射10分钟（或用套组掌心小灯在斑点法令纹贴照3分钟）（30天空瓶周期提醒一键复购补充装）",
-      "targetAudienceShort": "20–38岁家里已买极萌大排灯/CurrentBody面罩的存量女性用户",
+      "designAndUsage": "双仓早晚定量真空瓶（1号水感高折光率前导液含绿茶多酚协同红光抗氧）；洁面后按压2泵1号高透光感前导精华全脸拍匀（水感零油膜不反射红光）",
+      "targetAudienceShort": "20–38岁家里已买极萌大排灯/CurrentBody面罩的存量女性用户，常苦恼素颜干照刺绷拔干。",
       "sellingPoints": [
         "零硅油高透不挡光",
         "光敏抗氧协同倍增",
@@ -893,14 +918,17 @@
       ],
       "growthRate": "极萌LED大排灯同比 +57.4%；全球红光疗法CAGR 9.8%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "小红书“大排灯照前到底能不能涂精华”笔记超10万篇！普通含二氧化钛/硅油面霜会反射掉40%红光能"
+      "userDemandNote": "小红书“大排灯照前到底能不能涂精华”笔记超10万篇！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "特定630–660nm波段光响应脂质体包裹稳定性（避光货架期≥18个月）与99元级迷你导光灯低BOM控制。"
+    "techToCrack": "特定630–660nm波段光响应脂质体包裹稳定性（避光货架期≥18个月）与99元级迷你导光灯低BOM控制。",
+    "synergyAnchor": "锁死「极萌大排灯/激光面罩」存量耗材复购",
+    "recommendedPriceRMB": 199,
+    "priceBand": "band_entry"
   },
   {
     "id": "sy-microcone",
@@ -946,7 +974,8 @@
       "detail": "【国内需求测算+全球细分】中国成年及青春期痤疮患病率约39%，线上祛痘印与局部淡斑精华GMV超68亿元，按微晶器械化贴片10%升级渗透测算约6.8亿元；全球维C微针贴细分约4.0亿美元（Lucintel, 2025，CAGR 6.9%）。",
       "growth": "全球化妆品微晶贴CAGR 6.9%；抖音痘印橡皮擦局部护理热词高增",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「12贴微晶贴+晨间温感点涂笔」套装 ¥199，补充贴 ¥119/盒；抖音单月爆量3万套可贡献年化 4000万+延展流水"
+      "revenueTarget": "「12贴微晶贴+晨间温感点涂笔」套装 ¥199，补充贴 ¥119/盒；抖音单月爆量3万套可贡献年化 4000万+延展流水",
+      "growthShort": "全球化妆品微晶贴CAGR 6.9%"
     },
     "targetAudience": {
       "persona": "18–32岁女大学生与年轻白领，脸颊留有顽固新生红黑痘印、晒斑或眼下小干纹，全脸涂美白猛药怕刺激长闭口，只想精准狙击那几个斑点。",
@@ -995,7 +1024,7 @@
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货化妆品微晶贴备案 + 温感笔小家电",
     "categoryBreakthrough": {
       "oldBoundary": "淡斑祛痘印精华点涂后90%蹭在枕巾上，纯可溶微针贴干皮夜间溶解不彻底、白天没法接力。",
@@ -1009,11 +1038,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "韩国医药微针龙头Raphas（通过FDA cGMP检查）出品；切中年轻痘肌与初老色斑人群局部靶向痛点",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「术原无创水光矩阵」年轻祛印人群拉新】切中年轻痘肌与初老色斑人群局部靶向痛点，贴片+点涂精华笔双耗材按盒高频消耗，开发周期短、门槛低。",
       "formFactor": "耗材为主+轻器械",
-      "designAndUsage": "每片含350根300微米玻尿酸包裹传明酸可溶微晶；用消印笔尾部42℃温感头隔贴轻压15秒，启动微晶快速融化（早间用笔尖冰感滚珠在印记处点涂一圈隐形抗氧精）",
-      "targetAudienceShort": "18–32岁女大学生与年轻白领",
+      "designAndUsage": "每片含350根300微米玻尿酸包裹传明酸可溶微晶；晚间洁面擦干，将微晶贴精准垂直按压在痘印/斑点处。",
+      "targetAudienceShort": "18–32岁女大学生与年轻白领，脸颊留有顽固新生红黑痘印、晒斑或眼下小干纹。",
       "sellingPoints": [
         "温压15秒100%化刺",
         "夜间微晶+日间滚珠",
@@ -1021,14 +1050,17 @@
       ],
       "growthRate": "全球化妆品微晶贴CAGR 6.9%；抖音痘印橡皮擦局部护理热词高增",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "传统淡斑精华点涂在斑点上，睡一觉90%蹭在枕套上且穿不透角质层；普通微针贴痛点是“干贴溶解慢，早"
+      "userDemandNote": "传统淡斑精华点涂在斑点上，睡一觉90%蹭在枕套上且穿不透角质层；普通微针贴痛点是“干贴溶解慢，早上撕下来还有一半小刺没化完浪费了”。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "高机械强度低痛感玻尿酸/传明酸微晶阵列的低温脱模良率，以及真空铝箔防潮吸塑包装。"
+    "techToCrack": "高机械强度低痛感玻尿酸/传明酸微晶阵列的低温脱模良率，以及真空铝箔防潮吸塑包装。",
+    "synergyAnchor": "为「术原无创水光矩阵」年轻祛印人群拉新",
+    "recommendedPriceRMB": 199,
+    "priceBand": "band_entry"
   },
   {
     "id": "wrist-thumb-wrap",
@@ -1074,7 +1106,8 @@
       "detail": "【全球上级口径+国内人群基数】腕部光疗细分尚无独立国内统计；全球LED光疗理疗设备约12.0亿美元（Verified Market Research, 2025，CAGR 5.6%）；临床统计女性桡骨茎突狭窄性腱鞘炎患病率1.3%（为男性6倍），国内每年近千万新手产后妈妈是高确定性精准人群。",
       "growth": "全球LED理疗护具CAGR 5.6%；小红书“妈妈手自救”笔记年增 >40%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "单只礼盒 ¥369（配草本透热舒缓凝露 ¥59）；年销8万只可贡献约 3000万元健康线口碑营收"
+      "revenueTarget": "单只礼盒 ¥369（配草本透热舒缓凝露 ¥59）；年销8万只可贡献约 3000万元健康线口碑营收",
+      "growthShort": "全球LED理疗护具CAGR 5.6%"
     },
     "targetAudience": {
       "persona": "25–38岁产后抱娃挤奶导致大拇指根部剧痛的新手妈妈，以及日均10小时用鼠标/刷手机手腕酸胀的设计师、程序员与白领女性。",
@@ -1123,7 +1156,7 @@
       "京东",
       "小红书"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货理疗按摩小家电",
     "categoryBreakthrough": {
       "oldBoundary": "产后妈妈手腕腱鞘剧痛却只能买“刺鼻且哺乳期禁忌的药膏”或“硬钢板刮伤宝宝娇嫩皮肤的笨重护腕”。",
@@ -1137,11 +1170,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "北美支持FSA/HSA医保账户报销的畅销居家光疗护具；女性腱鞘炎发病率是男性6倍（尤其产后抱娃“妈妈手”与白领鼠标手）",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「Ulike消费医疗健康线」宝妈人群破圈引流】女性腱鞘炎发病率是男性6倍（尤其产后抱娃“妈妈手”与白领鼠标手），客单亲民、技术现成，是Ulike女性健康心智的高口碑温情延展小件。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "亲肤裸感莫代尔抗菌面料；轻按磁吸豆开启「850nm深红光+43℃恒温暖敷」纯物理舒缓（到点自动断电防低温烫伤，内衬可拆洗保持洁净）",
-      "targetAudienceShort": "25–38岁产后抱娃挤奶导致大拇指根部剧痛的新手妈妈",
+      "designAndUsage": "亲肤裸感莫代尔抗菌面料（边缘无硬质魔术贴不刮伤宝宝娇嫩皮肤）！",
+      "targetAudienceShort": "25–38岁产后抱娃挤奶导致大拇指根部剧痛的新手妈妈，以及日均10小时用鼠标/刷手机手腕酸胀的设计师、程序员与白领女性。",
       "sellingPoints": [
         "哺乳期零药物安心",
         "婴儿亲肤无刮擦魔术贴",
@@ -1149,14 +1182,17 @@
       ],
       "growthRate": "全球LED理疗护具CAGR 5.6%；小红书“妈妈手自救”笔记年增 >40%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "国内宝妈得“妈妈手”后不敢贴含麝香/药物止痛膏药（怕哺乳喂奶影响宝宝！），普通钢板护腕又硬又闷汗"
+      "userDemandNote": "国内宝妈得“妈妈手”后不敢贴含麝香/药物止痛膏药（怕哺乳喂奶影响宝宝！），普通钢板护腕又硬又闷汗硌着宝宝皮肤。"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-home-rehab",
     "opportunityTrackName": "家庭模块化激光轻康复",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "耐万次弯折的FPC柔性红光LED灯带防断路封装与高透气可擦洗亲肤莱卡面料贴合工艺。"
+    "techToCrack": "耐万次弯折的FPC柔性红光LED灯带防断路封装与高透气可擦洗亲肤莱卡面料贴合工艺。",
+    "synergyAnchor": "为「Ulike消费医疗健康线」宝妈人群破圈引流",
+    "recommendedPriceRMB": 369,
+    "priceBand": "band_entry"
   },
   {
     "id": "salonia-current-pointer",
@@ -1202,10 +1238,11 @@
       "detail": "【全球与日本权威口径】全球微电流美容仪细分约4.69亿美元（Fortune Business Insights, 2025，CAGR 7.4%），日本美容家电与轻美容杂货市场达3336亿日元（约160亿人民币，富士经济）；国内抖音300–600元便携消肿美容小件年GMV超5.5亿元。",
       "growth": "SALONIA单品首月超预期310%；微电流赛道CAGR 7.4%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "单支 ¥399（含抗皱肽精华替换芯 ¥69/支）；抖音冲量10万支可创造 4000万+拉新GMV"
+      "revenueTarget": "单支 ¥399（含抗皱肽精华替换芯 ¥69/支）；抖音冲量10万支可创造 4000万+拉新GMV",
+      "growthShort": "SALONIA单品首月超预期310%"
     },
     "targetAudience": {
-      "persona": "18–30岁大学生与初入职场白领（极萌/Ulike年轻增量盘），觉得传统美容仪充电涂胶太麻烦，想在开会、刷剧、早起喝咖啡时随手戳一戳僵硬咬肌和法令纹。",
+      "persona": "18–30岁大学生与初入职场白领（极萌/Ulike年轻增量盘），觉得传统美容仪充电涂胶太麻烦。",
       "searchKeywords": "搜产品：筋膜点穴美容笔 / SALONIA微电流笔平替 ｜ 搜效果：咬肌大脸方怎么放松 / 早起水肿秒消 ｜ 搜场景：办公室摸鱼变美小工具"
     },
     "opportunityAndDemand": "日本Corefit Face Pointer和SALONIA彻底引爆了“弹簧机械点按深层筋膜粘连+微电流免充电”新品类！插在笔筒里零电量焦虑、带妆也能按，解决了美容仪吃灰第一难题。",
@@ -1251,7 +1288,7 @@
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货美妆工具/免充电微电笔（2个月极速上市）",
     "categoryBreakthrough": {
       "oldBoundary": "美容仪必须“回卧室卸妆涂胶插电正襟危坐15分钟”，在白领最水肿疲惫的办公白天完全缺席。",
@@ -1265,11 +1302,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "发售1个月达成计划销量310%；日本上半年现象级爆款验证了年轻白领“办公桌随手点按消肿松解咬肌”需求",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「极萌免凝胶紧致旗舰」职场随身场景引流】日本上半年现象级爆款验证了年轻白领“办公桌随手点按消肿松解咬肌”需求。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高定金属钢笔质感；旋至强阻尼档，沿耳垂下方下颌角与咬肌定点垂直按压30秒松解紧绷（晚间护肤旋开尾盖，用胜肽滚珠沿法令纹划动微电）",
-      "targetAudienceShort": "18–30岁大学生与初入职场白领（极萌/Ulike年轻增量盘）",
+      "designAndUsage": "高定金属钢笔质感（42g插笔筒/化妆包毫无违和）；早起或办公间隙直接从笔筒拿起，无需找充电线、无需卸妆涂凝胶。",
+      "targetAudienceShort": "18–30岁大学生与初入职场白领（极萌/Ulike年轻增量盘），觉得传统美容仪充电涂胶太麻烦。",
       "sellingPoints": [
         "终身免充电随手用",
         "两档弹簧筋膜松解",
@@ -1277,14 +1314,17 @@
       ],
       "growthRate": "SALONIA单品首月超预期310%；微电流赛道CAGR 7.4%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "日本Corefit Face Pointer和SALONIA彻底引爆了“弹簧机械点按深层筋膜粘连"
+      "userDemandNote": "日本Corefit Face Pointer和SALONIA彻底引爆了“弹簧机械点按深层筋膜粘连+微电流免充电”新品类！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-eye-lip-precision",
     "opportunityTrackName": "眼唇局部抗衰精雕",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "机械压电陶瓷/太阳能微电流免充电长寿命结构与精密恒力阻尼弹簧手感调校（彻底杜绝没电吃灰）。"
+    "techToCrack": "机械压电陶瓷/太阳能微电流免充电长寿命结构与精密恒力阻尼弹簧手感调校（彻底杜绝没电吃灰）。",
+    "synergyAnchor": "为「极萌免凝胶紧致旗舰」职场随身场景引流",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "foreo-kiwi-derma",
@@ -1330,7 +1370,8 @@
       "detail": "【国内线上需求盘折算】中国线上去黑头鼻贴/清洁泥膜/导出液年GMV超48亿元，叠加中国家用美容仪148.7亿元大盘中中高端清洁仪升级需求（按15%品牌化器械+泥膜套组替代白牌测算约7.2亿元）；全球家用美容仪约269亿美元（TBRC, 2025）。",
       "growth": "男士精致控油与年轻混油皮清洁需求年增 >18%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「微晶冰吸仪+乳糖酸导出贴+收敛次抛」套组 ¥599；年销7万套+导出贴复购 ≈ 4800万元"
+      "revenueTarget": "「微晶冰吸仪+乳糖酸导出贴+收敛次抛」套组 ¥599；年销7万套+导出贴复购 ≈ 4800万元",
+      "growthShort": "毛孔微晶导出与混油皮清洁年增 >18%"
     },
     "targetAudience": {
       "persona": "18–32岁T区出油旺盛、草莓鼻反复长黑头白头的年轻女性与精致男生，用过百元吸黑头仪吸出红血丝瘀血，渴望真正不伤毛孔的院线小气泡级清洁。",
@@ -1379,7 +1420,7 @@
       "天猫",
       "京东"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货清洁美容家电 + 导出鼻贴备案",
     "categoryBreakthrough": {
       "oldBoundary": "市面吸黑头仪等同于“暴力死吸在鼻子上留下紫红瘀血吻痕、吸完毛孔张得更大”的毁容智商税。",
@@ -1393,11 +1434,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "FOREO进驻全球机场免税店与LookFantastic的高端毛孔清洁主；黑头毛孔是18–30岁年轻男女最高频刚需痛点",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「极萌面部抗衰主推」做年轻T区清洁前端拉新】黑头毛孔是18–30岁年轻男女最高频刚需痛点。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "双头一体机身：前端微晶圆润吸嘴内置气压毫秒级脉冲泄压阀；前端钻石微晶嘴贴鼻翼滑动，毫秒级脉冲负压轻柔卷走浮出油脂粒（翻转机身用尾部12℃蓝光冰封头冰敷鼻头60秒）",
-      "targetAudienceShort": "18–32岁T区出油旺盛、草莓鼻反复长黑头白头的年轻女性与精致男生",
+      "designAndUsage": "双头一体机身：前端微晶圆润吸嘴内置气压毫秒级脉冲泄压阀（停驻超1.5秒自动呼吸泄压绝不吸紫皮肤！）",
+      "targetAudienceShort": "18–32岁T区出油旺盛、草莓鼻反复长黑头白头的年轻女性与精致男生。",
       "sellingPoints": [
         "1.5秒自动泄压零紫印",
         "微晶先铲角栓再轻吸",
@@ -1405,14 +1446,17 @@
       ],
       "growthRate": "男士精致控油与年轻混油皮清洁需求年增 >18%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "所有市面吸黑头仪（包括FOREO KIWI原版）最大的差评都是“在一个地方停超过2秒就吸出紫红色"
+      "userDemandNote": "所有市面吸黑头仪（包括FOREO KIWI原版）最大的差评都是“在一个地方停超过2秒就吸出紫红色吻痕瘀斑，且吸完毛孔张大没东西即时收缩”！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "高频间歇脉冲气泵防紫印负压波形控制，以及吸嘴周围环形帕尔贴半导体制冷片紧凑排布。"
+    "techToCrack": "高频间歇脉冲气泵防紫印负压波形控制，以及吸嘴周围环形帕尔贴半导体制冷片紧凑排布。",
+    "synergyAnchor": "为「极萌面部抗衰主推」做年轻T区清洁前端拉新",
+    "recommendedPriceRMB": 599,
+    "priceBand": "band_entry"
   },
   {
     "id": "stylpro-gua-sha",
@@ -1458,13 +1502,14 @@
       "detail": "【国内细分消费盘折算】中国线上“以油养肤”面部精华油市场突破42亿元（青眼情报），传统玉石/牛角刮痧板年销超千万片；将其向399–499元微电流温感电子刮痧套组升级（按15%高净值转化测算约6.5亿元）；全球微电流美容仪约4.69亿美元（Fortune, 2025）。",
       "growth": "抖音/小红书“晨间3分钟刮痧下颌线”话题播放破50亿次",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「电动微电流刮痧板+30ml导电微乳精华油」礼盒 ¥399，精华油复购 ¥129/瓶；年销10万套 ≈ 4500万元"
+      "revenueTarget": "「电动微电流刮痧板+30ml导电微乳精华油」礼盒 ¥399，精华油复购 ¥129/瓶；年销10万套 ≈ 4500万元",
+      "growthShort": "抖音/小红书“晨间3分钟刮痧下颌线”话题播放破50亿次"
     },
     "targetAudience": {
       "persona": "20–40岁有早起水肿、熬夜垮脸、喜欢中式“以油养肤”仪式感的白领与宝妈，嫌传统玉石板冬天贴脸冰得一激灵，又怕纯油不导电配不了微电流仪。",
       "searchKeywords": "搜产品：电动加热刮痧板面部 / 微电流刮痧仪 ｜ 搜效果：早起脸肿怎么快速消 / 刮出清晰下颌线 ｜ 搜场景：以油养肤面部拨筋教程"
     },
-    "opportunityAndDemand": "致命化学盲区被我们抓住了：**普通植物护肤油是绝缘体不导电！**海外电动刮痧板用户涂普通精华油开微电流其实根本导不进去电！研发**「水油双相可导电微乳刮痧油」**绑定销售就是天然独家耗材护城河！",
+    "opportunityAndDemand": "致命化学盲区被我们抓住了：普通植物护肤油是绝缘体不导电！海外电动刮痧板用户涂普通精华油开微电流其实根本导不进去电！研发「水油双相可导电微乳刮痧油」绑定销售就是天然独家耗材护城河！",
     "definitionCard": {
       "conceptName": "极萌 · 暖玉微电超导下颌雕刻板 E6",
       "oneLiner": "面向钟爱“以油养肤”与早起消肿的20–40岁女性，突破普通护肤油不导电瓶颈，打造「42℃恒温贴颌凹槽微电刃+独家可导电水油微乳精粹」3分钟下颌线雕刻组。",
@@ -1507,7 +1552,7 @@
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货美容小家电 + 导电微乳精华油备案",
     "categoryBreakthrough": {
       "oldBoundary": "传统玉石刮痧板冬天贴脸冰冷刺骨且只靠手劲硬刮，而普通护肤精油不导电导致微电流刮板完全失效。",
@@ -1521,11 +1566,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "刮痧风靡欧美TikTok后催生的热销电子化新品类；“早起以油养肤面部刮痧”在国内小红书/抖音拥有千万级零教育心智",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「极萌微电流紧致仪」做以油养肤套组连带】“早起以油养肤面部刮痧”在国内小红书/抖音拥有千万级零教育心智。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "黄金45°下颌骨咬合V型双凹槽金属导刃；开启42℃温感+微电流档，用侧边V型凹槽卡住下巴沿下颌骨提刮至耳后（沿耳后胸锁乳突肌向下滑推至锁骨排空水肿，下颌）",
-      "targetAudienceShort": "20–40岁有早起水肿、熬夜垮脸、喜欢中式“以油养肤”仪式感的白领与宝妈",
+      "designAndUsage": "黄金45°下颌骨咬合V型双凹槽金属导刃（一刮同时包覆下颌骨上下缘）+ 42℃开机5秒速热告别冬日冰脸。",
+      "targetAudienceShort": "20–40岁有早起水肿、熬夜垮脸、喜欢中式“以油养肤”仪式感的白领与宝妈。",
       "sellingPoints": [
         "攻克护肤油不导电痛点",
         "V槽一口咬合下颌线",
@@ -1533,14 +1578,17 @@
       ],
       "growthRate": "抖音/小红书“晨间3分钟刮痧下颌线”话题播放破50亿次",
       "userDemandLevel": "需求高",
-      "userDemandNote": "致命化学盲区被我们抓住了：**普通植物护肤油是绝缘体不导电！**海外电动刮痧板用户涂普通精华油开"
+      "userDemandNote": "致命化学盲区被我们抓住了：普通植物护肤油是绝缘体不导电！海外电动刮痧板用户涂普通精华油开微电流其实根本导不进去电！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "弧形天然玉石/高导热陶瓷刀口内嵌NTC快速均温发热膜与EMS微电流双极绝缘隔离。"
+    "techToCrack": "弧形天然玉石/高导热陶瓷刀口内嵌NTC快速均温发热膜与EMS微电流双极绝缘隔离。",
+    "synergyAnchor": "为「极萌微电流紧致仪」做以油养肤套组连带",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "therabody-theracup",
@@ -1586,13 +1634,14 @@
       "detail": "【全球权威研报+国内养生盘】全球拔罐理疗器具市场约12.6亿美元（Report Prime, 2025），拔罐套件约4.4亿美元（Lucintel）；国内肩颈便携按摩器线上市场超50亿元，年轻女性无痕智能走罐细分具备约6亿元差异化切入空间。",
       "growth": "全球智能理疗罐CAGR 7.2%；小红书“斜方肌走罐直角肩”高热",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "单机礼盒 ¥399（含暖姜走罐精油 ¥69）；年销8万台 ≈ 3400万元"
+      "revenueTarget": "单机礼盒 ¥399（含暖姜走罐精油 ¥69）；年销8万台 ≈ 3400万元",
+      "growthShort": "全球智能理疗罐CAGR 7.2%"
     },
     "targetAudience": {
       "persona": "22–38岁久坐脖子前倾、斜方肌僵硬高耸却怕夏天拔罐留一身紫黑圆印不敢穿吊带的都市白领女性。",
       "searchKeywords": "搜产品：智能电动走罐器 / 斜方肌放松神器 ｜ 搜效果：斜方肌厚硬怎么揉开 / 肩颈酸痛自救 ｜ 搜场景：拔罐不留紫印穿吊带"
     },
-    "opportunityAndDemand": "痛点太真实了：**年轻女生想松解僵硬斜方肌，但绝不接受脖子和后背顶着几个黑紫色大圆印去上班约会！**把“死吸留印定罐”改造成“微负压温油滑行走罐松筋膜”直接击穿女性心理顾虑。",
+    "opportunityAndDemand": "痛点太真实了：年轻女生想松解僵硬斜方肌，但绝不接受脖子和后背顶着几个黑紫色大圆印去上班约会！把“死吸留印定罐”改造成“微负压温油滑行走罐松筋膜”直接击穿女性心理顾虑。",
     "definitionCard": {
       "conceptName": "Ulike · 零罐印仙女斜方肌温感走罐仪 E7",
       "oneLiner": "专为怕留黑紫罐印不敢穿吊带的22–38岁久坐女性打造，用「小口径圆润玉瓷滑唇+波浪呼吸轻负压+暖姜精油」实现只松僵硬斜方肌、不留尴尬大紫印。",
@@ -1635,7 +1684,7 @@
       "天猫",
       "京东"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货理疗放松小家电",
     "categoryBreakthrough": {
       "oldBoundary": "传统拔罐与市面黑粗电动罐杯口硕大（窄肩漏气），且死吸留下半个月消不掉的黑紫圆印让爱美女生夏天不敢穿吊带。",
@@ -1649,11 +1698,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "全球筋膜枪龙头Therabody跨界中式拔罐代表作；拔罐与走罐在国内拥有全民级认知",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「Ulike红光暖宫/轻康复线」肩颈场景连带】拔罐与走罐在国内拥有全民级认知，但传统火罐与市面黑粗大男人味电动拔罐器吓退年轻女性。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "专为女性窄肩颈设计的36mm小巧圆弧陶瓷滑口；36mm小瓷口贴合肩颈，开启「走罐呼吸轻负压+43℃红光热敷」（轻按顶部一键泄压阀悄然取下，肩头瞬间沉降轻松）",
-      "targetAudienceShort": "22–38岁久坐脖子前倾、斜方肌僵硬高耸却怕夏天拔罐留一身紫黑圆印不敢穿吊带的都市白",
+      "designAndUsage": "专为女性窄肩颈设计的36mm小巧圆弧陶瓷滑口（市面男款大杯口在锁骨斜方肌根本吸不住漏气）！",
+      "targetAudienceShort": "22–38岁久坐脖子前倾、斜方肌僵硬高耸却怕夏天拔罐留一身紫黑圆印不敢穿吊带的都市白领女性。",
       "sellingPoints": [
         "36mm窄肩贴合不漏气",
         "滑行轻走罐不留黑紫印",
@@ -1661,18 +1710,21 @@
       ],
       "growthRate": "全球智能理疗罐CAGR 7.2%；小红书“斜方肌走罐直角肩”高热",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "痛点太真实了：**年轻女生想松解僵硬斜方肌，但绝不接受脖子和后背顶着几个黑紫色大圆印去上班约会！"
+      "userDemandNote": "痛点太真实了：年轻女生想松解僵硬斜方肌，但绝不接受脖子和后背顶着几个黑紫色大圆印去上班约会！"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-home-rehab",
     "opportunityTrackName": "家庭模块化激光轻康复",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "超静音微型气泵动态泄压安全阀（超过安全阈值0.2秒自动泄压防血泡）与防倒吸精油储液过滤仓。"
+    "techToCrack": "超静音微型气泵动态泄压安全阀（超过安全阈值0.2秒自动泄压防血泡）与防倒吸精油储液过滤仓。",
+    "synergyAnchor": "为「Ulike红光暖宫/轻康复线」肩颈场景连带",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "neck-traction-electric",
-    "tier": "A",
+    "tier": "RESERVE",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "电动气囊颈椎牵引 + 660nm红光温感淡颈纹双效美颈仪",
@@ -1713,20 +1765,21 @@
       "detail": "【国内权威精准细分】据智研咨询报告，中国颈椎牵引器市场规模由2016年14.14亿元增长至2024年47.46亿元（CAGR高达16.34%）；同时战略表Sheet3列明「颈部美容仪」为独立重点子品类，将颈椎生理曲度牵引与红光淡颈纹二合一可独辟高溢价蓝海。",
       "growth": "中国细分市场CAGR 16.34%（2016–2024持续高增）",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "主机 ¥899（配多肽紧致美颈霜膜 ¥139）；切入47亿盘子2%份额即达 9500万~1亿元"
+      "revenueTarget": "主机 ¥899（配多肽紧致美颈霜膜 ¥139）；切入47亿盘子2%份额即达 9500万~1亿元",
+      "growthShort": "中国细分市场CAGR 16.34%"
     },
     "targetAudience": {
-      "persona": "24–42岁长期低头刷手机导致“富贵包初显、脖子前倾+三条深颈纹”并发的一二线都市白领女性（买普通颈托嫌像车祸病号，买美颈仪又懒得手推15分钟）。",
+      "persona": "24–42岁长期低头刷手机导致“富贵包初显、脖子前倾+三条深颈纹”并发的一二线都市白领女性（买普通颈托嫌像车祸病号）。",
       "searchKeywords": "搜产品：美颈仪淡化颈纹 / 颈椎牵引器家用电动 ｜ 搜效果：低头族颈纹很深怎么消 / 脖子前倾富贵包矫正 ｜ 搜场景：午休办公护颈淡颈纹"
     },
-    "opportunityAndDemand": "真知灼见：**颈纹有一半是长期低头“折叠压出来的机械折痕”！**普通手持美颈仪既累手，又没法阻止你边刷手机边低头叠出新颈纹；只有“气囊向上温和撑开颈部折痕+内侧红光把颈霜烘进去”才能治标又治本！",
+    "opportunityAndDemand": "真知灼见：颈纹有一半是长期低头“折叠压出来的机械折痕”！普通手持美颈仪既累手，又没法阻止你边刷手机边低头叠出新颈纹；只有“气囊向上温和撑开颈部折痕+内侧红光把颈霜烘进去”才能治标又治本！",
     "definitionCard": {
       "conceptName": "Ulike · 天鹅颈气囊撑纹红光舱 A1",
       "oneLiner": "洞察“低头折叠生颈纹”根源，将「电动微气囊柔和托举撑开颈部叠纹+内环阵列660nm红光温热烘渗颈霜」合二为一的免手持天鹅颈舱。",
       "idAndConsumable": "高颜值燕麦白丝绒云朵围领造型（告别医院灰黑橡胶轮胎感！）；一键微型静音气泵分段充气托住下颌角向上舒展15°，内壁透光硅胶窗嵌36颗660nm胶原红光灯珠；配「六胜肽水感不粘衣美颈精华贴/霜」。",
       "uxIteration": {
         "beforePain": "① 医疗充气颈托捏气球捏到手酸且巨丑像术后病号；② 颈部红光面罩软趴趴贴在折成三道褶的脖子上，褶子缝里根本照不到光！",
-        "afterInnovation": "绝妙物理协同：**先用电动气囊把叠在一起的颈纹褶皱温柔向上撑平展露，再让660nm红光与42℃温热把胜肽颈霜无死角灌入折痕深处**！",
+        "afterInnovation": "绝妙物理协同：先用电动气囊把叠在一起的颈纹褶皱温柔向上撑平展露，再让660nm红光与42℃温热把胜肽颈霜无死角灌入折痕深处！",
         "tags": [
           "先撑平褶皱再照红光",
           "一键电动静音微气泵",
@@ -1762,7 +1815,7 @@
       "抖音",
       "京东"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "储备验证",
     "dualCompliance": "国内现货美颈舒缓家电（医疗牵引功能可选申报二类证）",
     "categoryBreakthrough": {
       "oldBoundary": "医院充气颈托像丑陋灰色车祸病号轮胎，而普通软硅胶红光颈膜贴在低头挤成三道褶的脖子上根本照不进褶底！",
@@ -1776,11 +1829,11 @@
       "rdComplianceTrack": "二类医疗器械 / 跨境FDA双轨壁垒"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "中国颈椎牵引器市场2024年已达47.46亿元（8年复合增速16.34%；中国颈椎牵引器已有47.46亿元精准大盘（CAGR 16.34%）",
+      "recommendDegree": "储备验证",
+      "recommendReason": "中国颈椎牵引器已有47.46亿元精准大盘（CAGR 16.34%），但全是医疗老头风。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高颜值燕麦白丝绒云朵围领造型；环绕扣合云朵围领，一键启动电动微泵柔和充气，稳稳托起下巴撑平颈部折痕（15分钟追剧/办公间自动泄气收起，脖子轻盈舒）",
-      "targetAudienceShort": "24–42岁长期低头刷手机导致“富贵包初显、脖子前倾+三条深颈纹”并发的一二线都市白",
+      "designAndUsage": "高颜值燕麦白丝绒云朵围领造型（告别医院灰黑橡胶轮胎感！）；沿颈部横纹涂抹水感六胜肽美颈精华（清爽导光配方不沾衣领）",
+      "targetAudienceShort": "24–42岁长期低头刷手机导致“富贵包初显、脖子前倾+三条深颈纹”并发的一二线都市白领女性（买普通颈托嫌像车祸病号）。",
       "sellingPoints": [
         "先撑平褶皱再照红光",
         "一键电动静音微气泵",
@@ -1788,18 +1841,22 @@
       ],
       "growthRate": "中国细分市场CAGR 16.34%（2016–2024持续高增）",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "真知灼见：**颈纹有一半是长期低头“折叠压出来的机械折痕”！**普通手持美颈仪既累手，又没法阻止"
+      "userDemandNote": "真知灼见：颈纹有一半是长期低头“折叠压出来的机械折痕”！普通手持美颈仪既累手，又没法阻止你边刷手机边低头叠出新颈纹。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-home-rehab",
     "opportunityTrackName": "家庭模块化激光轻康复",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "静音微气泵三区渐进充气防压迫颈动脉工学曲面设计，以及颈前区大面积柔性红光均光硅胶贴合。"
+    "techToCrack": "静音微气泵三区渐进充气防压迫颈动脉工学曲面设计，以及颈前区大面积柔性红光均光硅胶贴合。",
+    "reserveSubType": "买样拆机验证",
+    "synergyAnchor": "买样拆机验证",
+    "recommendedPriceRMB": 899,
+    "priceBand": "band_mass"
   },
   {
     "id": "ems-vacuum-body",
-    "tier": "A",
+    "tier": "RESERVE",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "电动负压滚轮+EMS+红光身体淋巴引流仪（院线LPG家用化）",
@@ -1841,13 +1898,14 @@
       "detail": "【国内研报+细分切盘】全球身体塑形器械2024年约69亿美元（CAGR 14.3%），中国市场2030年预计达23亿美元（约166亿人民币，GII）；国内美容院全身淋巴疏通/LPG仪器塑形消费人群庞大，居家负压引流细分可切市场约18亿元。",
       "growth": "中国CAGR 13.4%；抖音“瘦小腿消水肿”夏季流量爆发力极强",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "主机+七叶树排水导电精油乳 ¥1,199；年销6万台 ≈ 7500万~8000万元"
+      "revenueTarget": "主机+七叶树排水导电精油乳 ¥1,199；年销6万台 ≈ 7500万~8000万元",
+      "growthShort": "中国CAGR 13.4%"
     },
     "targetAudience": {
       "persona": "23–42岁久坐久站下午小腿肿胀发硬（鞋子变紧）、产后腰腹松软水肿及线下美容院淋巴排毒老客。",
       "searchKeywords": "搜产品：身体负压塑形仪 / 家用LPG滚轮美容仪 ｜ 搜效果：久坐小腿水肿怎么消 / 大腿橘皮组织消除 ｜ 搜场景：睡前5分钟瘦腿排水"
     },
-    "opportunityAndDemand": "纯微电流对厚脂肪水肿型大腿“体感不够过瘾”；而传统家用负压仪只有死吸杯口，吸住大腿推不动还巨疼夹肉！加上**「自转机械辅助滚珠+间歇负压」**才能真正复刻院线万元LPG的顺滑揉脂感！",
+    "opportunityAndDemand": "纯微电流对厚脂肪水肿型大腿“体感不够过瘾”；而传统家用负压仪只有死吸杯口，吸住大腿推不动还巨疼夹肉！加上「自转机械辅助滚珠+间歇负压」才能真正复刻院线万元LPG的顺滑揉脂感！",
     "definitionCard": {
       "conceptName": "极萌 · 院线LPG同源负压滚轮瘦腿熨斗 A2",
       "oneLiner": "面向久坐下半身浮肿与橘皮困扰女性，将院线LPG负压滚轮浓缩为「双排顺滑自转滚轴+间歇负压吸揉+EMS电脉冲紧致」的不夹肉排水塑形仪。",
@@ -1889,7 +1947,7 @@
       "抖音",
       "天猫"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "储备验证",
     "dualCompliance": "国内现货身体塑形美容家电",
     "categoryBreakthrough": {
       "oldBoundary": "家用负压身体仪硬塑料死口杯吸住大腿根本推不动、把大腿内侧嫩肉夹得青紫剧痛。",
@@ -1903,11 +1961,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "源自法国院线经典LPG负压滚轮塑形项目；与纯微电流身体仪（BEAR 2 Body）形成高低搭配：负压吸起揉滚",
+      "recommendDegree": "储备验证",
+      "recommendReason": "与纯微电流身体仪（BEAR 2 Body）形成高低搭配：负压吸起揉滚皮下水肿脂肪团的体感强烈十倍，极适合抖音强视觉排水消腿肿直播演示。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "宽窄双替换透明可视化负压滚轮舱；食指虚搭泄压键，双滚轴负压舱贴脚踝沿小腿肚向上匀速推至膝窝淋巴结（单腿5分钟推完即刻轻盈发暖，水肿酸胀感一扫而）",
-      "targetAudienceShort": "23–42岁久坐久站下午小腿肿胀发硬（鞋子变紧）、产后腰腹松软水肿及线下美容院淋巴排",
+      "designAndUsage": "宽窄双替换透明可视化负压滚轮舱（宽舱推大腿腰腹，窄舱推小腿手臂）+ 滚轴两侧自带EMS电极条 + 机身食指位瞬时泄压扳机。",
+      "targetAudienceShort": "23–42岁久坐久站下午小腿肿胀发硬（鞋子变紧）、产后腰腹松软水肿及线下美容院淋巴排毒老客。",
       "sellingPoints": [
         "双滚轴滚动不夹紫肉",
         "律动吸放复刻院线LPG",
@@ -1915,18 +1973,22 @@
       ],
       "growthRate": "中国CAGR 13.4%；抖音“瘦小腿消水肿”夏季流量爆发力极强",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "纯微电流对厚脂肪水肿型大腿“体感不够过瘾”；而传统家用负压仪只有死吸杯口，吸住大腿推不动还巨疼夹"
+      "userDemandNote": "纯微电流对厚脂肪水肿型大腿“体感不够过瘾”；而传统家用负压仪只有死吸杯口，吸住大腿推不动还巨疼夹肉！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "防夹肉自适应扭矩双电动滚轮机械结构与智能负压瞬断脱困保护传感器。"
+    "techToCrack": "防夹肉自适应扭矩双电动滚轮机械结构与智能负压瞬断脱困保护传感器。",
+    "reserveSubType": "买样拆机验证",
+    "synergyAnchor": "买样拆机验证",
+    "recommendedPriceRMB": 1199,
+    "priceBand": "band_mass"
   },
   {
     "id": "withings-sleep",
-    "tier": "B",
+    "tier": "RESERVE",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "床垫下零佩戴睡眠呼吸暂停与心率变异性监测垫",
@@ -1967,7 +2029,8 @@
       "detail": "【全球权威研报口径】全球家用睡眠呼吸暂停检测设备约16.0亿美元（GMI, 2025，CAGR 11.6%），广义家用睡眠筛查设备约35亿美元；国内超3亿人存在睡眠障碍，孝心礼赠与更年期睡眠管理潜力可观。",
       "growth": "全球家用睡眠呼吸筛查CAGR 11.6%（2025–2035）",
       "capabilityFit": "弱（前沿预研）",
-      "revenueTarget": "B级前沿技术追踪：评估与国内数字睡眠医学算法团队ODM合作可行性，探索「无感监测垫+助眠香氛微雾机」硬件耗材联动"
+      "revenueTarget": "B级前沿技术追踪：评估与国内数字睡眠医学算法团队ODM合作可行性，探索「无感监测垫+助眠香氛微雾机」硬件耗材联动",
+      "growthShort": "全球家用睡眠呼吸筛查 CAGR 11.6%"
     },
     "targetAudience": {
       "persona": "30–45岁睡不好觉、操心伴侣夜间打鼾憋气或父母心肺睡眠安全的家庭健康决策女性（抗拒戴手表戒指睡觉有束缚感）。",
@@ -2015,7 +2078,7 @@
       "京东",
       "天猫"
     ],
-    "recommendDegree": "谨慎观察",
+    "recommendDegree": "储备验证",
     "dualCompliance": "海外FDA 510(k)/CE已获批 → 国内可按健康睡眠监测硬件或二类软件预研",
     "categoryBreakthrough": {
       "oldBoundary": "医院睡眠呼吸监测浑身贴20根电线根本睡不着，智能手表手环睡觉硌手腕很多人半夜摘掉。",
@@ -2029,11 +2092,11 @@
       "rdComplianceTrack": "前沿专利预研与风险管控"
     },
     "listSummary": {
-      "recommendDegree": "谨慎观察",
-      "recommendReason": "欧洲CE医疗认证+美国FDA 510(k)获批；对应集团战略定位「健康：在居家使用轻医疗设备监测维护健康质量」",
+      "recommendDegree": "储备验证",
+      "recommendReason": "对应集团战略定位「健康：在居家使用轻医疗设备监测维护健康质量」",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "横铺于床垫下方胸口区的超薄织物气囊传感带；每晚像往常一样裸感入睡，无需充电、无需佩戴手环无需点按开关（次晨离床3分钟手机自动推送医用级睡眠结构与呼）",
-      "targetAudienceShort": "30–45岁睡不好觉、操心伴侣夜间打鼾憋气或父母心肺睡眠安全的家庭健康决策女性（抗拒",
+      "designAndUsage": "横铺于床垫下方胸口区的超薄织物气囊传感带（单人独立识别不串扰同床伴侣）；将传感织物带一次性平铺在床垫下方对应胸口位置并插电配网。",
+      "targetAudienceShort": "30–45岁睡不好觉、操心伴侣夜间打鼾憋气或父母心肺睡眠安全的家庭健康决策女性（抗拒戴手表戒指睡觉有束缚感）。",
       "sellingPoints": [
         "零穿戴铺床垫下忘却感",
         "单侧精准防伴侣串扰",
@@ -2041,18 +2104,22 @@
       ],
       "growthRate": "全球家用睡眠呼吸筛查CAGR 11.6%（2025–2035）",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "去三甲医院睡眠中心做一次多导睡眠监测排队1个月、浑身贴满20根电极线根本睡不着；智能手表戒指很多"
+      "userDemandNote": "去三甲医院睡眠中心做一次多导睡眠监测排队1个月、浑身贴满20根电极线根本睡不着；智能手表戒指很多人睡觉嫌硌手摘掉。"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-sleep-neuro",
     "opportunityTrackName": "睡眠神经与情绪光疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "高灵敏度气动压力/压电薄膜BCG心冲击信号降噪算法（双人同床干扰分离）及医疗级睡眠呼吸暂停筛查校准。"
+    "techToCrack": "高灵敏度气动压力/压电薄膜BCG心冲击信号降噪算法（双人同床干扰分离）及医疗级睡眠呼吸暂停筛查校准。",
+    "reserveSubType": "前沿技术雷达",
+    "synergyAnchor": "前沿技术雷达",
+    "recommendedPriceRMB": 899,
+    "priceBand": "band_mass"
   },
   {
     "id": "cold-lipolysis-belt",
-    "tier": "B",
+    "tier": "RESERVE",
     "initialIntent": true,
     "sourceTag": "既有17意向品·补齐升级",
     "name": "安全温控冷感热休克+EMS局部塑形腰带（冷冻溶脂低风险替代预研）",
@@ -2098,13 +2165,14 @@
       "detail": "【全球研报口径】据Market Intelo与The Insight Partners统计，全球冷冻溶脂总市场约15–27.5亿美元（2025），其中家用冷疗塑形细分约4.0亿美元（CAGR 8.5%，亚太占38%）；国内顽固小肚腩局部塑形需求极高，但须突破无冻伤有效性能效比。",
       "growth": "家用冷塑设备全球CAGR 8.5%，亚太区增速领先",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "B级技术攻关雷达：由研发中心先验证「42℃预热3分钟+8℃安全冷冲击+中频EMS」人体腰围紧致临床数据后再决定是否转A/S级立项"
+      "revenueTarget": "B级技术攻关雷达：由研发中心先验证「42℃预热3分钟+8℃安全冷冲击+中频EMS」人体腰围紧致临床数据后再决定是否转A/S级立项",
+      "growthShort": "家用冷塑设备全球CAGR 8.5%"
     },
     "targetAudience": {
       "persona": "25–42岁体重不算胖但腰腹“游泳圈/产后小肚腩”怎么运动都消不掉、又不敢做抽脂或万元酷塑的女性。",
       "searchKeywords": "搜产品：瘦肚子收腹腰带黑科技 / 冷冻溶脂仪家用 ｜ 搜效果：顽固小肚腩局部减脂 ｜ 搜场景：产后大肚子松弛紧致"
     },
-    "opportunityAndDemand": "极其典型的“需求满分、现有产品不及格”赛道：海外白牌直接拿半导体制冷片干贴肚皮，要么温度不够没效果，要么温度过低冻黑肚皮！近年欧洲美容院兴起的**「Thermal Shock冷热交替冲击+EMS（先42℃加热再8℃骤冷）」**无需低于0℃即可安全紧致局部线条，是绝佳安全破局方向。",
+    "opportunityAndDemand": "极其典型的“需求满分、现有产品不及格”赛道：海外白牌直接拿半导体制冷片干贴肚皮，要么温度不够没效果，要么温度过低冻黑肚皮！近年欧洲美容院兴起的「Thermal Shock冷热交替冲击+EMS（先42℃加热再8℃骤冷）」无需低于0℃即可安全紧致局部线条，是绝佳安全破局方向。",
     "definitionCard": {
       "conceptName": "Ulike Lab · 双温热休克冷感EMS塑腰带 B2",
       "oneLiner": "彻底摒弃低于0℃的危险家用冷冻路线，预研「42℃红外预热+8℃安全骤冷热休克循环+深层中频EMS被动卷腹」的零冻伤腰腹紧致带。",
@@ -2146,7 +2214,7 @@
       "天猫",
       "抖音"
     ],
-    "recommendDegree": "谨慎观察",
+    "recommendDegree": "储备验证",
     "dualCompliance": "⚠️ 负温冷冻溶脂属高风险三类器械（已列入避坑警示，仅预研8℃~42℃安全热休克+EMS合规替代）",
     "categoryBreakthrough": {
       "oldBoundary": "海外初代家用冷冻溶脂腰带盲目照搬院线低温，恒定冰冻60分钟频发肚皮冻伤黑斑差评（2.8星高危踩坑品）。",
@@ -2160,11 +2228,11 @@
       "rdComplianceTrack": "前沿专利预研与风险管控"
     },
     "listSummary": {
-      "recommendDegree": "谨慎观察",
-      "recommendReason": "全球院线及家用冷冻溶脂设备约15–27.5亿美元；院线酷塑冷冻溶脂大盘超15亿美元需求极旺",
+      "recommendDegree": "储备验证",
+      "recommendReason": "院线酷塑冷冻溶脂大盘超15亿美元需求极旺，但海外低端家用冷冻腰带频发冻伤差评（2.8星）",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "四块柔性铰链贴腹半导体冷热矩阵板；系紧腰带启动第1阶段：42℃远红外温热3分钟舒张局部微循环（异常温差0.1秒自动保护停机，用毕撕下凝胶贴）",
-      "targetAudienceShort": "25–42岁体重不算胖但腰腹“游泳圈/产后小肚腩”怎么运动都消不掉、又不敢做抽脂或万",
+      "designAndUsage": "四块柔性铰链贴腹半导体冷热矩阵板（内置8颗毫秒级NTC防冻伤断电探头）+ 一次性高导热导电水凝胶保护膜贴（不贴专属膜机器拒绝启动制冷，从物理锁死安全与耗材复购）！",
+      "targetAudienceShort": "25–42岁体重不算胖但腰腹“游泳圈/产后小肚腩”怎么运动都消不掉、又不敢做抽脂或万元酷塑的女性。",
       "sellingPoints": [
         "8℃~42℃冷热冲击零冻伤",
         "贴片识别安全锁机",
@@ -2172,18 +2240,22 @@
       ],
       "growthRate": "家用冷塑设备全球CAGR 8.5%，亚太区增速领先",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "极其典型的“需求满分、现有产品不及格”赛道：海外白牌直接拿半导体制冷片干贴肚皮，要么温度不够没效"
+      "userDemandNote": "极其典型的“需求满分、现有产品不及格”赛道：海外白牌直接拿半导体制冷片干贴肚皮，要么温度不够没效果，要么温度过低冻黑肚皮！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "大面积半导体制冷阵列±0.5℃闭环防冻伤温控墙与国内医疗器械分类界定合规红线预审。"
+    "techToCrack": "大面积半导体制冷阵列±0.5℃闭环防冻伤温控墙与国内医疗器械分类界定合规红线预审。",
+    "reserveSubType": "前沿技术雷达",
+    "synergyAnchor": "前沿技术雷达",
+    "recommendedPriceRMB": 1499,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-nira-pro-laser",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "1450nm无痛非点阵胶原再生激光仪（眼周/法令纹直打）",
@@ -2225,10 +2297,11 @@
       "detail": "【国内需求盘折算】中国眼霜及抗皱精华线上线下总盘超430亿元，眼周热玛吉/光电除皱院线项目超120亿元；眼部0.5mm极薄皮肤长期缺乏安全无痛的高效家用器械，按5%高净值抗衰替代率测算国内可切市场约21.5亿元（全球家用抗皱设备119亿美元，家用激光细分6~15亿美元）。",
       "growth": "家用无痛抗衰激光全球细分CAGR 13.8%；国内眼周精细抗衰增速 >28%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "金茉高定版 ¥3,699（配多肽透明质酸光后修护眼精华 ¥299）；年销3万台+眼精华复购 ≈ 1.18亿元"
+      "revenueTarget": "金茉高定版 ¥3,699（配多肽透明质酸光后修护眼精华 ¥299）；年销3万台+眼精华复购 ≈ 1.18亿元",
+      "growthShort": "家用无痛抗衰激光全球细分CAGR 13.8%"
     },
     "targetAudience": {
-      "persona": "28–45岁一二线高消费女性（金茉核心画像：家庭年入30W+，年护肤预算1W+），买遍千元贵妇眼霜仍挡不住眼尾鱼尾纹、眼下干纹与法令纹凹陷，又不敢在眼睛周围打有痛感的激光。",
+      "persona": "28–45岁一二线高消费女性（金茉核心画像：家庭年入30W+，年护肤预算1W+）。",
       "searchKeywords": "搜产品：眼部抗衰美容仪 / 家用除皱激光仪 ｜ 搜效果：眼下细纹卡粉怎么消除 / 法令纹提拉神器 ｜ 搜场景：眼周热玛吉平替无痛"
     },
     "opportunityAndDemand": "眼周是全脸最早衰老却最难用仪器的死角（射频怕溶脂眼窝凹陷、微电流拉扯扯出新纹、Tria点阵激光太痛不敢打眼皮）！NIRA证明了“控制激光热效应刚好停在痛觉神经阈值39.5℃以下”每天3分钟无痛生胶原的巨大商业成功。",
@@ -2289,10 +2362,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "美国FDA OTC认证全肤色安全眼周&全脸除皱激光爆品；对齐金茉「院线级多模抗衰科技」与战略表Sheet3重点部位「眼部抗老",
+      "recommendReason": "对齐金茉「院线级多模抗衰科技」与战略表Sheet3重点部位「眼部抗老/淡纹」",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高定金属小蛮腰机身，无按键全贴合方形出光窗；出光口轻贴眼下细纹、鱼尾纹及法令纹沟，贴合瞬间自动无痛出光（仅微暖感）（打完即涂配套胶原激活精华，零泛红零结痂，次晨）",
-      "targetAudienceShort": "28–45岁一二线高消费女性（金茉核心画像：家庭年入30W+",
+      "designAndUsage": "高定金属小蛮腰机身，无按键全贴合方形出光窗（贴紧皮肤0.8秒自动无声出光，移开即停）；晚间洁面擦干素颜状态，开机选择1-5档舒适温感能量。",
+      "targetAudienceShort": "28–45岁一二线高消费女性（金茉核心画像：家庭年入30W+，年护肤预算1W+）。",
       "sellingPoints": [
         "39℃痛感阈值下零刺痛",
         "唯一可直打上下眼睑激光",
@@ -2300,18 +2373,21 @@
       ],
       "growthRate": "家用无痛抗衰激光全球细分CAGR 13.8%；国内眼周精细抗衰增速 >28%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "眼周是全脸最早衰老却最难用仪器的死角（射频怕溶脂眼窝凹陷、微电流拉扯扯出新纹、Tria点阵激光太"
+      "userDemandNote": "眼周是全脸最早衰老却最难用仪器的死角（射频怕溶脂眼窝凹陷、微电流拉扯扯出新纹、Tria点阵激光太痛不敢打眼皮）！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "金茉",
-    "techToCrack": "1450nm大光斑高均匀度半导体激光器量产良率与贴肤电容接触安全联锁（离肤0.1秒锁死不出光）。"
+    "techToCrack": "1450nm大光斑高均匀度半导体激光器量产良率与贴肤电容接触安全联锁（离肤0.1秒锁死不出光）。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 3699,
+    "priceBand": "band_luxury"
   },
   {
     "id": "new-droplette-mist",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "压电文丘里超音速微雾无针水光透皮仪（胶囊订阅制）",
@@ -2349,7 +2425,8 @@
       "detail": "【国内需求盘折算】中国女性敏感肌占比超36%（功能性护肤品市场超460亿元，沙利文），叠加家用水光透皮赛道（极萌/金茉水光系列年销超3.7亿且增速近90%）；针对“不耐受摩擦与电刺的敏感肌隔空水光”按5%切盘达23亿元。",
       "growth": "国内水光透皮器械线上增速 +80%~98%；功能性修护护肤CAGR 19%",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "主机亲民引流价 ¥799（赠14颗次抛微雾弹），月度胶囊盒 ¥269/30颗；5万活跃用户年均复购6盒耗材+新机 ≈ 1.20亿元"
+      "revenueTarget": "主机亲民引流价 ¥799（赠14颗次抛微雾弹），月度胶囊盒 ¥269/30颗；5万活跃用户年均复购6盒耗材+新机 ≈ 1.20亿元",
+      "growthShort": "国内水光透皮器械线上增速 +80%~98%"
     },
     "targetAudience": {
       "persona": "24–42岁角质薄易泛红敏感肌、光子/超皮秒术后急需无接触补水修护女性，以及追求胶囊咖啡机般优雅黑科技护肤体验的高知白领。",
@@ -2362,7 +2439,7 @@
       "idAndConsumable": "鹅卵石掌心握持美学ID + 专利带压电换能微孔网的「一体式次抛精华胶囊」（每颗胶囊自带独立微型雾化网！彻底解决传统雾化仪喷嘴堵塞发霉的行业绝症，且副厂无法仿制耗材！）。",
       "uxIteration": {
         "beforePain": "① Droplette一代公用机身内部雾化片，喷浓稠精华极易堵孔坏机且无法水洗滋生霉菌；② 雾气太凉冬天喷脸瑟瑟发抖。",
-        "afterInnovation": "颠覆性结构：**把微型雾化网片直接做在每一颗一次性胶囊嘴上（一颗一换永不堵机、100%无菌）**，并在出雾口增加36℃亲肤微温环告别冰冷雾气！",
+        "afterInnovation": "颠覆性结构：把微型雾化网片直接做在每一颗一次性胶囊嘴上（一颗一换永不堵机、100%无菌），并在出雾口增加36℃亲肤微温环告别冰冷雾气！",
         "tags": [
           "胶囊自带雾化网永不堵孔",
           "隔空零摩擦敏感肌可用",
@@ -2413,10 +2490,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "MIT物理与生物医学博士创立、获NASA与NIH研发资助；术原「器械+高粘性胶囊耗材」终极形态标杆！零接触隔空微雾穿透角质层",
+      "recommendReason": "术原「器械+高粘性胶囊耗材」终极形态标杆！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "鹅卵石掌心握持美学ID + 专利带压电换能微孔网的「一体式次抛精华胶囊」；喷口距面部1cm环绕轻移，超音速绵密暖雾钻入毛孔（零摩擦零刺痛）（弹出空胶囊丢弃，机身内部不沾一滴液体终身免清）",
-      "targetAudienceShort": "24–42岁角质薄易泛红敏感肌、光子/超皮秒术后急需无接触补水修护女性",
+      "designAndUsage": "鹅卵石掌心握持美学ID + 专利带压电换能微孔网的「一体式次抛精华胶囊」（每颗胶囊自带独立微型雾化网）！",
+      "targetAudienceShort": "24–42岁角质薄易泛红敏感肌、光子/超皮秒术后急需无接触补水修护女性，以及追求胶囊咖啡机般优雅黑科技护肤体验的高知白领。",
       "sellingPoints": [
         "胶囊自带雾化网永不堵孔",
         "隔空零摩擦敏感肌可用",
@@ -2424,18 +2501,21 @@
       ],
       "growthRate": "国内水光透皮器械线上增速 +80%~98%；功能性修护护肤CAGR 19%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "所有接触式导入仪（射频、微电流、微针、超声波头）都必须在脸上来回摩擦施压——这对占中国女性1/3"
+      "userDemandNote": "所有接触式导入仪（射频、微电流、微针、超声波头）都必须在脸上来回摩擦施压——这对占中国女性1/3的敏感薄皮、长痘期和医美术后人群是巨大伤害！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "自带一次性压电微孔雾化网的胶囊低成本注塑封装（彻底解决传统雾化器堵孔售后难题）。"
+    "techToCrack": "自带一次性压电微孔雾化网的胶囊低成本注塑封装（彻底解决传统雾化器堵孔售后难题）。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 799,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-medicube-ultratune",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "免凝胶干打多极微电流+高频声波胶原紧致仪（韩系无耗材束缚升级款）",
@@ -2473,20 +2553,21 @@
       "detail": "【国内权威行业数据】2025年中国家用美容仪市场规模约148.72亿元（智研咨询/华经产业研究院）；2024年4月射频三类新规落地后原50亿+家用射频市场大幅萎缩（战略表显示M30系列同比-60.7%），非射频多模深层抗衰紧致替代空间超30亿元。",
       "growth": "非射频多模复合抗衰仪线上承接增速 >45%（极萌黄金微雕半年即售1.5亿元验证！）",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主力定价 ¥2,399（配PDRN三文鱼胶原次抛 ¥199/盒）；首年5.5万台即斩获 1.32亿元主力大单品营收"
+      "revenueTarget": "主力定价 ¥2,399（配PDRN三文鱼胶原次抛 ¥199/盒）；首年5.5万台即斩获 1.32亿元主力大单品营收",
+      "growthShort": "多模复合抗衰仪线上承接增速 >45%"
     },
     "targetAudience": {
-      "persona": "26–44岁原家用射频仪老用户与初老垮脸职场中产女性（家庭年入20–80W），受够了传统美容仪“每次必须糊一厚层冷冰冰超声波凝胶、做完还要洗脸重涂护肤品”的反人性流程。",
+      "persona": "26–44岁原家用射频仪老用户与初老垮脸职场中产女性（家庭年入20–80W）。",
       "searchKeywords": "搜产品：不用涂凝胶的美容仪 / 提拉紧致抗衰美容仪非射频 ｜ 搜效果：苹果肌下垂法令纹变深怎么救 ｜ 搜场景：睡前5分钟护肤顺带提拉"
     },
-    "opportunityAndDemand": "用户调研头号闲置元凶：**90%女性放弃坚持用美容仪，是因为“涂专用凝胶→推15分钟→去洗手间搓洗半天凝胶→再重新擦水乳面霜”实在太累了！**谁能做到“涂完你自己的贵妇面霜/精华直接贴脸5分钟搞定免洗”，谁就能通吃抗衰换机潮！",
+    "opportunityAndDemand": "用户调研头号闲置元凶：90%女性放弃坚持用美容仪，是因为“涂专用凝胶→推15分钟→去洗手间搓洗半天凝胶→再重新擦水乳面霜”实在太累了！谁能做到“涂完你自己的贵妇面霜/精华直接贴脸5分钟搞定免洗”，谁就能通吃抗衰换机潮！",
     "definitionCard": {
       "conceptName": "金茉 / 极萌 · 免凝胶直导胶原超频仪 S9",
       "oneLiner": "瞄准射频退潮后的30亿抗衰换机真空，打造「无需专用导电凝胶、晚间涂完日常精华面霜直接上脸推5分钟免洗」的双频高密声波+六极微电流抗衰大单品。",
       "idAndConsumable": "圆润大面积6极环形悬浮钛金导头（6颗电极全贴合才输出能量，杜绝单点刺痛）+ 中心高通量850nm胶原光窗 + OLED实时贴合度彩屏；兼容日常精华，同时提供高毛利「三文鱼PDRN弹力冻干精华」搭售。",
       "uxIteration": {
         "beforePain": "传统抗衰仪被厚重黏腻的专用凝胶绑架，每次多花10分钟洗凝胶，冬天冰冷刺骨，3周后全部吃灰。",
-        "afterInnovation": "突破低阻抗自适应微电流耦合算法与10MHz细胞级声波微振，**任何日常水乳精华涂完直接推、推完直接睡觉免洗脸**，把使用门槛降为零！",
+        "afterInnovation": "突破低阻抗自适应微电流耦合算法与10MHz细胞级声波微振，任何日常水乳精华涂完直接推、推完直接睡觉免洗脸，把使用门槛降为零！",
         "tags": [
           "免涂专用凝胶免二次洗脸",
           "非射频合规深层抗衰",
@@ -2537,10 +2618,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "Medicube AGE-R系列全球累计销量突破600万台（海外占60%；韩国Medicube最新一代Ultra Tune / High Fo",
+      "recommendReason": "韩国Medicube最新一代Ultra Tune / High Focus爆品核心突破是“无需专用导电凝胶、搭日常护肤品直接干用”！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "圆润大面积6极环形悬浮钛金导头；开启紧致模式，6极钛金头贴脸亮起红光，10MHz声波微温把面霜揉进真皮（全脸5分钟打完，精华已完全吸收哑光弹润，无需）",
-      "targetAudienceShort": "26–44岁原家用射频仪老用户与初老垮脸职场中产女性（家庭年入20–80W）",
+      "designAndUsage": "圆润大面积6极环形悬浮钛金导头（6颗电极全贴合才输出能量，杜绝单点刺痛）+ 中心高通量850nm胶原光窗 + OLED实时贴合度彩屏。",
+      "targetAudienceShort": "26–44岁原家用射频仪老用户与初老垮脸职场中产女性（家庭年入20–80W）。",
       "sellingPoints": [
         "免涂专用凝胶免二次洗脸",
         "非射频合规深层抗衰",
@@ -2548,18 +2629,21 @@
       ],
       "growthRate": "非射频多模复合抗衰仪线上承接增速 >45%（极萌黄金微雕半年即售1.5亿元验证！）",
       "userDemandLevel": "需求高",
-      "userDemandNote": "用户调研头号闲置元凶：**90%女性放弃坚持用美容仪，是因为“涂专用凝胶→推15分钟→去洗手间搓"
+      "userDemandNote": "用户调研头号闲置元凶：90%女性放弃坚持用美容仪，是因为“涂专用凝胶→推15分钟→去洗手间搓洗半天凝胶→再重新擦水乳面霜”实在太累了！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "金茉",
-    "techToCrack": "无凝胶干态接触下依靠多极阵列实时阻抗自适应防刺痛算法，以及3MHz超声压电换能器浅层温控。"
+    "techToCrack": "无凝胶干态接触下依靠多极阵列实时阻抗自适应防刺痛算法，以及3MHz超声压电换能器浅层温控。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 2399,
+    "priceBand": "band_core"
   },
   {
     "id": "new-hairmax-laserband",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "专利拨发导光齿90秒极速低能量激光育发发箍",
@@ -2596,13 +2680,14 @@
       "detail": "【国内权威行业报告】据艾媒咨询与灼识咨询报告，中国脱发人群超2.5亿（超50%消费者头号困扰），中国防脱发及育发产品市场规模达150–210亿元（泛毛发健康破500亿元），2024线上头皮精细护理高速扩容；家用二类激光生发器械可切市场超20亿元。",
       "growth": "女性产后及年轻白领防脱生发线上增速 >32%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "Ulike二类械字号定价 ¥2,499（仅为HairMax海外售价4折，极具质价比杀伤力！）；年销4.5万台即破 1.12亿元"
+      "revenueTarget": "Ulike二类械字号定价 ¥2,499（仅为HairMax海外售价4折，极具质价比杀伤力！）；年销4.5万台即破 1.12亿元",
+      "growthShort": "女性产后及年轻白领防脱生发线上增速 >32%"
     },
     "targetAudience": {
-      "persona": "26–40岁产后6个月–2年大把掉发发缝变宽的新手妈妈（战略表Row 4标准正例画像！），以及熬夜发际线后移的一二线男女白领，怕米诺地尔狂脱期与长胡子副作用。",
+      "persona": "26–40岁产后6个月–2年大把掉发发缝变宽的新手妈妈（战略表Row 4标准正例画像）！",
       "searchKeywords": "搜产品：激光生发仪二类医疗器械 / 生发帽生发发箍有用吗 ｜ 搜效果：产后脱发发缝变宽怎么恢复 / 发际线长碎发 ｜ 搜场景：不用米诺地尔安全生发"
     },
-    "opportunityAndDemand": "市面2000–5000元的传统生发帽/生发头盔有两个致命缺陷，针对长发女性尤其明显：**① 女性头发长而厚，头盔扣在头上70%的激光全被表层头发丝挡住反射掉了，根本照不到毛囊！② 封闭头盔戴25分钟闷出一头油汗压塌高颅顶！**发箍+拨发导光齿是唯一为长发女性而生的工业设计！",
+    "opportunityAndDemand": "市面2000–5000元的传统生发帽/生发头盔有两个致命缺陷，针对长发女性尤其明显：① 女性头发长而厚，头盔扣在头上70%的激光全被表层头发丝挡住反射掉了，根本照不到毛囊！② 封闭头盔戴25分钟闷出一头油汗压塌高颅顶！发箍+拨发导光齿是唯一为长发女性而生的工业设计！",
     "definitionCard": {
       "conceptName": "Ulike · 90秒拨发直达毛囊激光育发箍 S10",
       "oneLiner": "专为长发挡光与产后发缝变宽的26–40岁女性研发，以「弹性硅胶分缝齿物理拨开发丝+高密655nm真激光矩阵直抵毛囊根部」将25分钟闷汗戴帽浓缩为每天90秒。",
@@ -2660,10 +2745,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "全球家用激光生发鼻祖（累计8项FDA许可与7项临床发表）；集团战略表Row 6明确点名必做核心赛道：「头皮健康与生发护理设备」",
+      "recommendReason": "集团战略表Row 6明确点名必做核心赛道：「头皮健康与生发护理设备」！",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "高颜值流线悬浮发箍；655nm高能真激光沿齿尖零损耗直抵发缝裸露毛囊（温润无感不伤发）（摘下后发型依然蓬松干爽零汗渍，每周坚持3–4）",
-      "targetAudienceShort": "26–40岁产后6个月–2年大把掉发发缝变宽的新手妈妈（战略表Row 4标准正例画像",
+      "designAndUsage": "高颜值流线悬浮发箍（仅175g，开放式透气零闷汗不压发型）；干发状态下将发箍从前额发际线顺滑向后轻推，硅胶拨发齿自动分开遮挡发丝。",
+      "targetAudienceShort": "26–40岁产后6个月–2年大把掉发发缝变宽的新手妈妈（战略表Row 4标准正例画像）！",
       "sellingPoints": [
         "导光齿物理拨发零遮挡",
         "90秒极速照完不闷汗",
@@ -2671,18 +2756,21 @@
       ],
       "growthRate": "女性产后及年轻白领防脱生发线上增速 >32%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "市面2000–5000元的传统生发帽/生发头盔有两个致命缺陷，针对长发女性尤其明显：**① 女性"
+      "userDemandNote": "市面2000–5000元的传统生发帽/生发头盔有两个致命缺陷，针对长发女性尤其明显：① 女性头发长而厚。"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-scalp-hair",
     "opportunityTrackName": "防脱育发与情绪头疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "医用级650nm真激光LD管（非普通LED）阵列散热与可拆卸易清洗导光梳齿卡扣设计。"
+    "techToCrack": "医用级650nm真激光LD管（非普通LED）阵列散热与可拆卸易清洗导光梳齿卡扣设计。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 2499,
+    "priceBand": "band_core"
   },
   {
     "id": "new-breo-scalp-infuser",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "次抛真空卡弹滚珠给药+850nm红光微电防脱超导梳",
@@ -2720,13 +2808,14 @@
       "detail": "【国内电商大盘精准数据】据魔镜洞察数据，2024年中国线上头发头皮护理GMV超124亿元（其中头皮精华/防脱安瓶与导液工具增速领跑全类目），米诺地尔及防脱精华年销超40亿元；按35%用户加购防油头给药超导梳及专研耗材测算可切市场超15亿元。",
       "growth": "国内线上头皮精华与给药器细分同比 +40%以上",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机 ¥699（含14支侧柏叶咖啡因防脱次抛弹），复购弹 ¥169/盒；首年10万台+耗材复购 ≈ 1.05亿元"
+      "revenueTarget": "主机 ¥699（含14支侧柏叶咖啡因防脱次抛弹），复购弹 ¥169/盒；首年10万台+耗材复购 ≈ 1.05亿元",
+      "growthShort": "线上头皮精华与给药器细分同比 +40%"
     },
     "targetAudience": {
-      "persona": "22–40岁正在用米诺地尔或卡诗/资生堂防脱头皮精华的脱发男女白领，痛恨手涂精华80%沾在头发丝上导致头发油成条形码没法见人、流到额头还长浓密杂毛！",
+      "persona": "22–40岁正在用米诺地尔或卡诗/资生堂防脱头皮精华的脱发男女白领。",
       "searchKeywords": "搜产品：米诺地尔上药神器不油头 / 红光头皮导液按摩梳 ｜ 搜效果：涂生发液头发油腻扁塌怎么办 ｜ 搜场景：早八免洗头涂防脱精华"
     },
-    "opportunityAndDemand": "抓准现有导液梳最大槽点：倍轻松等一代导液梳需要用户自己拿滴管把药水倒进机身储液仓，用完洗不干净两天就结晶堵死出液珠！我们改为**「一次性密封无菌防脱次抛卡弹直插即出液（也配1个空弹兼容用户自购米诺地尔）」**，彻底免洗不堵、锁定耗材复购！",
+    "opportunityAndDemand": "抓准现有导液梳最大槽点：倍轻松等一代导液梳需要用户自己拿滴管把药水倒进机身储液仓，用完洗不干净两天就结晶堵死出液珠！我们改为「一次性密封无菌防脱次抛卡弹直插即出液（也配1个空弹兼容用户自购米诺地尔）」，彻底免洗不堵、锁定耗材复购！",
     "definitionCard": {
       "conceptName": "术原 × Ulike · 零油发次抛滚珠超导育发梳 S11",
       "oneLiner": "专治手涂生发液满手油、发根黏成条形码痛点，首创「即插式防脱次抛卡弹+6根中空微珠贴头皮才吐液+850nm红光微电促渗」的免洗蓬松超导梳。",
@@ -2784,10 +2873,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "倍轻松头皮导液梳系列海内外热销验证了“边揉头皮边涂生发液”刚需；如果说¥2,499激光育发箍是硬件高客单旗舰",
+      "recommendReason": "如果说¥2,499激光育发箍是硬件高客单旗舰。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "掌心人体工学握持机身 + 中央卡槽直插2ml无菌防脱次抛弹；沿头顶发缝与M字发际线轻贴滑梳，滚珠仅在触碰头皮瞬间定量吐出微液（3分钟梳完全头，发根清爽蓬松高颅顶，手指无需）",
-      "targetAudienceShort": "22–40岁正在用米诺地尔或卡诗/资生堂防脱头皮精华的脱发男女白领",
+      "designAndUsage": "掌心人体工学握持机身 + 中央卡槽直插2ml无菌防脱次抛弹（自带微米滚珠阀，只有垂直抵住头皮才出液，绝不蹭湿表层头发丝）！",
+      "targetAudienceShort": "22–40岁正在用米诺地尔或卡诗/资生堂防脱头皮精华的脱发男女白领。",
       "sellingPoints": [
         "只沾头皮不油头发丝",
         "卡弹自带滚珠永不堵孔",
@@ -2795,18 +2884,21 @@
       ],
       "growthRate": "国内线上头皮精华与给药器细分同比 +40%以上",
       "userDemandLevel": "需求高",
-      "userDemandNote": "抓准现有导液梳最大槽点：倍轻松等一代导液梳需要用户自己拿滴管把药水倒进机身储液仓，用完洗不干净两"
+      "userDemandNote": "抓准现有导液梳最大槽点：倍轻松等一代导液梳需要用户自己拿滴管把药水倒进机身储液仓，用完洗不干净两天就结晶堵死出液珠！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-scalp-hair",
     "opportunityTrackName": "防脱育发与情绪头疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "高粘度防脱精华/米诺地尔兼容的防结晶卡死不锈钢滚珠阀芯与整机IPX6水洗密封。"
+    "techToCrack": "高粘度防脱精华/米诺地尔兼容的防结晶卡死不锈钢滚珠阀芯与整机IPX6水洗密封。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 699,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-yaman-medilift-vface",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "免手持穿戴式「提颧肌+松咬肌」分区仿生EMS V脸面罩",
@@ -2843,13 +2935,14 @@
       "detail": "【国内需求盘折算】中国院线瘦脸针（肉毒素咬肌瘦脸）及轮廓固定年消费超200亿元，线上物理瘦脸绷带年销数百万条（但纯勒脸无效且闷痘）；用真正解剖学分区EMS穿戴面罩切入（按148.7亿家用美容仪大盘11%穿戴化增量测算约16亿元）。",
       "growth": "免手持穿戴式美容设备（面罩类）线上增速跑赢手持仪2倍以上",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥1,299（配紧致水凝胶导电内贴耗材 ¥99/盒）；年销8万条+耗材复购 ≈ 1.12亿元"
+      "revenueTarget": "定价 ¥1,299（配紧致水凝胶导电内贴耗材 ¥99/盒）；年销8万条+耗材复购 ≈ 1.12亿元",
+      "growthShort": "穿戴提拉面罩线上增速跑赢手持仪 2倍"
     },
     "targetAudience": {
       "persona": "20–38岁早起水肿脸大一圈、爱咬牙导致咬肌肥大脸方、以及产后下半脸松垂但带娃没空手拿仪器推脸的年轻白领与妈妈。",
       "searchKeywords": "搜产品：瘦脸面罩提拉紧致电动 / 咬肌放松神器V脸仪 ｜ 搜效果：早起脸肿怎么10分钟消肿 / 不打瘦脸针怎么瘦咬肌 ｜ 搜场景：化妆前急救瘦脸解放双手"
     },
-    "opportunityAndDemand": "普通物理瘦脸绷带靠死勒把脸勒得缺血头晕还没用；雅萌Medi Lift原版虽好，但存在**「黑色硅胶像汉尼拔面具太丑吓人、魔术贴缠绕长发扯断头发、还要先往硅胶上挤凝胶弄脏下巴」**三大痛点！这正是极萌高颜值改造的绝佳靶标！",
+    "opportunityAndDemand": "普通物理瘦脸绷带靠死勒把脸勒得缺血头晕还没用；雅萌Medi Lift原版虽好，但存在「黑色硅胶像汉尼拔面具太丑吓人、魔术贴缠绕长发扯断头发、还要先往硅胶上挤凝胶弄脏下巴」三大痛点！这正是极萌高颜值改造的绝佳靶标！",
     "definitionCard": {
       "conceptName": "极萌 · 裸感云朵免手持分区V脸仪 S12",
       "oneLiner": "针对早起肿脸与咬肌肥大垮脸，以「苹果肌向上提拉EMS + 咬肌高频揉松EMS双区异步驱动 + 不缠发耳挂磁吸扣」实现刷手机10分钟解放双手瘦出清晰下颌角。",
@@ -2906,10 +2999,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "雅萌日本本土累计狂销超100万条的殿堂级爆品；100%命中极萌战略表核心场景：「早起脸肿消肿、妆前急救、产后垮脸」",
+      "recommendReason": "100%命中极萌战略表核心场景：「早起脸肿消肿、妆前急救、产后垮脸」！",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "高颜值裸粉/珍珠白超柔液态硅胶；托住下巴向上轻提，头顶磁吸扣咔哒一吸1秒稳固佩戴不扯一根头发（边收拾行李/回邮件边自动做完脸部普拉提，摘下）",
-      "targetAudienceShort": "20–38岁早起水肿脸大一圈、爱咬牙导致咬肌肥大脸方、以及产后下半脸松垂但带娃没空手",
+      "designAndUsage": "高颜值裸粉/珍珠白超柔液态硅胶（拒绝黑色吓人面具感！）+ 专利不挂发磁吸头顶微调扣。",
+      "targetAudienceShort": "20–38岁早起水肿脸大一圈、爱咬牙导致咬肌肥大脸方、以及产后下半脸松垂但带娃没空手拿仪器推脸的年轻白领与妈妈。",
       "sellingPoints": [
         "提颧肌+松咬肌双频分区",
         "磁吸扣零扯发解放双手",
@@ -2917,18 +3010,21 @@
       ],
       "growthRate": "免手持穿戴式美容设备（面罩类）线上增速跑赢手持仪2倍以上",
       "userDemandLevel": "需求高",
-      "userDemandNote": "普通物理瘦脸绷带靠死勒把脸勒得缺血头晕还没用；雅萌Medi Lift原版虽好，但存在**「黑色硅"
+      "userDemandNote": "普通物理瘦脸绷带靠死勒把脸勒得缺血头晕还没用。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "高弹医用液态硅胶立体贴合不同脸型颧骨/咬肌解剖位点的导电硅胶电极阻抗匹配。"
+    "techToCrack": "高弹医用液态硅胶立体贴合不同脸型颧骨/咬肌解剖位点的导电硅胶电极阻抗匹配。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1299,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-panasonic-vitalift-brush",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "头面一体筋膜链32针软弹EMS+离子超导电梳",
@@ -2966,13 +3062,14 @@
       "detail": "【国内双盘交叉折算】中国家用美容仪148.7亿元 + 线上头皮精细抗衰护理75亿+（魔镜洞察），“头皮抗老连带提拉法令纹”在小红书笔记年增超120%；千元级头面二合一EMS电气梳国内尚无绝对统治品牌，可切空间约17.5亿元。",
       "growth": "日本电气梳品类3年扩容超200%；国内“头皮抗衰”搜索词同比 +85%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥1,399（搭售头面通用导电紧致喷雾 ¥109/瓶）；年销7.5万台 ≈ 1.05亿元"
+      "revenueTarget": "定价 ¥1,399（搭售头面通用导电紧致喷雾 ¥109/瓶）；年销7.5万台 ≈ 1.05亿元",
+      "growthShort": "日本电气梳品类3年扩容超200%"
     },
     "targetAudience": {
       "persona": "25–42岁熬夜头皮发紧发硬、太阳穴与法令纹同步下垂的职场女性，买两台仪器嫌贵嫌占地，渴望洗完澡吹头前3分钟顺手把头皮和脸一起提拉。",
       "searchKeywords": "搜产品：头皮微电流按摩梳提拉面部 / 日本电气梳EMS ｜ 搜效果：头皮松弛导致脸垮法令纹 / 梳头提拉眼角 ｜ 搜场景：洗澡后湿发头皮抗衰"
     },
-    "opportunityAndDemand": "日本万元级GM电子梳（约¥10,000）最早教育了贵妇圈“梳头皮提拉整张脸”，但硬针扎脸巨痛且天价；松下EH-SP60做到了软弹针但仍需自己拿喷壶不停往头上喷水导电。我们把**「机身自带纳米导电营养喷雾仓+32根回弹金针+红光」**合体，体验直接封神！",
+    "opportunityAndDemand": "日本万元级GM电子梳（约¥10,000）最早教育了贵妇圈“梳头皮提拉整张脸”，但硬针扎脸巨痛且天价；松下EH-SP60做到了软弹针但仍需自己拿喷壶不停往头上喷水导电。我们把「机身自带纳米导电营养喷雾仓+32根回弹金针+红光」合体，体验直接封神！",
     "definitionCard": {
       "conceptName": "极萌 · 头面筋膜链自喷雾超导电梳 S13",
       "oneLiner": "基于“头皮脸皮同一张筋膜网”抗衰科学，首创「自带纳米导电精华微雾键+32根5mm独立弹簧金针」干发随手一喷一梳，从头顶帽状腱膜一直提拉到下颌线。",
@@ -3029,10 +3126,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "日本松下美容仪近两年口碑销量双爆黑马；切中“头皮松一寸、脸垮三寸”爆款抗衰心智！一台机器同时打通头皮抗衰与",
+      "recommendReason": "切中“头皮松一寸、脸垮三寸”爆款抗衰心智！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "IPX7防水流线梳体：32根镀金软弹簧电极针；开启头皮SCALP强档，从发际线向后脑勺Z字慢梳90秒，彻底松解紧绷头皮筋膜（全套3分钟打通头面筋膜链，眉尾与苹果肌即刻轻）",
-      "targetAudienceShort": "25–42岁熬夜头皮发紧发硬、太阳穴与法令纹同步下垂的职场女性",
+      "designAndUsage": "IPX7防水流线梳体：32根镀金软弹簧电极针（完美贴合头骨与颧骨高低曲面）。",
+      "targetAudienceShort": "25–42岁熬夜头皮发紧发硬、太阳穴与法令纹同步下垂的职场女性，买两台仪器嫌贵嫌占地。",
       "sellingPoints": [
         "头皮+面部一张筋膜同提",
         "内置微雾喷嘴免找水涂胶",
@@ -3040,18 +3137,21 @@
       ],
       "growthRate": "日本电气梳品类3年扩容超200%；国内“头皮抗衰”搜索词同比 +85%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "日本万元级GM电子梳（约¥10,000）最早教育了贵妇圈“梳头皮提拉整张脸”，但硬针扎脸巨痛且天"
+      "userDemandNote": "日本万元级GM电子梳（约¥10,000）最早教育了贵妇圈“梳头皮提拉整张脸”，但硬针扎脸巨痛且天价。"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-scalp-hair",
     "opportunityTrackName": "防脱育发与情绪头疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "32根独立弹簧缓冲硅胶镀钛导电针的柔顺防扯发阻尼设计（头皮强档与面部柔档自动霍尔磁控切换）。"
+    "techToCrack": "32根独立弹簧缓冲硅胶镀钛导电针的柔顺防扯发阻尼设计（头皮强档与面部柔档自动霍尔磁控切换）。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1399,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-jovs-4d-laser-mask",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "1064nm长波面阵窄谱激光+多波段软硅胶抗衰面罩",
@@ -3089,13 +3189,14 @@
       "detail": "【国内精准类目测算】基于集团战略表脱敏基准：我司LED排灯单系列市占24%推算线上排灯+面罩核心盘及全渠道光学穿戴抗衰细分已超28亿元（年增速57%以上），其中3000元+高客单抗衰面罩正从普通LED向窄谱激光跨代升级。",
       "growth": "国内光学穿戴美容仪同比 +50%以上",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "高定定价 ¥3,499（配光感胶原冻干面膜耗材 ¥199/盒）；年销3.2万台即破 1.12亿元"
+      "revenueTarget": "高定定价 ¥3,499（配光感胶原冻干面膜耗材 ¥199/盒）；年销3.2万台即破 1.12亿元",
+      "growthShort": "国内光学穿戴美容仪同比 +50%以上"
     },
     "targetAudience": {
-      "persona": "25–45岁一二线高消费精致女性（金茉&Ulike高端盘），嫌大排灯必须闭眼躺着照20分钟太无聊且家里没地方摆，买普通LED软面罩又觉得能量散、抗老紧致深度不够。",
+      "persona": "25–45岁一二线高消费精致女性（金茉&Ulike高端盘）。",
       "searchKeywords": "搜产品：激光美容面罩抗衰 / LED红光面罩和大排灯哪个好 ｜ 搜效果：居家光子嫩肤紧致胶原 ｜ 搜场景：带娃工作免手持照灯抗老"
     },
-    "opportunityAndDemand": "普通LED光是60°广角发散光，离皮肤稍有2mm缝隙能量就衰减大半，且最高850nm只到真皮浅中层；而**VCSEL面阵窄谱激光准直度高6倍、叠加1064nm黄金长波可直抵真皮深层与筋膜浅层促生胶原**，还能无线戴着满屋走动！",
+    "opportunityAndDemand": "普通LED光是60°广角发散光，离皮肤稍有2mm缝隙能量就衰减大半，且最高850nm只到真皮浅中层；而VCSEL面阵窄谱激光准直度高6倍、叠加1064nm黄金长波可直抵真皮深层与筋膜浅层促生胶原，还能无线戴着满屋走动！",
     "definitionCard": {
       "conceptName": "Ulike / 金茉 · 1064nm超聚能面阵激光轻羽面罩 S14",
       "oneLiner": "作为大排灯之后的跨代光学旗舰，以「1064nm深层VCSEL面阵激光+零压鼻梁168g食品级液态硅胶」实现边走动办公边做10分钟真皮深层胶原灌注。",
@@ -3153,10 +3254,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "海外高端穿戴光疗新物种；战略表显示公司LED美容仪（大排灯）处于高速成长期（+57.4%）",
+      "recommendReason": "战略表显示公司LED美容仪（大排灯）处于高速成长期（+57.4%），但普通红蓝光LED面罩在2000元以下已陷入灯珠数量内卷。",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "仅168g超薄曲率剪裁；立体气垫眼圈严密隔绝散射光，睁眼正常看书、刷平板或敷着做家务（10分钟自动结束，整脸饱满透亮零压痕，卷起仅）",
-      "targetAudienceShort": "25–45岁一二线高消费精致女性（金茉&Ulike高端盘）",
+      "designAndUsage": "仅168g超薄曲率剪裁（专为亚洲女性鼻梁与苹果肌立体开槽，彻底解决欧美平面硅胶面罩压塌鼻梁留红印痛点！）",
+      "targetAudienceShort": "25–45岁一二线高消费精致女性（金茉&Ulike高端盘）。",
       "sellingPoints": [
         "1064nm面阵激光深透真皮",
         "立体鼻舱不压鼻零漏光",
@@ -3164,18 +3265,21 @@
       ],
       "growthRate": "国内光学穿戴美容仪同比 +50%以上",
       "userDemandLevel": "需求高",
-      "userDemandNote": "普通LED光是60°广角发散光，离皮肤稍有2mm缝隙能量就衰减大半，且最高850nm只到真皮浅中"
+      "userDemandNote": "普通LED光是60°广角发散光，离皮肤稍有2mm缝隙能量就衰减大半，且最高850nm只到真皮浅中层。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "消费级VCSEL面阵垂直腔面发射激光芯片的柔性FPC均热限流保护与眼周物理遮光硅胶零漏光密封。"
+    "techToCrack": "消费级VCSEL面阵垂直腔面发射激光芯片的柔性FPC均热限流保护与眼周物理遮光硅胶零漏光密封。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 3499,
+    "priceBand": "band_luxury"
   },
   {
     "id": "new-yaman-medilift-eye",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "免拉扯穿戴式眼轮匝肌仿生EMS+40℃温感去眼袋抗衰眼罩",
@@ -3213,13 +3317,14 @@
       "detail": "【国内细分需求盘折算】中国线上眼部护肤（眼霜+眼膜）年GMV超180亿元，眼袋/泪沟轻医美年消费超80亿元；针对“熬夜肿眼泡、结构性眼袋初老与太阳穴凹陷”的免手持穿戴美眼仪+导电眼膜耗材，国内可切市场约14.5亿元。",
       "growth": "25+人群眼袋泪沟抗初老搜索热度年增 >30%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥1,099（配咖啡因多肽导电微晶眼膜贴 ¥119/盒）；年销8万台+眼膜复购 ≈ 1.02亿元"
+      "revenueTarget": "定价 ¥1,099（配咖啡因多肽导电微晶眼膜贴 ¥119/盒）；年销8万台+眼膜复购 ≈ 1.02亿元",
+      "growthShort": "眼袋泪沟抗初老搜索热度年增 >30%"
     },
     "targetAudience": {
-      "persona": "25–45岁天天盯电脑手机10小时导致眼轮匝肌松弛、眼袋膨出、泪沟显老十岁的职场精英女性（怕做内切外切眼袋手术留疤反弹，手持美眼仪又嫌麻烦怕扯松眼皮）。",
+      "persona": "25–45岁天天盯电脑手机10小时导致眼轮匝肌松弛、眼袋膨出、泪沟显老十岁的职场精英女性（怕做内切外切眼袋手术留疤反弹）。",
       "searchKeywords": "搜产品：去眼袋眼周提拉美容仪 / 穿戴式微电流美眼仪 ｜ 搜效果：熬夜眼袋泪沟越来越重怎么收紧 ｜ 搜场景：睡前热敷提拉眼袋不伤眼皮"
     },
-    "opportunityAndDemand": "医学解剖真相：眼袋膨出很大程度是因为包在外面的“眼轮匝肌”松弛兜不住眶隔脂肪了！涂眼霜根本练不到肌肉，手持美眼棒推拉0.5mm薄眼皮反而造成机械性松弛。**穿戴式固定电极静默锻炼眼轮匝肌+太阳穴侧颜颞肌**是最科学无损的眼袋克星！",
+    "opportunityAndDemand": "医学解剖真相：眼袋膨出很大程度是因为包在外面的“眼轮匝肌”松弛兜不住眶隔脂肪了！涂眼霜根本练不到肌肉，手持美眼棒推拉0.5mm薄眼皮反而造成机械性松弛。穿戴式固定电极静默锻炼眼轮匝肌+太阳穴侧颜颞肌是最科学无损的眼袋克星！",
     "definitionCard": {
       "conceptName": "金茉 / 极萌 · 零拉扯眼袋收紧EMS超导眼罩 S15",
       "oneLiner": "专为眼袋膨出与松弛泪沟研发，以「零摩擦镂空穿戴硅胶眼罩+眼轮匝肌与太阳穴颞肌双频EMS提拉+咖啡因导电眼膜贴」10分钟原地兜紧松弛眼袋。",
@@ -3277,10 +3382,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "日本@cosme美眼仪常年霸榜冠军；战略表Sheet 2&3将「眼部：抗老/紧致提拉/淡纹」单列为核心一",
+      "recommendReason": "战略表Sheet 2&3将「眼部：抗老/紧致提拉/淡纹」单列为核心一级战略部位！",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "蝴蝶镂空大视野硅胶面具；戴上蝴蝶镂空硅胶眼罩磁吸扣合，睁眼视野无遮挡可继续追剧看书（10分钟取下眼罩轻拍剩余精华，浮肿眼袋明显平）",
-      "targetAudienceShort": "25–45岁天天盯电脑手机10小时导致眼轮匝肌松弛、眼袋膨出、泪沟显老十岁的职场精英",
+      "designAndUsage": "蝴蝶镂空大视野硅胶面具（戴着可正常看电视刷手机，绝不压迫眼球！）+ 磁吸双侧轻巧脉冲豆 + 40℃眼眶骨恒温暖敷。",
+      "targetAudienceShort": "25–45岁天天盯电脑手机10小时导致眼轮匝肌松弛、眼袋膨出、泪沟显老十岁的职场精英女性（怕做内切外切眼袋手术留疤反弹）。",
       "sellingPoints": [
         "零推拉不伤0.5mm薄眼皮",
         "锻炼眼轮匝肌兜紧眼袋",
@@ -3288,18 +3393,21 @@
       ],
       "growthRate": "25+人群眼袋泪沟抗初老搜索热度年增 >30%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "医学解剖真相：眼袋膨出很大程度是因为包在外面的“眼轮匝肌”松弛兜不住眶隔脂肪了！涂眼霜根本练不到"
+      "userDemandNote": "医学解剖真相：眼袋膨出很大程度是因为包在外面的“眼轮匝肌”松弛兜不住眶隔脂肪了！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-eye-lip-precision",
     "opportunityTrackName": "眼唇局部抗衰精雕",
     "brandCamp": "existing",
     "recommendedBrandLine": "金茉",
-    "techToCrack": "避开眼球正上方仅精准贴合眶下与太阳穴眼轮匝肌的蝶形柔性电极排布及极细缓升脉冲防眨眼惊跳算法。"
+    "techToCrack": "避开眼球正上方仅精准贴合眶下与太阳穴眼轮匝肌的蝶形柔性电极排布及极细缓升脉冲防眨眼惊跳算法。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1099,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-panasonic-eh-sa0b",
-    "tier": "S",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·S级主推",
     "name": "40℃纳米热蒸汽开通道+独立次抛精华微雾冷锁桌面水光舱",
@@ -3337,13 +3445,14 @@
       "detail": "【国内需求盘折算】中国爽肤水/精华水线上市场超320亿元，生活美容院面部小气泡水氧/热喷补水年消费超200亿元；将传统低端蒸脸器升级为“先热蒸开毛孔+冷微雾直喷水光精华+红光大排灯环”三合一桌面美容舱，高净值女性可切市场约13.5亿元。",
       "growth": "居家沉浸式情绪护肤（Home Spa）高端桌面美容设备需求稳健增长",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "桌面舱定价 ¥1,799（配3盒水光微雾次抛液，复购 ¥139/盒）；年销6万台+耗材 ≈ 1.15亿元"
+      "revenueTarget": "桌面舱定价 ¥1,799（配3盒水光微雾次抛液，复购 ¥139/盒）；年销6万台+耗材 ≈ 1.15亿元",
+      "growthShort": "居家沉浸式情绪护肤（Home Spa）高端桌面美容设备需求稳健增长"
     },
     "targetAudience": {
-      "persona": "25–45岁北方暖气房/南方空调房重度干敏皮、换季起皮卡粉女性，以及追求梳妆台高级生美SPA仪式感的金茉/术原品质客群（极适合结合大排灯环做一机双效！）。",
+      "persona": "25–45岁北方暖气房/南方空调房重度干敏皮、换季起皮卡粉女性。",
       "searchKeywords": "搜产品：松下纳米蒸脸仪冷热双喷 / 精华雾化水光仪桌面 ｜ 搜效果：大干皮化妆卡粉起皮怎么救 / 毛孔深层补水清洁 ｜ 搜场景：居家美容院级水氧SPA"
     },
-    "opportunityAndDemand": "把我们集团现有的**「大排灯LED光疗强心智」与「双温热蒸+精华冷微雾」跨界融合**——市面上没有任何一台机器把“热蒸软化卸妆开毛孔 + 633nm环幕红光同时照射 + 精华微米冷雾收毛孔锁营养”集成在梳妆台一平米方寸之间！这是一台放梳妆台每天必开机免手持的超级桌面中心！",
+    "opportunityAndDemand": "把我们集团现有的「大排灯LED光疗强心智」与「双温热蒸+精华冷微雾」跨界融合——市面上没有任何一台机器把“热蒸软化卸妆开毛孔 + 633nm环幕红光同时照射 + 精华微米冷雾收毛孔锁营养”集成在梳妆台一平米方寸之间！这是一台放梳妆台每天必开机免手持的超级桌面中心！",
     "definitionCard": {
       "conceptName": "术原 × 金茉 · 光雾双生桌面超导水光舱 S16",
       "oneLiner": "将梳妆台化作私人高定水光房，首创「40℃纳米热离子蒸汽开毛孔 + 环幕633nm红光同步焕亮 + 顶置次抛水光精华冷雾瞬锁」免手持12分钟三段式桌面舱。",
@@ -3386,7 +3495,7 @@
       "京东",
       "小红书"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "重点推荐",
     "dualCompliance": "国内现货桌面美容家电 + 次抛冷雾水光液备案",
     "categoryBreakthrough": {
       "oldBoundary": "传统蒸脸仪只是“往脸上喷粗热水珠的烧水壶”，蒸完水汽蒸发反而带走皮肤水分越蒸越干。",
@@ -3400,11 +3509,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "日本高端蒸脸仪连续多年销冠旗舰；桌面美肤仪皇冠单品！普通百元蒸脸仪只能喷水越蒸越干",
+      "recommendDegree": "重点推荐",
+      "recommendReason": "桌面美肤仪皇冠单品！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "梳妆台艺术雕塑化妆镜造型：外圈隐藏环形柔光红光疗灯带，中心上下双喷口；坐在梳妆台前一键启动「12分钟院线水光程序」，解放双手闭目放松（后3分钟：自动无缝喷出18℃冰爽微米精华雾瞬）",
-      "targetAudienceShort": "25–45岁北方暖气房/南方空调房重度干敏皮、换季起皮卡粉女性",
+      "designAndUsage": "梳妆台艺术雕塑化妆镜造型：外圈隐藏环形柔光红光疗灯带，中心上下双喷口（下口40℃纳米热蒸汽）。",
+      "targetAudienceShort": "25–45岁北方暖气房/南方空调房重度干敏皮、换季起皮卡粉女性。",
       "sellingPoints": [
         "热蒸开孔+精华冷雾锁水",
         "首创集成环幕红光SPA",
@@ -3412,14 +3521,17 @@
       ],
       "growthRate": "居家沉浸式情绪护肤（Home Spa）高端桌面美容设备需求稳健增长",
       "userDemandLevel": "需求高",
-      "userDemandNote": "把我们集团现有的**「大排灯LED光疗强心智」与「双温热蒸+精华冷微雾」跨界融合**——市面上没"
+      "userDemandNote": "把我们集团现有的「大排灯LED光疗强心智」与「双温热蒸+精华冷微雾」跨界融合——市面上没有任何一台机器把“热蒸软化卸妆开毛孔 + 633nm环幕红光同时照射 + 精华微米冷雾收毛孔锁营养”集成在梳妆台一平米方寸之间！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "纳米级热蒸汽防喷溅冷凝水风道与高粘度次抛精华冷雾化喷嘴免拆自动冲洗自清洁结构。"
+    "techToCrack": "纳米级热蒸汽防喷溅冷凝水风道与高粘度次抛精华冷雾化喷嘴免拆自动冲洗自清洁结构。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1799,
+    "priceBand": "band_core"
   },
   {
     "id": "new-medicube-booster-mini",
@@ -3462,13 +3574,14 @@
       "detail": "【国内线上价格带拆解】据奥维云网数据，线上美容仪均价1523元，但300–600元入门价格带销量占比超38%且Z世代转化率高3倍；国内入门级促渗导入仪+次抛耗材套组可切市场约9.2亿元。",
       "growth": "海外百美元迷你导入棒销量增速 >65%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「迷你超导棒+10支次抛精华」入门礼盒 ¥399；年拉新12万年轻用户贡献 4800万营收并向旗舰与次抛导流"
+      "revenueTarget": "「迷你超导棒+10支次抛精华」入门礼盒 ¥399；年拉新12万年轻用户贡献 4800万营收并向旗舰与次抛导流",
+      "growthShort": "海外百美元迷你导入棒销量增速 >65%"
     },
     "targetAudience": {
-      "persona": "18–26岁大二至职场前3年精致女生（战略表Ulike/极萌年轻人群），嫌两千块旗舰美容仪超预算、出差旅游带大机器太重，想花一瓶精华的钱买支随身导入仙女棒。",
+      "persona": "18–26岁大二至职场前3年精致女生（战略表Ulike/极萌年轻人群）。",
       "searchKeywords": "搜产品：平价精华导入仪学生党 / Medicube mini平替 ｜ 搜效果：涂水乳精华怎么吸收更快不黏腻 ｜ 搜场景：出差旅行便携美容棒"
     },
-    "opportunityAndDemand": "Medicube Mini证明了把旗舰机核心促渗功能抽出来做75g少女心配色仙女棒是极强的流量入口；但它仍没有绑定耗材！我们把棒尾设计成**「可收纳1支当天次抛精华的随身舱」**，出差揣一支棒=带齐了仪器+精华！",
+    "opportunityAndDemand": "Medicube Mini证明了把旗舰机核心促渗功能抽出来做75g少女心配色仙女棒是极强的流量入口；但它仍没有绑定耗材！我们把棒尾设计成「可收纳1支当天次抛精华的随身舱」，出差揣一支棒=带齐了仪器+精华！",
     "definitionCard": {
       "conceptName": "术原 · 口袋仙女超导小魔棒 E8",
       "oneLiner": "专为18–26岁年轻女孩与差旅补救打造，75g口红尺寸集齐「电穿孔5倍促渗+红光褪黄/蓝光救急镇痘+棒尾暗藏次抛收纳仓」的百元入门拉新神器。",
@@ -3511,7 +3624,7 @@
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货迷你美容小家电 + 次抛精华备案",
     "categoryBreakthrough": {
       "oldBoundary": "两千元多头旗舰美容仪对大学生与差旅场景太重太复杂，而单买次抛精华手拍粘手吸收慢。",
@@ -3525,11 +3638,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "Medicube针对Z世代推出的百美元爆量入门机；对齐Ulike/极萌年轻白领与大学生增量人群（月消3K+）",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「术原卡匣水光笔」入门引流并通用次抛耗材】对齐Ulike/极萌年轻白领与大学生增量人群（月消3K+）",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "马卡龙双色75g纤巧棒身，拧开底部磁吸尾盖可直接塞入1支1.5ml术原次抛精华随包携带；短按开机红光模式，圆润金属头打圈2分钟将粘稠精华瞬间导至清爽哑光（纸巾一擦即净塞回化妆包，充一次电续航15天）",
-      "targetAudienceShort": "18–26岁大二至职场前3年精致女生（战略表Ulike/极萌年轻人群）",
+      "designAndUsage": "马卡龙双色75g纤巧棒身，拧开底部磁吸尾盖可直接塞入1支1.5ml术原次抛精华随包携带；旋开棒尾取出随身携带的次抛精华点涂全脸或冒痘区。",
+      "targetAudienceShort": "18–26岁大二至职场前3年精致女生（战略表Ulike/极萌年轻人群）。",
       "sellingPoints": [
         "75g口红大小揣兜即走",
         "棒尾自带次抛随身仓",
@@ -3537,14 +3650,17 @@
       ],
       "growthRate": "海外百美元迷你导入棒销量增速 >65%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "Medicube Mini证明了把旗舰机核心促渗功能抽出来做75g少女心配色仙女棒是极强的流量入"
+      "userDemandNote": "Medicube Mini证明了把旗舰机核心促渗功能抽出来做75g少女心配色仙女棒是极强的流量入口；但它仍没有绑定耗材！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "极致紧凑单节锂电升压电穿孔电路（BOM严控在¥55以内）与全身无缝防精华渗液工艺。"
+    "techToCrack": "极致紧凑单节锂电升压电穿孔电路（BOM严控在¥55以内）与全身无缝防精华渗液工艺。",
+    "synergyAnchor": "为「术原卡匣水光笔」入门引流并通用次抛耗材",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-nuface-fix-wand",
@@ -3587,13 +3703,14 @@
       "detail": "【全球研报+国内眼唇精护折算】全球微电流美容市场4.69亿美元（Fortune, 2025）；国内眼唇局部抗皱笔及电动眼霜仪线上年销超5亿元，高定微电流精修笔在500–799元档位竞争极少。",
       "growth": "微电流细分CAGR 7.4%；精致妆前眼下防卡纹刚需高频",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "精修笔+蛇毒肽电导眼唇凝露套组 ¥599，凝露复购 ¥139；年销6万套 ≈ 3800万元"
+      "revenueTarget": "精修笔+蛇毒肽电导眼唇凝露套组 ¥599，凝露复购 ¥139；年销6万套 ≈ 3800万元",
+      "growthShort": "微电流细分CAGR 7.4%"
     },
     "targetAudience": {
       "persona": "25–45岁一上遮瑕粉底眼下就卡出两条深干纹、笑起来鱼尾纹与嘴角括号纹明显的精致职场女性。",
       "searchKeywords": "搜产品：眼纹小熨斗微电流笔 / 嘴角木偶纹消除笔 ｜ 搜效果：化妆眼下干纹卡粉怎么急救 ｜ 搜场景：补妆前3分钟抚平细纹"
     },
-    "opportunityAndDemand": "NuFACE FIX痛点是笔和精华分开两支带出门总丢一支！我们把**「双微球微电流头与按压式蛇毒肽电导精华管合二为一」**，一按挤出半粒米精华紧接着双微球以“Z字羽毛手法”3分钟熨平眼下卡粉纹！",
+    "opportunityAndDemand": "NuFACE FIX痛点是笔和精华分开两支带出门总丢一支！我们把「双微球微电流头与按压式蛇毒肽电导精华管合二为一」，一按挤出半粒米精华紧接着双微球以“Z字羽毛手法”3分钟熨平眼下卡粉纹！",
     "definitionCard": {
       "conceptName": "金茉 · 一体式蛇毒肽微电纹路橡皮擦 E9",
       "oneLiner": "专为眼角、眉间川字纹与嘴角括号纹窄缝设计，将「4mm极细双微球微电流头+按压定量蛇毒肽电导精华芯」融于一笔，妆前3分钟原地擦淡卡粉假性纹。",
@@ -3636,7 +3753,7 @@
       "小红书",
       "抖音"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货局部微电流美容笔 + 胜肽凝露备案",
     "categoryBreakthrough": {
       "oldBoundary": "全脸大美容仪进不去内眼角与嘴角窄缝，眼霜又救不了上遮瑕膏后立刻卡出的两条尴尬白线干纹。",
@@ -3650,11 +3767,11 @@
       "rdComplianceTrack": "二类医疗器械 / 跨境FDA双轨壁垒"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "欧美丝芙兰与Nordstrom热销眼唇局部抗皱小金笔；大导头面部美容仪无法精准卡进眼角内眦、鼻翼基底与嘴角木偶纹窄缝",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「金茉高奢抗衰主机」做眼唇精修高溢价连带】大导头面部美容仪无法精准卡进眼角内眦、鼻翼基底与嘴角木偶纹窄缝。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高定珠宝级纤细金属笔身：顶部双4mm镀铂金微电流小圆珠；针对眼下干纹、鱼尾纹、眉间川字纹快速做细小Z字羽毛状轻划（后续直接上眼部遮瑕膏，全天服帖水润不积线）",
-      "targetAudienceShort": "25–45岁一上遮瑕粉底眼下就卡出两条深干纹、笑起来鱼尾纹与嘴角括号纹明显的精致职场",
+      "designAndUsage": "高定珠宝级纤细金属笔身：顶部双4mm镀铂金微电流小圆珠（完美贴入内眼角与鼻翼沟），珠间隐藏微孔，轻按笔尾定量吐出半滴「类蛇毒肽+玻色因高导电抚纹凝露」（内胆可拔插替换复购）！",
+      "targetAudienceShort": "25–45岁一上遮瑕粉底眼下就卡出两条深干纹、笑起来鱼尾纹与嘴角括号纹明显的精致职场女性。",
       "sellingPoints": [
         "4mm双微珠钻入眼鼻死角",
         "笔电液一体可换内胆",
@@ -3662,14 +3779,17 @@
       ],
       "growthRate": "微电流细分CAGR 7.4%；精致妆前眼下防卡纹刚需高频",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "NuFACE FIX痛点是笔和精华分开两支带出门总丢一支！我们把**「双微球微电流头与按压式蛇毒"
+      "userDemandNote": "NuFACE FIX痛点是笔和精华分开两支带出门总丢一支！"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-eye-lip-precision",
     "opportunityTrackName": "眼唇局部抗衰精雕",
     "brandCamp": "existing",
     "recommendedBrandLine": "金茉",
-    "techToCrack": "毫米级间距双金属微球电极在极薄眼周皮肤上的超低波纹平滑微安级（μA）恒流输出。"
+    "techToCrack": "毫米级间距双金属微球电极在极薄眼周皮肤上的超低波纹平滑微安级（μA）恒流输出。",
+    "synergyAnchor": "为「金茉高奢抗衰主机」做眼唇精修高溢价连带",
+    "recommendedPriceRMB": 599,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-pmd-kiss-lip",
@@ -3712,13 +3832,14 @@
       "detail": "【国内唇部护理与医美丰唇折算】中国院线玻尿酸丰唇年消费超40亿元（怕痛怕移位变香肠嘴人群占80%），线上唇膜/淡唇纹精华GMV超25亿元；百元至四百元档无痛即时丰唇淡唇纹仪可切年轻爱美增量盘约4.8亿元。",
       "growth": "小红书“薄唇变饱满欲感唇/深唇纹救星”话题年增 >55%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「丰唇小方管+胶原丰唇蜜+10片唇膜」礼盒 ¥369，丰唇蜜复购 ¥89；年销10万套 ≈ 3800万元出圈潮品"
+      "revenueTarget": "「丰唇小方管+胶原丰唇蜜+10片唇膜」礼盒 ¥369，丰唇蜜复购 ¥89；年销10万套 ≈ 3800万元出圈潮品",
+      "growthShort": "丰唇与深唇纹护理话题年增 >55%"
     },
     "targetAudience": {
       "persona": "18–32岁嘴唇干瘪偏薄、唇纹深涂哑光口红像干树皮、唇色发乌暗沉，想拥有自然水光饱满唇却绝对不敢往嘴唇扎玻尿酸针的爱美女生。",
       "searchKeywords": "搜产品：淡化唇纹丰唇神器 / 无针嘟嘟唇仪 ｜ 搜效果：嘴唇薄干瘪怎么变饱满 / 涂哑光口红卡唇纹起皮 ｜ 搜场景：约会拍照涂口红前急救"
     },
-    "opportunityAndDemand": "擦辣椒素丰唇蜜辣得嘴唇火烧火燎发麻肿痛；打玻尿酸一针三千还怕僵硬移位。PMD Kiss证明**「温和脉冲微真空促进唇部微循环自然充盈红润 + 透明质酸精华填平纵纹」**只需90秒就能拥有妈生粉嫩饱满果冻唇！",
+    "opportunityAndDemand": "擦辣椒素丰唇蜜辣得嘴唇火烧火燎发麻肿痛；打玻尿酸一针三千还怕僵硬移位。PMD Kiss证明「温和脉冲微真空促进唇部微循环自然充盈红润 + 透明质酸精华填平纵纹」只需90秒就能拥有妈生粉嫩饱满果冻唇！",
     "definitionCard": {
       "conceptName": "Ulike · 高定小方管脉冲微压嘟嘟唇仪 E10",
       "oneLiner": "专为薄唇干瘪与涂口红卡纹女生打造，像一支高定口红般精致，通过「40℃温感软化唇皮+轻柔呼吸脉冲微负压+胶原丰唇蜜」90秒无痛养出粉嫩饱满零唇纹果冻唇。",
@@ -3761,7 +3882,7 @@
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货美妆小家电 + 玻尿酸丰唇蜜备案",
     "categoryBreakthrough": {
       "oldBoundary": "丰唇要么靠“辣椒素唇蜜辣得嘴唇火烧刺痛发炎”，要么靠“三千块扎玻尿酸针怕肿成僵硬香肠嘴”。",
@@ -3775,11 +3896,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "欧美丝芙兰、Ulta与Amazon爆款居家无针丰唇系统；精准命中战略表Ulike人群画像D4：「20–30岁爱打扮、爱涂口红",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「Ulike年轻彩妆社交人群」做礼盒加购引流】精准命中战略表Ulike人群画像D4：「20–30岁爱打扮、爱涂口红美美出片发社媒」！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高定磁吸口红方管外观；拔开磁吸口红盖，40℃温感软嘴分上下唇6个点位各轻贴脉冲吸放15秒（90秒完成，哪怕直接涂最干的丝绒哑光口红也高）",
-      "targetAudienceShort": "18–32岁嘴唇干瘪偏薄、唇纹深涂哑光口红像干树皮、唇色发乌暗沉",
+      "designAndUsage": "高定磁吸口红方管外观（放化妆包完全就是一支奢侈品口红！）；先薄涂一层零辣感三肽玻尿酸丰唇蜜滋润双唇。",
+      "targetAudienceShort": "18–32岁嘴唇干瘪偏薄、唇纹深涂哑光口红像干树皮、唇色发乌暗沉，想拥有自然水光饱满唇却绝对不敢往嘴唇扎玻尿酸针的爱美女生。",
       "sellingPoints": [
         "90秒物理充盈妈生饱满唇",
         "零辣椒素不刺痛不伤唇",
@@ -3787,14 +3908,17 @@
       ],
       "growthRate": "小红书“薄唇变饱满欲感唇/深唇纹救星”话题年增 >55%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "擦辣椒素丰唇蜜辣得嘴唇火烧火燎发麻肿痛；打玻尿酸一针三千还怕僵硬移位"
+      "userDemandNote": "擦辣椒素丰唇蜜辣得嘴唇火烧火燎发麻肿痛；打玻尿酸一针三千还怕僵硬移位。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-eye-lip-precision",
     "opportunityTrackName": "眼唇局部抗衰精雕",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "唇部娇嫩粘膜级超柔食品硅胶吸嘴与防淤青微负压间歇呼吸节律调校。"
+    "techToCrack": "唇部娇嫩粘膜级超柔食品硅胶吸嘴与防淤青微负压间歇呼吸节律调校。",
+    "synergyAnchor": "为「Ulike年轻彩妆社交人群」做礼盒加购引流",
+    "recommendedPriceRMB": 369,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-pmd-wave-spatula",
@@ -3836,13 +3960,14 @@
       "detail": "【国内线上细分大盘】国内天猫/抖音超声波洁面铲皮机年销超180万台（线上规模约5.8亿元），但80%为99元平直铁片白牌（刮鼻翼死角疼且无温感导入），399元精品弧面温感+导出水套组升级空间清晰。",
       "growth": "精品化“清洁导出+敷面膜导入”一机两用款转化率稳健",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「弯月金铲主机+荷荷巴黑头软化导出水」套组 ¥369；年销9万套 ≈ 3300万元"
+      "revenueTarget": "「弯月金铲主机+荷荷巴黑头软化导出水」套组 ¥369；年销9万套 ≈ 3300万元",
+      "growthShort": "精品化“清洁导出+敷面膜导入”一机两用款转化率稳健"
     },
     "targetAudience": {
       "persona": "18–35岁角质偏薄不敢用吸黑头仪和撕拉鼻贴、鼻翼下巴常年粗糙有白头油脂粒且爱敷片状面膜的年轻女性。",
       "searchKeywords": "搜产品：超声波铲皮机去黑头白头 / 面膜导入铲皮仪 ｜ 搜效果：下巴闭口白头怎么温和清干净 ｜ 搜场景：洗澡后趁热气铲白头"
     },
-    "opportunityAndDemand": "传统99元铲皮机铲头是一块生硬锋利的直角扁铁片——铲圆弧形的鼻翼沟时两个尖角戳得生疼还铲不到沟里！做成**「贴合鼻翼曲率的圆润3D弯月微凹软边金铲+背面42℃温感面膜熨斗」**一眼就能看出高级差异化！",
+    "opportunityAndDemand": "传统99元铲皮机铲头是一块生硬锋利的直角扁铁片——铲圆弧形的鼻翼沟时两个尖角戳得生疼还铲不到沟里！做成「贴合鼻翼曲率的圆润3D弯月微凹软边金铲+背面42℃温感面膜熨斗」一眼就能看出高级差异化！",
     "definitionCard": {
       "conceptName": "极萌 · 3D弯月鼻翼贴合声波温导金铲 E11",
       "oneLiner": "淘汰戳痛鼻翼的直角硬铁片，定制「亚洲鼻翼沟100%贴合3D弯月微弧24K镀金铲+反面42℃负离子面膜促渗熨斗」的正反双效清洁导入机。",
@@ -3885,7 +4010,7 @@
       "京东",
       "天猫"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货清洁导入小家电",
     "categoryBreakthrough": {
       "oldBoundary": "百元超声波铲皮机是一块生硬锋利的直角扁铁片，卡不进圆弧鼻翼沟还把薄敏皮刮出一道道红印。",
@@ -3899,11 +4024,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "北美PMD在传统百元白牌铲皮机基础上加入正负双离子与人体工学鼻翼弧面铲头；与真空负压黑头仪（KIWI Derma）形成油厚皮vs薄敏皮互补：薄",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【与「微晶黑头仪」互补覆盖薄敏皮清洁引流】与真空负压黑头仪（KIWI Derma）形成油厚皮vs薄敏皮互补：薄皮女生不敢用负压吸嘴。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "首创3D水滴弯月钝边镀金铲头；正面3D弯月金铲贴合鼻翼沟轻推，28kHz声波将水瞬间化雾震出毛孔白头污垢（隔着面膜布温热滑熨2分钟，将膜布剩余精华加倍）",
-      "targetAudienceShort": "18–35岁角质偏薄不敢用吸黑头仪和撕拉鼻贴、鼻翼下巴常年粗糙有白头油脂粒且爱敷片状",
+      "designAndUsage": "首创3D水滴弯月钝边镀金铲头（零尖角不刮红薄皮，完美严丝合缝嵌进鼻翼夹角与下巴窝）；洗澡后或用导出水湿敷鼻翼下巴3分钟保持皮肤湿润。",
+      "targetAudienceShort": "18–35岁角质偏薄不敢用吸黑头仪和撕拉鼻贴、鼻翼下巴常年粗糙有白头油脂粒且爱敷片状面膜的年轻女性。",
       "sellingPoints": [
         "3D弯月铲无缝贴鼻翼沟",
         "零负压薄敏皮安心清白头",
@@ -3911,14 +4036,17 @@
       ],
       "growthRate": "精品化“清洁导出+敷面膜导入”一机两用款转化率稳健",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "传统99元铲皮机铲头是一块生硬锋利的直角扁铁片——铲圆弧形的鼻翼沟时两个尖角戳得生疼还铲不到沟里"
+      "userDemandNote": "传统99元铲皮机铲头是一块生硬锋利的直角扁铁片——铲圆弧形的鼻翼沟时两个尖角戳得生疼还铲不到沟里！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "28kHz医用不锈钢3D贴鼻翼曲面铲头高频超声振幅均匀度与防尖锐啸叫静音消音结构。"
+    "techToCrack": "28kHz医用不锈钢3D贴鼻翼曲面铲头高频超声振幅均匀度与防尖锐啸叫静音消音结构。",
+    "synergyAnchor": "与「微晶黑头仪」互补覆盖薄敏皮清洁引流",
+    "recommendedPriceRMB": 369,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-refa-ion-scalp-brush",
@@ -3960,13 +4088,14 @@
       "detail": "【国内线上精准大盘】据魔镜洞察，中国线上头发头皮洗护124亿元，“控油蓬松高颅顶”与“头皮预洗深洁”是近两年增速最快的细分诉求（头皮精细护理破7.5亿元）；中高端科技洗头刷+头皮净澈凝露礼盒可切约6亿元年轻送礼与悦己盘。",
       "growth": "国内“头皮深层清洁/高颅顶蓬松”搜索热度同比 +60%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「电动声波负离子沐浴梳+水杨酸头皮净澈预洗露」套组 ¥329；年销12万套 ≈ 3950万元"
+      "revenueTarget": "「电动声波负离子沐浴梳+水杨酸头皮净澈预洗露」套组 ¥329；年销12万套 ≈ 3950万元",
+      "growthShort": "洗头梳与高颅顶蓬松热度同比 +60%"
     },
     "targetAudience": {
-      "persona": "18–35岁油头细软塌（上午洗头下午刘海贴头皮）、做美甲镶钻后洗头没法用指腹抓洗头皮的精致年轻女生（100%契合Ulike美甲穿搭人群！）。",
+      "persona": "18–35岁油头细软塌（上午洗头下午刘海贴头皮）、做美甲镶钻后洗头没法用指腹抓洗头皮的精致年轻女生（100%契合Ulike美甲穿搭人群）！",
       "searchKeywords": "搜产品：日本负离子洗头梳蓬松 / 美甲洗头刷不伤头皮 ｜ 搜效果：细软塌怎么洗出高颅顶三天不油 ｜ 搜场景：做了长美甲怎么洗干净头皮"
     },
-    "opportunityAndDemand": "超级细节痛点洞察：**中国一二线20–30岁精致女生超半数留长美甲/贴钻甲！做完美甲洗头简直是酷刑——用指甲抓会划破头皮发炎掉发，用指腹又被长指甲顶着根本洗不干净毛囊油脂！**ReFa纯手动无震动，我们加上IPX8高频声波微震+负离子顺鳞片，就是美甲女孩与油扁塌女孩的必买刚需！",
+    "opportunityAndDemand": "超级细节痛点洞察：中国一二线20–30岁精致女生超半数留长美甲/贴钻甲！做完美甲洗头简直是酷刑——用指甲抓会划破头皮发炎掉发，用指腹又被长指甲顶着根本洗不干净毛囊油脂！ReFa纯手动无震动，我们加上IPX8高频声波微震+负离子顺鳞片，就是美甲女孩与油扁塌女孩的必买刚需！",
     "definitionCard": {
       "conceptName": "Ulike · 美甲救星声波负离子高颅顶沐浴梳 E12",
       "oneLiner": "专为油扁塌与长美甲女生打造的沐浴洗发神器，以「196根双梯度圆头软弹齿+IPX8高频声波乳化泡沫+千万级负离子抚毛鳞片」洗出沙龙级蓬松高颅顶。",
@@ -4009,7 +4138,7 @@
       "天猫",
       "小红书"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货IPX8沐浴个护工具 + 头皮净澈凝露备案",
     "categoryBreakthrough": {
       "oldBoundary": "普通塑料洗头刷齿粗拉扯湿发打死结，而做了延长镶钻美甲的精致女生每次洗头都像酷刑（指甲抓破头皮、指腹够不到发根）。",
@@ -4023,11 +4152,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "日本MTG旗下ReFa长青礼赠爆款；防脱第一步是洗净堵塞毛囊口的固态油脂角栓！日本ReFa沐浴离子梳年销",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「Ulike激光育发发箍」做百元洗护前置引流】防脱第一步是洗净堵塞毛囊口的固态油脂角栓！",
       "formFactor": "耗材为主+轻器械",
-      "designAndUsage": "高定珠光流线握把；开启声波洁净档从前额向后脑顺梳（而非乱揉打结！），声波震出毛囊深层油垢（吹干后头皮像会呼吸一样清爽轻盈，发根蓬松高颅）",
-      "targetAudienceShort": "18–35岁油头细软塌（上午洗头下午刘海贴头皮）、做美甲镶钻后洗头没法用指腹抓洗头皮",
+      "designAndUsage": "高定珠光流线握把（湿手泡沫不打滑）+ 贴合圆颅骨的弧形齿阵（长软齿深探毛囊沟掏出油栓，短韧齿按摩头皮不打结湿发）+ 机身内置IPX8防水声波马达与负离子口。",
+      "targetAudienceShort": "18–35岁油头细软塌（上午洗头下午刘海贴头皮）、做美甲镶钻后洗头没法用指腹抓洗头皮的精致年轻女生（100%契合Ulike美甲穿搭人群）！",
       "sellingPoints": [
         "长美甲洗头不伤头皮零断发",
         "声波震出毛囊固态油栓",
@@ -4035,14 +4164,17 @@
       ],
       "growthRate": "国内“头皮深层清洁/高颅顶蓬松”搜索热度同比 +60%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "超级细节痛点洞察：**中国一二线20–30岁精致女生超半数留长美甲/贴钻甲！做完美甲洗头简直是酷"
+      "userDemandNote": "超级细节痛点洞察：中国一二线20–30岁精致女生超半数留长美甲/贴钻甲！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-scalp-hair",
     "opportunityTrackName": "防脱育发与情绪头疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "免电池或长续航全密封IPX8高浓度离子发生模块与软硬双色注塑圆头护头皮梳齿工艺。"
+    "techToCrack": "免电池或长续航全密封IPX8高浓度离子发生模块与软硬双色注塑圆头护头皮梳齿工艺。",
+    "synergyAnchor": "为「Ulike激光育发发箍」做百元洗护前置引流",
+    "recommendedPriceRMB": 329,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-pmd-clean-body",
@@ -4084,13 +4216,14 @@
       "detail": "【国内线上身体精护折算】中国线上果酸身体乳与身体磨砂膏年GMV超65亿元（“面部级身体精护”趋势强劲），叠加Ulike每年百万级脱毛仪用户连带需求；声波美体抛光刷+果酸沐浴露套组可切约8.0亿元市场。",
       "growth": "身体酸类去鸡皮与背部净痘护理线上增速 >25%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "长柄可拆磁吸美体刷+果酸嫩肤沐浴精华 ¥399；仅在Ulike脱毛仪购后链路5%加购连带即可新增 4000万+营收"
+      "revenueTarget": "长柄可拆磁吸美体刷+果酸嫩肤沐浴精华 ¥399；仅在Ulike脱毛仪购后链路5%加购连带即可新增 4000万+营收",
+      "growthShort": "身体鸡皮与背部净痘护理年增 >25%"
     },
     "targetAudience": {
-      "persona": "18–35岁已购或拟购Ulike脱毛仪的年轻爱穿吊带短裙女生，苦恼脱完毛后大臂外侧还有一粒粒粗糙鸡皮肤、后背够不着长痘以及比基尼线内生埋没毛。",
+      "persona": "18–35岁已购或拟购Ulike脱毛仪的年轻爱穿吊带短裙女生。",
       "searchKeywords": "搜产品：去鸡皮肤后背祛痘洗澡刷电动 / 脱毛后内生毛发去角质 ｜ 搜效果：手臂鸡皮肤疙瘩怎么变滑溜 ｜ 搜场景：夏天穿露背吊带全身抛光"
     },
-    "opportunityAndDemand": "PMD原版手柄太短，女生自己洗澡根本够不到后背肩胛骨长痘区！我们设计成**「咔哒一插变长柄轻松刷满后背痘区、一拔变掌心圆刷抛光手臂膝盖黑肘 + 搭配复合果酸沐浴凝露耗材」**，做脱毛仪买赠或¥299加购王炸配件！",
+    "opportunityAndDemand": "PMD原版手柄太短，女生自己洗澡根本够不到后背肩胛骨长痘区！我们设计成「咔哒一插变长柄轻松刷满后背痘区、一拔变掌心圆刷抛光手臂膝盖黑肘 + 搭配复合果酸沐浴凝露耗材」，做脱毛仪买赠或¥299加购王炸配件！",
     "definitionCard": {
       "conceptName": "Ulike · 脱毛伴侣丝缎抛光声波美体刷 E13",
       "oneLiner": "专为脱毛后防埋没毛、手臂鸡皮肤与后背长痘女生打造，以「分体卡扣秒变搓背长柄+抗菌硅胶/微晶双磁吸头+果酸沐浴精华」洗出全身反光丝缎肌。",
@@ -4132,7 +4265,7 @@
       "天猫",
       "抖音"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货沐浴个护电器 + 果酸沐浴露备案",
     "categoryBreakthrough": {
       "oldBoundary": "尼龙搓澡刷三天发霉传染背痘、手搓磨砂膏够不着后背，脱毛仪用户脱完毛常留内生埋没毛小黑点与粗糙鸡皮肤。",
@@ -4146,11 +4279,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "北美丝芙兰与Ulta高端身体护理代表单品；与Ulike核心主业IPL脱毛仪是天造地设的1+1连带品！脱毛用户两",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「IPX7四极身体塑形仪」做沐浴抛光前置连带】与Ulike核心主业IPL脱毛仪是天造地设的1+1连带品！",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "分体式人体工学手柄；扣上延长柄轻松刷净后背油脂汗垢，告别露背小疙瘩（冲水即净一甩干爽不发霉，全身摸起来像剥壳水煮）",
-      "targetAudienceShort": "18–35岁已购或拟购Ulike脱毛仪的年轻爱穿吊带短裙女生",
+      "designAndUsage": "分体式人体工学手柄（合体32cm长柄轻松覆盖后背盲区，拆下掌心圆机刷四肢关节）",
+      "targetAudienceShort": "18–35岁已购或拟购Ulike脱毛仪的年轻爱穿吊带短裙女生。",
       "sellingPoints": [
         "长短柄秒切覆盖后背盲区",
         "预防脱毛后埋没毛与鸡皮",
@@ -4158,14 +4291,17 @@
       ],
       "growthRate": "身体酸类去鸡皮与背部净痘护理线上增速 >25%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "PMD原版手柄太短，女生自己洗澡根本够不到后背肩胛骨长痘区！我们设计成**「咔哒一插变长柄轻松刷"
+      "userDemandNote": "PMD原版手柄太短，女生自己洗澡根本够不到后背肩胛骨长痘区！"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-body-pore",
     "opportunityTrackName": "身体紧致与毛孔净澈",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "长柄人体工学刷头处强扭矩声波马达减振防麻手结构与多磁吸功能头防水霍尔识别。"
+    "techToCrack": "长柄人体工学刷头处强扭矩声波马达减振防麻手结构与多磁吸功能头防水霍尔识别。",
+    "synergyAnchor": "为「IPX7四极身体塑形仪」做沐浴抛光前置连带",
+    "recommendedPriceRMB": 399,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-solawave-eye-pro",
@@ -4208,13 +4344,14 @@
       "detail": "【国内需求盘折算】中国熬夜黑眼圈眼霜与蒸汽眼罩市场超120亿元，已有全脸大排灯用户因闭眼戴护目镜遮挡导致“全脸白了唯独眼圈没照到光”形成熊猫眼盲区！3分钟专用眼周光疗镜可切约7.5亿元细分盘。",
       "growth": "海外眼周专用LED镜品类2年增长超150%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥699（搭售维K咖啡因亮眼精华走珠 ¥99）；年销7万台 ≈ 5000万元"
+      "revenueTarget": "定价 ¥699（搭售维K咖啡因亮眼精华走珠 ¥99）；年销7万台 ≈ 5000万元",
+      "growthShort": "海外眼周专用LED镜品类2年增长超150%"
     },
     "targetAudience": {
-      "persona": "20–38岁熬夜追剧加班顶着青紫色熊猫黑眼圈的白领与大排灯老用户（照大排灯戴黑眼罩把眼周挡死了照不到，急需专门补齐眼周光疗盲区！）。",
+      "persona": "20–38岁熬夜追剧加班顶着青紫色熊猫黑眼圈的白领与大排灯老用户（照大排灯戴黑眼罩把眼周挡死了照不到，急需专门补齐眼周光疗盲区）！",
       "searchKeywords": "搜产品：红光美眼仪去黑眼圈 / 戴大排灯眼周照不到怎么办 ｜ 搜效果：千年青紫黑眼圈怎么消淡 ｜ 搜场景：睡前3分钟免手持护眼淡纹"
     },
-    "opportunityAndDemand": "一针见血发现集团内部存量痛点：**每个买大排灯的女生照灯时都必须戴不透光的黑硅胶护目镜保护视网膜——结果整张脸都照白嫩了，唯独最需要抗老去黑眼圈的眼周一圈被护目镜挡得严严实实一束光都没照到！**这款自带内圈遮光垫、专照眼眶周围皮肤的3分钟光疗墨镜，就是所有大排灯用户的必买补盲神器！",
+    "opportunityAndDemand": "一针见血发现集团内部存量痛点：每个买大排灯的女生照灯时都必须戴不透光的黑硅胶护目镜保护视网膜——结果整张脸都照白嫩了，唯独最需要抗老去黑眼圈的眼周一圈被护目镜挡得严严实实一束光都没照到！这款自带内圈遮光垫、专照眼眶周围皮肤的3分钟光疗墨镜，就是所有大排灯用户的必买补盲神器！",
     "definitionCard": {
       "conceptName": "Ulike · 3分钟熊猫眼清零四波段光疗墨镜 E14",
       "oneLiner": "专门填补大排灯护目镜留下的眼周光疗死角，像戴墨镜一样无需绑带不压发型，每天180秒四波段靶向光驱散熬夜血管型黑眼圈与眼尾细纹。",
@@ -4257,7 +4394,7 @@
       "小红书",
       "抖音"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货眼周光疗美容仪（IEC眼安全遮光认证）",
     "categoryBreakthrough": {
       "oldBoundary": "所有全脸大排灯用户照灯时戴着黑眼罩保护眼睛，结果“全脸照白了、唯独最显老的眼周一圈成了黑乎乎零受光盲区”！",
@@ -4271,11 +4408,11 @@
       "rdComplianceTrack": "普通美健/个护家电 · 快速上市通道"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "好莱坞明星化妆间爆款；区别于S级EMS肌肉提拉眼罩（主攻松弛眼袋）",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「极萌大排灯/面罩」补盲眼周遮挡区高连带】区别于S级EMS肌肉提拉眼罩（主攻松弛眼袋），这款轻量化4波段光疗护目镜专注「3分钟极速狙击血管型青紫黑眼圈、色素暗沉与眼尾干纹」。",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "65g折叠墨镜腿设计；像戴太阳镜一样轻松架上耳朵，内侧软硅胶圈完美护眼不刺眼可刷手机（仅需180秒自动关机，坚持2周眼下青黑倦态明）",
-      "targetAudienceShort": "20–38岁熬夜追剧加班顶着青紫色熊猫黑眼圈的白领与大排灯老用户（照大排灯戴黑眼罩把",
+      "designAndUsage": "65g折叠墨镜腿设计（告别脑后勒紧绑带压扁后脑勺发型）！",
+      "targetAudienceShort": "20–38岁熬夜追剧加班顶着青紫色熊猫黑眼圈的白领与大排灯老用户（照大排灯戴黑眼罩把眼周挡死了照不到）。",
       "sellingPoints": [
         "补齐大排灯眼周遮光盲区",
         "墨镜腿免绑带不乱发型",
@@ -4283,14 +4420,17 @@
       ],
       "growthRate": "海外眼周专用LED镜品类2年增长超150%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "一针见血发现集团内部存量痛点：**每个买大排灯的女生照灯时都必须戴不透光的黑硅胶护目镜保护视网膜"
+      "userDemandNote": "一针见血发现集团内部存量痛点：每个买大排灯的女生照灯时都必须戴不透光的黑硅胶护目镜保护视网膜——结果整张脸都照白嫩了。"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-eye-lip-precision",
     "opportunityTrackName": "眼唇局部抗衰精雕",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "医用自粘水凝胶或超轻亲肤硅胶免头带贴附结构与四波段多芯片共晶LED阵列温升控制（≤39℃）。"
+    "techToCrack": "医用自粘水凝胶或超轻亲肤硅胶免头带贴附结构与四波段多芯片共晶LED阵列温升控制（≤39℃）。",
+    "synergyAnchor": "为「极萌大排灯/面罩」补盲眼周遮挡区高连带",
+    "recommendedPriceRMB": 699,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-snow-teeth-led",
@@ -4332,13 +4472,14 @@
       "detail": "【国内需求盘折算】中国口腔美容（诊所冷光美白/瓷贴面）及线上美白牙贴/美牙仪消费超95亿元；传统美白牙贴含过氧化物极易酸牙倒牙、涂不进牙缝，无酸PAP光学美齿护龈套组在咖啡茶饮重度白领中可切约9.5亿元。",
       "growth": "国内日均2杯咖啡年轻白领群体推动温和美齿需求年增 >22%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "无线双光牙托+3支PAP美齿精华笔礼盒 ¥469，美齿笔复购 ¥99/2支；年销10万套+复购 ≈ 5500万元"
+      "revenueTarget": "无线双光牙托+3支PAP美齿精华笔礼盒 ¥469，美齿笔复购 ¥99/2支；年销10万套+复购 ≈ 5500万元",
+      "growthShort": "咖啡茶饮人群温和美齿需求年增 >22%"
     },
     "targetAudience": {
-      "persona": "20–35岁每天喝冰美式奶茶导致牙黄不敢露齿大笑拍照（Ulike核心爱出片爱社交女性！），试过美白牙贴酸得倒牙流口水、做诊所冷光美白又怕伤牙釉质。",
+      "persona": "20–35岁每天喝冰美式奶茶导致牙黄不敢露齿大笑拍照（Ulike核心爱出片爱社交女性）！",
       "searchKeywords": "搜产品：家用冷光美牙仪不酸牙 / 咖啡牙黄快速美白神器 ｜ 搜效果：常年喝美式牙黄怎么变白不伤牙龈 ｜ 搜场景：拍婚纱照约会前7天白牙挑战"
     },
-    "opportunityAndDemand": "传统美白牙贴两大痛点：① 贴片紧绷压迫牙龈边缘导致牙龈发白刺痛酸软三天咬不动苹果；② 口水一泡就滑落。换成**「0过氧化物PAP植萃美齿刷笔 + 660nm红光护龈抗敏+460nm蓝光催化分解咖啡渍无线软硅胶牙托」**，洗澡10分钟含着零酸感白2–4个色阶！",
+    "opportunityAndDemand": "传统美白牙贴两大痛点：① 贴片紧绷压迫牙龈边缘导致牙龈发白刺痛酸软三天咬不动苹果；② 口水一泡就滑落。换成「0过氧化物PAP植萃美齿刷笔 + 660nm红光护龈抗敏+460nm蓝光催化分解咖啡渍无线软硅胶牙托」，洗澡10分钟含着零酸感白2–4个色阶！",
     "definitionCard": {
       "conceptName": "Ulike Smile · 零酸感红蓝双光护龈冷光美齿舱 E15",
       "oneLiner": "专为日炫两杯美式的爱拍照年轻男女设计，以「0双氧水零酸痛PAP活性美齿笔+460nm蓝光去渍/660nm红光养龈无线牙托」洗澡10分钟温和亮白不倒牙。",
@@ -4374,14 +4515,14 @@
     },
     "periodId": "2026-11-24-w1",
     "periodLabel": "2026年11月24日（第1周）",
-    "subCategory": "刚需美发/卫浴/口腔光电",
+    "subCategory": "刚需美发与口腔光电",
     "primaryTechType": "光电与激光科技",
     "platforms": [
       "抖音",
       "小红书",
       "天猫"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "国内现货口腔光疗小家电 + 0双氧水PAP温和美齿笔备案",
     "categoryBreakthrough": {
       "oldBoundary": "传统美白牙贴含高浓过氧化物“贴完酸得倒牙三天咬不动冰苹果、牙缝死角还白不匀”。",
@@ -4395,11 +4536,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "北美年营收过亿美元的居家冷光美齿第一品牌；直接回应战略表Row 9核心待对齐问题（口腔品类如何切入美丽与健康）",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「口腔光疗美齿线」年轻美妆人群入门引流】直接回应战略表Row 9核心待对齐问题（口腔品类如何切入美丽与健康）：不做低壁垒卷价格的百元普通电动牙刷。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "食品级超软咬合液态硅胶无线牙托；轻咬无线软硅胶牙托开启双光模式（蓝光分解色素，红光温和呵护牙龈线）（冲净牙托放回磁吸充电舱自动开启UV紫外杀菌，）",
-      "targetAudienceShort": "20–35岁每天喝冰美式奶茶导致牙黄不敢露齿大笑拍照（Ulike核心爱出片爱社交女性",
+      "designAndUsage": "食品级超软咬合液态硅胶无线牙托（仅32g含在嘴里不流口水不酸腮帮，放进UV紫外线消毒充电盒自动杀菌）！",
+      "targetAudienceShort": "20–35岁每天喝冰美式奶茶导致牙黄不敢露齿大笑拍照（Ulike核心爱出片爱社交女性）！",
       "sellingPoints": [
         "0过氧化物喝冰水不酸牙",
         "红光护牙龈+蓝光去咖啡渍",
@@ -4407,14 +4548,17 @@
       ],
       "growthRate": "国内日均2杯咖啡年轻白领群体推动温和美齿需求年增 >22%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "传统美白牙贴两大痛点：① 贴片紧绷压迫牙龈边缘导致牙龈发白刺痛酸软三天咬不动苹果；② 口水一泡就"
+      "userDemandNote": "传统美白牙贴两大痛点：① 贴片紧绷压迫牙龈边缘导致牙龈发白刺痛酸软三天咬不动苹果；② 口水一泡就滑落。"
     },
-    "categoryGroup": "🌟 刚需光电新物种",
+    "categoryGroup": "高频刚需与口腔光电",
     "opportunityTrackId": "trk-daily-opto",
     "opportunityTrackName": "大众刚需×光电重做",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "全包裹食品级液态硅胶无线感应充电咬合牙托封装，以及零过氧化氢温和植酸钠/PAP光催化美齿凝露配方。"
+    "techToCrack": "全包裹食品级液态硅胶无线感应充电咬合牙托封装，以及零过氧化氢温和植酸钠/PAP光催化美齿凝露配方。",
+    "synergyAnchor": "为「口腔光疗美齿线」年轻美妆人群入门引流",
+    "recommendedPriceRMB": 469,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-qure-micro-infusion",
@@ -4457,13 +4601,14 @@
       "detail": "【国内水光次抛升级盘折算】中国次抛精华线上市场规模已破110亿元（润百颜/可复美等教育了庞大的次抛心智），但100%靠手涂吸收有限；将10%高阶抗老次抛用户转化为“自带无菌镀金微晶印章头的水光直注次抛盒”可切市场达11亿元！",
       "growth": "欧美居家Micro-Infusion印章水光品类连续2年翻倍增长",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "「磁吸温振红光助推笔杆+4支镀金微晶印章安瓶（双月装）」¥499，补充盒 ¥299/4次；年转化8万用户复购3盒 ≈ 7500万高毛利收入"
+      "revenueTarget": "「磁吸温振红光助推笔杆+4支镀金微晶印章安瓶（双月装）」¥499，补充盒 ¥299/4次；年转化8万用户复购3盒 ≈ 7500万高毛利收入",
+      "growthShort": "欧美居家Micro-Infusion印章水光品类连续2年翻倍增长"
     },
     "targetAudience": {
       "persona": "25–42岁对普通手涂次抛精华产生倦怠、颈纹/法令纹/两颊粗毛孔顽固不消，想在家每两周做一次密集院线级水光灌注的成分党与轻医美女性。",
       "searchKeywords": "搜产品：微晶印章水光瓶家用 / 黄金微针水光平替无痛 ｜ 搜效果：次抛精华怎么导入皮肤深层 / 颈纹毛孔密集焕肤 ｜ 搜场景：重要约会前3天水光急救"
     },
-    "opportunityAndDemand": "为什么滚轮微针（Dermaroller）容易烂脸，而垂直印章微晶（Stamping）不伤脸？因为滚轮进出皮肤是斜着“犁”开表皮拉出猫抓伤，而**垂直90°盖章按压进出无横向撕扯，0.25mm刚巧停在无痛觉神经的角质层，无血无痛却打开上千个直通吸收微孔**！我们再加一根可重复使用的「磁吸红光微振助推手柄」提升器械价值感！",
+    "opportunityAndDemand": "为什么滚轮微针（Dermaroller）容易烂脸，而垂直印章微晶（Stamping）不伤脸？因为滚轮进出皮肤是斜着“犁”开表皮拉出猫抓伤，而垂直90°盖章按压进出无横向撕扯，0.25mm刚巧停在无痛觉神经的角质层，无血无痛却打开上千个直通吸收微孔！我们再加一根可重复使用的「磁吸红光微振助推手柄」提升器械价值感！",
     "definitionCard": {
       "conceptName": "术原 · 24K金微晶印章直注水光疗程盒 E16",
       "oneLiner": "升级百亿手涂次抛精华，首创「一次性无菌0.25mm镀金微晶印章头+蓝铜胜肽安瓶+磁吸红光微振手柄」每两周5分钟在毛孔与颈纹上垂直“盖章”直灌水光。",
@@ -4506,7 +4651,7 @@
       "天猫",
       "私域订阅"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "0.25mm角质浅层无创促渗美妆工具 + 高纯冻干胶原安瓶备案",
     "categoryBreakthrough": {
       "oldBoundary": "百亿手涂次抛精华只停在表皮，而家用滚轮微针斜着“犁”破皮肤拉出划痕且重复使用疯狂爆痘感染。",
@@ -4520,11 +4665,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "近两年欧美DTC护肤增长最快爆品之一；欧美近两年社媒爆火破圈的现象级高毛利复购品（Qure单品在Faceb",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「术原/金茉水光生态」提供月度高毛利耗材盒】欧美近两年社媒爆火破圈的现象级高毛利复购品（Qure单品在Facebook/TikTok卖爆全球）！",
       "formFactor": "耗材为主+轻器械",
-      "designAndUsage": "高精密环氧乙烷灭菌独立封装0.25mm空心镀金微晶印章盖；倒置瓶身静置10秒润湿微晶通道，对准两颊毛孔区、法令纹与颈纹垂直90°轻按盖章（全脸叠加两遍仅需5分钟，拧下微晶头即刻丢弃，）",
-      "targetAudienceShort": "25–42岁对普通手涂次抛精华产生倦怠、颈纹/法令纹/两颊粗毛孔顽固不消",
+      "designAndUsage": "高精密环氧乙烷灭菌独立封装0.25mm空心镀金微晶印章盖（每次用完即抛绝不二次使用，杜绝滚轮发炎风险）！",
+      "targetAudienceShort": "25–42岁对普通手涂次抛精华产生倦怠、颈纹/法令纹/两颊粗毛孔顽固不消。",
       "sellingPoints": [
         "垂直90°盖章零撕扯无痛",
         "一次一抛无菌镀金微晶头",
@@ -4532,18 +4677,21 @@
       ],
       "growthRate": "欧美居家Micro-Infusion印章水光品类连续2年翻倍增长",
       "userDemandLevel": "需求高",
-      "userDemandNote": "为什么滚轮微针（Dermaroller）容易烂脸，而垂直印章微晶（Stamping）不伤脸？因为"
+      "userDemandNote": "为什么滚轮微针（Dermaroller）容易烂脸，而垂直印章微晶（Stamping）不伤脸？"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-transdermal-consumable",
     "opportunityTrackName": "无针水光透皮+耗材锁客",
     "brandCamp": "existing",
     "recommendedBrandLine": "术原",
-    "techToCrack": "国内合规边界严控（微晶长度严格锁定≤0.20–0.25mm仅作用于非活体角质层走美妆促渗工具合规路径）与一次性无菌EO灭菌吸塑盒。"
+    "techToCrack": "国内合规边界严控（微晶长度严格锁定≤0.20–0.25mm仅作用于非活体角质层走美妆促渗工具合规路径）与一次性无菌EO灭菌吸塑盒。",
+    "synergyAnchor": "为「术原/金茉水光生态」提供月度高毛利耗材盒",
+    "recommendedPriceRMB": 499,
+    "priceBand": "band_entry"
   },
   {
     "id": "new-loreal-airlight-dryer",
-    "tier": "A",
+    "tier": "MAIN",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·A级机会",
     "name": "近红外光能低温速干护发吹风机（配热激活角蛋白护发弹）",
@@ -4552,7 +4700,7 @@
     "brands": [
       "Ulike"
     ],
-    "brandReason": "直接破题集团战略表Row 9核心战略分歧：「吹风机是否属于美丽与健康范畴？」——普通电热丝吹风机不做，但利用Ulike王牌光学技术做“近红外光波直接蒸发发丝表面水珠而不烤干发芯蛋白水分”的光学养发吹风机，是切入百亿高端护发电器的大单品级A类战略机会！",
+    "brandReason": "高速护发吹风机是>110亿全民刚需大盘；结合集团正在推进的红光/近红外护发吹风机战略，定为Ulike光学毛发线核心重投【战略主推品】，并由千元内650nm红光直卷造型梳做前端低成本引流协同！",
     "formFactor": "仪器+专研耗材",
     "techStack": [
       "宽谱近红外光学干发模组(LightCare)",
@@ -4580,13 +4728,14 @@
       "detail": "【国内权威家电统计】据奥维云网(AVC)数据，中国线上线下高速电吹风市场规模已突破110亿元（其中戴森等1500元+高端养发盘超35亿元）；在无刷马达转速卷到尽头后，“红外光学低温养发+头皮红光护理二合一”是唯一能挑战戴森的下一代技术代差！",
       "growth": "国内高速养发吹风机连续两年复合增速 >28%",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "高端光学养发定位 ¥1,999（配磁吸山茶花角蛋白精华风嘴耗材 ¥99/2枚）；切高端盘3%即破 1.05亿元"
+      "revenueTarget": "高端光学养发定位 ¥1,999（配磁吸山茶花角蛋白精华风嘴耗材 ¥99/2枚）；切高端盘3%即破 1.05亿元",
+      "growthShort": "国内高速养发吹风机连续两年复合增速 >28%"
     },
     "targetAudience": {
-      "persona": "22–42岁频繁烫染漂发导致发尾干枯分叉炸毛、且头皮敏感怕热风烫头皮掉发的一二线高消费精致女性（与Ulike/金茉客群高度重合！）。",
+      "persona": "22–42岁频繁烫染漂发导致发尾干枯分叉炸毛、且头皮敏感怕热风烫头皮掉发的一二线高消费精致女性（与Ulike/金茉客群高度重合）！",
       "searchKeywords": "搜产品：不伤发护发吹风机高端 / 红外光能吹风机对比戴森 ｜ 搜效果：漂染沙发怎么吹完顺滑水润不毛躁 ｜ 搜场景：送老婆生日礼物高端吹风机"
     },
-    "opportunityAndDemand": "所有传统吹风机（包括戴森）本质都是“电热丝烧热空气去烤头发”，温度一高发芯蛋白质变性空洞化、漂染发色3周就掉光；温度调低又半天吹不干！**近红外光能只被头发表面自由水珠高倍吸收蒸发，吹完摸头发甚至是微凉水润的**！再融合Ulike头皮650nm红光养发模式，就是降维打击！",
+    "opportunityAndDemand": "所有传统吹风机（包括戴森）本质都是“电热丝烧热空气去烤头发”，温度一高发芯蛋白质变性空洞化、漂染发色3周就掉光；温度调低又半天吹不干！近红外光能只被头发表面自由水珠高倍吸收蒸发，吹完摸头发甚至是微凉水润的！再融合Ulike头皮650nm红光养发模式，就是降维打击！",
     "definitionCard": {
       "conceptName": "Ulike Optical · 红外光能低温水光养发吹风机 A3",
       "oneLiner": "用Ulike核心光学技术重新发明吹风机：以「近红外光波直击水珠低温速干+650nm头皮红光养发档+磁吸微雾角蛋白精华风嘴」实现吹干即做完一次水光发膜。",
@@ -4615,14 +4764,14 @@
       "liveExperiment": "【带水珠巧克力不融化干水实验 + 热成像仪吹头时头发38℃低温vs传统95℃高温对比】极具病毒传播力的抖音千万播放级实验！",
       "seedingAngles": "百万美发造型师&漂染发博主「漂了三次的烂发居然能吹出绸缎天使光环」。",
       "memoryAnchor": {
-        "symbol": "「照干水珠不烤焦花瓣的光能吹风」",
-        "sellingPoint": "近红外光能直接共振蒸发发丝表面水珠，比纯高温烤干快30%且发芯水润度提升不毛躁",
-        "vividAnalogy": "传统高温热风对着娇嫩鲜花与湿发同吹，水干了花瓣也烤蔫了；换近红外光能风嘴，红外光靶向震碎发丝表面水分子快速吹干，旁边的鲜花依旧水灵饱满，长发吹完柔顺发亮。"
+        "symbol": "「鲜玫瑰花瓣吹3分钟水润不焦边」",
+        "sellingPoint": "近红外光能共振水分子55℃低温速干+热激活角蛋白护发弹，锁住发芯水分不烤焦毛鳞片",
+        "vividAnalogy": "传统高温吹风机对准鲜嫩玫瑰花瓣吹60秒即脱水干瘪焦卷，换本品近红外光能风吹3分钟花瓣依旧饱满水润；洗后5分钟低温速干同时把角蛋白微雾锁进发丝，吹完即顺滑高颅顶。"
       }
     },
     "periodId": "2026-12-08-w3",
     "periodLabel": "2026年12月08日（第3周）",
-    "subCategory": "刚需美发/卫浴/口腔光电",
+    "subCategory": "刚需美发与口腔光电",
     "primaryTechType": "光电与激光科技",
     "platforms": [
       "天猫",
@@ -4644,10 +4793,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "获《TIME》时代周刊最佳发明与CES创新大奖；直接破题集团战略表Row 9核心战略分歧：「吹风机是否属于美丽与健康",
+      "recommendReason": "高速护发吹风机是>110亿全民刚需大盘。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "环形中空镀膜光学风道；切换「头皮650nm红光轻风档」贴近发缝吹干发根，45℃清凉柔风零热损强健毛囊（吹完发丝触感清凉柔顺，染后发色持久锁色提升4）",
-      "targetAudienceShort": "22–42岁频繁烫染漂发导致发尾干枯分叉炸毛、且头皮敏感怕热风烫头皮掉发的一二线高消",
+      "designAndUsage": "环形中空镀膜光学风道（正面点亮璀璨琥珀红外光环，极具Ulike家族光学辨识度）！",
+      "targetAudienceShort": "22–42岁频繁烫染漂发导致发尾干枯分叉炸毛、且头皮敏感怕热风烫头皮掉发的一二线高消费精致女性（与Ulike/金茉客群高度重合）！",
       "sellingPoints": [
         "红外光只干水珠不烤伤发芯",
         "自带650nm头皮红光养发档",
@@ -4655,25 +4804,28 @@
       ],
       "growthRate": "国内高速养发吹风机连续两年复合增速 >28%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "所有传统吹风机（包括戴森）本质都是“电热丝烧热空气去烤头发”，温度一高发芯蛋白质变性空洞化、漂染"
+      "userDemandNote": "所有传统吹风机（包括戴森）本质都是“电热丝烧热空气去烤头发”，温度一高发芯蛋白质变性空洞化、漂染发色3周就掉光。"
     },
-    "categoryGroup": "🌟 刚需光电新物种",
+    "categoryGroup": "高频刚需与口腔光电",
     "opportunityTrackId": "trk-daily-opto",
     "opportunityTrackName": "大众刚需×光电重做",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "高速无刷马达风道与高功率近红外卤素/LED光学模组的耐热聚光反射杯协同及整机功率分配。"
+    "techToCrack": "高速无刷马达风道与高功率近红外卤素/LED光学模组的耐热聚光反射杯协同及整机功率分配。",
+    "synergyAnchor": "重投破亿主推旗舰",
+    "recommendedPriceRMB": 1999,
+    "priceBand": "band_core"
   },
   {
     "id": "new-sensate2-vagus",
-    "tier": "A",
+    "tier": "NEW_TRACK",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·A级机会",
     "name": "胸骨次声波骨传导迷走神经10分钟快速减压助眠鹅卵石",
     "category": "女性健康与身心调理",
     "channelTrack": "切外用药品/轻医疗盘",
     "brands": [
-      "Ulike"
+      "新赛道孵化"
     ],
     "brandReason": "对齐集团战略定位「健康：25–40岁男女使用轻科技设备提升睡眠与健康质量」；相比颈部电刺激仪有触电恐惧感，放在胸口温润共振如猫咪呼噜声的声波迷走神经放松石零排斥感、女性颜值接受度极高！",
     "formFactor": "可穿戴轻器械",
@@ -4703,13 +4855,14 @@
       "detail": "【国内睡眠经济权威报告】据艾媒咨询《中国睡眠经济行业研究报告》，中国睡眠经济总规模已突破5000亿元，其中科技助眠仪与冥想放松智能硬件超150亿元；针对“脑子停不下来焦虑失眠、皮质醇过高垮脸”的都市高收入女性，非药物声波迷走神经助眠细分可切约15亿元。",
       "growth": "全球迷走神经非侵入调控消费硬件年增速 >35%；国内“降皮质醇抗老助眠”爆火",
       "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "暖玉鹅卵石主机+助眠精油扩香挂绳礼盒 ¥999；年销8万台 ≈ 8000万元"
+      "revenueTarget": "暖玉鹅卵石主机+助眠精油扩香挂绳礼盒 ¥999；年销8万台 ≈ 8000万元",
+      "growthShort": "非侵入调控消费硬件年增速 >35%"
     },
     "targetAudience": {
-      "persona": "25–45岁高压职场女高管、创业者、新手妈妈及围绝经期女性，躺上床脑子像放电影停不下来、心慌浅眠，深知“熬夜高皮质醇是皮肤衰老头号杀手”却不想依赖褪黑素和安眠药。",
+      "persona": "25–45岁高压职场女高管、创业者、新手妈妈及围绝经期女性，躺上床脑子像放电影停不下来、心慌浅眠。",
       "searchKeywords": "搜产品：黑科技助眠仪非药物 / 迷走神经放松减压神器 ｜ 搜效果：躺下脑子胡思乱想睡不着怎么办 / 怎么快速降低皮质醇 ｜ 搜场景：高压失眠睡前10分钟冥想"
     },
-    "opportunityAndDemand": "小红书“抗老先抗高皮质醇（压力激素）”已成为2026现象级热词！市面上脉冲手环电得手麻越电越清醒，冥想App又坐不住。**躺在床上把一颗温暖如玉的鹅卵石轻放在胸口膻中穴，听着立体雨林音景感受像小猫趴在胸口打呼噜一样的低频胸腔共振，10分钟紧绷的交感神经瞬间卸下防备沉入睡意**！",
+    "opportunityAndDemand": "小红书“抗老先抗高皮质醇（压力激素）”已成为2026现象级热词！市面上脉冲手环电得手麻越电越清醒，冥想App又坐不住。躺在床上把一颗温暖如玉的鹅卵石轻放在胸口膻中穴，听着立体雨林音景感受像小猫趴在胸口打呼噜一样的低频胸腔共振，10分钟紧绷的交感神经瞬间卸下防备沉入睡意！",
     "definitionCard": {
       "conceptName": "Ulike Zen · 暖玉声波迷走神经降压助眠石 A4",
       "oneLiner": "切中“降皮质醇美容觉”风口，无需电极片无刺痛电流，隔着睡衣轻放胸口膻中穴，以「40℃暖玉温敷+猫咪呼噜同频次声波胸骨共振」10分钟把焦虑大脑切入深睡模式。",
@@ -4752,7 +4905,7 @@
       "小红书",
       "京东"
     ],
-    "recommendDegree": "推荐",
+    "recommendDegree": "重点推荐",
     "dualCompliance": "国内现货非侵入声波身心放松消费电子（零电击零器械审批）",
     "categoryBreakthrough": {
       "oldBoundary": "助眠仪要么是“电得手腕脖子刺麻更清醒的脉冲仪”，要么是“坐不住听不进去的纯冥想App”。",
@@ -4766,11 +4919,11 @@
       "rdComplianceTrack": "普通美健/个护家电 · 快速上市通道"
     },
     "listSummary": {
-      "recommendDegree": "推荐",
-      "recommendReason": "欧美身心健康科技黑马；对齐集团战略定位「健康：25–40岁男女使用轻科技设备提升睡眠与健康",
+      "recommendDegree": "重点推荐",
+      "recommendReason": "对齐集团战略定位「健康：25–40岁男女使用轻科技设备提升睡眠与健康质量」",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "亲肤硅胶包裹仿和田暖玉鹅卵石造型；一键开启10分钟「深海退潮共振」，40℃暖意瞬间融化胸口郁结紧绷（10分钟渐弱静音自动关机，随手拨至枕边安稳沉）",
-      "targetAudienceShort": "25–45岁高压职场女高管、创业者、新手妈妈及围绝经期女性",
+      "designAndUsage": "亲肤硅胶包裹仿和田暖玉鹅卵石造型（比Sensate纯黑塑料更具东方温润治愈美感！）",
+      "targetAudienceShort": "25–45岁高压职场女高管、创业者、新手妈妈及围绝经期女性，躺上床脑子像放电影停不下来、心慌浅眠。",
       "sellingPoints": [
         "零电流猫咪呼噜声波共振",
         "40℃暖胸口膻中穴+天然香豆",
@@ -4778,18 +4931,27 @@
       ],
       "growthRate": "全球迷走神经非侵入调控消费硬件年增速 >35%；国内“降皮质醇抗老助眠”爆火",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "小红书“抗老先抗高皮质醇（压力激素）”已成为2026现象级热词！市面上脉冲手环电得手麻越电越清醒"
+      "userDemandNote": "小红书“抗老先抗高皮质醇（压力激素）”已成为2026现象级热词！市面上脉冲手环电得手麻越电越清醒，冥想App又坐不住。"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-sleep-neuro",
     "opportunityTrackName": "睡眠神经与情绪光疗",
-    "brandCamp": "existing",
-    "recommendedBrandLine": "Ulike",
-    "techToCrack": "超低频（20–120Hz）宽频线性谐振骨传导振子零杂音调校与配套空间音频声振毫秒级蓝牙同步App。"
+    "brandCamp": "independent",
+    "recommendedBrandLine": "身心睡眠与轻康复新品牌",
+    "techToCrack": "超低频（20–120Hz）宽频线性谐振骨传导振子零杂音调校与配套空间音频声振毫秒级蓝牙同步App。",
+    "newTrackMeta": {
+      "trackName": "科技睡眠与神经情绪疗愈（主动迷走神经减压）",
+      "trackPositioning": "非穿戴胸骨骨传导迷走神经调节器：睡前置于胸骨10分钟通过次声波共振快速提升HRV心率变异性、降低皮质醇焦虑水平。",
+      "groupSynergy": "与670nm零蓝光落日助眠床头舱形成“外调光节律+内抚自主神经”的睡眠科技双子星，配套舒缓香氛胸贴实现耗材复购。",
+      "whyIndependentBrand": "面向高压失眠男女白领与冥想减压跨界人群，归入身心睡眠健康新品牌更具专业神经科学溢价。"
+    },
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 999,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-panasonic-vitalift-kassa",
-    "tier": "A",
+    "tier": "RESERVE",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·A级机会",
     "name": "双频动态EMS+温灸刮板全身轮廓紧致仪（面颈锁骨一体）",
@@ -4827,13 +4989,14 @@
       "detail": "【国内权威零售价格带数据】据奥维云网2026Q1报告，中国线上美容仪零售均价1523元（抖音占60%–70%份额），1000–1800元是成交体量最大的核心黄金价格带；非射频强体感动态EMS面颈锁骨一体机可切市场超22亿元。",
       "growth": "1000–1800元非射频轮廓提拉仪在抖音渠道承接最强购买力",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥1,299（配面颈紧致精华乳 ¥129）；年销7万台 ≈ 9100万~1亿元"
+      "revenueTarget": "定价 ¥1,299（配面颈紧致精华乳 ¥129）；年销7万台 ≈ 9100万~1亿元",
+      "growthShort": "1000–1800元非射频轮廓提拉仪在抖音渠道承接最强购买力"
     },
     "targetAudience": {
-      "persona": "25–42岁同时关注苹果肌下垂、双下巴模糊、斜方肌厚重与直角肩锁骨线条的一二线精致女性，想要一台从脸一直刮到脖子锁骨大臂的全能防水抗衰机。",
+      "persona": "25–42岁同时关注苹果肌下垂、双下巴模糊、斜方肌厚重与直角肩锁骨线条的一二线精致女性。",
       "searchKeywords": "搜产品：松下温感刮痧板EH-SP85对比 / 面颈锁骨提拉紧致仪 ｜ 搜效果：双下巴下颌线模糊怎么提拉 / 直角肩天鹅颈疏通 ｜ 搜场景：泡澡洗澡顺便瘦脸推锁骨"
     },
-    "opportunityAndDemand": "为什么松下EH-SP85能卖到1600元而普通电动刮痧板只卖200元？核心壁垒在于**「4颗独立电极在弧形刃面上输出深浅交替的双频动态EMS（能直接抓动深层表情肌自主收缩，而非表皮麻痒震动）」**！松下原版盖子与机身分离且无红光，我们加入一体防丢支架充电座与660nm高能红光阵列即可全面超越！",
+    "opportunityAndDemand": "为什么松下EH-SP85能卖到1600元而普通电动刮痧板只卖200元？核心壁垒在于「4颗独立电极在弧形刃面上输出深浅交替的双频动态EMS（能直接抓动深层表情肌自主收缩，而非表皮麻痒震动）」！松下原版盖子与机身分离且无红光，我们加入一体防丢支架充电座与660nm高能红光阵列即可全面超越！",
     "definitionCard": {
       "conceptName": "极萌 · 双频动态EMS面颈锁骨轮廓刀 A5",
       "oneLiner": "卡位1299元黄金价格带，以「浅层微电流紧皮+深层动态EMS抓肌双波叠加+IPX7淋浴防水温灸贝壳刃」一机打通苹果肌、双下巴、天鹅颈与直角肩锁骨。",
@@ -4875,7 +5038,7 @@
       "抖音",
       "天猫"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "储备验证",
     "dualCompliance": "国内现货电子美容仪（IPX7全防水，非射频免三类证）",
     "categoryBreakthrough": {
       "oldBoundary": "面部美容仪不能进淋浴间、不能刮脖子锁骨斜方肌，而百元电动刮痧板只有表皮麻痒震动抓不动深层肌肉。",
@@ -4889,11 +5052,11 @@
       "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "多次斩获日本《美的》《VOCE》年度美容家电大奖第一名；卡位¥1,200–1,600黄金中腰部价格带：比¥399入门电动刮痧",
+      "recommendDegree": "储备验证",
+      "recommendReason": "卡位¥1,200–1,600黄金中腰部价格带：比¥399入门电动刮痧板拥有真正日本院线级深浅双频动态EMS肌肉抓提力。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "黄金4弧度仿生贝壳机身；用大内弧贴住下巴沿下颌骨滑向耳后，深层EMS强劲抓动松弛下颌肌群（反手用宽刃推开斜方肌与大臂拜拜肉，淋浴冲净放）",
-      "targetAudienceShort": "25–42岁同时关注苹果肌下垂、双下巴模糊、斜方肌厚重与直角肩锁骨线条的一二线精致女",
+      "designAndUsage": "黄金4弧度仿生贝壳机身（尖角点按眼尾鼻翼、长凹弧包覆下颌骨与锁骨、宽凸面推斜方肌与大臂）+ 弧刃嵌入4颗大功率动态EMS电极与红光带。",
+      "targetAudienceShort": "25–42岁同时关注苹果肌下垂、双下巴模糊、斜方肌厚重与直角肩锁骨线条的一二线精致女性。",
       "sellingPoints": [
         "深浅双频动态EMS真抓肌",
         "面+颈+锁骨+大臂四区通吃",
@@ -4901,18 +5064,22 @@
       ],
       "growthRate": "1000–1800元非射频轮廓提拉仪在抖音渠道承接最强购买力",
       "userDemandLevel": "需求高",
-      "userDemandNote": "为什么松下EH-SP85能卖到1600元而普通电动刮痧板只卖200元？核心壁垒在于**「4颗独立"
+      "userDemandNote": "为什么松下EH-SP85能卖到1600元而普通电动刮痧板只卖200元？"
     },
     "categoryGroup": "面部抗衰与促渗",
     "opportunityTrackId": "trk-rf-alt-antiaging",
     "opportunityTrackName": "射频清退合规抗衰替代",
     "brandCamp": "existing",
     "recommendedBrandLine": "极萌",
-    "techToCrack": "多曲率压铸合金镀钛导头四分区独立电极绝缘工艺与温感EMS同步无干扰驱动电路。"
+    "techToCrack": "多曲率压铸合金镀钛导头四分区独立电极绝缘工艺与温感EMS同步无干扰驱动电路。",
+    "reserveSubType": "买样拆机验证",
+    "synergyAnchor": "买样拆机验证",
+    "recommendedPriceRMB": 1299,
+    "priceBand": "band_mass"
   },
   {
     "id": "new-niostem-bioelectric",
-    "tier": "B",
+    "tier": "RESERVE",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·B级雷达",
     "name": "微弱生物电唤醒毛囊干细胞智能生发头戴（非光非药前沿路线）",
@@ -4949,10 +5116,11 @@
       "detail": "【国内植发高客单替代视角】中国植发医疗市场规模已近300亿元（客单价1.5万–4万元，但毛囊总量不增、后枕部取发留疤且原生发继续掉）；若万元内非药物生物电干细胞生发临床进一步夯实，将直接切入300亿植发犹豫人群！",
       "growth": "无药再生医学家用生发技术成为全球资本与大厂最新争夺焦点",
       "capabilityFit": "弱（前沿预研）",
-      "revenueTarget": "B级研发雷达：由集团光学与生物电实验室拆解样机电极波形与阻抗耦合机制，联合国内高校皮肤科开展机理复现验证"
+      "revenueTarget": "B级研发雷达：由集团光学与生物电实验室拆解样机电极波形与阻抗耦合机制，联合国内高校皮肤科开展机理复现验证",
+      "growthShort": "无药再生医学家用生发技术成为全球资本与大厂最新争夺焦点"
     },
     "targetAudience": {
-      "persona": "28–45岁中高收入雄激素性脱发男女（M字额/头顶稀疏），试过激光帽觉得慢、用米诺地尔/非那雄胺怕性功能或内分泌副作用、去植发又怕疼怕贵的硬核科技尝鲜客。",
+      "persona": "28–45岁中高收入雄激素性脱发男女（M字额/头顶稀疏）。",
       "searchKeywords": "搜产品：德国Niostem生物电生发仪测评 / 最新生发黑科技不吃药 ｜ 搜效果：毛囊休眠萎缩还能唤醒再生吗 ｜ 搜场景：植发平替家用高端生发设备"
     },
     "opportunityAndDemand": "现有家用生发技术过去20年只有LLLT激光这一条腿走路；Niostem打开了“细胞生物电再生（Bioelectricity）”第二条全新赛道，每天戴30分钟软干电极零耗材零油腻，值得集团研发中心高度盯防。",
@@ -4997,7 +5165,7 @@
       "跨境独立站",
       "天猫"
     ],
-    "recommendDegree": "谨慎观察",
+    "recommendDegree": "储备验证",
     "dualCompliance": "前沿再生医学雷达（实验室复现微安级生物电+655nm激光双模干细胞协同机理）",
     "categoryBreakthrough": {
       "oldBoundary": "过去20年防脱生发只有“涂药（怕激素狂脱副作用）、激光（见效需半年）、植发（三万块拆东墙补西墙痛且留疤）”三条老路。",
@@ -5011,11 +5179,11 @@
       "rdComplianceTrack": "前沿专利预研与风险管控"
     },
     "listSummary": {
-      "recommendDegree": "谨慎观察",
-      "recommendReason": "全球众筹破数百万欧元黑科技；集团深耕毛发管理长远技术护城河必看雷达！德国马克斯·普朗克研究所干细",
+      "recommendDegree": "储备验证",
+      "recommendReason": "集团深耕毛发管理长远技术护城河必看雷达！",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "开放式极客耳机风人体工学头戴支架 + 多自由度自适应高导电软聚合物触手；App蓝牙启动30分钟无感微安级仿生生物电场（完全零刺痛零发热）（每月使用配套微距毛囊镜头拍照AI计数新生绒毛）",
-      "targetAudienceShort": "28–45岁中高收入雄激素性脱发男女（M字额/头顶稀疏）",
+      "designAndUsage": "开放式极客耳机风人体工学头戴支架 + 多自由度自适应高导电软聚合物触手（无需剃发、无需涂导电凝胶即可穿过头发接触头皮）。",
+      "targetAudienceShort": "28–45岁中高收入雄激素性脱发男女（M字额/头顶稀疏）。",
       "sellingPoints": [
         "非药非光第三代生物电生发",
         "软干电极免凝胶穿发触达",
@@ -5023,18 +5191,22 @@
       ],
       "growthRate": "无药再生医学家用生发技术成为全球资本与大厂最新争夺焦点",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "现有家用生发技术过去20年只有LLLT激光这一条腿走路；Niostem打开了“细胞生物电再生（B"
+      "userDemandNote": "现有家用生发技术过去20年只有LLLT激光这一条腿走路。"
     },
     "categoryGroup": "头皮与身体护理",
     "opportunityTrackId": "trk-scalp-hair",
     "opportunityTrackName": "防脱育发与情绪头疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "隔着干燥头发与角质层向毛囊干细胞的软电极稳定低阻抗生物电耦合及6个月以上随机双盲临床有效性验证。"
+    "techToCrack": "隔着干燥头发与角质层向毛囊干细胞的软电极稳定低阻抗生物电耦合及6个月以上随机双盲临床有效性验证。",
+    "reserveSubType": "前沿技术雷达",
+    "synergyAnchor": "前沿技术雷达",
+    "recommendedPriceRMB": 9680,
+    "priceBand": "band_luxury"
   },
   {
     "id": "new-kegg-pelvic-fertility",
-    "tier": "B",
+    "tier": "RESERVE",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·B级雷达",
     "name": "宫颈粘液生物阻抗备孕黄金窗口监测+凯格尔盆底训练二合一仪",
@@ -5071,10 +5243,11 @@
       "detail": "【全球研报与国内优生盘】全球女性生育与激素追踪设备及服务超18亿美元（CAGR 15.2%）；国内一二线晚婚晚育（30岁+初育占比大幅攀升）科学备孕人群年均花费超3000元，高精准居家备孕监测具备长期赛道价值。",
       "growth": "全球FemTech智能生育追踪硬件CAGR 15.2%",
       "capabilityFit": "弱（前沿预研）",
-      "revenueTarget": "B级女性生命周期雷达：重点追踪其“无试纸生物阻抗传感”技术能否外置化或与智能指环/体温贴多模态融合"
+      "revenueTarget": "B级女性生命周期雷达：重点追踪其“无试纸生物阻抗传感”技术能否外置化或与智能指环/体温贴多模态融合",
+      "growthShort": "FemTech智能备孕硬件 CAGR 15.2%"
     },
     "targetAudience": {
-      "persona": "28–40岁一二线晚育科学备孕女性、多囊卵巢(PCOS)排卵不规律女性（传统LH排卵试纸在多囊女性身上天天假阳性测不准，每天接尿测试纸极度狼狈焦虑）。",
+      "persona": "28–40岁一二线晚育科学备孕女性、多囊卵巢(PCOS)排卵不规律女性（传统LH排卵试纸在多囊女性身上天天假阳性测不准）。",
       "searchKeywords": "搜产品：智能备孕排卵监测仪家用 / 多囊怎么测准排卵日 ｜ 搜效果：不用排卵试纸测受孕黄金期 ｜ 搜场景：大龄备孕科学优生黑科技"
     },
     "opportunityAndDemand": "传统排卵试纸测LH峰值往往只有排卵前12–24小时才变深，发现时经常已错过最佳受孕期，且早上上班在公司厕所接尿等10分钟极其尴尬！kegg测电解质阻抗能提前4–5天锁定完整黄金窗口，但鉴于国内女性对置入式接受度偏低，可重点观察其无创传感演进。",
@@ -5119,7 +5292,7 @@
       "跨境独立站",
       "天猫"
     ],
-    "recommendDegree": "谨慎观察",
+    "recommendDegree": "储备验证",
     "dualCompliance": "女性生殖健康传感前沿雷达（观察无创外置阻抗/多模态激素预测演进）",
     "categoryBreakthrough": {
       "oldBoundary": "科学备孕女性每天早上在公司卫生间偷偷接尿测排卵试纸等10分钟，多囊人群天天假阳性且发现强阳时往往已错过窗口。",
@@ -5133,11 +5306,11 @@
       "rdComplianceTrack": "前沿专利预研与风险管控"
     },
     "listSummary": {
-      "recommendDegree": "谨慎观察",
-      "recommendReason": "北美知名FemTech创新硬件；硅谷FemTech（女性健康科技）明星物种：把“每天买排卵试纸测尿液",
+      "recommendDegree": "储备验证",
+      "recommendReason": "硅谷FemTech（女性健康科技）明星物种：把“每天买排卵试纸测尿液滞后且麻烦”升级为“2分钟生物阻抗提前5天精准预测完整受孕窗口+顺带练盆底肌”。",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "医用级一体无死角液态硅胶小球 + 镀金双环生物阻抗电极 + 紫外线杀菌收纳充电底座；镀金微电极无感采集体液电解质阻抗微变化并蓝牙同步App（冲水放回UV-C烘干充电舱自动杀菌待用）",
-      "targetAudienceShort": "28–40岁一二线晚育科学备孕女性、多囊卵巢(PCOS)排卵不规律女性（传统LH排卵",
+      "designAndUsage": "医用级一体无死角液态硅胶小球 + 镀金双环生物阻抗电极 + 紫外线杀菌收纳充电底座（解决居家清洁消毒顾虑）。",
+      "targetAudienceShort": "28–40岁一二线晚育科学备孕女性、多囊卵巢(PCOS)排卵不规律女性（传统LH排卵试纸在多囊女性身上天天假阳性测不准）。",
       "sellingPoints": [
         "免尿检试纸提前5天预警",
         "备孕监测+盆底训练二合一",
@@ -5145,18 +5318,22 @@
       ],
       "growthRate": "全球FemTech智能生育追踪硬件CAGR 15.2%",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "传统排卵试纸测LH峰值往往只有排卵前12–24小时才变深，发现时经常已错过最佳受孕期，且早上上班"
+      "userDemandNote": "传统排卵试纸测LH峰值往往只有排卵前12–24小时才变深，发现时经常已错过最佳受孕期，且早上上班在公司厕所接尿等10分钟极其尴尬！"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-femtech-intimate",
     "opportunityTrackName": "女性盆底与无烟暖宫",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "医用硅胶包覆镀金阻抗电极在体内微环境下的高精度趋势滤波算法与国内二类医疗器械注册路径。"
+    "techToCrack": "医用硅胶包覆镀金阻抗电极在体内微环境下的高精度趋势滤波算法与国内二类医疗器械注册路径。",
+    "reserveSubType": "前沿技术雷达",
+    "synergyAnchor": "前沿技术雷达",
+    "recommendedPriceRMB": 2020,
+    "priceBand": "band_core"
   },
   {
     "id": "new-apollo-neuro-sleep",
-    "tier": "B",
+    "tier": "RESERVE",
     "initialIntent": false,
     "sourceTag": "2026战略新挖·B级雷达",
     "name": "哈佛/匹兹堡医学院系触觉低频声波HRV神经调节手环/脚环（更年期睡眠与压力管理）",
@@ -5165,7 +5342,7 @@
     "brands": [
       "Ulike"
     ],
-    "brandReason": "只监测不治疗的智能手环（如Oura/Apple Watch）已成为红海，而Apollo Neuro开创了**「主动干预型可穿戴设备（Active Wearable）」**——当检测到心率飙升或夜间惊醒前，主动发出温柔触觉低频波安抚自主神经提升深度睡眠！极契合集团女性围绝经期与高压健康管理长线布局。",
+    "brandReason": "只监测不治疗的智能手环（如Oura/Apple Watch）已成为红海，而Apollo Neuro开创了「主动干预型可穿戴设备（Active Wearable）」——当检测到心率飙升或夜间惊醒前，主动发出温柔触觉低频波安抚自主神经提升深度睡眠！极契合集团女性围绝经期与高压健康管理长线布局。",
     "formFactor": "可穿戴轻器械",
     "techStack": [
       "沉默低频触觉声波交感神经重平衡",
@@ -5193,13 +5370,14 @@
       "detail": "【全球研报与国内更年期睡眠盘】全球智能睡眠与神经减压可穿戴市场超24亿美元（CAGR 16.8%）；中国40–55岁围绝经期女性超1.2亿（超60%受夜间潮热盗汗、凌晨3点早醒折磨），“监测到快要醒时自动温柔安抚接觉”具备巨大商业想象空间。",
       "growth": "从“被动记录手环”向“主动哄睡干预穿戴”跃迁趋势明确（CAGR 16.8%）",
       "capabilityFit": "弱（前沿预研）",
-      "revenueTarget": "B级前沿硬件+AI订阅模式雷达：观察国内高净值女性对“脚踝隐形佩戴主动接觉手环”的价格敏感度与体感反馈"
+      "revenueTarget": "B级前沿硬件+AI订阅模式雷达：观察国内高净值女性对“脚踝隐形佩戴主动接觉手环”的价格敏感度与体感反馈",
+      "growthShort": "情绪减压助眠穿戴 CAGR 16.8%"
     },
     "targetAudience": {
-      "persona": "32–52岁凌晨3点容易突然惊醒再也睡不着的高压女性、产后神经衰弱妈妈及围绝经期睡眠碎片化女性（讨厌手腕戴东西可隐形戴在脚踝或夹在睡衣领口！）。",
+      "persona": "32–52岁凌晨3点容易突然惊醒再也睡不着的高压女性、产后神经衰弱妈妈及围绝经期睡眠碎片化女性（讨厌手腕戴东西可隐形戴在脚踝或夹在睡衣领口）！",
       "searchKeywords": "搜产品：凌晨早醒接觉黑科技手环 / 提升HRV深度睡眠穿戴仪 ｜ 搜效果：半夜三点醒了睡不着怎么调理神经 ｜ 搜场景：更年期失眠心悸非药物助眠"
     },
-    "opportunityAndDemand": "所有买过睡眠监测手表的女人都骂过同一句话：**“手表每天早上告诉我昨晚深睡只有20分钟、睡眠不及格，除了让我一整天更焦虑有什么用？！”** Apollo Neuro最迷人的创新是**「闭环主动接觉」**：半夜监测到你心率微升即将浅眠惊醒的前1分钟，脚踝上的设备自动发出摇篮曲般轻柔低频触觉波，把你重新哄回深睡而不吵醒你！",
+    "opportunityAndDemand": "所有买过睡眠监测手表的女人都骂过同一句话：“手表每天早上告诉我昨晚深睡只有20分钟、睡眠不及格，除了让我一整天更焦虑有什么用？！” Apollo Neuro最迷人的创新是「闭环主动接觉」：半夜监测到你心率微升即将浅眠惊醒的前1分钟，脚踝上的设备自动发出摇篮曲般轻柔低频触觉波，把你重新哄回深睡而不吵醒你！",
     "definitionCard": {
       "conceptName": "Ulike Health · AI主动接觉神经安抚脚踝环（雷达 B5）",
       "oneLiner": "超越“只打分不帮忙”的传统睡眠手环，在凌晨即将浅眠惊醒前1分钟通过「AI心率预判+脚踝隐形触觉摇篮波」主动安抚交感神经把用户温柔留在深睡里。",
@@ -5242,7 +5420,7 @@
       "天猫",
       "小红书"
     ],
-    "recommendDegree": "谨慎观察",
+    "recommendDegree": "储备验证",
     "dualCompliance": "消费级主动神经调节穿戴硬件（纯机械静音微振零电击，免医械审批）",
     "categoryBreakthrough": {
       "oldBoundary": "所有传统智能手环/戒指只会“第二天早上冷冰冰告诉你昨晚深睡不及格”，不仅毫无帮助反而加重一整天睡眠焦虑。",
@@ -5256,11 +5434,11 @@
       "rdComplianceTrack": "普通美健/个护家电 · 快速上市通道"
     },
     "listSummary": {
-      "recommendDegree": "谨慎观察",
-      "recommendReason": "源自匹兹堡大学医学院神经科学实验室7项临床试验验证；只监测不治疗的智能手环（如Oura/Apple Watch）已成为红",
+      "recommendDegree": "储备验证",
+      "recommendReason": "只监测不治疗的智能手环（如Oura/Apple Watch）已成为红海。",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "极致轻薄丝缎亲肤脚踝/手腕双用环；入睡阶段发出渐慢呼吸节律微柔触觉波，引导紧绷神经平缓入眠（清晨闹钟前15分钟切换活力高频轻波温柔唤醒，）",
-      "targetAudienceShort": "32–52岁凌晨3点容易突然惊醒再也睡不着的高压女性、产后神经衰弱妈妈及围绝经期睡眠",
+      "designAndUsage": "极致轻薄丝缎亲肤脚踝/手腕双用环（脚踝佩戴彻底消除手腕异物感，且内踝三阴交穴位契合东方女性安神养生心智）！",
+      "targetAudienceShort": "32–52岁凌晨3点容易突然惊醒再也睡不着的高压女性、产后神经衰弱妈妈及围绝经期睡眠碎片化女性（讨厌手腕戴东西可隐形戴在脚踝或夹在睡衣领口）！",
       "sellingPoints": [
         "从被动记录升级AI主动接觉",
         "脚踝无感佩戴融合三阴交安神",
@@ -5268,36 +5446,34 @@
       ],
       "growthRate": "从“被动记录手环”向“主动哄睡干预穿戴”跃迁趋势明确（CAGR 16.8%）",
       "userDemandLevel": "需求中高",
-      "userDemandNote": "所有买过睡眠监测手表的女人都骂过同一句话：**“手表每天早上告诉我昨晚深睡只有20分钟、睡眠不及"
+      "userDemandNote": "所有买过睡眠监测手表的女人都骂过同一句话：“手表每天早上告诉我昨晚深睡只有20分钟、睡眠不及格，除了让我一整天更焦虑有什么用？！"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-sleep-neuro",
     "opportunityTrackName": "睡眠神经与情绪光疗",
     "brandCamp": "existing",
     "recommendedBrandLine": "Ulike",
-    "techToCrack": "超低功耗双线性马达连续工作8小时不发烫的柔性缓冲声学腔体与睡眠分期自适应启停算法。"
+    "techToCrack": "超低功耗双线性马达连续工作8小时不发烫的柔性缓冲声学腔体与睡眠分期自适应启停算法。",
+    "reserveSubType": "前沿技术雷达",
+    "synergyAnchor": "前沿技术雷达",
+    "recommendedPriceRMB": 2350,
+    "priceBand": "band_core"
   },
   {
     "id": "nt-redlight-straightener",
-    "tier": "NEW_TRACK",
+    "tier": "EXT",
     "periodId": "2026-12-08-w3",
     "periodLabel": "2026年12月08日（第3周）",
     "initialIntent": false,
     "sourceTag": "🌟新赛道孵化·高频刚需×光电",
-    "name": "650nm红光养毛囊+近红外低温水光直卷蓬松高颅顶造型梳",
+    "name": "650nm导光贴头皮养毛囊 + 近红外低温顺发蓬松造型梳",
     "category": "头皮防脱与美发",
-    "subCategory": "刚需美发/卫浴/口腔光电",
+    "subCategory": "刚需美发与口腔光电",
     "channelTrack": "我方强能力跨界迁移",
     "brands": [
-      "新赛道孵化"
+      "Ulike"
     ],
-    "brandReason": "延续集团「红光吹风机」大众高频刚需×光电升维逻辑：吹完头后早八女性最高频动作是梳顺睡醒炸毛与垫高发根颅顶。区别于现有美容仪品牌，未来可与红光吹风机共同构成集团独立「光学美发造型科技新品牌」。",
-    "newTrackMeta": {
-      "trackName": "高频大众刚需个护 × 光电科技升维",
-      "trackPositioning": "将医疗级窄谱红光/近红外能量植入女性100%日活的美发造型工具，用“零额外时间成本的边造型边养毛囊”颠覆传统高温伤发小家电。",
-      "groupSynergy": "100%复用由莱集团光学模组、精准NTC温控与大单品抖音视觉锤能力，承接集团“美丽与健康共融”在百亿美发电器大盘的跨界破局。",
-      "whyIndependentBrand": "现有Ulike心智聚焦脱毛与医疗级生发、极萌聚焦面部电子抗衰；日常美发造型属大众时尚个护电器货架，独立专业光学美发新品牌更易正面挑战戴森/徕芬/TYMO。"
-    },
+    "brandReason": "吹风机是重投扛大盘的主推刚需品，而¥599档红光直卷造型梳无需单独烧巨额市场教育费——归入Ulike毛发光学家族作为吹风机的前端亲民引流品与直播间套组连带款，导光梳齿贴头皮慢梳养根同步搞定早八高颅顶！",
     "formFactor": "高频刚需光电化",
     "primaryTechType": "光电与激光科技",
     "techStack": [
@@ -5326,13 +5502,14 @@
       "detail": "【国内权威电商大盘】据魔镜洞察与奥维云网统计，中国线上直发梳、自动卷发与热风造型器年GMV超48亿元（与110亿高速吹风机共同构成160亿美发电器大盘）；传统PTC陶瓷发热200℃极易烫伤头皮烤焦发丝，650nm红光养根+红外低温造型可切高端升级盘约16亿元。",
       "growth": "直发蓬松梳品类线上同比 +38%；“高颅顶不伤发”搜索年增 >65%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "定价 ¥799（配磁吸热激活山茶花角蛋白护发环耗材 ¥79/盒）；年销13万支即破 1.04亿元"
+      "revenueTarget": "定价 ¥799（配磁吸热激活山茶花角蛋白护发环耗材 ¥79/盒）；年销13万支即破 1.04亿元",
+      "growthShort": "直发蓬松梳品类线上同比 +38%"
     },
     "targetAudience": {
-      "persona": "20–38岁每天早起头发扁塌炸毛、频繁烫染发质受损却不敢用200℃传统夹板烤头发，同时渴望垫高颅顶发缝却没时间专门戴生发帽的一二线职场女性。",
+      "persona": "20–38岁每天早起头发扁塌炸毛、频繁烫染发质受损却不敢用200℃传统夹板烤头发。",
       "searchKeywords": "搜产品：不伤发直发梳蓬松高颅顶 / 红外护发内扣造型梳 ｜ 搜效果：细软塌早起怎么2分钟梳出高颅顶 ｜ 搜场景：早上赶时间顺发养发二合一"
     },
-    "opportunityAndDemand": "传统直发梳不敢贴头皮（200℃会烫出水泡），所以永远只能夹顺发尾，发根依然死贴头皮显脸大！我们外圈做**45℃防烫导光软齿直抵头皮照650nm红光激活发根立挺，内圈98℃近红外光波低温定型**，一梳贴头皮推起高颅顶且养毛囊！",
+    "opportunityAndDemand": "传统直发梳不敢贴头皮（200℃会烫出水泡），所以永远只能夹顺发尾，发根依然死贴头皮显脸大！我们外圈做45℃防烫导光软齿直抵头皮照650nm红光激活发根立挺，内圈98℃近红外光波低温定型，一梳贴头皮推起高颅顶且养毛囊！",
     "definitionCard": {
       "conceptName": "新赛道孵化 · 光羽650nm红光养根高颅顶造型梳 NT1",
       "oneLiner": "将每日早八2分钟顺发刚需与毛囊红光抗衰合体：外齿45℃防烫直贴头皮导入650nm红光垫高发根颅顶，内芯近红外低温水光抚躁定型。",
@@ -5369,7 +5546,7 @@
     "categoryBreakthrough": {
       "oldBoundary": "传统美发造型器只解决“高温暴力拉直/卷曲物理形状”，以牺牲发质健康与远离头皮为代价。",
       "newMotive": "还原用户清晨赶时间却渴望“头包脸高颅顶显脸小+烫染发丝自带光泽香气+不掉发”的复合悦己动机。",
-      "newSpecies": "从「高温伤发造型工具」破界为「每日零时间成本的光电养根高颅顶美容物种」。"
+      "newSpecies": "作为红光吹风机同系亲民引流款，将「伤发高温夹板」破界为「早起3分钟梳出高颅顶并贴头皮导光养根的造型梳」。"
     },
     "platforms": [
       "抖音",
@@ -5377,7 +5554,7 @@
       "京东",
       "小红书"
     ],
-    "recommendDegree": "重点推荐",
+    "recommendDegree": "协同推荐",
     "dualCompliance": "3C美发小家电认证（零医疗器械审批周期，现货快速抢跑）",
     "roleGroupings": {
       "strategyGroup": "🌟 集团新赛道孵化池",
@@ -5386,11 +5563,11 @@
       "rdComplianceTrack": "普通美健/个护家电 · 快速上市通道"
     },
     "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "北美Ulta与Amazon爆款红外造型圆梳；延续集团「红光吹风机」大众高频刚需×光电升维逻辑：吹完头后早八女性最",
+      "recommendDegree": "协同推荐",
+      "recommendReason": "【为「近红外护发吹风机」前端低成本引流】吹风机是重投扛大盘的主推刚需品。",
       "formFactor": "高频刚需光电化",
-      "designAndUsage": "双层同心温控圆梳结构；防烫导光齿直接贴住头顶发缝逆向Z字轻推3秒，温和红光照射毛囊并瞬间立挺发根2cm（全程2分钟搞定全头蓬松高颅顶造型+一次毛囊光）",
-      "targetAudienceShort": "20–38岁每天早起头发扁塌炸毛、频繁烫染发质受损却不敢用200℃传统夹板烤头发",
+      "designAndUsage": "双层同心温控圆梳结构（外层冷感防烫导光齿可放心紧贴头皮Z字推起发根，内层红外陶瓷发热柱不接触头皮只顺发干）",
+      "targetAudienceShort": "20–38岁每天早起头发扁塌炸毛、频繁烫染发质受损却不敢用200℃传统夹板烤头发。",
       "sellingPoints": [
         "防烫导光齿直贴头皮推高颅顶",
         "650nm养毛囊+红外低温造型",
@@ -5398,238 +5575,253 @@
       ],
       "growthRate": "直发蓬松梳品类线上同比 +38%；“高颅顶不伤发”搜索年增 >65%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "传统直发梳不敢贴头皮（200℃会烫出水泡），所以永远只能夹顺发尾，发根依然死贴头皮显脸大！我们外"
+      "userDemandNote": "传统直发梳不敢贴头皮（200℃会烫出水泡），所以永远只能夹顺发尾，发根依然死贴头皮显脸大！"
     },
-    "categoryGroup": "🌟 刚需光电新物种",
+    "categoryGroup": "高频刚需与口腔光电",
     "opportunityTrackId": "trk-daily-opto",
     "opportunityTrackName": "大众刚需×光电重做",
-    "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 光学生活个护新品牌",
-    "techToCrack": "160–190℃PTC发热陶瓷梳齿旁内嵌650nm红光阵列的纳米气凝胶隔热防光衰封装与千万级等离子防静电风道。"
+    "brandCamp": "existing",
+    "recommendedBrandLine": "Ulike",
+    "techToCrack": "160–190℃PTC发热陶瓷梳齿旁内嵌650nm红光阵列的纳米气凝胶隔热防光衰封装与千万级等离子防静电风道。",
+    "parentTrack": "协同引流自：Ulike「近红外光能护发吹风机」同系前端亲民引流款（免单独砸大额品宣费，共享光学护发心智互相带量）",
+    "synergyAnchor": "为「近红外护发吹风机」前端低成本引流",
+    "recommendedPriceRMB": 799,
+    "priceBand": "band_mass"
   },
   {
-    "id": "nt-phototherapy-mirror",
+    "id": "nt-periodontal-gum-tray",
     "tier": "NEW_TRACK",
     "periodId": "2026-12-08-w3",
     "periodLabel": "2026年12月08日（第3周）",
     "initialIntent": false,
-    "sourceTag": "🌟新赛道孵化·高频刚需×光电",
-    "name": "CRI98日光级智能美妆镜 + 隐形633/850nm大排灯环幕光疗舱二合一",
-    "category": "面部光电与抗衰",
-    "subCategory": "刚需美发/卫浴/口腔光电",
+    "sourceTag": "新赛道孵化·口腔牙周轻医疗",
+    "name": "贴龈0距离660/810nm医用硅胶牙周抗衰光疗牙托（配玻尿酸护龈凝露）",
+    "category": "女性健康与身心调理",
+    "categoryGroup": "高频刚需与口腔光电",
+    "subCategory": "刚需美发与口腔光电",
+    "opportunityTrackId": "trk-daily-opto",
+    "opportunityTrackName": "高频刚需与口腔光电升维",
+    "brandCamp": "independent",
+    "recommendedBrandLine": "光学口腔与生活个护新赛道",
     "channelTrack": "我方强能力跨界迁移",
     "brands": [
       "新赛道孵化"
     ],
-    "brandReason": "直击大排灯头号吃灰痛点——“每次从柜子里翻出来插电摆桌上再收起来太麻烦”！化妆镜是100%女性梳妆台C位永不收起的刚需品，把旗舰级大排灯隐形融进高定美妆镜，打造智能光学美妆家居新物种。",
+    "brandReason": "区别于SNOW 460nm蓝光牙齿表观美白牙托，本品去蓝光、采用C型加深硅胶全包覆上下牙龈沟0距离照射，专攻隐适美正畸后、产后与30+人群最焦虑的“牙龈萎缩黑三角与刷牙出血”，是剂量扎实的高复购口腔轻医疗物种。",
     "newTrackMeta": {
-      "trackName": "高频大众刚需个护 × 光电科技升维",
-      "trackPositioning": "占据女性梳妆台唯一永久C位：白天是好莱坞级全光谱显色AI测肤化妆镜，夜晚一键化身高能量无眩光大排灯光疗中心。",
-      "groupSynergy": "直接复用集团极萌大排灯（年销近2亿、+57%高增）成熟的窄谱LED驱动与供应链，彻底解决折叠大排灯收纳占地痛点。",
-      "whyIndependentBrand": "跨越“美容仪”与“智能美妆家居/梳妆台美学硬件”边界，可孵化对标Simplehuman+大排灯的「智能光学美妆家居独立品牌」。"
+      "trackName": "高频刚需与口腔光电升维（牙周抗衰轻医疗）",
+      "trackPositioning": "口腔软组织抗衰第一入口：以0距离包覆式660nm消炎红光+810nm深透牙槽骨近红外光，解决传统电动牙刷与冲牙器无力触及的牙龈退缩与牙周微循环修复。",
+      "groupSynergy": "直接复用集团医疗级窄谱LED柔性FPC封装能力，配套透明玻尿酸+辅酶Q10导光护龈凝露实现高毛利耗材复购，同时可与光纤护龈冲牙机形成口腔光疗矩阵。",
+      "whyIndependentBrand": "口腔牙周轻医疗与传统面部脱毛美容的专业背书体系（口腔科医生/正畸诊所）独立，适合作为集团消费医疗口腔抗衰新产品线孵化。"
     },
-    "formFactor": "高频刚需光电化",
+    "formFactor": "可穿戴轻器械+专研耗材",
     "primaryTechType": "光电与激光科技",
     "techStack": [
-      "CRI98全光谱日光化妆照明",
-      "镜面背透式隐形240颗633/850nm高能光疗阵",
-      "雷达落座感应+底座37℃温感精华托盘"
+      "660nm牙龈表层消炎止血红光",
+      "810nm穿透牙周膜与牙槽嵴近红外光",
+      "C型加深包龈食品级导光液态硅胶"
     ],
-    "compliance": "3C智能家居照明与美容家电认证（零器械卡点）",
+    "compliance": "口腔光疗护理家电 + 口腔护龈凝露备案（二期可申报二类牙周光疗辅助医疗器械注册证）",
+    "dualCompliance": "初期个护电器+口腔护理品快速上市，同步衔接美国FDA 510(k)与国内二类牙周辅助光疗器械通道",
     "refProduct": {
-      "brandModel": "美国 RIKI Loves RIKI / Simplehuman Sensor 智能美妆镜",
-      "image": "assets/products/nt-phototherapy-mirror.jpg",
-      "priceDisplay": "$255 – $315 (≈¥1,850 – ¥2,280)",
-      "priceRMB": 2050,
-      "salesOrProof": "北美丝芙兰与Nordstrom高端智能化妆镜长青爆品（仅靠高显色补光+手机磁吸直播支架即可卖到2000元人民币）",
+      "brandModel": "美国 dpl® Oral Care 660/880nm 医用牙周红光护理牙托",
+      "image": "assets/products/nt-periodontal-gum-tray.jpg",
+      "priceDisplay": "$99 – $139 (≈¥720 – ¥1,005) · 北美FSA医保报销准入",
+      "priceRMB": 950,
+      "salesOrProof": "美国LED Technologies旗下获FSA/HSA医疗账户报销准入的口腔红光标杆，进驻Target与专业药房渠道，正畸与牙周敏感人群复购口碑极稳",
       "links": [
         {
-          "title": "RIKI Loves RIKI 官方网站",
-          "url": "https://rikilovesriki.com"
-        }
-      ]
-    },
-    "market": {
-      "level": "国内精准细分",
-      "headline": "国内LED大排灯+高端美妆镜双盘 >38 亿元",
-      "numericRMB": 22.0,
-      "detail": "【国内双细分叠加】国内家用大排灯/光学面罩市场超28亿元（同比高增57%），高端LED智能美妆镜（斐色耐/AMIRO化妆镜等）年销超10亿元；将两者二合一消除桌面重复占地，22亿元梳妆台换代空间明确。",
-      "growth": "大排灯细分同比 +57.4%；梳妆台一体化美学电器高净值渗透快",
-      "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "高定梳妆镜旗舰价 ¥1,599（底座配光感前导次抛卡槽耗材 ¥199）；年销6.5万台 ≈ 1.04亿元"
-    },
-    "targetAudience": {
-      "persona": "22–42岁租房或精装房梳妆台面积有限的一二线精致女性，既想要一块不偏色的高级化妆镜，又眼馋大排灯全身全脸美白抗老，但讨厌桌上一堆电线与折叠板。",
-      "searchKeywords": "搜产品：斐色耐/觅光化妆镜对比 / 大排灯放桌面不占地推荐 ｜ 搜效果：室内化妆不偏色日光镜 / 每天顺便照大排灯美白 ｜ 搜场景：新家梳妆台C位好物 / 闺蜜搬家结婚礼物"
-    },
-    "opportunityAndDemand": "为什么AMIRO最早靠化妆镜起家却把化妆镜和大排灯拆成两件卖？因为传统单向镀膜没解决“平时是一整面高清镜子、开光疗时背后240颗红光穿透镜面高功率输出且不刺眼”！采用**「电控半透高反光学镀膜玻璃 + 环形微棱镜柔化防眩光」**即可一镜双生！",
-    "definitionCard": {
-      "conceptName": "新赛道孵化 · 昼夜双生隐形大排灯智能美妆镜 NT2",
-      "oneLiner": "终结大排灯“拿出来嫌烦、摆桌上嫌丑”的闲置宿命：平时是CRI98落座即亮的艺术化妆镜，晚间轻触秒变240颗高能红光近红外环幕光疗舱。",
-      "idAndConsumable": "极简悬浮金属圆拱镜身：平时镜面100%纯净高清无灯珠痕迹；晚间开启「夜间光浴模式」，镜面外环与背透阵列点亮柔和琥珀红光；底座特设「38℃恒温暖肤精华杯位」（冬天涂精华不再冰脸，绑定光感精华耗材！）。",
-      "uxIteration": {
-        "beforePain": "① 折叠大排灯丑如太阳能板，收进抽屉3次后再也不想拿出来；② 普通高端化妆镜卖1500元只有照明补光，缺乏硬核变美功效溢价。",
-        "afterInnovation": "零收纳摩擦永久霸占梳妆台C位：早上落座自动亮日光模式精准化底妆；晚上涂护肤品吹头发坐镜前10分钟顺手点亮红光抗衰模式，日活率逼近100%！",
-        "tags": [
-          "大排灯隐形入镜零收纳摩擦",
-          "早CRI98化妆+晚633nm光疗",
-          "底座38℃暖精华槽冬季不冰脸"
-        ]
-      },
-      "pricingAndChannel": "智能光疗美妆镜+光感前导精华礼盒 ¥1,599 ｜ 核心渠道：天猫/京东家装美妆大促 + 小红书梳妆台改造与备婚礼赠顶流",
-      "steps": [
-        "晨间坐到梳妆台前，毫米波雷达自动点亮CRI98清晨日光模式，底妆零色差",
-        "晚间洗漱后从38℃暖感底座拿起温润光感精华涂抹全脸与颈部",
-        "轻触镜面切换「10分钟落日红光浴」，隐形背透阵列输出633/850nm均匀胶原光",
-        "边翻书/听播客边无感照完自动熄灭转为柔和小夜灯，无需任何折叠收纳"
-      ]
-    },
-    "visualHammer": {
-      "hookTitle": "「一秒魔术变身：高清镜面突然透出240道璀璨胶原红光幕！」",
-      "threeSecHook": "前一秒女生对着干干净净的高清大镜子卸妆，手指轻敲镜框边缘——整块高清玻璃背后如魔法般浮现出240颗星辰红光阵列将整张脸与天鹅颈温柔包裹（字幕：*不用收的大排灯，才是每天都会照的大排灯！*）！",
-      "mechanismVisual": "特制波长选择性高反半透光学镀膜：可见光段高反射清晰成像，633nm与850nm窄谱治疗波段92%高透射直抵真皮。",
-      "liveExperiment": "【镜面透光功率计实测 + 室内昏暗灯光化妆卡粉色差vs本镜CRI98日光还原对比】证明光疗能量媲美独立大排灯、显色媲美专业摄影棚！",
-      "seedingAngles": "家居美学与护肤双栖博主「今年买过最不后悔的梳妆台大件：省了一个大排灯+一个化妆镜的钱和地方」。",
-      "memoryAnchor": {
-        "symbol": "「梳妆台隐形胶原日光浴·睁眼擦脸不刺眼」",
-        "sellingPoint": "CRI98日光级高清美妆镜一键切换微棱镜防眩光633/850nm环幕光疗，100%日活彻底治好大排灯吃灰",
-        "vividAnalogy": "传统大排灯亮起瞬间强光刺眼必须戴黑墨镜闭眼罚站，这面高颜值化妆镜点亮光疗档后，微棱镜柔光罩把633nm纯红光化作温和晨曦包覆全脸，边睁眼涂水乳吹头发边在10分钟内无感照完满格胶原光。"
-      }
-    },
-    "categoryBreakthrough": {
-      "oldBoundary": "化妆镜只解决“看清脸的照明工具”，大排灯只解决“需要专门腾桌子的闭眼罚坐照灯仪器”。",
-      "newMotive": "还原女性每天早晚必坐梳妆台20分钟的不变生活动线，渴望空间极简美感与“不知不觉顺便变白变年轻”的无痛坚持。",
-      "newSpecies": "从「单一照明镜/占地美容灯」破界为「霸占梳妆台C位零闲置的昼夜光学美肤家具新物种」。"
-    },
-    "platforms": [
-      "抖音",
-      "天猫",
-      "京东",
-      "小红书"
-    ],
-    "recommendDegree": "重点推荐",
-    "dualCompliance": "3C智能家居照明与美容家电认证（零器械卡点）",
-    "roleGroupings": {
-      "strategyGroup": "🌟 集团新赛道孵化池",
-      "productArchetype": "高频大众刚需 × 光电重做物种",
-      "marketingMoment": "夜间15分钟沉浸疗愈 · 沐浴睡前SPA",
-      "rdComplianceTrack": "普通美健/个护家电 · 快速上市通道"
-    },
-    "listSummary": {
-      "recommendDegree": "重点推荐",
-      "recommendReason": "北美丝芙兰与Nordstrom高端智能化妆镜长青爆品（仅靠高显色补光+手；直击大排灯头号吃灰痛点——“每次从柜子里翻出来插电摆桌上再收起来太麻",
-      "formFactor": "高频刚需光电化",
-      "designAndUsage": "极简悬浮金属圆拱镜身：平时镜面100%纯净高清无灯珠痕迹；晚间洗漱后从38℃暖感底座拿起温润光感精华涂抹全脸与颈部（边翻书/听播客边无感照完自动熄灭转为柔和小夜）",
-      "targetAudienceShort": "22–42岁租房或精装房梳妆台面积有限的一二线精致女性",
-      "sellingPoints": [
-        "大排灯隐形入镜零收纳摩擦",
-        "早CRI98化妆+晚633nm光疗",
-        "底座38℃暖精华槽冬季不冰脸"
-      ],
-      "growthRate": "大排灯细分同比 +57.4%；梳妆台一体化美学电器高净值渗透快",
-      "userDemandLevel": "需求高",
-      "userDemandNote": "为什么AMIRO最早靠化妆镜起家却把化妆镜和大排灯拆成两件卖？因为传统单向镀膜没解决“平时是一整"
-    },
-    "categoryGroup": "🌟 刚需光电新物种",
-    "opportunityTrackId": "trk-daily-opto",
-    "opportunityTrackName": "大众刚需×光电重做",
-    "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 光学生活个护新品牌",
-    "techToCrack": "双光路共腔光学设计（98显色指数高清化妆白光与大功率633/850nm窄谱光疗灯珠共面排布）及微结构漫射防直视眩光膜。"
-  },
-  {
-    "id": "nt-microbubble-led-shower",
-    "tier": "NEW_TRACK",
-    "periodId": "2026-12-08-w3",
-    "periodLabel": "2026年12月08日（第3周）",
-    "initialIntent": false,
-    "sourceTag": "🌟新赛道孵化·高频刚需×光电",
-    "name": "水力自发电633nm水光环+亿级微米牛奶泡维C胶原除氯美肤花洒",
-    "category": "身体塑形与护理",
-    "subCategory": "刚需美发/卫浴/口腔光电",
-    "channelTrack": "切高价化妆品盘",
-    "brands": [
-      "新赛道孵化"
-    ],
-    "brandReason": "每天15分钟淋浴是零教育成本的全身皮肤与头皮接触入口！将日本爆卖百万支的ReFa微米气泡花洒、欧美Qure除氯净肤滤芯与集团红光光学结合，水流涡轮自发电免充电安全点亮全身红光水浴，滤芯每60天刚性复购！",
-    "newTrackMeta": {
-      "trackName": "高频大众刚需个护 × 光电科技升维",
-      "trackPositioning": "重新定义每天15分钟洗澡水：剔除自来水余氯重金属致痘脱发隐患，用微米超细气泡+维C香氛滤芯+水导红光打造居家全身水光SPA。",
-      "groupSynergy": "打通集团头皮防脱（除余氯防掉发）与全身美白去鸡皮（微米气泡清毛囊+维C红光提亮）两大核心诉求，耗材订阅现金流极稳。",
-      "whyIndependentBrand": "属于科技卫浴与居家水健康美肤新品类（对标日本ReFa卫浴线+北美Jolie/Canopy），独立新品牌可通吃全家庭与高端酒店联名渠道。"
-    },
-    "formFactor": "仪器+专研耗材",
-    "primaryTechType": "热冷能量与微环境",
-    "techStack": [
-      "文丘里空化亿级1微米超细牛奶气泡",
-      "微型水轮机自发电633nm导光水柱(免电池100%安全)",
-      "亚硫酸钙除氯+维C胶原白茶香氛滤芯"
-    ],
-    "compliance": "卫浴涉水安全认证 + 香氛维C美肤滤芯备案（水流低压自发电无任何触电隐患）",
-    "refProduct": {
-      "brandModel": "日本 ReFa FINE BUBBLE U 微米气泡花洒 / 北美 Qure 净肤花洒",
-      "image": "assets/products/nt-microbubble-led-shower.jpg",
-      "priceDisplay": "ReFa 30,000日元 (≈¥1,440) / Qure $79+滤芯订阅",
-      "priceRMB": 1440,
-      "salesOrProof": "日本MTG旗下ReFa微米气泡花洒累计销量破200万支撑起集团半壁营收；北美Jolie与Canopy净肤过滤花洒年营收双双破5000万美元、滤芯订阅率超65%",
-      "links": [
-        {
-          "title": "ReFa FINE BUBBLE U 官方商品页",
-          "url": "https://www.refa.net/en/item/refa_fine_bubble_u/"
+          "title": "dpl Oral Care Target官方在售页",
+          "url": "https://www.target.com/p/dpl-oral-care-for-healthy-gums-and-whiter-teeth/-/A-89983409"
         }
       ]
     },
     "market": {
       "level": "国内需求测算",
-      "headline": "国内美肤净水花洒与香氛滤芯可切 ≈18.0 亿元",
-      "numericRMB": 18.0,
-      "detail": "【国内卫浴升级与身体洗护折算】中国花洒年更新量超5000万支，小红书“水质硬余氯重导致掉发背痘”话题浏览破8亿；对标日本ReFa在美容人群的高渗透率，千元内微米气泡+红光+香氛除氯滤芯花洒在一二线租房及精装女性中可切约18亿元。",
-      "growth": "小红书/天猫“美肤除氯维C香氛花洒”品类年增速 >55%",
-      "capabilityFit": "中（有技术储备）",
-      "revenueTarget": "花洒主机(含首枚白茶维C滤芯) ¥699，季度替换芯 ¥129/2支；年销10万支+存量年复购2次滤芯 ≈ 9500万~1亿元"
+      "headline": "国内正畸与牙周抗衰可切 ≈16.5 亿元",
+      "numericRMB": 16.5,
+      "detail": "【国内口腔抗衰细分测算】据《中国口腔健康发展报告》与奥维云网数据，国内隐形正畸、贴面种植及牙龈敏感出血中青年高消费人群超3500万，高端护龈牙膏与口腔护理器械盘超115亿元；针对“牙龈萎缩黑三角”无家用器械可用的空白，千元级包龈光疗牙托+护龈凝露可切约16.5亿元。",
+      "growth": "正畸术后与熟龄牙周精护年增 +35%",
+      "growthShort": "正畸术后与熟龄牙周精护年增 +35%",
+      "capabilityFit": "强（已有量产复用）",
+      "revenueTarget": "无线磁吸牙托主机+2支玻尿酸导光护龈凝露 ¥799，凝露复购 ¥89/支；年销10万套+耗材 ≈ 1.02亿元"
     },
     "targetAudience": {
-      "persona": "22–40岁一二线老小区或硬水城市独居/新婚精致女性，苦恼洗完澡皮肤干痒起皮、后背反复长痘、洗头掉发严重，渴望下班洗一场治愈系五星级香氛光浴。",
-      "searchKeywords": "搜产品：微米气泡美肤花洒除余氯 / ReFa花洒值得买吗 ｜ 搜效果：自来水余氯重掉发背痘怎么办 / 洗澡全身变白嫩 ｜ 搜场景：租房浴室幸福感提升改造"
+      "persona": "22–45岁隐适美正畸摘牙套后、产后激素变化牙龈红肿出血，或下前牙出现牙缝“萎缩黑三角”的精致人群。",
+      "searchKeywords": "搜产品：牙龈萎缩修复仪 / 红光护龈牙托 ｜ 搜效果：正畸后黑三角怎么恢复 / 刷牙老出血牙龈红肿 ｜ 搜场景：隐适美保持器期牙周养护"
     },
-    "opportunityAndDemand": "日本ReFa花洒有微米气泡但**没有除氯香氛滤芯耗材复购**；欧美Jolie花洒有除氯滤芯但**没有微米气泡深洁和光电能量仪式感**！将**「亿级微米气泡深掏毛囊油垢 + 99%瞬时除余氯维C香氛滤芯 + 水力自发电633nm琥珀红光水幕」**三合一，徒手一拧30秒换上，租房女生搬家都能拧走！",
+    "opportunityAndDemand": "市面发光牙托95%是“只照牙冠表面的460nm美白蓝光（配酸涩过氧化物易致牙酸敏感）”，而真正让30岁人群显老的“牙龈退缩黑三角与慢性牙周炎”却无家用器械可管。将灯珠上移对准牙龈沟0距离照射，是极稀缺的真剂量空白。",
     "definitionCard": {
-      "conceptName": "新赛道孵化 · 光泉微米牛奶泡维C红光美肤花洒 NT3",
-      "oneLiner": "把每晚15分钟普通冲澡变成全身光学香氛水疗：徒手30秒免工具换装，以「99%除余氯维C白茶滤芯+亿级1μm超细微泡净毛孔+水力自发电633nm红光水幕」洗掉背痘黄气与疲惫。",
-      "idAndConsumable": "高定珠宝银透视手柄（一眼看见滤芯剩余状态）：内置微型静音水力发电机驱动出水盘36颗633nm防水红光灯环（开水即亮柔和红光包裹水柱，0电池0插电绝对安全！）；手柄旋转秒换「维C+烟酰胺+亚硫酸钙除氯香氛胶原滤芯」。",
+      "conceptName": "新赛道孵化 · 龈光盾 660/810nm 零距包龈牙周抗衰牙托",
+      "oneLiner": "摒弃伤牙釉质的漂白蓝光，首创「上下C型加深包龈导光硅胶槽0距离投射660/810nm双波红光+玻尿酸辅酶Q10护龈凝露」的每日10分钟牙周年轻化轻器械。",
+      "idAndConsumable": "仅32g无线一体磁吸鹅卵石牙托（免拖电线，洗澡追剧可含咬）+ 专利上延4mm包龈导光槽（精准把32颗双波灯珠贴死在牙龈乳头与牙根区）+ 充电收纳盒内置UVC紫外干燥杀菌；绑定「高透光小分子玻尿酸+辅酶Q10促胶原护龈凝露」耗材。",
       "uxIteration": {
-        "beforePain": "① 老房水质余氯伤屏障加重背痘脱发；② 身体大排灯照全身太麻烦冷得发抖；③ ReFa无滤芯无耗材复购、欧美滤芯花洒水压小冲不爽。",
-        "afterInnovation": "增压微米雾化喷盘（水压翻倍却细腻如丝绒喷雾不刺痛脸部，可直接当洗脸水氧机冲脸！）+ 水流自发电红光情绪氛围 + 60天变色提醒更换的香氛维C滤芯！",
+        "beforePain": "① 海外原版dpl拖着一根USB供电线含在嘴里流口水极狼狈；② 普通美齿牙托硅胶边只盖住牙齿，完全照不到上方的牙龈沟靶点。",
+        "afterInnovation": "升级「全无线轻量化磁吸咬合 + 上下加深包龈透镜导光槽 + UVC紫外烘干收纳盒」，挤一圈微甜白桃味导光护龈凝露含咬10分钟，不酸牙不流涎。",
         "tags": [
-          "水流自发电红光免电池",
-          "1微米超细气泡洗净背痘",
-          "除余氯维C香氛芯60天复购"
+          "0距离包龈C型导光槽",
+          "660消红+810深透牙槽嵴",
+          "无线含咬+UVC杀菌充电舱"
         ]
       },
-      "pricingAndChannel": "花洒主机+2支白茶维C除氯芯首发 ¥699，替换芯 ¥129/双支 ｜ 核心渠道：抖音余氯显色剂秒变清澈实验直播 + 小红书独居浴室幸福感顶流",
+      "pricingAndChannel": "无线牙托+UVC杀菌盒+2支护龈凝露首发 ¥799，凝露复购 ¥89/支 ｜ 核心渠道：抖音/小红书正畸博主实测 + 天猫健康器械 + 高端私立口腔诊所联名",
       "steps": [
-        "徒手拧下家中旧花洒头，30秒免扳手旋上国标通用接口光泉花洒",
-        "开水瞬间水力自发电点亮633nm温暖琥珀红光水幕，浴室弥漫高级白茶清香",
-        "切「面部水氧丝雾档」仰脸冲洗30秒，1微米超细气泡钻入毛孔温柔带走防晒残妆油脂",
-        "切「全身微泡脉冲档」冲刷后背与头皮，零余氯软水洗后不涂身体乳也不干痒紧绷"
+        "晚间刷牙后，在C型硅胶包龈槽内均匀挤入一圈高透光玻尿酸护龈凝露",
+        "轻咬含入口中，硅胶翼缘0距离温柔贴合上下牙龈沟，免手持可自由刷手机",
+        "开启10分钟双波疗程：660nm红光快速舒缓牙龈红肿出血，810nm近红外深入激活牙周成纤维细胞",
+        "到点微振提醒取下，清水一冲放入充电盒自动启动3分钟UVC紫外杀菌烘干"
       ]
     },
     "visualHammer": {
-      "hookTitle": "「余氯试剂1秒黄水变透明清泉 + 玻璃杯接水秒变牛奶微泡浴实验！」",
-      "threeSecHook": "两杯自来水滴入余氯测试液瞬间变刺眼深黄（你每天都在用漂白水洗脸洗头！）；本花洒冲过的水一滴余氯不剩清澈透明，切微雾档喷进透明水杯——清水3秒变成乳白色绵密微米牛奶浴，油性记号笔写在手背上一冲自己浮起来脱落！",
-      "mechanismVisual": "亚硫酸钙瞬时中和次氯酸根，文丘里空化腔将水切割为直径小于毛孔1/50的带负电微米气泡吸附毛囊深层皮脂。",
-      "liveExperiment": "【OT余氯试剂秒变清澈 + 手背油性马克笔不搓自脱微米泡清洁力直播实测】极具视觉震撼与生活痛点穿透力！",
-      "seedingAngles": "租房改造/精致浴室VLOG「花几百块换个花洒，每天下班洗澡像住进三千一晚的宝格丽SPA房」。",
+      "hookTitle": "「猪肉牙龈模型透光深度对决 + 7天刷牙零血丝挑战」",
+      "threeSecHook": "普通美白蓝光牙托只照亮白牙表面、上方牙龈区一片漆黑；换本品包龈牙托一戴——璀璨660/810nm红光像红色能量护城河直接把整圈牙龈照得通透发亮！",
+      "mechanismVisual": "660nm波长抑制牙周卟啉单胞菌炎症因子消退红肿，810nm近红外穿透牙龈软组织4–6mm直达牙周膜与牙槽嵴顶，促进I型胶原合成紧实牙龈乳头。",
+      "liveExperiment": "【仿生硅胶牙模红外穿透显影实验】直观对比蓝光仅停留表层 vs 810nm双波红光穿透整层牙龈模型点亮内部感光芯片。",
+      "seedingAngles": "隐适美正畸毕业博主「花了四万块整牙却出现黑三角？千万别等牙龈退缩不可逆才后悔」；产后妈妈「告别月子期刷牙满口血沫」。",
       "memoryAnchor": {
-        "symbol": "「余氯黄水秒变发光牛奶浴·免充电自发光」",
-        "sellingPoint": "水力涡轮自发电点亮633nm红光水环+亿级微米气泡维C滤芯瞬除余氯，洗净头皮油垢与后背痘",
-        "vividAnalogy": "透明水杯滴入余氯测试液呈刺眼黄色，接上花洒冲入瞬间余氯归零化作乳白丝滑微气泡牛奶水，同时水流驱动微型涡轮免电池点亮一圈红光水柱；每天洗澡15分钟给头皮和后背做净氯红光SPA。"
+        "symbol": "「整圈牙龈亮起红光护城河·深透牙槽嵴抗黑三角」",
+        "sellingPoint": "C型加深硅胶0距离包覆牙龈沟投射660/810nm双波红光，舒缓出血并促牙周胶原紧实",
+        "vividAnalogy": "普通美齿灯只照亮牙齿表面而牙龈处于暗区，本品戴上后整圈牙龈像亮起温润通透的红宝石光环，810nm光能穿透仿生牙龈层点亮深层感应片；每天睡前含咬10分钟稳固牙龈乳头。"
       }
     },
     "categoryBreakthrough": {
-      "oldBoundary": "传统卫浴花洒只解决“冲掉身上肥皂泡的五金水暖件”，几十年无技术与情绪溢价。",
-      "newMotive": "还原都市人下班关上浴室门那15分钟“卸下全身班味、被温暖水光与香气治愈同时改善背痘掉发”的私密情绪刚需。",
-      "newSpecies": "从「低频五金卫浴配件」破界为「高频耗材订阅制的居家全身光电水疗美肤舱」。"
+      "oldBoundary": "传统口腔仪器只围着“把牙刷干净或用刺酸蓝光漂白牙齿表面”内卷，对真正不可逆的牙龈萎缩束手无策。",
+      "newMotive": "还原正畸人群与30+精致女性“害怕牙缝变大露黑三角显老十岁、渴望无痛体面守住饱满粉嫩果冻牙龈”的抗衰动机。",
+      "newSpecies": "从「伤牙酸痛的蓝光漂白牙托」破界为「0距离包龈促胶原抗黑三角的牙周年轻化光疗仪」。"
+    },
+    "platforms": [
+      "抖音",
+      "小红书",
+      "天猫",
+      "京东"
+    ],
+    "recommendDegree": "重点推荐",
+    "roleGroupings": {
+      "strategyGroup": "集团新赛道孵化池",
+      "productArchetype": "贴黏膜0距离真剂量消费医疗物种",
+      "marketingMoment": "晚间洗漱睡前10分钟免手持自护",
+      "rdComplianceTrack": "个护先行 + 二类牙周光疗器械双轨"
+    },
+    "listSummary": {
+      "recommendDegree": "重点推荐",
+      "recommendReason": "区别于SNOW 460nm蓝光牙齿表观美白牙托，本品去蓝光、采用C型加深硅胶全包覆上下牙龈沟0距离照射。",
+      "formFactor": "可穿戴轻器械+专研耗材",
+      "designAndUsage": "仅32g无线一体磁吸鹅卵石牙托（免拖电线，洗澡追剧可含咬）+ 专利上延4mm包龈导光槽（精准把32颗双波灯珠贴死在牙龈乳头与牙根区）+ 充电收纳盒内置UVC紫外干燥杀菌。",
+      "targetAudienceShort": "22–45岁隐适美正畸摘牙套后、产后激素变化牙龈红肿出血，或下前牙出现牙缝“萎缩黑三角”的精致人群。",
+      "sellingPoints": [
+        "0距离包龈C型导光槽",
+        "660消红+810深透牙槽嵴",
+        "无线含咬+UVC杀菌充电舱"
+      ],
+      "growthRate": "正畸术后与熟龄牙周精护年增 +35%",
+      "userDemandLevel": "需求高",
+      "userDemandNote": "市面发光牙托95%是“只照牙冠表面的460nm美白蓝光（配酸涩过氧化物易致牙酸敏感）”，而真正让30岁人群显老的“牙龈退缩黑三角与慢性牙周炎”却无家用器械可管。"
+    },
+    "techToCrack": "食品级高透光液态硅胶包覆柔性FPC双波（660nm+810nm）防水耐咬合密封工艺，以及口腔唾液环境下的恒温39℃过热保护。",
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 799,
+    "priceBand": "band_mass"
+  },
+  {
+    "id": "nt-pelvic-nir-belt",
+    "tier": "NEW_TRACK",
+    "periodId": "2026-12-08-w3",
+    "periodLabel": "2026年12月08日（第3周）",
+    "initialIntent": false,
+    "sourceTag": "新赛道孵化·女性盆腔消费医疗",
+    "name": "穿戴式850nm近红外深层热脉 + TENS双频痛经与盆腔养护光疗带",
+    "category": "女性健康与身心调理",
+    "categoryGroup": "轻医疗与睡眠情绪",
+    "subCategory": "女性盆底/艾灸/轻医疗",
+    "opportunityTrackId": "trk-femtech-intimate",
+    "opportunityTrackName": "女性盆底与盆腔轻医疗",
+    "brandCamp": "independent",
+    "recommendedBrandLine": "身心睡眠与轻康复新品牌",
+    "channelTrack": "切外用药品/轻医疗盘",
+    "brands": [
+      "新赛道孵化"
+    ],
+    "brandReason": "区别于iJoou中式蕲艾饼草本温养路线，本品走纯西医物理消费医疗路线（零草本无气味、3mm超薄隐形），以850nm近红外深透皮下3.5cm抑制前列腺素子宫痉挛+TENS神经闸门10分钟物理阻断绞痛，替代布洛芬止痛药！",
+    "newTrackMeta": {
+      "trackName": "女性去羞耻化盆腔消费医疗（无药物理止痛与微循环）",
+      "trackPositioning": "经期职场女性的“穿戴式隐形止痛片”：结合850nm深透近红外光生物调节与双频TENS神经电脉冲，从神经信号阻断与深层平滑肌解痉双路快速止痛。",
+      "groupSynergy": "深度复用集团近红外窄谱光学矩阵与柔性穿戴电刺激底层能力，配套亲肤舒缓导电水凝胶贴片构建高频耗材复购，夯实消费医疗第二曲线。",
+      "whyIndependentBrand": "面向无药痛经止痛、子宫内膜微循环备孕养护及腰骶酸痛理疗严肃健康需求，可归入集团消费医疗健康新品牌或与Ulike健康线双轨协同。"
+    },
+    "formFactor": "可穿戴轻器械+专研耗材",
+    "primaryTechType": "光电与激光科技",
+    "techStack": [
+      "850nm+660nm柔性FPC深透近红外光阵",
+      "双频TENS经皮神经电刺激闸门止痛脉冲",
+      "3mm超薄石墨烯3秒速热液态硅胶隐形带"
+    ],
+    "compliance": "二类医疗器械注册路径（TENS经皮神经电刺激止痛+红外理疗国内二类械审评路径成熟，可合法宣称缓解原发性痛经与盆腔腰骶疼痛）",
+    "dualCompliance": "海外对标FDA 510(k) OTC TENS/红外止痛器械快速出海，国内推进二类物理止痛器械与现货热敷光护双版本",
+    "refProduct": {
+      "brandModel": "英国 MyObi Apollo 2.0 红光近红外+TENS痛经腰带 / 挪威 FlexBeam",
+      "image": "assets/products/nt-pelvic-nir-belt.jpg",
+      "priceDisplay": "$179 – $279 (≈¥1,295 – ¥2,020)",
+      "priceRMB": 1350,
+      "salesOrProof": "英国女性健康科技黑马MyObi王牌旗舰Apollo 2.0（红光+TENS+热疗三合一）在欧美TikTok痛经实测播放破亿、常年断货，验证无药痛经器械千元高溢价",
+      "links": [
+        {
+          "title": "MyObi Apollo 2.0 官方网站",
+          "url": "https://myobistore.com/products/apollo-2-0"
+        }
+      ]
+    },
+    "market": {
+      "level": "国内需求测算",
+      "headline": "国内无药痛经与盆腔光疗可切 ≈24.0 亿元",
+      "numericRMB": 24.0,
+      "detail": "【国内女性痛经消费医疗测算】中国适龄女性中超60%受原发性痛经及经期腰骶坠痛困扰（核心职场消费人群超1.2亿），止痛药与普通暖宫贴年消费超百亿，但“怕布洛芬伤胃耐药、普通暖宝宝只烫肚皮止不住深层绞痛”痛点极深，按千元级临床物理止痛仪2%渗透率测算国内可切约24.0亿元。",
+      "growth": "欧美与国内无药TENS+红光痛经仪年增 +48%",
+      "growthShort": "无药TENS+红光痛经养护年增 +48%",
+      "capabilityFit": "强（已有量产复用）",
+      "revenueTarget": "超薄主机+磁吸微控豆+4片舒缓水凝胶导电贴 ¥899，凝胶贴复购 ¥79/盒(8片)；年销10万套+耗材 ≈ 1.06亿元"
+    },
+    "targetAudience": {
+      "persona": "20–40岁经期前两天剧烈绞痛腰酸、怕常吃布洛芬伤胃且上班开会忌讳艾草药味的一二线职场女性与大学生。",
+      "searchKeywords": "搜产品：TENS痛经止痛仪 / 近红外暖宫护腰带二类器械 ｜ 搜效果：痛经不吃布洛芬怎么10分钟止痛 ｜ 搜场景：送女朋友经期真正管用的高科技礼物"
+    },
+    "opportunityAndDemand": "百元发热暖宫宝只是42℃电热丝烫表皮脂肪，热量根本传不到皮下3–4cm痉挛缺血的子宫平滑肌；而艾灸腰带在办公室有味道或鼓包明显。用「TENS脉冲3分钟关闭脊髓痛觉闸门 + 850nm近红外穿透3.5cm改善盆腔缺血痉挛」是降维打击！",
+    "definitionCard": {
+      "conceptName": "新赛道孵化 · 舒脉850nm近红外深透+TENS隐形止痛贴带",
+      "oneLiner": "专为经期仍需体面通勤的现代女性设计：3mm裸感液态硅胶隐形贴腹，以「TENS微脉冲瞬时阻断痛觉信号+850nm近红外深透3.5cm化解子宫平滑肌痉挛」实现10分钟无药止痛。",
+      "idAndConsumable": "仅3mm厚肤色丝滑液态硅胶柔性带（穿修身衬衫西装完全看不出、0药味0噪音）+ 纽扣式磁吸盲操控制豆 + 内侧30颗850/660nm芯片阵列与可替换「洋甘菊亲肤导电水凝胶贴片耗材」（每经期消耗2–3片，锁死长线复购）。",
+      "uxIteration": {
+        "beforePain": "① MyObi海外原版机身仍偏厚硬（约18mm塑料壳），穿紧身衣小腹凸起明显；② 普通TENS贴片刚贴上冰凉刺麻，经期怕凉女性极度排斥。",
+        "afterInnovation": "首创「先3秒41℃石墨烯暖肤再柔和切入TENS止痛波（彻底消除冰凉刺麻感！）+ 3mm全柔性FPC软硅胶贴合小腹与后腰双用」，正面止痛经、反扣护经期酸痛老腰！",
+        "tags": [
+          "850nm近红外深透盆腔3.5cm",
+          "先暖肤再TENS脉冲10分钟止痛",
+          "3mm隐形零气味+水凝胶贴复购"
+        ]
+      },
+      "pricingAndChannel": "隐形光脉带+磁吸控豆+6片洋甘菊导电凝胶贴礼盒 ¥899，凝胶贴 ¥79/盒 ｜ 核心渠道：抖音手掌红光穿透实验&痛经挑战直播 + 天猫器械旗舰 + 节日男友送礼爆品",
+      "steps": [
+        "撕开一片洋甘菊亲肤导电水凝胶贴吸附于内侧电极区，轻贴于下腹关元区（或反扣于后腰骶部）",
+        "扣上磁吸微控豆开机：石墨烯3秒升温至41℃消除凉感，TENS柔波即刻阻断绞痛神经上传",
+        "30颗850nm近红外芯片深透皮下3.5cm舒张盆腔微血管、加速前列腺素代谢排空",
+        "外穿白衬衫完全隐形零气味，上班开会20分钟小腹坠痛消散，用毕揭下凝胶贴收纳"
+      ]
+    },
+    "visualHammer": {
+      "hookTitle": "「850nm近红外直接打穿3cm厚手掌 vs 普通暖宫宝0穿透实验！」",
+      "threeSecHook": "暗室里把普通百元发热暖宫宝贴在手心——手背一片漆黑（热量全挡在表皮脂肪层！）；换本品3mm超薄光疗带一贴手心——850nm红光瞬间穿透3厘米厚手掌在手背亮起温暖通透红晕！",
+      "mechanismVisual": "双通路无药止痛：第一路高频TENS激活粗神经纤维在脊髓背角“关上痛觉大门”（3分钟起效）；第二路850nm近红外穿透深层组织促进NO一氧化氮释放舒张痉挛子宫血管（治本解痉）。",
+      "liveExperiment": "【暗室手掌/3cm仿生组织透光对比 + 男生体验10级痛经模拟器佩戴本品3分钟表情舒缓实测】兼具硬核医学穿透视觉锤与破圈话题度！",
+      "seedingAngles": "妇产科科普医生「别再靠硬扛和一把把吃止痛药度过经期」；职场女性与高情商男友送礼清单TOP1。",
+      "memoryAnchor": {
+        "symbol": "「850nm深红光直接打穿3cm厚手掌·白衬衫下隐形无药止痛」",
+        "sellingPoint": "3mm隐形柔性850nm近红外深透盆腔3.5cm解痉+TENS微脉冲10分钟物理阻断经期绞痛",
+        "vividAnalogy": "暗室镜头下普通电热暖宫带贴在手掌上背面漆黑一片（只烫肚皮不入深层），本品开启后红光直接穿透整只手掌泛出温润红光；贴在白衬衫下零鼓包零气味，10分钟抚平经期小腹绞痛。"
+      }
+    },
+    "categoryBreakthrough": {
+      "oldBoundary": "经期止痛长期困在“贴暖宝宝烫肚皮却止不住深层绞痛”与“吞布洛芬怕伤胃耐药”的两难妥协中。",
+      "newMotive": "还原职场与校园女性经期“不想让人闻到艾草药味看出异样、渴望穿在衣服里完全隐形且10分钟快速物理断痛”的体面掌控感。",
+      "newSpecies": "从「只烫表皮的笨重暖宫充电宝」破界为「毫米级隐形850nm深透盆腔+TENS双路物理止痛二类轻器械」。"
     },
     "platforms": [
       "抖音",
@@ -5638,45 +5830,42 @@
       "小红书"
     ],
     "recommendDegree": "重点推荐",
-    "dualCompliance": "卫浴涉水安全认证 + 香氛维C美肤滤芯备案（水流低压自发电无任何触电隐患）",
     "roleGroupings": {
-      "strategyGroup": "🌟 集团新赛道孵化池",
-      "productArchetype": "五感疗愈与情绪体验破界物种",
-      "marketingMoment": "夜间15分钟沉浸疗愈 · 沐浴睡前SPA",
-      "rdComplianceTrack": "器械 + 专研功效耗材协同备案"
+      "strategyGroup": "集团新赛道孵化池",
+      "productArchetype": "免手持隐形穿戴 · 消费医疗止痛物种",
+      "marketingMoment": "经期通勤救急与高溢价情感礼赠",
+      "rdComplianceTrack": "二类物理止痛器械 / 海外FDA OTC双轨"
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "日本MTG旗下ReFa微米气泡花洒累计销量破200万支撑起集团半壁营收；每天15分钟淋浴是零教育成本的全身皮肤与头皮接触入口！将日本爆卖百万",
-      "formFactor": "仪器+专研耗材",
-      "designAndUsage": "高定珠宝银透视手柄；开水瞬间水力自发电点亮633nm温暖琥珀红光水幕，浴室弥漫高级白茶清香（切「全身微泡脉冲档」冲刷后背与头皮，零余氯软）",
-      "targetAudienceShort": "22–40岁一二线老小区或硬水城市独居/新婚精致女性",
+      "recommendReason": "区别于iJoou中式蕲艾饼草本温养路线，本品走纯西医物理消费医疗路线（零草本无气味、3mm超薄隐形）。",
+      "formFactor": "可穿戴轻器械+专研耗材",
+      "designAndUsage": "仅3mm厚肤色丝滑液态硅胶柔性带（穿修身衬衫西装完全看不出、0药味0噪音）+ 纽扣式磁吸盲操控制豆 + 内侧30颗850/660nm芯片阵列与可替换「洋甘菊亲肤导电水凝胶贴片耗材」（每经期消耗2–3片）。",
+      "targetAudienceShort": "20–40岁经期前两天剧烈绞痛腰酸、怕常吃布洛芬伤胃且上班开会忌讳艾草药味的一二线职场女性与大学生。",
       "sellingPoints": [
-        "水流自发电红光免电池",
-        "1微米超细气泡洗净背痘",
-        "除余氯维C香氛芯60天复购"
+        "850nm近红外深透盆腔3.5cm",
+        "先暖肤再TENS脉冲10分钟止痛",
+        "3mm隐形零气味+水凝胶贴复购"
       ],
-      "growthRate": "小红书/天猫“美肤除氯维C香氛花洒”品类年增速 >55%",
+      "growthRate": "欧美与国内无药TENS+红光痛经仪年增 +48%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "日本ReFa花洒有微米气泡但**没有除氯香氛滤芯耗材复购**；欧美Jolie花洒有除氯滤芯但**"
+      "userDemandNote": "百元发热暖宫宝只是42℃电热丝烫表皮脂肪，热量根本传不到皮下3–4cm痉挛缺血的子宫平滑肌；而艾灸腰带在办公室有味道或鼓包明显。"
     },
-    "categoryGroup": "🌟 刚需光电新物种",
-    "opportunityTrackId": "trk-daily-opto",
-    "opportunityTrackName": "大众刚需×光电重做",
-    "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 光学生活个护新品牌",
-    "techToCrack": "低水压老小区也能稳定点亮633nm光环的微型磁电水力发电机防垢叶轮结构，以及季度复购维C胶原除氯香氛滤芯卡口锁死设计。"
+    "techToCrack": "3mm超薄FPC柔性电路板上850nm高功率灯珠局部均热散热设计，以及贴合水凝胶电极下的先暖肤防刺麻TENS双相恒流波形。",
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 899,
+    "priceBand": "band_mass"
   },
   {
     "id": "nt-gum-redlight-flosser",
     "tier": "NEW_TRACK",
-    "periodId": "2026-12-01-w2",
-    "periodLabel": "2026年12月01日（第2周）",
+    "periodId": "2026-12-08-w3",
+    "periodLabel": "2026年12月08日（第3周）",
     "initialIntent": false,
     "sourceTag": "🌟新赛道孵化·高频刚需×光电",
     "name": "660/810nm光纤导光强龈抗黑三角+微气泡柔感冲牙护龈一体机",
     "category": "女性健康与身心调理",
-    "subCategory": "刚需美发/卫浴/口腔光电",
+    "subCategory": "刚需美发与口腔光电",
     "channelTrack": "我方强能力跨界迁移",
     "brands": [
       "新赛道孵化"
@@ -5716,13 +5905,14 @@
       "detail": "【国内权威家电统计】据奥维云网与中国口腔清洁护理用品工业协会数据，中国电动牙刷与冲牙器线上线下规模超115亿元，35岁以下正畸隐适美及贴面人群超千万；针对“传统高压水线冲伤敏感牙龈、牙龈萎缩黑三角不可逆”的光学护龈微泡冲牙机可切中高端升级盘约14亿元。",
       "growth": "隐形正畸与烤瓷贴面术后精细护龈需求年增 >25%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "主机+6颗玻尿酸益生菌护龈浓缩弹 ¥599，浓缩弹复购 ¥79/盒；年销12万台+耗材 ≈ 8500万~1亿元"
+      "revenueTarget": "主机+6颗玻尿酸益生菌护龈浓缩弹 ¥599，浓缩弹复购 ¥79/盒；年销12万台+耗材 ≈ 8500万~1亿元",
+      "growthShort": "正畸贴面术后精细护龈年增 >25%"
     },
     "targetAudience": {
       "persona": "20–42岁正在戴隐适美牙套、做过牙齿贴面，或刷牙经常牙龈出血红肿、发现下前牙牙缝慢慢出现“萎缩黑三角”极度焦虑的精致人群。",
       "searchKeywords": "搜产品：不出血敏感牙龈冲牙器 / 牙龈萎缩黑三角修复神器 ｜ 搜效果：冲牙器一冲就满嘴血怎么办 / 正畸牙龈红肿养护 ｜ 搜场景：戴牙套饭后体面清洁护龈"
     },
-    "opportunityAndDemand": "90%买过冲牙器闲置的人都因为同一个恐怖体验：**水压像高压水枪一样把娇嫩牙龈刺得鲜血直流，还越冲越怕牙缝变大！**我们把细硬水针改成**「混入30%微米空气的棉花糖柔泡水柱 + 高透光纤喷嘴边冲边把660nm消炎促胶原红光精准投射到牙龈乳头」**，零出血还能强韧牙龈！",
+    "opportunityAndDemand": "90%买过冲牙器闲置的人都因为同一个恐怖体验：水压像高压水枪一样把娇嫩牙龈刺得鲜血直流，还越冲越怕牙缝变大！我们把细硬水针改成「混入30%微米空气的棉花糖柔泡水柱 + 高透光纤喷嘴边冲边把660nm消炎促胶原红光精准投射到牙龈乳头」，零出血还能强韧牙龈！",
     "definitionCard": {
       "conceptName": "新赛道孵化 · 柔泡光纤红光强龈抗衰冲牙舱 NT4",
       "oneLiner": "终结传统冲牙器“高压水枪冲得满嘴血”的恐惧，首创「光纤喷嘴同步投射660nm强龈红光+棉花糖含氧微泡水柱+益生菌留香浓缩弹」的牙周抗衰仪。",
@@ -5777,10 +5967,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "北美口腔美妆化龙头SNOW热销单品；直接落地集团战略表Row 9核心命题：「冲牙器、电动牙刷是否属于美丽",
+      "recommendReason": "直接落地集团战略表Row 9核心命题：「冲牙器、电动牙刷是否属于美丽与健康范畴？",
       "formFactor": "高频刚需光电化",
-      "designAndUsage": "折叠抽拉鹅卵石便携水箱 + 专利导光有机玻璃喷嘴；对准牙龈线开机，透明光纤喷嘴亮起660nm强龈红光顺着微泡水柱照亮牙周袋（60秒冲完满口白桃乌龙清香，水箱收合自动开启）",
-      "targetAudienceShort": "20–42岁正在戴隐适美牙套、做过牙齿贴面",
+      "designAndUsage": "折叠抽拉鹅卵石便携水箱 + 专利导光有机玻璃喷嘴（开机后红色治疗光沿透明喷嘴和水流全反射直达牙龈沟）！",
+      "targetAudienceShort": "20–42岁正在戴隐适美牙套、做过牙齿贴面，或刷牙经常牙龈出血红肿、发现下前牙牙缝慢慢出现“萎缩黑三角”极度焦虑的精致人群。",
       "sellingPoints": [
         "光纤喷嘴同步660nm护龈红光",
         "含氧微泡冲香蕉皮不破零出血",
@@ -5788,14 +5978,17 @@
       ],
       "growthRate": "隐形正畸与烤瓷贴面术后精细护龈需求年增 >25%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "90%买过冲牙器闲置的人都因为同一个恐怖体验：**水压像高压水枪一样把娇嫩牙龈刺得鲜血直流，还越"
+      "userDemandNote": "90%买过冲牙器闲置的人都因为同一个恐怖体验：水压像高压水枪一样把娇嫩牙龈刺得鲜血直流，还越冲越怕牙缝变大！"
     },
-    "categoryGroup": "🌟 刚需光电新物种",
+    "categoryGroup": "高频刚需与口腔光电",
     "opportunityTrackId": "trk-daily-opto",
     "opportunityTrackName": "大众刚需×光电重做",
     "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 光学生活个护新品牌",
-    "techToCrack": "高透光PMMA光学导光喷嘴与水流全反射耦合结构（让660nm红光沿水柱投射至牙龈沟），以及文丘里微气泡混气脉冲泵。"
+    "recommendedBrandLine": "光学口腔与生活个护新赛道",
+    "techToCrack": "高透光PMMA光学导光喷嘴与水流全反射耦合结构（让660nm红光沿水柱投射至牙龈沟），以及文丘里微气泡混气脉冲泵。",
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 599,
+    "priceBand": "band_entry"
   },
   {
     "id": "nt-sunset-sleep-lamp",
@@ -5846,13 +6039,14 @@
       "detail": "【国内睡眠与香氛双盘叠加】中国睡眠经济突破5000亿元（艾媒咨询），其中智能助眠硬件超150亿元、家居情绪香氛市场超70亿元（CAGR >22%）；国内目前床头灯只管照明、香薰机还要加水发霉，声光香三位一体美容觉床头舱可切高净值礼赠与悦己盘约20亿元。",
       "growth": "情绪疗愈家居香氛与非药物助眠硬件线上复合增速 >28%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "艺术床头舱+2颗岩兰草晚安精油弹 ¥899，精油弹复购 ¥99/颗(用30晚)；年销9万台+耗材 ≈ 9600万~1亿元"
+      "revenueTarget": "艺术床头舱+2颗岩兰草晚安精油弹 ¥899，精油弹复购 ¥99/颗(用30晚)；年销9万台+耗材 ≈ 9600万~1亿元",
+      "growthShort": "非药物节律助眠硬件复合增速 >28%"
     },
     "targetAudience": {
       "persona": "24–45岁报复性熬夜刷手机停不下来、入睡困难浅眠多梦、第二天脸色蜡黄浮肿“班味重”的一二线白领、高管与新婚乔迁礼赠人群。",
       "searchKeywords": "搜产品：日落助眠灯褪黑素红光 / 卧室高级感无水香薰助眠仪 ｜ 搜效果：戒掉睡前玩手机快速入睡 / 怎么睡出低皮质醇美容觉 ｜ 搜场景：乔迁新居结婚高颜值礼物"
     },
-    "opportunityAndDemand": "Loftie和Hatch在北美卖近2000元却缺了最能瞬间触动嗅觉边缘系统的**「无水芳疗香氛闭环」**；而国内普通香薰机要天天倒水洗水箱还湿气重发霉！我们把**「手机放上去自动开启勿扰充电（物理戒手机！）+ 670nm零蓝光天花板呼吸光环引导深呼吸 + 无水纯精油微雾胶囊」**合为一体，一放手机整个卧室瞬间进入日落冥想场！",
+    "opportunityAndDemand": "Loftie和Hatch在北美卖近2000元却缺了最能瞬间触动嗅觉边缘系统的「无水芳疗香氛闭环」；而国内普通香薰机要天天倒水洗水箱还湿气重发霉！我们把「手机放上去自动开启勿扰充电（物理戒手机！）+ 670nm零蓝光天花板呼吸光环引导深呼吸 + 无水纯精油微雾胶囊」合为一体，一放手机整个卧室瞬间进入日落冥想场！",
     "definitionCard": {
       "conceptName": "新赛道孵化 · 暮光670nm日落呼吸无水香氛助眠舱 NT5",
       "oneLiner": "用仪式感替代睡前刷手机：手机放上底座即触发「670nm零蓝光日落渐暗+天花板4-7-8呼吸光晕引导+无水岩兰草纯精油微雾」20分钟自然诱导内源褪黑素入睡。",
@@ -5907,10 +6101,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "北美TikTok“卧室戒手机睡眠仪式”顶流物种；锚定2026最火「神经美容学 Neurocosmetics（抗高皮质",
+      "recommendReason": "锚定2026最火「神经美容学 Neurocosmetics（抗高皮质醇压力衰老）」：熬夜失眠与睡前刷手机蓝光是昂贵美容仪效果打折的元凶。",
       "formFactor": "仪器+专研耗材",
-      "designAndUsage": "东方极简磨砂琉璃灯罩 + 底座内置Qi2无线充“手机停机坪”；灯体亮起温暖670nm琥珀日落光，顶部向天花板投射缓慢张合的4-7-8呼吸光环（20分钟光影如夕阳完全沉入地平线自动熄灭；次）",
-      "targetAudienceShort": "24–45岁报复性熬夜刷手机停不下来、入睡困难浅眠多梦、第二天脸色蜡黄浮肿“班味重”",
+      "designAndUsage": "东方极简磨砂琉璃灯罩 + 底座内置Qi2无线充“手机停机坪”（每晚把手机扣在底座上才启动日落仪式，巧妙帮用户放下手机）！",
+      "targetAudienceShort": "24–45岁报复性熬夜刷手机停不下来、入睡困难浅眠多梦、第二天脸色蜡黄浮肿“班味重”的一二线白领、高管与新婚乔迁礼赠人群。",
       "sellingPoints": [
         "放手机即启动戒断刷屏仪式",
         "670nm日落红光+天花板呼吸圈",
@@ -5918,14 +6112,17 @@
       ],
       "growthRate": "情绪疗愈家居香氛与非药物助眠硬件线上复合增速 >28%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "Loftie和Hatch在北美卖近2000元却缺了最能瞬间触动嗅觉边缘系统的**「无水芳疗香氛闭"
+      "userDemandNote": "Loftie和Hatch在北美卖近2000元却缺了最能瞬间触动嗅觉边缘系统的「无水芳疗香氛闭环」"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-sleep-neuro",
     "opportunityTrackName": "睡眠神经与情绪光疗",
     "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 身心睡眠与轻康复新品牌",
-    "techToCrack": "严格剔除400–520nm蓝绿波段的670nm窄谱助眠光学配光透镜，以及免加水不打湿床头的压电纯精油替换胶囊仓。"
+    "recommendedBrandLine": "身心睡眠与轻康复新品牌",
+    "techToCrack": "严格剔除400–520nm蓝绿波段的670nm窄谱助眠光学配光透镜，以及免加水不打湿床头的压电纯精油替换胶囊仓。",
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 899,
+    "priceBand": "band_mass"
   },
   {
     "id": "nt-redlight-rhinitis-clip",
@@ -5977,13 +6174,14 @@
       "detail": "【国内权威医械报告】据弗若斯特沙利文与智研咨询数据，中国家用医疗康复理疗设备市场超260亿元（CAGR >13%），但现有产品90%是百元低端电脉冲贴或笨重烤灯；高颜值无线模块化808nm真激光康复仪在运动中产与孝心礼赠市场可切约26亿元。",
       "growth": "网球/普拉提/跑步中产运动损伤修复与居家养老轻器械CAGR >15%",
       "capabilityFit": "强（已有量产复用）",
-      "revenueTarget": "三模块无线充电舱旗舰礼盒 ¥1,699（仅为Kineon海外半价！配导光冷敷贴耗材 ¥89）；年销6万套 ≈ 1.02亿元"
+      "revenueTarget": "三模块无线充电舱旗舰礼盒 ¥1,699（仅为Kineon海外半价！配导光冷敷贴耗材 ¥89）；年销6万套 ≈ 1.02亿元",
+      "growthShort": "疼痛管理与居家轻康复器械 CAGR >15%"
     },
     "targetAudience": {
-      "persona": "28–45岁热爱网球滑雪普拉提膝盖手腕偶发劳损的新中产男女（Ulike运动社交延伸人群），以及想给父母买一台真正管用、不占地不贴臭膏药的膝关节/肩颈康复礼物的家庭健康决策者。",
+      "persona": "28–45岁热爱网球滑雪普拉提膝盖手腕偶发劳损的新中产男女（Ulike运动社交延伸人群）。",
       "searchKeywords": "搜产品：家用激光理疗仪膝盖关节二类器械 / 半月板滑膜炎红光护膝 ｜ 搜效果：跑步膝盖疼父母老寒腿不吃药怎么缓解 ｜ 搜场景：送父母长辈高档健康医疗礼物"
     },
-    "opportunityAndDemand": "为什么普通200块钱的LED红光护膝对膝盖深处滑膜炎没用？因为**普通LED发散红光在皮肤表层2mm就被散射光了，根本照不进3–4cm深的膝关节腔**！只有**紧贴皮肤垂直加压排开浅表血液的808nm准直半导体激光**才能深透至关节软骨与深层肌腱！而一块模块化磁吸设计让全家从手腕、脖子、膝盖到脚踝一机通吃！",
+    "opportunityAndDemand": "为什么普通200块钱的LED红光护膝对膝盖深处滑膜炎没用？因为普通LED发散红光在皮肤表层2mm就被散射光了，根本照不进3–4cm深的膝关节腔！只有紧贴皮肤垂直加压排开浅表血液的808nm准直半导体激光才能深透至关节软骨与深层肌腱！而一块模块化磁吸设计让全家从手腕、脖子、膝盖到脚踝一机通吃！",
     "definitionCard": {
       "conceptName": "新赛道孵化 · 光愈家808nm三核磁吸深层激光康复豆 NT6",
       "oneLiner": "把康复科万元激光仪装进随身充电盒：3颗无线磁吸808nm准直激光豆自由拼装长短绑带，360°环绕深透膝盖关节腔、颈椎或手腕15分钟无药消炎舒痛。",
@@ -6038,10 +6236,10 @@
     },
     "listSummary": {
       "recommendDegree": "重点推荐",
-      "recommendReason": "Indiegogo众筹超300万美元后独立站年销破千万美元的现象级家用激；完美契合战略表C4集团健康人群定位：「25–40岁男女、家人老人用轻",
+      "recommendReason": "完美契合战略表C4集团健康人群定位：「25–40岁男女、家人老人用轻医疗设备提升健康质量，不做重疾只做轻度康复预防」！",
       "formFactor": "可穿戴轻器械",
-      "designAndUsage": "便携无线充电收纳舱；咔哒磁吸扣入对应弹力绑带，环绕扣在膝盖两侧眼或酸痛肌腱处（无线免插电可边看电视边理疗，用毕放回充电盒自）",
-      "targetAudienceShort": "28–45岁热爱网球滑雪普拉提膝盖手腕偶发劳损的新中产男女（Ulike运动社交延伸人",
+      "designAndUsage": "便携无线充电收纳舱（同时给3颗激光豆满电续航）+ 每颗激光豆微凸聚光透镜（轻压排开表皮毛细血管让808nm激光穿透深度翻倍）！",
+      "targetAudienceShort": "28–45岁热爱网球滑雪普拉提膝盖手腕偶发劳损的新中产男女（Ulike运动社交延伸人群）。",
       "sellingPoints": [
         "808nm真激光深透关节腔4cm",
         "三颗磁吸豆全家全关节百变拼装",
@@ -6049,13 +6247,16 @@
       ],
       "growthRate": "网球/普拉提/跑步中产运动损伤修复与居家养老轻器械CAGR >15%",
       "userDemandLevel": "需求高",
-      "userDemandNote": "为什么普通200块钱的LED红光护膝对膝盖深处滑膜炎没用？因为**普通LED发散红光在皮肤表层2"
+      "userDemandNote": "为什么普通200块钱的LED红光护膝对膝盖深处滑膜炎没用？"
     },
     "categoryGroup": "轻医疗与睡眠情绪",
     "opportunityTrackId": "trk-home-rehab",
     "opportunityTrackName": "家庭模块化激光轻康复",
     "brandCamp": "independent",
-    "recommendedBrandLine": "🌟 身心睡眠与轻康复新品牌",
-    "techToCrack": "单颗22g超轻无线豆内的808nm激光二极管恒功率温控散热结构、三豆同步蓝牙联动及国内二类医疗器械（激光疼痛治疗仪）注册。"
+    "recommendedBrandLine": "身心睡眠与轻康复新品牌",
+    "techToCrack": "单颗22g超轻无线豆内的808nm激光二极管恒功率温控散热结构、三豆同步蓝牙联动及国内二类医疗器械（激光疼痛治疗仪）注册。",
+    "synergyAnchor": "跨界新赛道孵化",
+    "recommendedPriceRMB": 1699,
+    "priceBand": "band_core"
   }
 ]

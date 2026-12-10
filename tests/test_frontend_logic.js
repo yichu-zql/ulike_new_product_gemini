@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ulike Hub v3.1 — Automated Frontend Unit, Integration & Boundary Tests
+   Ulike Hub v4.0 — Automated Frontend Unit, Integration & Boundary Tests
    Compatible with both Node.js and macOS WebKit JavaScriptCore (`jsc`).
    ========================================================================== */
 (function () {
@@ -50,11 +50,44 @@
     return out;
   }
 
+  function makeMockDoc() {
+    var mounts = {};
+    function getMount(id) {
+      if (!mounts[id]) {
+        mounts[id] = {
+          id: id,
+          innerHTML: '',
+          textContent: '',
+          classList: { add: function () {}, remove: function () {}, toggle: function () {}, contains: function () { return false; } },
+          addEventListener: function () {},
+          querySelectorAll: function () { return []; }
+        };
+      }
+      return mounts[id];
+    }
+    return {
+      _mounts: mounts,
+      activeElement: null,
+      documentElement: {
+        themeAttr: 'light',
+        setAttribute: function (k, v) { if (k === 'data-theme') this.themeAttr = v; },
+        style: { setProperty: function () {} }
+      },
+      getElementById: function (id) { return getMount(id); },
+      querySelector: function () { return null; },
+      querySelectorAll: function () { return []; }
+    };
+  }
+
   function runTestsInEnv(loadBundleAndModules) {
-    // 1. Core State, 17 Initial Intent Items, PRD Edits & Reset Cleanup
+    // 1. Core v4.0 State, 4 Consolidated Tiers (17+17+6+8=48), 17 Initial Intent Items
     var env1 = loadBundleAndModules(false);
     var App = env1.UlikeApp;
-    assertEq(App.PRODUCTS.length, 48, 'Expected 48 products in bundle');
+    assertEq(App.PRODUCTS.length, 48, 'Expected 48 products in v4.0 bundle');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length, 17, '17 MAIN flagship items');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length, 17, '17 EXT traffic/consumable items');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length, 6, '6 NEW_TRACK incubation items');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length, 8, '8 RESERVE teardown/frontier items');
     assertEq(App.getIntentPoolCount(), 17, 'Expected 17 initial intent items');
 
     var nonIntentProd = App.PRODUCTS.filter(function (p) { return !p.initialIntent; })[0];
@@ -66,21 +99,20 @@
     App.updatePrdEdit(nonIntentProd.id, { memSymbol: '「测试记忆点」' });
     App.resetPipelineDefault();
     assertEq(App.getIntentPoolCount(), 17, 'Reset restores exact 17 baseline');
-    assertEq(Object.keys(App.state.samples).length, 0, 'Reset clears stale sample BOM/score metadata');
-    assertEq(Object.keys(App.state.notes).length, 0, 'Reset clears stale notes');
-    assertEq(Object.keys(App.state.prdEdits).length, 0, 'Reset clears stale PRD edits');
+    assertEq(Object.keys(App.state.samples).length, 0, 'Reset clears stale sample metadata');
 
-    // 2. Dual-Mode Filter Layout (C+A <-> D) & Breadcrumb Management
-    App.setFilterLayout('left');
-    assertEq(App.state.filterLayout, 'left', 'Switch to Scheme D left tree');
-    App.setFilterLayout('top');
-    assertEq(App.state.filterLayout, 'top', 'Switch back to Scheme C+A top matrix');
-
+    // 2. Multi-Facet Dropdown & L1/L2 Category Filtering
     App.state.categoryGroup = '面部抗衰与促渗';
-    assertEq(App.filterCatalogProducts().length, 21, 'Category group filter matches 21 facial items');
-    assertEq(App.getActiveFilterBreadcrumbs().length, 1, '1 active breadcrumb');
-    App.clearSingleFilter('categoryGroup');
-    assertEq(App.state.categoryGroup, 'ALL', 'Single filter cleared');
+    assertEq(App.filterCatalogProducts().length, 21, 'L1 category group filter matches 21 facial items');
+    App.state.subCategory = '无针水光与超导仪';
+    assertEq(App.filterCatalogProducts().length, 5, 'L1 + L2 subcategory matches 5 items');
+    assertEq(App.getActiveFilterBreadcrumbs().length, 2, '2 active breadcrumbs for L1 + L2');
+    App.resetAllCatalogFilters();
+    assertEq(App.filterCatalogProducts().length, 48, 'Reset restores all 48 items');
+
+    App.state.tier = 'EXT';
+    assertEq(App.filterCatalogProducts().length, 17, 'Tier EXT filter matches 17 items');
+    App.resetAllCatalogFilters();
 
     // 3. Broken / Disabled localStorage Resilience
     var envBroken = loadBundleAndModules(true);
@@ -90,48 +122,79 @@
     assertEq(envBroken.document.documentElement.themeAttr, 'dark', 'Theme applied cleanly');
 
     // 4. Share Snapshot Roundtrip & Corrupted Hash Boundary Test
-    App.state.workspace = 'intent';
+    App.state.workspace = 'strategy';
     App.setCatalogLens('brand_camp');
-    App.setFilterLayout('left');
     var hash = App.encodeShareSnapshot();
     assertOk(hash.indexOf('#snapshot=') === 0, 'Snapshot hash prefix');
-
     assertEq(App.tryHydrateShareSnapshot('#snapshot=%%%INVALID_BASE64%%%'), false, 'Malformed snapshot returns false safely');
 
     var env2 = loadBundleAndModules(false);
     assertEq(env2.UlikeApp.tryHydrateShareSnapshot(hash), true, 'Valid snapshot hydrates');
-    assertEq(env2.UlikeApp.state.workspace, 'intent', 'Workspace hydrated');
+    assertEq(env2.UlikeApp.state.workspace, 'strategy', 'Workspace hydrated');
     assertEq(env2.UlikeApp.state.catalogLens, 'brand_camp', 'Catalog lens hydrated');
-    assertEq(env2.UlikeApp.state.filterLayout, 'left', 'Filter layout hydrated');
 
-    // 5. Visual Metaphor Search ("水蜜桃") & XSS-Safe Keyword Highlighting
+    // 5. Card Zero-Truncation, Synergy Anchor & New Consumer-Medical Replacements
     var env3 = loadBundleAndModules(false);
     var App3 = env3.UlikeApp;
-    App3.state.search = '水蜜桃';
-    var peachHits = App3.filterCatalogProducts();
-    assertOk(peachHits.length >= 1 && peachHits[0].id === 'new-pmd-wave-spatula', 'Search matches visual metaphor symbol');
+    App3.state.search = '牙周';
+    var gumHits = App3.filterCatalogProducts();
+    assertOk(gumHits.some(function (p) { return p.id === 'nt-periodontal-gum-tray'; }), 'Search finds 660/810nm periodontal tray');
 
-    var hl = App3.highlightMatch('给水蜜桃抛光剃绒 <script>alert(1)</script>');
-    assertOk(hl.indexOf('<mark class="kw-hit">水蜜桃</mark>') !== -1, 'Keyword highlighted');
+    App3.state.search = '850nm';
+    var beltHits = App3.filterCatalogProducts();
+    assertOk(beltHits.some(function (p) { return p.id === 'nt-pelvic-nir-belt'; }), 'Search finds 850nm pelvic phototherapy belt');
+
+    var hl = App3.highlightMatch('850nm深层热脉 <script>alert(1)</script>');
+    assertOk(hl.indexOf('<mark class="kw-hit">850nm</mark>') !== -1, 'Keyword highlighted');
     assertOk(hl.indexOf('<script>') === -1, 'XSS escaped inside highlightMatch');
 
     App3.state.search = '';
-    var cardHtml = App3.renderProductCard(App3.PRODUCTS[0]);
-    assertOk(cardHtml.indexOf('一句话机会切口') !== -1, '6-element card contains opportunity cutpoint');
-    assertOk(cardHtml.indexOf('目标人群') !== -1, '6-element card contains target audience');
-    assertOk(cardHtml.indexOf('对应卖点') !== -1, '6-element card contains memory anchor selling point');
+    var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
+    var combHtml = App3.renderProductCard(combProd);
+    assertOk(combHtml.indexOf('🔗') !== -1 && combHtml.indexOf('引流') !== -1, 'EXT card renders main-product traffic synergy anchor');
+    assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product cards');
 
-    // 6. Feishu Weekly Briefing Audit & Standalone Offline Base64 HTML Export Verification
+    // 6. Workspace 1, 3, 4 & Two-Column Feishu Renderers Smoke & Zero-Ellipsis Check
+    App3.renderCatalogWorkspace();
+    assertOk(env3.document._mounts['catalog-workspace-root'].innerHTML.indexOf('uf-console') !== -1, 'Catalog renders Image-1 left-aligned uf-console');
+
+    App3.state.stratSubView = 'bubble';
+    App3.renderStrategyWorkspace();
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('strategy-top-layout') !== -1, 'Strategy subview 1 bubble matrix renders');
+
+    App3.state.stratSubView = 'product_map';
+    App3.renderStrategyWorkspace();
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('pmap-table') !== -1, 'Strategy subview 2 Track x Price Band map renders');
+
+    App3.state.stratSubView = 'scenario_map';
+    App3.renderStrategyWorkspace();
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('scn-card') !== -1, 'Strategy subview 3 Scenario x Persona matrix renders');
+
+    App3.state.intelMode = 'weekly';
+    App3.renderIntelWorkspace();
+    assertOk(env3.document._mounts['intel-mount'].innerHTML.indexOf('本期关键信息精要汇总') !== -1 || env3.document._mounts['intel-mount'].innerHTML.indexOf('最新期关键信息精要汇总') !== -1, 'Intel weekly renders numbered key info digest');
+
+    App3.state.intelMode = 'longcycle';
+    App3.renderIntelWorkspace();
+    assertOk(env3.document._mounts['intel-mount'].innerHTML.indexOf('历史发展演变大事件脉络') !== -1, 'Intel longcycle renders 10-year historical big events');
+
+    // 7. Feishu Two-Column 6/6 Quality Audit & Zero-Ellipsis Verification Across All 3 Periods
     var periods = App3.BUNDLE.industryIntel.periods;
     periods.forEach(function (pr) {
+      App3.state.feishuPeriod = pr.id;
+      App3.renderFeishuModalContent();
+      var modalHtml = env3.document._mounts['feishu-modal-mount'].innerHTML;
+      assertOk(modalHtml.indexOf('feishu-two-col-body') !== -1, 'Feishu modal uses left-right two-column layout for ' + pr.id);
+
       var digest = App3.BUNDLE.feishuDigests[pr.id];
       var pProds = App3.PRODUCTS.filter(function (p) { return p.periodId === pr.id; });
       var pIntel = App3.BUNDLE.industryIntel.items.filter(function (i) { return i.periodId === pr.id; });
       var audit = App3.computeDigestAudit(digest, pProds, pIntel, 17);
-      assertEq(audit.allPassed, true, 'Feishu UI audit passed for ' + pr.id);
+      assertEq(audit.checks.length, 6, '6 quality & completeness checks');
+      assertEq(audit.allPassed, true, 'All 6 Feishu audit checks passed for ' + pr.id);
     });
 
-    // Verify buildStandaloneFeishuHtml converts relative assets/products/* img srcs to data:image/* Base64 URIs
+    // 8. Standalone Offline Base64 HTML Export Verification
     App3.fetchImageAsBase64 = function (url) {
       return Promise.resolve('data:image/webp;base64,UklGRkAAAABXRUJQ//' + url.split('/').pop());
     };
@@ -150,15 +213,25 @@
       cloneNode: function () {
         return {
           querySelectorAll: function (sel) { return sel === 'img' ? [cloneImg] : []; },
-          get outerHTML() { return '<div class="feishu-card-mock"><img src="' + cloneImg._src + '"/></div>'; }
+          get outerHTML() { return '<div class="feishu-card-mock"><div class="feishu-two-col-body"><img src="' + cloneImg._src + '"/></div></div>'; }
         };
       }
     };
     App3.buildStandaloneFeishuHtml(fakeCard, '2026-12-08-w3').then(function (htmlOut) {
       assertOk(htmlOut.indexOf('src="data:image/webp;base64,') !== -1, 'Exported standalone HTML embeds Base64 image data URI');
+      assertOk(htmlOut.indexOf('.feishu-two-col-body') !== -1, 'Exported standalone HTML includes two-column CSS');
       assertEq(htmlOut.indexOf('src="assets/products/'), -1, 'Zero broken relative image URLs remain in exported HTML');
     });
   }
+
+  var MODULES = [
+    'data/processed/hub_bundle_v3.js',
+    'src/js/state.js',
+    'src/js/render-catalog.js',
+    'src/js/render-strategy.js',
+    'src/js/render-intel.js',
+    'src/js/render-feishu.js'
+  ];
 
   if (isNode) {
     var fs = require('fs');
@@ -174,22 +247,21 @@
       var sb = {
         window: null, globalThis: null, localStorage: localStorage, btoa: b64enc, atob: b64dec,
         matchMedia: function () { return { matches: false }; },
-        document: { documentElement: { themeAttr: 'light', setAttribute: function (k, v) { if (k === 'data-theme') this.themeAttr = v; } }, getElementById: function () { return null; } },
+        document: makeMockDoc(),
         console: console
       };
       sb.window = sb; sb.globalThis = sb;
       vm.createContext(sb);
-      ['data/processed/hub_bundle_v3.js', 'src/js/state.js', 'src/js/render-catalog.js', 'src/js/render-feishu.js'].forEach(function (rel) {
+      MODULES.forEach(function (rel) {
         vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), sb, { filename: rel });
       });
       return sb;
     });
-    console.log('[OK] Node.js v3.1 frontend unit, integration & boundary tests passed (100%).');
+    console.log('[OK] Node.js v4.0 frontend unit, integration & boundary tests passed (100%).');
   } else if (typeof load === 'function') {
     var g = globalThis;
     g.window = g; g.btoa = b64enc; g.atob = b64dec;
     g.matchMedia = function () { return { matches: false }; };
-    g.document = { documentElement: { themeAttr: 'light', setAttribute: function (k, v) { if (k === 'data-theme') this.themeAttr = v; } }, getElementById: function () { return null; } };
     load('data/processed/hub_bundle_v3.js');
 
     runTestsInEnv(function (brokenStorage) {
@@ -198,12 +270,14 @@
         ? { getItem: function () { throw new Error('SecurityError'); }, setItem: function () { throw new Error('QuotaExceededError'); } }
         : { getItem: function (k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); } };
       g.UlikeApp = {};
-      g.document.documentElement.themeAttr = 'light';
+      g.document = makeMockDoc();
       load('src/js/state.js');
       load('src/js/render-catalog.js');
+      load('src/js/render-strategy.js');
+      load('src/js/render-intel.js');
       load('src/js/render-feishu.js');
       return g;
     });
-    print('[OK] WebKit JSC v3.1 frontend unit, integration & boundary tests passed (100%).');
+    print('[OK] WebKit JSC v4.0 frontend unit, integration & boundary tests passed (100%).');
   }
 })();

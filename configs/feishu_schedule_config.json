@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "cronShanghai": "10 9 * * 1",
   "cronUtc": "10 1 * * 1",
-  "humanReadable": "每周一 09:10 (北京时间) 自动推送当期行业资讯与机会新品一页纸早报",
+  "humanReadable": "每周一 09:10 (北京时间) 自动推送当期行业资讯与机会新品双栏一页纸早报（零截断完整版）",
   "deliveryChannels": {
     "enterpriseCustomApp": {
       "enabledWhenCredentialsPresent": true,
@@ -16,12 +16,15 @@
     }
   },
   "contentBudget": {
+    "layout": "two_column_bisect",
+    "zeroEllipsisTruncation": true,
     "maxIntelSignals": 3,
     "maxStrategicHeroProducts": 3,
+    "maxSynergyExtensionProducts": 2,
     "maxNewTrackProducts": 2,
-    "minPlainChars": 300,
-    "maxPlainChars": 1400,
+    "minPlainChars": 600,
+    "maxPlainChars": 4600,
     "maxPayloadBytes": 28672,
-    "targetReadingSeconds": "45-90"
+    "targetReadingSeconds": "60-120"
   }
 }

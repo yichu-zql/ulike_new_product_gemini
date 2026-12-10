@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v3.1</title>
-  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 双态融合筛选控制台、可扩展机会赛道大盘、意向品PRD与记忆点视觉锤深化工作台、四分类长周期雷达与飞书周一09:10早报引擎" />
+  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v4.0</title>
+  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 左对齐紧凑筛选控制台、四大业务分类整合、集团赛道×价格带产品地图、产品场景三维矩阵、十年长周期历史演进雷达与飞书周一09:10双栏零截断早报引擎" />
   <script>
     (function () {
       try {
@@ -16,9 +16,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="src/styles/tokens.css?v=3.1.0" />
-  <link rel="stylesheet" href="src/styles/layout.css?v=3.1.0" />
-  <link rel="stylesheet" href="src/styles/components.css?v=3.1.0" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=4.0.0" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=4.0.0" />
+  <link rel="stylesheet" href="src/styles/components.css?v=4.0.0" />
 </head>
 <body>
   <!-- Sticky Global Topbar -->
@@ -29,9 +29,9 @@
         <div>
           <div class="brand-title">
             <span>由莱集团 · 机会新品决策引擎</span>
-            <span class="batch-pill">v3.1 · 2026年12月08日（第3周）</span>
+            <span class="batch-pill">v4.0 · 2026年12月08日（第3周）</span>
           </div>
-          <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 🌟建议独立新品牌</div>
+          <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 新赛道跨界孵化</div>
         </div>
       </div>
 
@@ -46,17 +46,17 @@
           <span class="nav-count" id="nav-cnt-intent">17</span>
         </button>
         <button type="button" class="nav-tab" data-workspace="strategy">
-          <span>战略全景与气泡矩阵</span>
+          <span>战略全景与产品地图</span>
         </button>
         <button type="button" class="nav-tab" data-workspace="intel">
-          <span>📰 行业资讯雷达</span>
+          <span>📰 行业资讯与长周期</span>
           <span class="nav-count" id="nav-cnt-intel">16</span>
         </button>
       </nav>
 
       <!-- Action Cluster: Monday 09:10 Feishu Briefing, Share Snapshot, Day/Night Theme -->
       <div class="topbar-right">
-        <button type="button" class="top-btn top-btn-feishu" id="btn-open-feishu" title="预览并校验每周一 09:10 飞书群与个人早报推送卡片">
+        <button type="button" class="top-btn top-btn-feishu" id="btn-open-feishu" title="预览并校验每周一 09:10 飞书群与个人双栏早报推送卡片">
           <span>📤 飞书周一早报</span>
         </button>
         <button type="button" class="top-btn" id="btn-copy-snapshot" title="复制包含当前意向库勾选状态的团队协同链接">
@@ -68,13 +68,13 @@
       </div>
     </div>
 
-    <!-- Scheme A Global Scroll-Shrink Sticky Filter Bar (Auto-revealed directly below topbar on scroll in Top Filter Mode) -->
+    <!-- Global Scroll-Shrink Sticky Filter Bar (Auto-revealed directly below topbar when scrollY > 180px) -->
     <div class="global-sticky-bar" id="global-sticky-bar" aria-label="全局置顶精简筛选栏"></div>
   </header>
 
   <!-- Main Workspace Container -->
   <main class="container">
-    <!-- ==================== WORKSPACE 1: 机会新品总库 (双态筛选 C+A<->D + 机会赛道/品牌看盘) ==================== -->
+    <!-- ==================== WORKSPACE 1: 机会新品总库 (左对齐紧凑筛选 + 四大业务分类 + 零截断卡片) ==================== -->
     <section id="ws-catalog" class="workspace-panel active" aria-label="机会新品总库">
       <div id="catalog-workspace-root"></div>
     </section>
@@ -98,13 +98,13 @@
       <div id="intent-mount"></div>
     </section>
 
-    <!-- ==================== WORKSPACE 3: 战略全景与交互气泡矩阵 ==================== -->
-    <section id="ws-strategy" class="workspace-panel" aria-label="战略全景与交互气泡矩阵">
+    <!-- ==================== WORKSPACE 3: 战略全景 · 集团赛道×价格带产品地图 · 产品场景三维矩阵 ==================== -->
+    <section id="ws-strategy" class="workspace-panel" aria-label="战略全景与集团产品地图">
       <div id="strategy-mount"></div>
     </section>
 
-    <!-- ==================== WORKSPACE 4: 📰 行业资讯与四分类长周期风向雷达 ==================== -->
-    <section id="ws-intel" class="workspace-panel" aria-label="行业资讯与长周期风向雷达">
+    <!-- ==================== WORKSPACE 4: 📰 行业资讯关键精要与十年长周期历史演变雷达 ==================== -->
+    <section id="ws-intel" class="workspace-panel" aria-label="行业资讯与长周期历史雷达">
       <div id="intel-mount"></div>
     </section>
   </main>
@@ -142,13 +142,13 @@
     </div>
   </div>
 
-  <!-- Monday 09:10 Feishu Newspaper Card Preview & Quality Audit Modal -->
+  <!-- Monday 09:10 Two-Column Feishu Newspaper Card Preview & 6-Point Quality Audit Modal -->
   <div class="modal-backdrop" id="feishu-modal-backdrop">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="feishu-modal-title" style="max-width:1140px;">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="feishu-modal-title" style="max-width:1280px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
         <div style="min-width:0;">
-          <h3 id="feishu-modal-title" style="font-size:17.5px;font-weight:800;">📤 飞书周一 09:10 定时早报预览与内容质量校验舱</h3>
-          <p style="font-size:12px;color:var(--fg-muted);">每周一 09:10 自动向指定飞书群与决策人推送精炼一页纸卡片（当前处于本地内容审查模式，暂未触发外部飞书发送）</p>
+          <h3 id="feishu-modal-title" style="font-size:17.5px;font-weight:800;">📤 飞书周一 09:10 双栏早报预览与零截断质量校验舱</h3>
+          <p style="font-size:12px;color:var(--fg-muted);">每周一 09:10 自动向指定飞书群与决策人推送「左栏知外势 · 右栏选好品」双栏早报（全句零省略号，当前按要求处于本地内容审查模式，暂不连外部飞书发送）</p>
         </div>
         <button type="button" class="btn-outline" id="feishu-modal-close">✕ 关闭</button>
       </div>
@@ -160,14 +160,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Local Bundled Dataset & Modular Application Scripts (Zero External CDN Dependency) -->
-  <script src="data/processed/hub_bundle_v3.js?v=3.1.0"></script>
-  <script src="src/js/state.js?v=3.1.0"></script>
-  <script src="src/js/render-catalog.js?v=3.1.0"></script>
-  <script src="src/js/render-intent.js?v=3.1.0"></script>
-  <script src="src/js/render-strategy.js?v=3.1.0"></script>
-  <script src="src/js/render-intel.js?v=3.1.0"></script>
-  <script src="src/js/render-drawer.js?v=3.1.0"></script>
-  <script src="src/js/render-feishu.js?v=3.1.0"></script>
-  <script src="src/js/main.js?v=3.1.0"></script>
+  <script src="data/processed/hub_bundle_v3.js?v=4.0.0"></script>
+  <script src="src/js/state.js?v=4.0.0"></script>
+  <script src="src/js/render-catalog.js?v=4.0.0"></script>
+  <script src="src/js/render-intent.js?v=4.0.0"></script>
+  <script src="src/js/render-strategy.js?v=4.0.0"></script>
+  <script src="src/js/render-intel.js?v=4.0.0"></script>
+  <script src="src/js/render-drawer.js?v=4.0.0"></script>
+  <script src="src/js/render-feishu.js?v=4.0.0"></script>
+  <script src="src/js/main.js?v=4.0.0"></script>
 </body>
 </html>

@@ -21,11 +21,14 @@
   const KEY_PRD_EDITS = 'ulike_v3_prd_edits';
 
   const TIER_META = {
-    S: { label: 'S级战略主推', short: 'S级主推', cls: 'tier-S', color: '#9E1B5E' },
-    NEW_TRACK: { label: '🌟 新赛道孵化', short: '🌟新赛道', cls: 'tier-NEW_TRACK', color: '#6D28D9' },
-    EXT: { label: '延展品（非主推）', short: '延展品', cls: 'tier-EXT', color: '#2B4ACB' },
-    A: { label: 'A级赛道机会', short: 'A级机会', cls: 'tier-A', color: '#0B7A5C' },
-    B: { label: 'B级前沿雷达', short: 'B级雷达', cls: 'tier-B', color: '#B45309' }
+    MAIN: { label: '战略主推品', short: '战略主推', cls: 'tier-MAIN', color: '#9E1B5E', desc: '核心重投旗舰 · 单品破亿锚点' },
+    EXT: { label: '引流与延展品', short: '引流延展', cls: 'tier-EXT', color: '#334155', desc: '为主推引流 · 补盲连带与耗材复购' },
+    NEW_TRACK: { label: '新赛道孵化', short: '新赛道孵化', cls: 'tier-NEW_TRACK', color: '#5B21B6', desc: '口腔牙周 / 盆腔热脉 / 睡眠 / 轻康复' },
+    RESERVE: { label: '潜力与前沿储备', short: '潜力储备', cls: 'tier-RESERVE', color: '#64748B', desc: '买样拆机验证与高壁垒技术雷达' },
+    // Back-compat aliases
+    S: { label: '战略主推品', short: '战略主推', cls: 'tier-MAIN', color: '#9E1B5E' },
+    A: { label: '潜力与前沿储备', short: '潜力储备', cls: 'tier-RESERVE', color: '#64748B' },
+    B: { label: '潜力与前沿储备', short: '潜力储备', cls: 'tier-RESERVE', color: '#64748B' }
   };
 
   const STAGE_META = {
@@ -137,13 +140,18 @@
     intentBrandFilter: 'ALL',
     editingPrdId: null,
 
-    // Strategy Bubble Workspace Filters
+    // Strategy Panorama, Track x Price Band Product Map & Scenario Matrix Filters
+    stratSubView: 'bubble',        // 'bubble' | 'product_map' | 'scenario_map'
     stratPeriod: 'ALL',
     stratBrand: 'ALL',
     stratCategory: 'ALL',
     stratTrack: 'ALL',
     stratTech: 'ALL',
     selectedBubbleId: PRODUCTS[0] ? PRODUCTS[0].id : null,
+    mapBrandFilter: 'ALL',
+    mapStatusFilter: 'ALL',        // 'ALL' | 'in_market' | 'planned'
+    selectedMapNodeKey: PRODUCTS[0] ? `prod:${PRODUCTS[0].id}` : null,
+    scenarioTrackFilter: 'ALL',
 
     // Industry Intel & 4-Category Long-Cycle Radar Filters
     intelMode: 'weekly',           // 'weekly' | 'longcycle'
@@ -213,11 +221,15 @@
     if (state.brand !== 'ALL') {
       crumbs.push({ key: 'brand', label: `品牌: ${state.brand}` });
     }
+    if (state.selectedOppTrackId !== 'ALL') {
+      const tObj = (BUNDLE.taxonomy?.opportunityTracks || []).find((x) => x.id === state.selectedOppTrackId);
+      crumbs.push({ key: 'selectedOppTrackId', label: `赛道: ${tObj ? tObj.shortName : state.selectedOppTrackId}` });
+    }
     if (state.categoryGroup !== 'ALL') {
-      crumbs.push({ key: 'categoryGroup', label: `品类组: ${state.categoryGroup}` });
+      crumbs.push({ key: 'categoryGroup', label: `一级类目: ${state.categoryGroup}` });
     }
     if (state.subCategory !== 'ALL') {
-      crumbs.push({ key: 'subCategory', label: `品类: ${state.subCategory}` });
+      crumbs.push({ key: 'subCategory', label: `二级细分: ${state.subCategory}` });
     }
     if (state.techType !== 'ALL') {
       crumbs.push({ key: 'techType', label: `技术: ${state.techType}` });

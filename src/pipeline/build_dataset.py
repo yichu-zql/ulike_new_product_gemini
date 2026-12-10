@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Ulike Group New Product Decision Engine v3.1 — Data Compilation & Validation Pipeline.
+Ulike Group New Product Decision Engine v4.0 — Data Compilation & Validation Pipeline.
 
-Reads raw source datasets from `data/raw/`, validates schema invariants (6 tech categories,
-tier allocations, 3-level market sizing cascade, local asset existence, 4 category groups,
-9 scalable opportunity tracks, 48 visual memory anchors, 4-category structured long-cycle radar),
-builds pre-aggregated statistics and Monday 09:10 Feishu Executive Briefing payloads,
-and writes production bundles to `data/processed/` and `outputs/`.
+Reads raw source datasets from `data/raw/`, validates schema invariants:
+- 4 consolidated business tiers (`MAIN`, `EXT`, `NEW_TRACK`, `RESERVE`, <= 5 categories)
+- 6 consolidated tech types, 4 L1 category groups, 9 scalable opportunity tracks
+- 3-level market sizing cascade, price bands, 48 local verified product images
+- 100% complete zero-ellipsis (`…`) sentences in `listSummary` and Feishu two-column briefing
+- 10-year historical big-event eras + recent marginal changes in long-cycle radar
+- Group Track x Price Band Baseline Map & Product Scenario x Persona x Track Matrix
+
+Writes production bundles to `data/processed/` and `outputs/`.
 """
 
 import json
@@ -19,9 +23,9 @@ RAW_PRODUCTS_PATH = ROOT_DIR / "data" / "raw" / "products_source.json"
 RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261210_v3.1.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261210_v4.0.0.json"
 
-VALID_TIERS = ("S", "EXT", "A", "B", "NEW_TRACK")
+VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
 VALID_TECH_TYPES = (
     "光电与激光科技",
     "电脉冲与生物电",
@@ -31,63 +35,85 @@ VALID_TECH_TYPES = (
     "智能传感与活性耗材",
 )
 VALID_MARKET_LEVELS = ("国内精准细分", "国内需求测算", "全球研报兜底")
+VALID_PRICE_BANDS = ("band_luxury", "band_core", "band_mass", "band_entry")
 CATEGORY_GROUP_ORDER = (
     "面部抗衰与促渗",
     "头皮与身体护理",
     "轻医疗与睡眠情绪",
-    "🌟 刚需光电新物种",
+    "高频刚需与口腔光电",
 )
 
 
-def _distill_text(text, limit=66):
-    s = str(text or "").strip()
-    if len(s) <= limit:
-        return s
-    for sep in ("；", "。", "，"):
-        cut = s.rfind(sep, 24, limit)
-        if cut != -1:
-            return s[:cut] + "…"
-    return s[: limit - 1] + "…"
-
-
-def build_feishu_card_payload(period_obj, period_products, period_intel, total_intent_count):
-    """Constructs a concise, executive-ready Feishu Interactive Card V2 JSON for Monday 09:10 push."""
-    s_picks = [p for p in period_products if p["tier"] == "S"][:3]
+def build_feishu_card_payload(period_obj, period_products, period_intel, monitored_tracks, total_intent_count, total_products_count):
+    """
+    Constructs a rich, zero-truncation Two-Column (`column_set`) Feishu Interactive Card JSON
+    for Monday 09:10 push (Left: Period Key Info Summary + Deep Intel + Long-Cycle Shifts;
+    Right: Main Flagships + Main-Extension Traffic Combos + True-Dose New-Track Species).
+    """
+    p_id = period_obj["id"]
+    main_picks = [p for p in period_products if p["tier"] == "MAIN"][:3]
+    ext_picks = [p for p in period_products if p["tier"] == "EXT"][:2]
     nt_picks = [p for p in period_products if p["tier"] == "NEW_TRACK"][:2]
     top_intel = period_intel[:3]
+    key_bullets = period_obj.get("keyInfoSummary") or []
 
     tier_cnt = Counter(p["tier"] for p in period_products)
     stats_line = (
         f"当期上新 {len(period_products)} 款："
-        f"S级战略主推 {tier_cnt.get('S', 0)} · "
-        f"延展品 {tier_cnt.get('EXT', 0)} · "
-        f"A/B级 {tier_cnt.get('A', 0) + tier_cnt.get('B', 0)} · "
-        f"🌟新赛道孵化 {tier_cnt.get('NEW_TRACK', 0)} ｜ "
-        f"意向库基线 {total_intent_count} 款"
+        f"战略主推 {tier_cnt.get('MAIN', 0)} · "
+        f"引流延展 {tier_cnt.get('EXT', 0)} · "
+        f"新赛道孵化 {tier_cnt.get('NEW_TRACK', 0)} · "
+        f"潜力储备 {tier_cnt.get('RESERVE', 0)} ｜ "
+        f"总库 {total_products_count} 款 · 在研意向池 {total_intent_count} 款"
     )
 
+    # Left Column Block 1: Period Key Information Numbered Executive Summary
+    summary_md = "\n".join(f"**{i}.** {line}" for i, line in enumerate(key_bullets, 1))
+
+    # Left Column Block 2: Top 3 Industry Intel & Ulike Strategic Implications (100% Complete, Zero Ellipsis!)
     intel_md_lines = []
     for idx, item in enumerate(top_intel, 1):
-        title_short = _distill_text(item["title"], 44)
-        imp_short = _distill_text(item["ulikeImplication"], 64)
         intel_md_lines.append(
-            f"**{idx}. [{item['impactLevel']}] {title_short}**\n"
-            f"↳ *集团启示：{imp_short}*"
+            f"**{idx}. [{item['impactLevel']}] {item['title']}**\n"
+            f"↳ *集团启示：{item['ulikeImplication']}*"
         )
 
-    prod_md_lines = []
-    for p in s_picks + nt_picks:
-        tag_prefix = "🌟【新赛道】" if p["tier"] == "NEW_TRACK" else "🔥【S级主推】"
-        brands_str = "/".join(p["brands"])
-        species_short = _distill_text(p["categoryBreakthrough"]["newSpecies"], 54)
-        mem = p.get("visualHammer", {}).get("memoryAnchor", {})
-        mem_sym = mem.get("symbol", "")
-        prod_md_lines.append(
-            f"{tag_prefix}**{p['name']}**（{brands_str}）\n"
-            f"• 对标：{p['refProduct']['brandModel']} `{p['refProduct']['priceDisplay'].split('·')[0].strip()}` ｜ "
-            f"规模：**{p['market']['headline']}**\n"
-            f"• 破界创新：{species_short} ｜ 🎬 {mem_sym}"
+    # Left Column Block 3: Long-Cycle Track Shifts for this period
+    lc_shifts = []
+    for trk in monitored_tracks:
+        for ms in trk.get("recentUpdates", trk.get("milestones", [])):
+            if ms.get("periodId") == p_id:
+                lc_shifts.append(f"• **{trk['name']}**：{ms['fact']}（*应对：{ms['action']}*）")
+                break
+    lc_md = "\n".join(lc_shifts[:2]) if lc_shifts else "• 常驻6大战略赛道持续按十年历史坐标跟踪最新拐点。"
+
+    left_col_md = (
+        "📋 **一、本期关键信息精要汇总**\n" + summary_md +
+        "\n\n📰 **二、重点行业资讯与集团应对启示**\n" + "\n\n".join(intel_md_lines) +
+        "\n\n🏛 **三、常驻长周期赛道异动提示**\n" + lc_md
+    )
+
+    # Right Column Block 1: Main Flagships (战略主推)
+    def fmt_prod(prefix, p, include_synergy=False):
+        brand_str = p.get("recommendedBrandLine") or "/".join(p.get("brands") or [])
+        price_short = p["refProduct"]["priceDisplay"].split("·")[0].strip()
+        mem_sym = p.get("visualHammer", {}).get("memoryAnchor", {}).get("symbol", "")
+        syn_str = f" ｜ 协同：**{p.get('synergyAnchor', '')}**" if include_synergy and p.get("synergyAnchor") else ""
+        return (
+            f"{prefix}**{p['name']}**（{brand_str}{syn_str}）\n"
+            f"• 对标：{p['refProduct']['brandModel']} `{price_short}` ｜ 规模：**{p['market']['headline']}**\n"
+            f"• 破界创新：{p['categoryBreakthrough']['newSpecies']} ｜ 记忆点：{mem_sym}"
         )
+
+    main_md = "\n\n".join(fmt_prod("【战略主推】", p) for p in main_picks) or "本期重点围绕存量旗舰做引流与跨界孵化。"
+    ext_md = "\n\n".join(fmt_prod("【引流延展】", p, include_synergy=True) for p in ext_picks) or "依托现有专研次抛耗材锁死复购。"
+    nt_md = "\n\n".join(fmt_prod("【新赛道孵化】", p) for p in nt_picks) or "持续评估跨界消费医疗新品。"
+
+    right_col_md = (
+        "🔥 **四、当期战略主推旗舰精选（重投破亿锚点）**\n" + main_md +
+        "\n\n🔗 **五、主辅协同引流与耗材延展推荐（省品宣费互相带量）**\n" + ext_md +
+        "\n\n🌟 **六、跨界新赛道真剂量孵化物种**\n" + nt_md
+    )
 
     dashboard_url = "https://yichu-zql.github.io/ulike_new_product_gemini/"
 
@@ -99,11 +125,11 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, total_i
                 "template": "carmine",
                 "title": {
                     "tag": "plain_text",
-                    "content": f"由莱集团 · 机会新品与行业风向早报 ｜ {period_obj['label']}"
+                    "content": f"由莱集团 · 机会新品与行业风向双栏早报 ｜ {period_obj['label']}"
                 },
                 "subtitle": {
                     "tag": "plain_text",
-                    "content": "每周一 09:10 定时推送 · 战略选品与新物种孵化内参"
+                    "content": "每周一 09:10 定时推送 · 零截断完整版战略选品与主辅协同内参"
                 }
             },
             "elements": [
@@ -111,24 +137,40 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, total_i
                     "tag": "div",
                     "text": {
                         "tag": "lark_md",
-                        "content": f"💡 **本期核心风向**：{period_obj['editorHeadline']}\n📊 `{stats_line}`"
+                        "content": f"**🧭 本期核心风向**：{period_obj['editorHeadline']}\n`{stats_line}`"
                     }
                 },
                 {"tag": "hr"},
                 {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": "📰 **一、本周必看行业资讯（精选 Top 3）**\n\n" + "\n\n".join(intel_md_lines)
-                    }
-                },
-                {"tag": "hr"},
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": "🚀 **二、当期核心主推与新赛道黑马**\n\n" + "\n\n".join(prod_md_lines)
-                    }
+                    "tag": "column_set",
+                    "flex_mode": "bisect",
+                    "background_style": "default",
+                    "columns": [
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 46,
+                            "vertical_align": "top",
+                            "elements": [
+                                {
+                                    "tag": "div",
+                                    "text": {"tag": "lark_md", "content": left_col_md}
+                                }
+                            ]
+                        },
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 54,
+                            "vertical_align": "top",
+                            "elements": [
+                                {
+                                    "tag": "div",
+                                    "text": {"tag": "lark_md", "content": right_col_md}
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {"tag": "hr"},
                 {
@@ -136,21 +178,21 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, total_i
                     "actions": [
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "📊 打开完整新品决策工作台"},
+                            "text": {"tag": "plain_text", "content": "打开机会新品总库"},
                             "type": "primary",
                             "url": dashboard_url
                         },
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "★ 查看意向立项深化库"},
+                            "text": {"tag": "plain_text", "content": "查看意向立项深化库"},
                             "type": "default",
                             "url": f"{dashboard_url}#workspace=intent"
                         },
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "📰 查看长周期行业雷达"},
+                            "text": {"tag": "plain_text", "content": "查看集团产品地图与长周期雷达"},
                             "type": "default",
-                            "url": f"{dashboard_url}#workspace=intel"
+                            "url": f"{dashboard_url}#workspace=strategy"
                         }
                     ]
                 }
@@ -171,7 +213,7 @@ def compile_bundle():
 
     opp_track_ids = {t["id"] for t in intel_data.get("opportunityTracks", [])}
 
-    tier_order = {"S": 0, "NEW_TRACK": 1, "EXT": 2, "A": 3, "B": 4}
+    tier_order = {"MAIN": 0, "EXT": 1, "NEW_TRACK": 2, "RESERVE": 3}
     products.sort(key=lambda x: (tier_order.get(x["tier"], 9), 0 if x.get("initialIntent") else 1, -float(x["market"]["numericRMB"])))
 
     seen_ids = set()
@@ -182,6 +224,7 @@ def compile_bundle():
     track_counts = Counter()
     opp_track_counts = Counter()
     period_counts = Counter()
+    price_band_counts = Counter()
     initial_intent_count = 0
 
     for idx, item in enumerate(products, 1):
@@ -200,8 +243,17 @@ def compile_bundle():
             raise ValueError(f"Invalid categoryGroup {item.get('categoryGroup')} on {pid}")
         if item.get("opportunityTrackId") not in opp_track_ids:
             raise ValueError(f"Invalid opportunityTrackId {item.get('opportunityTrackId')} on {pid}")
+        if item.get("priceBand") not in VALID_PRICE_BANDS:
+            raise ValueError(f"Invalid priceBand {item.get('priceBand')} on {pid}")
         if not item.get("techToCrack"):
             raise ValueError(f"Missing techToCrack on {pid}")
+        if not item.get("synergyAnchor"):
+            raise ValueError(f"Missing synergyAnchor on {pid}")
+
+        # Verify zero ellipsis / chopped strings in listSummary
+        for lk, lv in item.get("listSummary", {}).items():
+            if isinstance(lv, str) and ("…" in lv or "**" in lv):
+                raise ValueError(f"Truncated or raw markdown in listSummary.{lk} on {pid}: {lv}")
 
         mem = item.get("visualHammer", {}).get("memoryAnchor", {})
         if not (mem.get("symbol") and mem.get("sellingPoint") and mem.get("vividAnalogy")):
@@ -223,8 +275,17 @@ def compile_bundle():
         track_counts[item["channelTrack"]] += 1
         opp_track_counts[item["opportunityTrackId"]] += 1
         period_counts[item["periodId"]] += 1
+        price_band_counts[item["priceBand"]] += 1
         if item.get("initialIntent"):
             initial_intent_count += 1
+
+    # Validate long-cycle historical eras & period keyInfoSummary
+    for pr in intel_data.get("periods", []):
+        if not pr.get("keyInfoSummary") or len(pr["keyInfoSummary"]) < 4:
+            raise ValueError(f"Period {pr.get('id')} missing keyInfoSummary list")
+    for mtrk in intel_data.get("monitoredTracks", []):
+        if not mtrk.get("historicalEras") or len(mtrk["historicalEras"]) < 3:
+            raise ValueError(f"Monitored track {mtrk.get('id')} missing historicalEras")
 
     category_groups_meta = []
     for g_name in CATEGORY_GROUP_ORDER:
@@ -255,28 +316,47 @@ def compile_bundle():
         brand_profiles_meta.append(b_copy)
 
     feishu_digests = {}
+    monitored_tracks = intel_data.get("monitoredTracks", [])
     for p_obj in intel_data["periods"]:
         p_id = p_obj["id"]
         p_prods = [it for it in products if it["periodId"] == p_id]
         p_intel = [n for n in intel_data["items"] if n["periodId"] == p_id]
+        lc_highlights = []
+        for trk in monitored_tracks:
+            for ms in trk.get("recentUpdates", trk.get("milestones", [])):
+                if ms.get("periodId") == p_id:
+                    lc_highlights.append({
+                        "trackId": trk["id"],
+                        "trackName": trk["name"],
+                        "signalTag": ms["signalTag"],
+                        "fact": ms["fact"],
+                        "action": ms["action"],
+                    })
+                    break
         feishu_digests[p_id] = {
             "period": p_obj,
             "productCount": len(p_prods),
             "intelCount": len(p_intel),
-            "topStrategicProducts": [it["id"] for it in p_prods if it["tier"] == "S"][:3],
+            "topStrategicProducts": [it["id"] for it in p_prods if it["tier"] == "MAIN"][:3],
+            "topExtensionProducts": [it["id"] for it in p_prods if it["tier"] == "EXT"][:2],
             "topNewTrackProducts": [it["id"] for it in p_prods if it["tier"] == "NEW_TRACK"][:2],
             "topIntelIds": [n["id"] for n in p_intel[:3]],
-            "feishuCardPayload": build_feishu_card_payload(p_obj, p_prods, p_intel, initial_intent_count),
+            "longCycleHighlights": lc_highlights[:2],
+            "feishuCardPayload": build_feishu_card_payload(
+                p_obj, p_prods, p_intel, monitored_tracks, initial_intent_count, len(products)
+            ),
         }
 
     bundle = {
-        "version": "3.1.0",
+        "version": "4.0.0",
         "updatedAt": "2026-12-10",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
-        "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期一页纸早报",
+        "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期双栏一页纸早报",
         "taxonomy": {
+            "tiers": list(VALID_TIERS),
             "techTypes": list(VALID_TECH_TYPES),
+            "priceBands": intel_data.get("priceBands", []),
             "categoryGroups": category_groups_meta,
             "subCategories": [{"name": k, "count": v} for k, v in subcat_counts.most_common()],
             "channelTracks": [{"name": k, "count": v} for k, v in track_counts.most_common()],
@@ -291,9 +371,12 @@ def compile_bundle():
             "techTypes": dict(tech_counts),
             "subCategories": dict(subcat_counts),
             "opportunityTracks": dict(opp_track_counts),
+            "priceBands": dict(price_band_counts),
             "periods": dict(period_counts),
             "initialIntent": initial_intent_count,
         },
+        "groupBaselineProducts": intel_data.get("groupBaselineProducts", []),
+        "scenarioMatrix": intel_data.get("scenarioMatrix", []),
         "products": products,
         "industryIntel": intel_data,
         "feishuDigests": feishu_digests,
@@ -310,13 +393,14 @@ def compile_bundle():
 
     latest_period_id = intel_data["periods"][0]["id"]
     OUTPUT_FEISHU_PREVIEW_PATH.write_text(
-        json.dumps(feishu_digests[latest_period_id]["feishuCardPayload"], ensure_ascii=False, indent=2),
+        json.dumps(feishu_digests[latest_period_id]["feishuCardPayload"], ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
-    print(f"[OK] Compiled v3.1.0 bundle: {len(products)} products, {len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items.")
-    print(f"     Category Groups: {[(g['groupName'], g['count']) for g in category_groups_meta]}")
-    print(f"     Opportunity Tracks: {dict(opp_track_counts)}")
+    print(
+        f"[OK] Compiled v4.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"{len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items."
+    )
 
 
 if __name__ == "__main__":

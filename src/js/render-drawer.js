@@ -13,7 +13,7 @@
     if (!item) return;
     state.activeDrawerId = id;
 
-    const tMeta = TIER_META[item.tier] || TIER_META.S;
+    const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
     const inIntent = isInIntentPool(item.id);
     const dBtn = document.getElementById('drawer-intent-btn');
     dBtn.className = `intent-btn ${inIntent ? 'active' : ''}`;
@@ -24,8 +24,8 @@
     document.getElementById('drawer-pos-indicator').textContent = posIdx >= 0 ? `${posIdx + 1} / ${listIds.length}` : '';
 
     const brandTags = item.tier === 'NEW_TRACK'
-      ? `<span class="b-tag b-新赛道孵化" style="font-size:12px;padding:3px 9px;">${esc(item.recommendedBrandLine || '🌟 建议独立新品牌')}</span>`
-      : (item.brands || []).map((b) => `<span class="b-tag b-${esc(b)}" style="font-size:12px;padding:3px 9px;">${esc(b)}</span>`).join(' ');
+      ? `<span class="b-tag b-新赛道孵化" style="font-size:12px;padding:3px 9px;">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
+      : (item.brands || []).map((b) => `<span class="b-tag" style="font-size:12px;padding:3px 9px;">${esc(b)}</span>`).join(' ');
     const refLinks = (item.refProduct?.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-weight:700;">${esc(l.title)} ↗</a>`).join(' · ');
 
     const def = item.definitionCard || {};
@@ -62,12 +62,12 @@
           <h2 style="font-size:21px;font-weight:800;line-height:1.32;">${esc(item.name)}</h2>
 
           ${item.signalUpgrade ? `<div class="signal-upgrade-strip" style="border-radius:8px;">${esc(item.signalUpgrade)}</div>` : ''}
-          ${item.parentTrack ? `<div class="info-tile" style="border-left:3px solid var(--tier-ext);"><strong>🔗 延展关联：</strong>${esc(item.parentTrack)}</div>` : ''}
+          ${(item.parentTrack || (item.tier === 'EXT' && item.synergyAnchor)) ? `<div class="info-tile" style="border-left:3px solid var(--primary);"><strong>🔗 主辅协同与引流逻辑：</strong>${esc(item.parentTrack || item.synergyAnchor)}</div>` : ''}
 
           <div class="grid-3">
             <div class="info-tile"><h5>单品机会盘 ${marketLevelBadge(item.market.level)}</h5><strong style="font-size:13.5px;">${esc(item.market.headline)}</strong></div>
-            <div class="info-tile"><h5>我方技术基础</h5><strong style="font-size:13.5px;">${esc(item.market.capabilityFit)}</strong></div>
-            <div class="info-tile"><h5>形态 & 主销平台</h5><strong style="font-size:13px;">${esc(item.formFactor)}（${esc((item.platforms || []).slice(0, 3).join('/'))}）</strong></div>
+            <div class="info-tile"><h5>我方技术基础 & 指导价带</h5><strong style="font-size:13px;">${esc(item.market.capabilityFit)}（规划约 ¥${esc(item.recommendedPriceRMB || 1299)}）</strong></div>
+            <div class="info-tile"><h5>形态 & 主销平台</h5><strong style="font-size:13px;">${esc(item.formFactor)}（${esc((item.platforms || []).join('/'))}）</strong></div>
           </div>
 
           <div class="info-tile" style="background:var(--primary-soft);border-color:var(--primary-border);">

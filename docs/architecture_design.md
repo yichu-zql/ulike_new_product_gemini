@@ -1,6 +1,6 @@
-# 由莱集团 · 机会新品决策引擎技术架构设计 (v3.1.0)
+# 由莱集团 · 机会新品决策引擎技术架构设计 (v4.0.0)
 
-> **架构原则**：零外部 CDN 依赖（内外网通吃）、白天/黑夜双主题 Token 驱动、双态筛选与两段式深化工作流解耦、离线 Base64/Canvas 零裂图导出、严格自动化门禁校验。
+> **架构原则**：零外部 CDN 依赖（内外网通吃）、白天/黑夜双主题高定克制配色 Token、全链路零省略号强契约校验、集团产品地图与场景三维矩阵驱动、离线 Base64 + 2x 双栏 Canvas 零裂图导出。
 
 ---
 
@@ -9,31 +9,31 @@
 ```mermaid
 flowchart LR
   subgraph Raw["1. 原始数据层 (data/raw/)"]
-    P["products_source.json\n(48款新品 + 记忆点视觉锤 + 赛道/品牌归属)"]
-    I["industry_intel_source.json\n(9大机会赛道 + 4分类长周期雷达 + 多期资讯)"]
-    A["assets/products/*\n(48张本地校验实拍图)"]
+    P["products_source.json\n(48款新品 · 4大业务分类 · 主辅协同锚点 · 价格带)"]
+    I["industry_intel_source.json\n(9大赛道 · 10款在售基线 · 6大场景矩阵 · 十年历史脉络)"]
+    A["assets/products/*\n(48张本地校验白底/实拍图)"]
   end
 
-  subgraph Pipeline["2. 编译与推送管道 (src/pipeline/)"]
-    B["build_dataset.py\nSchema强校验 + 赛道母盘聚合 + 早报卡片编译"]
-    F["feishu_push.py\n企业自建应用(群+个人) & Dry-Run质检"]
+  subgraph Pipeline["2. 编译与质检管道 (src/pipeline/)"]
+    B["build_dataset.py\n零截断强校验 + 赛道/价格带聚合 + 飞书column_set双栏编译"]
+    F["feishu_push.py\n零省略号审计 + 企业自建应用(群+个人) & Dry-Run"]
   end
 
   subgraph Bundle["3. 产物层 (data/processed/ & outputs/)"]
     J1["hub_bundle_v3.json"]
     J2["hub_bundle_v3.js"]
-    O1["outputs/feishu_weekly_card_preview_*.json"]
-    O2["outputs/ulike_hub_weekly_brief_audit_*.md"]
+    O1["outputs/feishu_weekly_card_preview_20261210_v4.0.0.json"]
+    O2["outputs/ulike_hub_weekly_brief_audit_20261210_v4.0.0.md"]
   end
 
   subgraph WebApp["4. 双主题模块化前端 (index.html + src/)"]
-    S["state.js\n双态筛选状态 / PRD在线微调持久化 / #snapshot分享"]
-    V1["render-catalog.js\nC+A<->D双态筛选 + 赛道/品牌抬头卡 + 6要素卡片 + 11维表"]
+    S["state.js\n4大分类 / 产品地图状态 / PRD微调持久化 / #snapshot分享"]
+    V1["render-catalog.js\n左对齐紧凑筛选 + 全局吸顶条 + 经典零截断卡片 + 11维表"]
     V2["render-intent.js\n四位一体深化工作台 + 单品Base64离线提案卡导出"]
-    V3["render-strategy.js\n交互SVG气泡图 + 品牌×二级品类空白热力图"]
-    V4["render-intel.js\n周报归档 + 4分类左目录右画布长周期坐标趋势图"]
-    V5["render-drawer.js\n详情抽屉 + 「给桃子剃毛」式记忆点视觉锤画板"]
-    V6["render-feishu.js\n早报预览校验 + Base64离线HTML导出 + 2x高清PNG海报导出"]
+    V3["render-strategy.js\n等高气泡矩阵 + 9赛道×4价格带产品地图 + 6场景三维矩阵"]
+    V4["render-intel.js\n每期关键信息编号精要 + 十年四代际历史大事件与近期动态"]
+    V5["render-drawer.js\n详情抽屉 + 主辅协同角色 + 记忆点视觉锤画板"]
+    V6["render-feishu.js\n左右双栏早报预览 + 6项质检 + Base64 HTML + 2x双栏PNG"]
   end
 
   Raw --> B --> Bundle
@@ -43,15 +43,14 @@ flowchart LR
 
 ---
 
-## 2. 核心工程机制
+## 2. 核心工程机制（v4.0 升级）
 
-1. **零外部运行时依赖（Zero External CDN）与缓存指纹**：
-   - 不加载任何第三方字体、图标或 JS CDN；48 张标杆产品实拍图均存于本地 `assets/products/`，所有气泡图与长周期坐标演进图均使用原生内联 SVG 绘制，`index.html` 静态资源统一携带 `?v=3.1.0` 版本指纹防止升级后样式缓存错位。
-2. **双态筛选控制台与全视口无缝吸顶架构（`C+A ↔ D`）**：
-   - 键盘搜索采用无损局部更新 `renderCatalogSearchResultsOnly()`，在毫秒级刷新命中结果、计数与置顶面包屑的同时保持 `<input>` 焦点与 IME 中文输入法组词零中断。
-   - 全局置顶精简栏 `#global-sticky-bar` 内嵌锚定于 `header.topbar` 底部（`position: absolute; top: 100%`），在桌面宽屏与窄视口多行折叠顶栏下均保持 0px 重叠与零滚动抖动。
-3. **离线零裂图双擎导出（Base64 Data URI + 2x Retina Canvas）**：
-   - 针对飞书周一早报与单品一页纸立项提案卡，`render-feishu.js` 与 `render-intent.js` 在导出独立 `.html` 前自动并发读取本地产品实拍图并编码为 `data:image/...;base64,...` 内联 URI，彻底解决离线打开或跨设备转发时的相对路径图片加载失败问题。
-   - 同时提供原生 HTML5 2D Canvas 2x 高清长图导出（`1280px` 渲染宽度 + `fitCanvasText` 动态防截断），一键生成可直发飞书/微信群的 `.png` 早报长图。
-4. **飞书每周一 09:10 安全推送架构**：
-   - `CRON_TZ=Asia/Shanghai 10 9 * * 1` 定时调度，支持企业自建应用同时推送群组 (`chat_id`) 与个人 (`email`/`open_id`)；当 `FEISHU_APP_ID` / `FEISHU_APP_SECRET` 留空时自动执行本地 5 项内容质量与 `<28KB` 载荷校验并安全静默退出。
+1. **全链路零省略号与括号闭合强契约门禁**：
+   - `src/pipeline/build_dataset.py` 与 `src/pipeline/feishu_push.py` 在编译与审计阶段强制拦截任何包含 `…`、`...` 或残留 Markdown 符号的字段；前端卡片移除 `-webkit-line-clamp` 与 `.slice()` 硬截断，确保 Web 卡片、11 维表、飞书 JSON、离线 HTML 与 2x PNG 全链路 100% 完整成句。
+2. **统一激活色 Token 与左对齐响应式筛选网格**：
+   - `src/styles/tokens.css` 统一定义 `--active-pill-bg`（白天 `#9E1B5E` / 黑夜 `#BE185D`），确保所有筛选项（含 `全部`）选中底色一致。
+   - `.uf-console` 在桌面端保持 `64px` 维度标签同轴左对齐（误差 `0.0px`）与单行紧凑下拉排布；在 `≤ 760px` 移动端自动切换为 `flex: 0 0 auto; width: 100%` 垂直流式布局，配合 `grid-template-columns: minmax(0, 1fr)` 彻底消除窄屏横向撑开与纵向空白。
+3. **2x Retina 左右双栏自适应折行 Canvas 海报引擎**：
+   - `render-feishu.js` 的 `exportFeishuPosterPng` 采用 `1120px × 2`（物理像素 `2240px`）双栏画布，对左栏（关键信息精要 + 资讯启示 + 长周期异动）与右栏（主推旗舰 + 引流延展 + 新赛道物种及实拍图）全量采用 `wrapLines()` 逐字测量折行并按 `Math.max(leftEndY, rightEndY)` 动态封底，实现零截断高清双栏海报直出。
+4. **飞书每周一 09:10 原生 `column_set` 双栏卡片安全推送**：
+   - 采用飞书 Interactive Card `column_set` (`weight: 46 : 54`) 原生双栏组件，单卡体积稳定在 `7.8–8.6 KB`（远低于 `28 KB` 上限）；`FEISHU_APP_ID` / `FEISHU_APP_SECRET` 留空时默认执行本地审计并安全跳过网络请求。

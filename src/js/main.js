@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ulike Hub v3.1 — Main Controller, Event Delegation, Scroll-Sticky & Routing
+   Ulike Hub v4.0 — Main Controller, Event Delegation, Scroll-Sticky & Routing
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -55,11 +55,19 @@
     if (!stickyEl) return;
     const shouldShow =
       state.workspace === 'catalog' &&
-      state.filterLayout === 'top' &&
-      (global.scrollY || global.pageYOffset || 0) > 210;
+      (global.scrollY || global.pageYOffset || 0) > 180;
     stickyEl.classList.toggle('visible', shouldShow);
-    if (!shouldShow && state.stickyMatrixExpanded) {
-      state.stickyMatrixExpanded = false;
+    if (!shouldShow) {
+      if (state.stickyMatrixExpanded) {
+        state.stickyMatrixExpanded = false;
+      }
+      const pop = stickyEl.querySelector('.sticky-matrix-popover');
+      if (pop) pop.remove();
+      const expBtn = stickyEl.querySelector('[data-toggle-sticky-matrix]');
+      if (expBtn) {
+        expBtn.classList.remove('open');
+        expBtn.textContent = '展开完整筛选面板 ▾';
+      }
     }
   }
 
@@ -99,7 +107,6 @@
   }
 
   function bindEvents() {
-    // Smooth Scroll Listener for Scheme A Sticky Shrink Bar
     global.addEventListener('scroll', updateStickyBarVisibility, { passive: true });
     global.addEventListener('resize', syncTopbarHeightVar, { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
@@ -160,8 +167,8 @@
         const added = App.toggleIntentQuick(pid);
         const prod = PRODUCT_MAP.get(pid);
         App.showToast(added
-          ? `★ 已加入意向深化库：${prod ? prod.name.slice(0, 18) : pid}`
-          : `已移出意向深化库：${prod ? prod.name.slice(0, 18) : pid}`
+          ? `★ 已加入意向深化库：${prod ? prod.name : pid}`
+          : `已移出意向深化库：${prod ? prod.name : pid}`
         );
         renderActiveWorkspace();
         if (state.activeDrawerId === pid) App.openDrawer(pid);
@@ -186,25 +193,28 @@
         return;
       }
 
-      // 4. Dual-Mode Filter Layout Switch (C+A Top Matrix <-> D Left Tree)
+      // 4. Filter Layout Switch (back-compat)
       const flBtn = target.closest('[data-filter-layout]');
       if (flBtn) {
         const nextLayout = flBtn.getAttribute('data-filter-layout');
         App.setFilterLayout(nextLayout);
         renderActiveWorkspace();
-        App.showToast(nextLayout === 'left'
-          ? '◧ 已切换为左栏多维筛选导航树模式（每个维度顶部突出『全部』）'
-          : '▤ 已切换为顶栏压缩矩阵 + 下滑吸顶模式');
         return;
       }
 
-      // 5. Sticky Bar Popover Matrix Toggle & Scroll Top & Single Crumb Delete
+      // 5. Sticky Bar Popover Toggle, Scroll Top & Single Crumb Delete
       if (target.closest('[data-toggle-sticky-matrix]')) {
         state.stickyMatrixExpanded = !state.stickyMatrixExpanded;
         App.renderCatalogWorkspace();
         return;
       }
       if (target.closest('[data-scroll-top]')) {
+        if (state.stickyMatrixExpanded) {
+          state.stickyMatrixExpanded = false;
+          App.renderCatalogWorkspace();
+        }
+        const stickyEl = document.getElementById('global-sticky-bar');
+        if (stickyEl) stickyEl.classList.remove('visible');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -232,7 +242,7 @@
         return;
       }
 
-      // 8. Scalable Opportunity Track Camp & Track Card Selection
+      // 8. Opportunity Track & Brand Selection
       const campBtn = target.closest('[data-opptrack-camp]');
       if (campBtn) {
         const nextCamp = campBtn.getAttribute('data-opptrack-camp');
@@ -243,7 +253,8 @@
       }
       const oppTrkBtn = target.closest('[data-select-opptrack]');
       if (oppTrkBtn) {
-        state.selectedOppTrackId = oppTrkBtn.getAttribute('data-select-opptrack');
+        const trkId = oppTrkBtn.getAttribute('data-select-opptrack');
+        state.selectedOppTrackId = (state.selectedOppTrackId === trkId && trkId !== 'ALL') ? 'ALL' : trkId;
         state.catalogLens = 'opp_track';
         renderActiveWorkspace();
         return;
@@ -255,7 +266,7 @@
         return;
       }
 
-      // 9. Multi-Facet Filter Pills (Period, Tier, Brand, CategoryGroup, SubCategory, Tech, Sourcing Track)
+      // 9. Multi-Facet Filter Pills (Period, 4 Consolidated Tiers, Brand, L1/L2 Categories, Tech, Sourcing Track)
       const periodBtn = target.closest('[data-period]');
       if (periodBtn) {
         const v = periodBtn.getAttribute('data-period');
@@ -294,8 +305,16 @@
       const subBtn = target.closest('[data-subcat]');
       if (subBtn) {
         const sc = subBtn.getAttribute('data-subcat');
-        state.categoryGroup = 'ALL';
-        state.subCategory = (state.subCategory === sc && sc !== 'ALL') ? 'ALL' : sc;
+        if (sc === 'ALL') {
+          state.subCategory = 'ALL';
+        } else {
+          state.subCategory = state.subCategory === sc ? 'ALL' : sc;
+          if (state.subCategory !== 'ALL' && state.categoryGroup !== 'ALL') {
+            const activeGrp = (BUNDLE.taxonomy?.categoryGroups || []).find((g) => g.groupName === state.categoryGroup);
+            const belongs = activeGrp && (activeGrp.subCategories || []).some((s) => s.name === sc);
+            if (!belongs) state.categoryGroup = 'ALL';
+          }
+        }
         renderActiveWorkspace();
         return;
       }
@@ -357,7 +376,10 @@
       const feishuJump = target.closest('[data-feishu-jump]');
       if (feishuJump) {
         App.closeFeishuModal();
-        state.workspace = feishuJump.getAttribute('data-feishu-jump');
+        const nextWs = feishuJump.getAttribute('data-feishu-jump');
+        state.workspace = nextWs;
+        if (nextWs === 'strategy') state.stratSubView = 'product_map';
+        if (nextWs === 'intel') state.intelMode = 'longcycle';
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -410,7 +432,23 @@
         return;
       }
 
-      // 15. Strategy Bubble & Heatmap Jump
+      // 15. Strategy Panorama, Track x Price Band Product Map & Scenario Matrix Controls
+      const stratSubBtn = target.closest('[data-strat-subview]');
+      if (stratSubBtn) {
+        state.stratSubView = stratSubBtn.getAttribute('data-strat-subview');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      if (target.closest('[data-strat-reset]')) {
+        state.stratPeriod = 'ALL';
+        state.stratBrand = 'ALL';
+        state.stratCategory = 'ALL';
+        state.stratTrack = 'ALL';
+        state.stratTech = 'ALL';
+        App.renderStrategyWorkspace();
+        App.showToast('已重置战略气泡图筛选条件');
+        return;
+      }
       const bubbleNode = target.closest('[data-select-bubble]');
       if (bubbleNode) {
         state.selectedBubbleId = bubbleNode.getAttribute('data-select-bubble');
@@ -420,6 +458,30 @@
       const stratBrandBtn = target.closest('[data-strat-brand]');
       if (stratBrandBtn) {
         state.stratBrand = stratBrandBtn.getAttribute('data-strat-brand');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const mapBrandBtn = target.closest('[data-map-brand]');
+      if (mapBrandBtn) {
+        state.mapBrandFilter = mapBrandBtn.getAttribute('data-map-brand');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const mapStatusBtn = target.closest('[data-map-status]');
+      if (mapStatusBtn) {
+        state.mapStatusFilter = mapStatusBtn.getAttribute('data-map-status');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const mapNodeBtn = target.closest('[data-select-mapnode]');
+      if (mapNodeBtn) {
+        state.selectedMapNodeKey = mapNodeBtn.getAttribute('data-select-mapnode');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const scnTrackBtn = target.closest('[data-scn-track]');
+      if (scnTrackBtn) {
+        state.scenarioTrackFilter = scnTrackBtn.getAttribute('data-scn-track');
         App.renderStrategyWorkspace();
         return;
       }
@@ -438,7 +500,7 @@
         return;
       }
 
-      // 16. Industry Intel & Redesigned 4-Category Long-Cycle Radar Controls
+      // 16. Industry Intel & 10-Year Historical Long-Cycle Radar Controls
       const intelModeBtn = target.closest('[data-intel-mode]');
       if (intelModeBtn) {
         state.intelMode = intelModeBtn.getAttribute('data-intel-mode');
@@ -468,14 +530,6 @@
       if (radarTrkBtn) {
         state.selectedRadarTrackId = radarTrkBtn.getAttribute('data-select-radartrack');
         state.selectedRadarPointPeriodId = null;
-        App.renderIntelWorkspace();
-        return;
-      }
-      const radarPt = target.closest('[data-radar-point]');
-      if (radarPt) {
-        const pid = radarPt.getAttribute('data-radar-point');
-        if (pid === 'baseline') return;
-        state.selectedRadarPointPeriodId = (!pid || state.selectedRadarPointPeriodId === pid) ? null : pid;
         App.renderIntelWorkspace();
         return;
       }
@@ -569,19 +623,69 @@
       }
     });
 
-    // Delegated Change Handling
+    // Delegated Change Handling (Unified Dropdowns + Strategy Matrix + Intent Stages + PK)
     document.addEventListener('change', (e) => {
       const t = e.target;
-      if (t.matches('[data-market-select]')) {
-        state.marketLevel = t.value;
-        renderActiveWorkspace();
-        return;
-      }
+      if (!t || !t.matches) return;
+
       if (t.matches('[data-period-select]')) {
         state.period = t.value;
         renderActiveWorkspace();
         return;
       }
+      if (t.matches('[data-brand-select]')) {
+        state.brand = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-opptrack-select]')) {
+        state.selectedOppTrackId = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-tech-select]')) {
+        state.techType = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-track-select]')) {
+        state.track = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-market-select]')) {
+        state.marketLevel = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-lens-select]')) {
+        App.setCatalogLens(t.value);
+        renderActiveWorkspace();
+        return;
+      }
+
+      // Strategy Panorama Dropdowns
+      if (t.matches('[data-strat-period]')) {
+        state.stratPeriod = t.value;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      if (t.matches('[data-strat-cat]')) {
+        state.stratCategory = t.value;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      if (t.matches('[data-strat-track]')) {
+        state.stratTrack = t.value;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      if (t.matches('[data-strat-tech]')) {
+        state.stratTech = t.value;
+        App.renderStrategyWorkspace();
+        return;
+      }
+
       if (t.matches('[data-toggle-pk]')) {
         const pid = t.getAttribute('data-toggle-pk');
         if (t.checked) {

@@ -17,14 +17,36 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.products = cls.bundle["products"]
         cls.intel = cls.bundle["industryIntel"]
 
-    def test_product_matrix_counts_and_tiers(self):
-        self.assertEqual(len(self.products), 48, "Total products must be 42 + 6 = 48")
+    def test_v4_consolidated_four_tiers_and_counts(self):
+        self.assertEqual(self.bundle["version"], "4.0.0")
+        self.assertEqual(len(self.products), 48, "Total products must be 48")
         tiers = Counter(p["tier"] for p in self.products)
-        self.assertEqual(tiers["S"], 16)
-        self.assertEqual(tiers["EXT"], 16)
-        self.assertEqual(tiers["A"], 5)
-        self.assertEqual(tiers["B"], 5)
+        self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
+        self.assertEqual(set(tiers.keys()), {"MAIN", "EXT", "NEW_TRACK", "RESERVE"})
+        self.assertEqual(tiers["MAIN"], 17)
+        self.assertEqual(tiers["EXT"], 17)
         self.assertEqual(tiers["NEW_TRACK"], 6)
+        self.assertEqual(tiers["RESERVE"], 8)
+
+    def test_true_dose_replacements_and_main_ext_synergy(self):
+        prod_map = {p["id"]: p for p in self.products}
+        self.assertNotIn("nt-phototherapy-mirror", prod_map)
+        self.assertNotIn("nt-microbubble-led-shower", prod_map)
+        self.assertIn("nt-periodontal-gum-tray", prod_map)
+        self.assertIn("nt-pelvic-nir-belt", prod_map)
+
+        tray = prod_map["nt-periodontal-gum-tray"]
+        belt = prod_map["nt-pelvic-nir-belt"]
+        self.assertEqual(tray["tier"], "NEW_TRACK")
+        self.assertEqual(belt["tier"], "NEW_TRACK")
+        self.assertIn("660/810nm", tray["name"])
+        self.assertIn("850nm", belt["name"])
+
+        dryer = prod_map["new-loreal-airlight-dryer"]
+        comb = prod_map["nt-redlight-straightener"]
+        self.assertEqual(dryer["tier"], "MAIN", "Red-light hair dryer must be MAIN flagship")
+        self.assertEqual(comb["tier"], "EXT", "Styling comb must be EXT traffic driver for hair dryer")
+        self.assertIn("引流", comb["synergyAnchor"])
 
     def test_initial_17_intent_baseline(self):
         intent_items = [p for p in self.products if p.get("initialIntent") is True]
@@ -32,7 +54,6 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
 
     def test_consolidated_tech_types_at_most_six(self):
         techs = {p["primaryTechType"] for p in self.products}
-        self.assertLessEqual(len(techs), 6)
         self.assertEqual(len(techs), 6)
 
     def test_new_track_rules_and_no_pure_mens(self):
@@ -49,12 +70,16 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             combined = json.dumps(item, ensure_ascii=False)
             self.assertNotIn("男士理容", combined, f"Pure men's track must be excluded: {item['id']}")
 
-    def test_product_11col_and_breakthrough_fields(self):
+    def test_product_11col_zero_truncation_and_synergy_fields(self):
         valid_levels = {"国内精准细分", "国内需求测算", "全球研报兜底"}
+        valid_bands = {"band_luxury", "band_core", "band_mass", "band_entry"}
         for p in self.products:
             pid = p["id"]
             self.assertIn(p["market"]["level"], valid_levels, f"Invalid market level on {pid}")
             self.assertGreater(float(p["market"]["numericRMB"]), 0)
+            self.assertIn(p.get("priceBand"), valid_bands, f"Invalid priceBand on {pid}")
+            self.assertGreater(int(p.get("recommendedPriceRMB") or 0), 0)
+            self.assertTrue(p.get("synergyAnchor"), f"Missing synergyAnchor on {pid}")
             self.assertTrue(p["refProduct"]["brandModel"])
             self.assertTrue(p["refProduct"]["priceDisplay"])
 
@@ -68,7 +93,10 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
                 "userDemandLevel",
                 "userDemandNote",
             ):
-                self.assertTrue(ls.get(field), f"Missing listSummary.{field} on {pid}")
+                val = ls.get(field)
+                self.assertTrue(val, f"Missing listSummary.{field} on {pid}")
+                self.assertNotIn("…", val, f"Truncated ellipsis in listSummary.{field} on {pid}")
+                self.assertNotIn("**", val, f"Raw markdown in listSummary.{field} on {pid}")
 
             cb = p.get("categoryBreakthrough") or {}
             for field in ("oldBoundary", "newMotive", "newSpecies"):
@@ -79,20 +107,49 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             self.assertTrue(p.get("techToCrack"), f"Missing techToCrack on {pid}")
 
             mem = p.get("visualHammer", {}).get("memoryAnchor") or {}
-            self.assertTrue(mem.get("symbol", "").startswith("「") and mem.get("symbol", "").endswith("」"), f"Invalid memoryAnchor.symbol on {pid}")
+            self.assertTrue(
+                mem.get("symbol", "").startswith("「") and mem.get("symbol", "").endswith("」"),
+                f"Invalid memoryAnchor.symbol on {pid}",
+            )
             self.assertTrue(mem.get("sellingPoint"), f"Missing memoryAnchor.sellingPoint on {pid}")
             self.assertTrue(mem.get("vividAnalogy"), f"Missing memoryAnchor.vividAnalogy on {pid}")
 
             self.assertEqual(len(p["definitionCard"]["steps"]), 4, f"Must have 4 UX steps on {pid}")
             self.assertTrue(p["visualHammer"]["liveExperiment"], f"Missing liveExperiment on {pid}")
 
-    def test_scalable_opportunity_tracks_and_4cat_radar(self):
+    def test_product_map_baselines_and_scenario_matrix(self):
+        prod_ids = {p["id"] for p in self.products}
+        opp_ids = {t["id"] for t in self.bundle["taxonomy"]["opportunityTracks"]}
+        band_ids = {b["id"] for b in self.bundle["taxonomy"]["priceBands"]}
+
+        baselines = self.bundle.get("groupBaselineProducts") or []
+        self.assertGreaterEqual(len(baselines), 10)
+        for base in baselines:
+            self.assertIn(base["opportunityTrackId"], opp_ids)
+            self.assertIn(base["priceBand"], band_ids)
+            self.assertEqual(base["status"], "in_market")
+
+        scenarios = self.bundle.get("scenarioMatrix") or []
+        self.assertEqual(len(scenarios), 6)
+        for scn in scenarios:
+            self.assertTrue(scn.get("scenarioName"))
+            self.assertTrue(scn.get("targetPersona"))
+            self.assertTrue(scn.get("layoutVerdict"))
+            for key in ("plannedMainIds", "plannedExtIds", "plannedNewTrackIds"):
+                for pid in scn.get(key, []):
+                    self.assertIn(pid, prod_ids, f"Invalid product ref {pid} in scenario {scn['id']}")
+
+    def test_period_key_info_summaries_and_10yr_historical_eras(self):
         tax = self.bundle["taxonomy"]
         self.assertEqual(len(tax["categoryGroups"]), 4)
         self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 48)
-        self.assertGreaterEqual(len(tax["opportunityTracks"]), 8)
-        quota = tax["monthlyTrackQuota"]
-        self.assertGreaterEqual(quota["actualNewTracks"], quota["targetMinNewTracks"])
+        self.assertGreaterEqual(len(tax["opportunityTracks"]), 9)
+
+        for pr in self.intel["periods"]:
+            summary = pr.get("keyInfoSummary") or []
+            self.assertGreaterEqual(len(summary), 4, f"Period {pr['id']} must have >= 4 keyInfoSummary bullets")
+            for bullet in summary:
+                self.assertNotIn("…", bullet)
 
         radar_cat_ids = {c["id"] for c in self.intel["radarCategories"]}
         self.assertEqual(len(radar_cat_ids), 4)
@@ -101,7 +158,8 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             self.assertIn(trk["lifecycleStage"], (1, 2, 3, 4))
             self.assertTrue(trk["oneLineVerdict"])
             self.assertTrue(trk["ulikeAction"])
-            self.assertGreaterEqual(len(trk["milestones"]), 2)
+            self.assertGreaterEqual(len(trk.get("historicalEras") or []), 4, f"Missing 10-yr eras on {trk['id']}")
+            self.assertGreaterEqual(len(trk.get("recentUpdates") or []), 2, f"Missing recentUpdates on {trk['id']}")
 
     def test_all_48_product_images_valid_and_zero_orphans(self):
         referenced = set()
@@ -122,18 +180,17 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         actual_files = {f.name for f in ASSETS_DIR.iterdir() if f.is_file() and not f.name.startswith(".")}
         self.assertEqual(referenced, actual_files, f"Orphan or missing image files: {actual_files ^ referenced}")
 
-    def test_industry_intel_and_long_cycle_tracks(self):
+    def test_industry_intel_references_valid(self):
         prod_ids = {p["id"] for p in self.products}
         self.assertGreaterEqual(len(self.intel["periods"]), 3)
         self.assertEqual(len(self.intel["monitoredTracks"]), 6)
         self.assertGreaterEqual(len(self.intel["items"]), 15)
 
-        for trk in self.intel["monitoredTracks"]:
-            self.assertGreaterEqual(len(trk["metricSeries"]), 3)
-
         for item in self.intel["items"]:
             self.assertTrue(item["title"])
             self.assertTrue(item["ulikeImplication"])
+            self.assertNotIn("…", item["title"])
+            self.assertNotIn("…", item["ulikeImplication"])
             for rel_id in item.get("relatedProductIds", []):
                 self.assertIn(rel_id, prod_ids, f"Broken relatedProductId {rel_id} in intel {item['id']}")
 

@@ -63,15 +63,8 @@ def split_csv_targets(raw: str | None) -> list[str]:
     return [part.strip() for part in raw.split(",") if part.strip()]
 
 
-def extract_card_plain_text(card: dict[str, Any]) -> str:
-    """Recursively extract human-readable text from a Feishu Interactive Card payload."""
-    chunks: list[str] = []
-
-    header_title = card.get("header", {}).get("title", {}).get("content")
-    if header_title:
-        chunks.append(str(header_title))
-
-    for elem in card.get("elements", []):
+def _collect_elem_texts(elements: list[dict[str, Any]], chunks: list[str]) -> None:
+    for elem in elements or []:
         tag = elem.get("tag")
         if tag == "markdown" and elem.get("content"):
             chunks.append(str(elem["content"]))
@@ -79,10 +72,24 @@ def extract_card_plain_text(card: dict[str, Any]) -> str:
             txt = elem.get("text", {}).get("content")
             if txt:
                 chunks.append(str(txt))
+        elif tag == "column_set":
+            for col in elem.get("columns", []):
+                _collect_elem_texts(col.get("elements", []), chunks)
         elif tag == "note":
             for sub in elem.get("elements", []):
                 if sub.get("content"):
                     chunks.append(str(sub["content"]))
+
+
+def extract_card_plain_text(card: dict[str, Any]) -> str:
+    """Recursively extract human-readable text from a Feishu Interactive Card (including two-column column_set)."""
+    chunks: list[str] = []
+
+    header_title = card.get("header", {}).get("title", {}).get("content")
+    if header_title:
+        chunks.append(str(header_title))
+
+    _collect_elem_texts(card.get("elements", []), chunks)
     return "\n".join(chunks)
 
 
@@ -121,11 +128,14 @@ def audit_period_digest(bundle: dict[str, Any], period_id: str | None = None, ma
 
     if char_count < 180:
         raise FeishuBriefError(f"Card content too sparse ({char_count} chars); check data pipeline.")
-    if char_count > 2600:
-        raise FeishuBriefError(f"Card content too verbose ({char_count} chars); exceeds 90s executive budget.")
+    if char_count > 4600:
+        raise FeishuBriefError(f"Card content too verbose ({char_count} chars); exceeds two-column executive budget.")
+
+    if "…" in plain_text or "..." in plain_text:
+        raise FeishuBriefError("Card contains ellipsis truncation ('…' or '...'); all sentences must be complete.")
 
     # Check required business sections exist in card markdown
-    required_markers = ["本期核心风向", "行业资讯", "集团启示", "破界创新"]
+    required_markers = ["本期核心风向", "关键信息精要汇总", "行业资讯", "集团启示", "破界创新"]
     missing_markers = [m for m in required_markers if m not in plain_text]
     if missing_markers:
         raise FeishuBriefError(f"Card missing core semantic sections: {missing_markers}")

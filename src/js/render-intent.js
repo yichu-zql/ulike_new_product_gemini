@@ -115,9 +115,9 @@
 
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8;' }));
-    a.download = `ulike_prd_proposal_${item.id}_v3.1.html`;
+    a.download = `ulike_prd_proposal_${item.id}_v4.0.html`;
     a.click();
-    App.showToast(`已导出自包含图片的一页纸立项提案卡：${item.name.slice(0, 14)}`);
+    App.showToast(`已导出自包含图片的一页纸立项提案卡：${item.name}`);
   }
 
   function renderWorkbenchItem(item) {
@@ -356,7 +356,7 @@
       .join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    a.download = `ulike_intent_pool_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v3.1.csv`;
+    a.download = `ulike_intent_pool_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v4.0.csv`;
     a.click();
     App.showToast(`已导出 ${items.length} 款在研意向新品 CSV 立项评审表`);
   }
@@ -369,7 +369,7 @@
     }
     const lines = [
       `# 由莱集团 · 意向新品 PRD 定义与营销视觉锤评审汇编（共 ${items.length} 款）`,
-      `> 导出日期：${new Date().toISOString().slice(0, 10)} ｜ 版本：v3.1.0`,
+      `> 导出日期：${new Date().toISOString().slice(0, 10)} ｜ 版本：v4.0.0`,
       ''
     ];
     items.forEach((it, idx) => {
@@ -389,7 +389,7 @@
     });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8;' }));
-    a.download = `ulike_intent_brief_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v3.1.md`;
+    a.download = `ulike_intent_brief_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v4.0.md`;
     a.click();
     App.showToast(`已导出 ${items.length} 款意向新品 Markdown 深化简报`);
   }
