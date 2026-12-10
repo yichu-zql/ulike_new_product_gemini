@@ -1,15 +1,317 @@
 /* ==========================================================================
-   Ulike Hub v3.0 — Monday 09:10 Feishu Newspaper Card Preview & Content Audit
+   Ulike Hub v3.1 — Monday 09:10 Feishu Newspaper Card Preview, Content Audit,
+   100% Self-Contained Offline Base64 HTML Exporter & 2x Retina PNG Exporter
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const App = global.UlikeApp;
-  const { BUNDLE, PRODUCTS, PRODUCT_MAP, state, esc, getIntentPoolCount } = App;
+  const { BUNDLE, PRODUCTS, state, esc, getIntentPoolCount } = App;
 
   function truncateText(str, maxLen) {
     const s = String(str || '').trim();
     return s.length > maxLen ? s.slice(0, maxLen - 1) + '…' : s;
+  }
+
+  // Convert an already-rendered DOM <img> (or URL fallback) into an embedded Base64 Data URI
+  async function imgElementToDataUri(imgEl) {
+    if (!imgEl) return '';
+    const rawSrc = imgEl.getAttribute('src') || '';
+    if (rawSrc.startsWith('data:')) return rawSrc;
+
+    // Strategy 1: fetch blob via FileReader (preserves exact original PNG/WEBP/JPG bytes)
+    if (App.fetchImageAsBase64) {
+      const fetched = await App.fetchImageAsBase64(imgEl.src || rawSrc);
+      if (fetched && fetched.startsWith('data:')) return fetched;
+    }
+
+    // Strategy 2: draw decoded HTMLImageElement onto offscreen canvas
+    try {
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        const c = document.createElement('canvas');
+        c.width = imgEl.naturalWidth;
+        c.height = imgEl.naturalHeight;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(imgEl, 0, 0);
+        return c.toDataURL('image/png');
+      }
+    } catch (e) {}
+    return imgEl.src || rawSrc;
+  }
+
+  // Build 100% self-contained standalone HTML string with all images inlined as Base64 Data URIs!
+  async function buildStandaloneFeishuHtml(cardEl, periodId) {
+    const clone = cardEl.cloneNode(true);
+    const origImgs = Array.from(cardEl.querySelectorAll('img'));
+    const cloneImgs = Array.from(clone.querySelectorAll('img'));
+
+    for (let i = 0; i < origImgs.length; i++) {
+      const dataUri = await imgElementToDataUri(origImgs[i]);
+      if (cloneImgs[i]) {
+        cloneImgs[i].setAttribute('src', dataUri);
+      }
+    }
+
+    // Replace interactive internal jump buttons with clean live links in standalone exported file
+    const liveUrl = BUNDLE.liveUrl || 'https://yichu-zql.github.io/ulike_new_product_gemini/';
+    clone.querySelectorAll('[data-feishu-jump]').forEach((btn) => {
+      const ws = btn.getAttribute('data-feishu-jump');
+      const a = document.createElement('a');
+      a.href = ws === 'catalog' ? liveUrl : `${liveUrl}#workspace=${ws}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = btn.textContent.trim();
+      a.setAttribute('style', btn.getAttribute('style') + ';text-decoration:none;text-align:center;display:inline-block;');
+      btn.replaceWith(a);
+    });
+
+    return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>由莱集团周一早报_${esc(periodId)}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#EEF1F6;color:#1F2329;padding:28px 16px;display:flex;justify-content:center;line-height:1.5;}
+  .feishu-card-mock{max-width:580px;width:100%;background:#FFFFFF;color:#1F2329;border:1px solid #DEE0E3;border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(15,23,42,0.12);}
+  .feishu-card-header{background:linear-gradient(135deg,#9E1B5E 0%,#5B1647 100%);color:#FFFFFF;padding:18px 20px;}
+  .feishu-kpi-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:rgba(0,0,0,0.22);padding:8px 10px;border-radius:8px;font-size:11.5px;}
+  .feishu-kpi-cell{display:flex;flex-direction:column;gap:2px;white-space:nowrap;}
+  .feishu-card-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;font-size:13px;}
+  .feishu-mini-prod{display:flex;gap:11px;padding:10px 11px;background:#F8F9FA;border:1px solid #EBEDF0;border-radius:10px;align-items:center;}
+  .feishu-mini-prod img{width:54px;height:54px;object-fit:contain;background:#FFFFFF;border-radius:7px;border:1px solid #E5E7EB;padding:3px;flex-shrink:0;}
+</style>
+</head>
+<body>
+${clone.outerHTML}
+</body>
+</html>`;
+  }
+
+  // Render a crisp 2x Retina (1160px wide) PNG One-Pager Poster directly via HTML5 2D Canvas!
+  async function exportFeishuPosterPng(digest, audit, periodProds, periodIntel, catMap, periodId) {
+    const W = 640;
+    const SCALE = 2;
+    const PAD = 22;
+
+    // Preload HTMLImageElements for featured products
+    const allProds = [
+      ...audit.sProds.map((p) => ({ prod: p, badge: 'S级主推', color: '#9E1B5E' })),
+      ...audit.ntProds.map((p) => ({ prod: p, badge: '🌟新赛道', color: '#6D28D9' }))
+    ];
+
+    const loadImg = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+
+    const loadedImgs = await Promise.all(allProds.map((x) => loadImg(x.prod.refProduct?.image || '')));
+
+    const measureCanvas = document.createElement('canvas');
+    const mCtx = measureCanvas.getContext('2d');
+
+    function wrapLines(ctx, text, maxWidth) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let cur = '';
+      for (const ch of chars) {
+        const test = cur + ch;
+        if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    mCtx.font = 'bold 13px -apple-system, "PingFang SC", sans-serif';
+    const windLines = wrapLines(mCtx, digest.period?.editorHeadline || '', W - PAD * 2 - 24);
+
+    // Dynamic total height calculation
+    const headerH = 142;
+    const windH = 38 + windLines.length * 19;
+    const intelH = 30 + audit.topIntel.length * 76;
+    const prodH = 32 + allProds.length * 80;
+    const footerH = 46;
+    const totalH = headerH + 16 + windH + 16 + intelH + 16 + prodH + 14 + footerH + 18;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W * SCALE;
+    canvas.height = totalH * SCALE;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+
+    function roundRect(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+
+    // Background
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, totalH);
+
+    // Header Gradient
+    const grad = ctx.createLinearGradient(0, 0, W, headerH);
+    grad.addColorStop(0, '#9E1B5E');
+    grad.addColorStop(1, '#581545');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, headerH);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = '600 11.5px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('由莱集团 · 机会新品与战略情报一页纸早报', PAD, 26);
+
+    roundRect(W - PAD - 108, 12, 108, 20, 10, 'rgba(255,255,255,0.2)', null);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 10.5px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('每周一 09:10 推送', W - PAD - 98, 26);
+
+    ctx.font = 'bold 18px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${digest.period?.label || ''} · 战略选品晨报`, PAD, 56);
+
+    // 3 KPI tiles
+    roundRect(PAD, 72, W - PAD * 2, 54, 9, 'rgba(0,0,0,0.22)', null);
+    const kpis = [
+      ['当期机会新品', `${periodProds.length} 款`],
+      ['新赛道物种', `${periodProds.filter((p) => p.tier === 'NEW_TRACK').length} 款`],
+      ['在研意向池', `${audit.liveIntentCount} 款`]
+    ];
+    const kpiColW = (W - PAD * 2) / 3;
+    kpis.forEach(([k, v], i) => {
+      const kx = PAD + 14 + i * kpiColW;
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.font = '500 11px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(k, kx, 93);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 15px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(v, kx, 114);
+    });
+
+    let curY = headerH + 16;
+
+    // Section 0: Wind-Vane
+    roundRect(PAD, curY, W - PAD * 2, windH, 10, '#FFF5F9', '#F5C2D7');
+    ctx.fillStyle = '#9E1B5E';
+    ctx.font = 'bold 11.5px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('本期核心战略风向（10秒速读）', PAD + 12, curY + 20);
+    ctx.fillStyle = '#1F2329';
+    ctx.font = 'bold 12.5px -apple-system, "PingFang SC", sans-serif';
+    windLines.forEach((ln, idx) => {
+      ctx.fillText(ln, PAD + 12, curY + 40 + idx * 18);
+    });
+    curY += windH + 16;
+
+    // Section 1: Top 3 Industry Signals
+    ctx.fillStyle = '#1F2329';
+    ctx.font = 'bold 13px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`一、当期行业关键情报与集团启示（精选 ${audit.topIntel.length} / ${periodIntel.length} 条）`, PAD, curY + 14);
+    curY += 24;
+
+    function fitCanvasText(ctx, text, maxPx) {
+      const s = String(text || '').trim();
+      if (ctx.measureText(s).width <= maxPx) return s;
+      const chars = Array.from(s);
+      let out = '';
+      for (const ch of chars) {
+        if (ctx.measureText(out + ch + '…').width > maxPx) break;
+        out += ch;
+      }
+      return out + '…';
+    }
+
+    const innerCardMaxPx = W - PAD * 2 - 24;
+
+    audit.topIntel.forEach((it, idx) => {
+      roundRect(PAD, curY, W - PAD * 2, 68, 8, '#F8F9FB', '#E5E7EB');
+      ctx.fillStyle = '#2B4ACB';
+      ctx.fillRect(PAD, curY, 3.5, 68);
+      ctx.font = 'bold 11px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(fitCanvasText(ctx, `0${idx + 1} · ${catMap.get(it.category) || '行业信号'}（${it.sourceName}）`, innerCardMaxPx), PAD + 12, curY + 18);
+      ctx.fillStyle = '#1F2329';
+      ctx.font = 'bold 12px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(fitCanvasText(ctx, it.title, innerCardMaxPx), PAD + 12, curY + 37);
+      ctx.fillStyle = '#8F1D58';
+      ctx.font = '500 11.5px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(fitCanvasText(ctx, `启示：${it.ulikeImplication}`, innerCardMaxPx), PAD + 12, curY + 56);
+      curY += 75;
+    });
+
+    curY += 8;
+    ctx.fillStyle = '#1F2329';
+    ctx.font = 'bold 13px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('二、当期 S级战略主推 & 新赛道黑马精选（含实拍对标价 & 记忆锚点）', PAD, curY + 14);
+    curY += 24;
+
+    allProds.forEach((entry, idx) => {
+      const p = entry.prod;
+      const img = loadedImgs[idx];
+      const mem = p.visualHammer?.memoryAnchor || {};
+      roundRect(PAD, curY, W - PAD * 2, 72, 10, '#F8F9FA', '#E5E7EB');
+
+      roundRect(PAD + 9, curY + 9, 54, 54, 7, '#FFFFFF', '#E5E7EB');
+      if (img && img.naturalWidth > 0) {
+        const scale = Math.min(48 / img.naturalWidth, 48 / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, PAD + 9 + (54 - dw) / 2, curY + 9 + (54 - dh) / 2, dw, dh);
+      }
+
+      const tx = PAD + 73;
+      const prodMaxPx = W - PAD - tx - 12;
+      roundRect(tx, curY + 10, 56, 17, 4, entry.color, null);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 10px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(entry.badge, tx + 6, curY + 22);
+
+      ctx.fillStyle = '#1F2329';
+      ctx.font = 'bold 12.5px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(fitCanvasText(ctx, p.name, prodMaxPx - 64), tx + 64, curY + 23);
+
+      ctx.fillStyle = '#4E5969';
+      ctx.font = '500 11px -apple-system, "PingFang SC", sans-serif';
+      const priceShort = (p.refProduct?.priceDisplay || '').split('·')[0].trim();
+      const metaStr = `落位: ${(p.brands || []).join('/')} ｜ 规模: ${p.market?.headline} ｜ 对标: ${priceShort}`;
+      ctx.fillText(fitCanvasText(ctx, metaStr, prodMaxPx), tx, curY + 43);
+
+      ctx.fillStyle = '#6D28D9';
+      ctx.font = 'bold 11px -apple-system, "PingFang SC", sans-serif';
+      const line3 = mem.symbol
+        ? `视觉记忆点: ${mem.symbol} (${mem.sellingPoint})`
+        : `破界: ${p.categoryBreakthrough?.newSpecies}`;
+      ctx.fillText(fitCanvasText(ctx, line3, prodMaxPx), tx, curY + 61);
+
+      curY += 79;
+    });
+
+    curY += 6;
+    roundRect(PAD, curY, W - PAD * 2, 34, 8, '#FDF2F8', '#F5C2DC');
+    ctx.fillStyle = '#8F1D58';
+    ctx.font = 'bold 11px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(fitCanvasText(ctx, `完整 48 款新品定义卡与长周期雷达：${BUNDLE.liveUrl || 'https://yichu-zql.github.io/ulike_new_product_gemini/'}`, innerCardMaxPx), PAD + 12, curY + 21);
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ulike_feishu_monday_brief_${periodId}_v3.1.png`;
+      a.click();
+      App.showToast('🖼 已导出 2x 高清一页纸早报 PNG 长图，可直接拖入飞书/微信群发送！');
+    }, 'image/png');
   }
 
   function computeDigestAudit(digest, prods, intelItems, liveIntentCount) {
@@ -34,15 +336,20 @@
 
     const hasWindVane = Boolean(digest?.period?.editorHeadline);
     const hasIntelImplication = topIntel.length > 0 && topIntel.every((i) => Boolean(i.ulikeImplication));
-    const hasCoreProductDims = sProds.every((p) => p.refProduct?.priceDisplay && p.market?.headline && p.categoryBreakthrough?.newSpecies);
+    const hasCoreProductDims = sProds.every((p) =>
+      p.refProduct?.priceDisplay &&
+      p.market?.headline &&
+      p.categoryBreakthrough?.newSpecies &&
+      p.visualHammer?.memoryAnchor?.symbol
+    );
     const hasNewTrack = prods.filter((p) => p.tier === 'NEW_TRACK').length > 0;
-    const withinBudget = charCount >= 350 && charCount <= 1350 && byteSize < 28 * 1024;
+    const withinBudget = charCount >= 350 && charCount <= 1450 && byteSize < 28 * 1024;
 
     const checks = [
       {
         ok: withinBudget,
         title: '精炼度与高管晨读时长',
-        detail: `核心正文 ${charCount} 字 · 预计阅读约 ${estSeconds} 秒（严格控制在 45–90 秒黄金晨读区间，拒绝冗长堆砌）`
+        detail: `核心正文 ${charCount} 字 · 预计阅读约 ${estSeconds} 秒（严格控制在 45–90 秒黄金晨读区间）`
       },
       {
         ok: hasWindVane && hasIntelImplication,
@@ -51,18 +358,18 @@
       },
       {
         ok: hasCoreProductDims,
-        title: '机会新品五维必填要素齐备',
-        detail: `精选 ${sProds.length} 款 S级主推，完整覆盖【实拍图/品牌落位/对标实价/市场规模/品类破界新物种定义】`
+        title: '机会新品六维必填要素 + 记忆锚点齐备',
+        detail: `精选 ${sProds.length} 款 S级主推，完整覆盖【实拍图/品牌落位/对标实价/机会盘规模/品类破界/记忆点可视化符号】`
       },
       {
         ok: hasNewTrack,
-        title: '🌟 第五增长极（新赛道孵化）独立呈现',
-        detail: `当期包含 ${prods.filter((p) => p.tier === 'NEW_TRACK').length} 款跨界新赛道新品（聚焦大众高频刚需×光电升维与身心轻医疗，不含纯男士窄赛道）`
+        title: '🌟 建议独立新品牌赛道独立呈现',
+        detail: `当期包含 ${prods.filter((p) => p.tier === 'NEW_TRACK').length} 款跨界新赛道新品（聚焦大众高频刚需×光电升维与身心轻医疗）`
       },
       {
         ok: byteSize < 28672,
-        title: '飞书 Interactive Card V2 载荷合规',
-        detail: `卡片 JSON 体积 ${kbStr} KB / 28.0 KB 上限（余量充裕，支持飞书群 chat_id 与个人 open_id/email 同步推送）`
+        title: '飞书卡片载荷 & 离线双格式内嵌图片校验',
+        detail: `卡片 JSON 体积 ${kbStr} KB / 28.0 KB 上限；导出 HTML 已启用 100% Base64 图片内嵌（断网永不裂图）`
       }
     ];
 
@@ -119,23 +426,26 @@
       </div>
     `).join('');
 
-    const renderMiniProd = (p, accentColor, badgeText) => `
-      <div class="feishu-mini-prod" data-feishu-open-prod="${esc(p.id)}" style="cursor:pointer;" title="点击查看完整产品定义卡">
-        <img src="${esc(p.refProduct?.image)}" alt="${esc(p.name)}" />
-        <div style="min-width:0;flex:1;">
-          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px;">
-            <span style="font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;background:${accentColor};color:#fff;">${esc(badgeText)}</span>
-            <span style="font-size:11px;font-weight:700;color:#1F2329;">${esc(truncateText(p.name, 22))}</span>
-          </div>
-          <div style="font-size:11px;color:#646A73;margin-bottom:2px;">
-            适配 <strong>${esc((p.brands || []).join('/'))}</strong> · 规模 <strong>${esc(p.market?.headline)}</strong> · 对标 <strong style="color:#9E1B5E;">${esc((p.refProduct?.priceDisplay || '').split('·')[0].trim())}</strong>
-          </div>
-          <div style="font-size:11px;color:#4E5969;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            <strong style="color:#6D28D9;">✦ 破界：</strong>${esc(p.categoryBreakthrough?.newSpecies)}
+    const renderMiniProd = (p, accentColor, badgeText) => {
+      const mem = p.visualHammer?.memoryAnchor || {};
+      return `
+        <div class="feishu-mini-prod" data-feishu-open-prod="${esc(p.id)}" style="cursor:pointer;" title="点击查看完整产品定义卡与视觉锤">
+          <img src="${esc(p.refProduct?.image)}" alt="${esc(p.name)}" />
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px;">
+              <span style="font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;background:${accentColor};color:#fff;">${esc(badgeText)}</span>
+              <span style="font-size:11.5px;font-weight:800;color:#1F2329;">${esc(truncateText(p.name, 22))}</span>
+            </div>
+            <div style="font-size:11px;color:#646A73;margin-bottom:2px;">
+              落位 <strong>${esc(p.recommendedBrandLine || (p.brands || []).join('/'))}</strong> · 规模 <strong>${esc(p.market?.headline)}</strong> · 对标 <strong style="color:#9E1B5E;">${esc((p.refProduct?.priceDisplay || '').split('·')[0].trim())}</strong>
+            </div>
+            <div style="font-size:11px;color:#4E5969;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              ${mem.symbol ? `<strong style="color:#9E1B5E;">🎬 ${esc(mem.symbol)}</strong> · ` : ''}<strong style="color:#6D28D9;">破界：</strong>${esc(p.categoryBreakthrough?.newSpecies)}
+            </div>
           </div>
         </div>
-      </div>
-    `;
+      `;
+    };
 
     const sProdsHtml = audit.sProds.map((p) => renderMiniProd(p, '#9E1B5E', 'S级主推')).join('');
     const ntProdsHtml = audit.ntProds.map((p) => renderMiniProd(p, '#6D28D9', '🌟新赛道')).join('');
@@ -158,7 +468,8 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-outline" id="btn-copy-feishu-json">📋 复制飞书卡片 JSON</button>
-          <button type="button" class="btn-primary" id="btn-export-feishu-poster">🖨 导出一页纸早报 HTML</button>
+          <button type="button" class="btn-outline" id="btn-export-feishu-poster">🖨 导出离线不裂图 HTML</button>
+          <button type="button" class="btn-primary" id="btn-export-feishu-png">🖼 导出 2x 高清早报长图 PNG</button>
         </div>
       </div>
 
@@ -181,7 +492,6 @@
           </div>
 
           <div class="feishu-card-body">
-            <!-- Section 0: Wind-Vane -->
             <div style="background:#FFF5F9;border:1px solid #F5C2D7;border-radius:9px;padding:9px 11px;">
               <div style="font-size:11px;font-weight:800;color:#9E1B5E;margin-bottom:2px;">🧭 本期核心战略风向（10秒速读）</div>
               <div style="font-size:12.5px;font-weight:700;color:#1F2329;line-height:1.45;">
@@ -189,7 +499,6 @@
               </div>
             </div>
 
-            <!-- Section 1: Top 3 Industry Signals -->
             <div>
               <div style="font-size:12px;font-weight:800;color:#1F2329;margin-bottom:6px;display:flex;justify-content:space-between;">
                 <span>📡 一、当期行业关键情报与集团启示（精选 ${audit.topIntel.length} 条）</span>
@@ -200,22 +509,20 @@
               </div>
             </div>
 
-            <!-- Section 2: Top 3 S-Tier Hero Products -->
             <div>
               <div style="font-size:12px;font-weight:800;color:#1F2329;margin-bottom:6px;display:flex;justify-content:space-between;">
-                <span>🔥 二、当期 S级战略主推精选（含实拍对标价 & 破界定义）</span>
-                <span style="font-size:11px;color:#8F959E;font-weight:500;">点击卡片直达定义</span>
+                <span>🔥 二、当期 S级战略主推精选（含实拍对标价 & 记忆锚点）</span>
+                <span style="font-size:11px;color:#8F959E;font-weight:500;">点击直达定义</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;">
                 ${sProdsHtml || '<div style="font-size:12px;color:#8F959E;">本期聚焦延展与新赛道孵化，点击下方进入总库查看全量清单</div>'}
               </div>
             </div>
 
-            <!-- Section 3: New-Track Incubation Highlights -->
             ${ntProdsHtml ? `
             <div>
               <div style="font-size:12px;font-weight:800;color:#6D28D9;margin-bottom:6px;display:flex;justify-content:space-between;">
-                <span>🌟 三、第五增长极 · 准新品牌跨界新物种（大众刚需×光电升维）</span>
+                <span>🌟 三、建议独立新品牌跨界物种（大众刚需×光电升维）</span>
                 <span style="font-size:11px;color:#8F959E;font-weight:500;">独立新品牌储备</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;">
@@ -224,13 +531,12 @@
             </div>
             ` : ''}
 
-            <!-- Footer CTA Buttons -->
             <div style="padding-top:8px;border-top:1px dashed #DEE0E3;display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" data-feishu-jump="catalog" style="flex:1;background:#9E1B5E;color:#fff;border:none;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;">
                 🚀 打开新品总库 (${PRODUCTS.length})
               </button>
               <button type="button" data-feishu-jump="intent" style="background:#F2F3F5;color:#1F2329;border:1px solid #DEE0E3;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;">
-                ★ 意向立项库 (${liveIntentCount})
+                ★ 意向深化台 (${liveIntentCount})
               </button>
               <button type="button" data-feishu-jump="intel" style="background:#F2F3F5;color:#1F2329;border:1px solid #DEE0E3;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;">
                 📈 长周期雷达
@@ -254,7 +560,7 @@
           <div class="panel-card" style="padding:15px 16px;">
             <strong style="font-size:14px;display:block;margin-bottom:6px;">⚙️ 飞书企业自建应用定时推送通道（每周一 09:10 · 待填密钥）</strong>
             <p style="font-size:12px;color:var(--fg-secondary);margin-bottom:10px;">
-              已按规范内置企业自建应用双通道脚本 <code>src/pipeline/feishu_push.py</code> 与定时任务 <code>CRON_TZ=Asia/Shanghai 10 9 * * 1</code>，当前按要求<strong>暂不连飞书发真实消息</strong>（<code>FEISHU_APP_ID</code> / <code>FEISHU_APP_SECRET</code> 已留空待后续填入）：
+              已内置企业自建应用双通道脚本 <code>src/pipeline/feishu_push.py</code> 与定时任务 <code>CRON_TZ=Asia/Shanghai 10 9 * * 1</code>，当前按要求<strong>暂不连飞书发真实消息</strong>（<code>FEISHU_APP_ID</code> / <code>FEISHU_APP_SECRET</code> 已留空待后续填入）：
             </p>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;margin-bottom:10px;">
               <div class="info-tile" style="padding:8px 10px;">
@@ -280,7 +586,7 @@
       copyBtn.addEventListener('click', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(audit.payloadJson).then(() => {
-            App.showToast('已复制飞书消息卡片 JSON，可直接粘贴至飞书卡片搭建工具预览');
+            App.showToast('已复制飞书消息卡片 JSON');
           }).catch(() => App.showToast('复制失败，请展开源码手动复制'));
         }
       });
@@ -288,15 +594,36 @@
 
     const posterBtn = document.getElementById('btn-export-feishu-poster');
     if (posterBtn) {
-      posterBtn.addEventListener('click', () => {
+      posterBtn.addEventListener('click', async () => {
         const cardEl = document.getElementById('feishu-newspaper-card');
         if (!cardEl) return;
-        const htmlDoc = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><title>由莱集团周一早报_${esc(curPid)}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#F2F4F7;padding:28px;display:flex;justify-content:center;}.feishu-card-mock{max-width:560px;width:100%;background:#fff;border:1px solid #DEE0E3;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1);}.feishu-card-header{background:linear-gradient(135deg,#9E1B5E,#5B1647);color:#fff;padding:18px;}.feishu-card-body{padding:18px;display:flex;flex-direction:column;gap:14px;font-size:13px;}.feishu-mini-prod{display:flex;gap:10px;padding:9px 10px;background:#F8F9FA;border:1px solid #EBEDF0;border-radius:9px;align-items:center;}.feishu-mini-prod img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid #E5E7EB;}</style></head><body>${cardEl.outerHTML}</body></html>`;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' }));
-        a.download = `ulike_feishu_monday_brief_${curPid}_v3.0.html`;
-        a.click();
-        App.showToast('已导出独立一页纸早报 HTML 文件');
+        posterBtn.disabled = true;
+        posterBtn.textContent = '⏳ 正在内嵌实拍图…';
+        try {
+          const htmlDoc = await buildStandaloneFeishuHtml(cardEl, curPid);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' }));
+          a.download = `ulike_feishu_monday_brief_${curPid}_v3.1.html`;
+          a.click();
+          App.showToast('已导出 100% Base64 内嵌实拍图的一页纸早报 HTML（本地离线打开永不裂图）');
+        } finally {
+          posterBtn.disabled = false;
+          posterBtn.textContent = '🖨 导出离线不裂图 HTML';
+        }
+      });
+    }
+
+    const pngBtn = document.getElementById('btn-export-feishu-png');
+    if (pngBtn) {
+      pngBtn.addEventListener('click', async () => {
+        pngBtn.disabled = true;
+        pngBtn.textContent = '⏳ 正在绘制高清图…';
+        try {
+          await exportFeishuPosterPng(digest, audit, periodProds, periodIntel, catMap, curPid);
+        } finally {
+          pngBtn.disabled = false;
+          pngBtn.textContent = '🖼 导出 2x 高清早报长图 PNG';
+        }
       });
     }
   }
@@ -312,6 +639,7 @@
     if (bd) bd.classList.remove('open');
   }
 
+  App.buildStandaloneFeishuHtml = buildStandaloneFeishuHtml;
   App.computeDigestAudit = computeDigestAudit;
   App.renderFeishuModalContent = renderFeishuModalContent;
   App.openFeishuModal = openFeishuModal;

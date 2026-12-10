@@ -23,97 +23,458 @@
     }
   ],
   "categories": [
-    { "id": "market_shift", "label": "行业发展新变化", "color": "#0F6E56" },
-    { "id": "tech_ingredient", "label": "新技术与新成分", "color": "#3653C9" },
-    { "id": "new_entrants", "label": "新品牌起势与跨界", "color": "#9E1B5E" },
-    { "id": "regulation", "label": "新法规与合规风向", "color": "#B45309" },
-    { "id": "product_innovation", "label": "产品新创新（AI/情绪）", "color": "#7C3AED" },
-    { "id": "exec_ma", "label": "巨头大事与人事变动", "color": "#334155" }
+    {
+      "id": "market_shift",
+      "label": "行业发展新变化",
+      "color": "#0F6E56"
+    },
+    {
+      "id": "tech_ingredient",
+      "label": "新技术与新成分",
+      "color": "#3653C9"
+    },
+    {
+      "id": "new_entrants",
+      "label": "新品牌起势与跨界",
+      "color": "#9E1B5E"
+    },
+    {
+      "id": "regulation",
+      "label": "新法规与合规风向",
+      "color": "#B45309"
+    },
+    {
+      "id": "product_innovation",
+      "label": "产品新创新（AI/情绪）",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "exec_ma",
+      "label": "巨头大事与人事变动",
+      "color": "#334155"
+    }
   ],
   "monitoredTracks": [
     {
-      "id": "track-opto-reg",
-      "name": "家用光电演进与海内外双轨合规",
-      "statusBadge": "⚠️ 国内强监管 / 🔥 出海高增",
-      "trendDirection": "up",
-      "keyMetricName": "FDA年度获批家用光学器械 / 国内射频持证集中度",
-      "metricSeries": [
-        { "period": "2024均值", "value": 48, "note": "FDA年均获批约48项" },
-        { "period": "11-24 第1周", "value": 71, "note": "FDA单年新批71项，Ulike累计21证居首" },
-        { "period": "12-01 第2周", "value": 82, "note": "VCSEL面阵激光与1450nm眼周激光占比飙升" },
-        { "period": "12-08 第3周", "value": 90, "note": "国内无证射频清零，非射频与持证光电接管85%流量" }
-      ],
-      "longTermSummary": "2026年4月NMPA射频三类医疗器械大限落地后，中小白牌全面出清；短期国内线上由LED面阵光疗、多极微电流、高频声波与水光促渗主导，高客单非点阵激光可依托集团FDA 510(k)强通道实行“跨境先行验证→反哺国内注册”。"
-    },
-    {
       "id": "track-transdermal-bio",
+      "radarCategory": "tech_ingredient",
+      "radarCategoryLabel": "🧬 核心技术与成分",
       "name": "水光透皮器械 × PDRN/外泌体仪料协同",
-      "statusBadge": "🔥 高速爆发期 (+79%~98%)",
-      "trendDirection": "up",
-      "keyMetricName": "家用水光透皮与专研耗材线上热度指数",
-      "metricSeries": [
-        { "period": "2025基准", "value": 50, "note": "传统手涂次抛增长见顶" },
-        { "period": "11-24 第1周", "value": 74, "note": "Medicube全球破600万台验证仪料协同" },
-        { "period": "12-01 第2周", "value": 88, "note": "PDRN/重组胶原绑定无针卡匣与微雾胶囊爆发" },
-        { "period": "12-08 第3周", "value": 96, "note": "配件与次抛耗材成美容仪行业最高毛利复购引擎" }
+      "lifecycleStage": 3,
+      "lifecycleLabel": "第3阶：🔥 加速爆发窗口",
+      "statusBadge": "🔥 加速爆发窗口",
+      "quantHeadline": "抖音/TikTok仪料声量 +185%",
+      "cumulativeGain": "+185%",
+      "oneLineVerdict": "从“单卖铁疙瘩导入仪”转向“NFC/卡匣物理绑定PDRN专研次抛”",
+      "ulikeAction": "术原/金茉水光新品一律采用卡匣阀门或NFC波段识别锁死耗材复购",
+      "chartUnitDesc": "双端“无创水光+PDRN仪料”月度热度指数（以2026.09=100为基线）",
+      "keyMetricName": "双端无创水光+PDRN仪料热度指数",
+      "foundedAt": "2026-09",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "sy-hydra-pen",
+        "new-droplette-mist",
+        "new-qure-micro-infusion"
       ],
-      "longTermSummary": "单纯卖贵妇精华卷不过原料桶，单纯卖导入仪是一锤子买卖。通过NFC识别卡匣、自带雾化网胶囊或24K金微晶印章实现物理锁客，是术原与金茉水光生态最确定的破亿路径。"
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (手涂次抛见顶)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 152,
+          "note": "152 (韩系Booster破600万台)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 218,
+          "note": "218 (PDRN+外泌体爆发)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 285,
+          "note": "285 (+185%·耗材复购>50%)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "复购商业验证",
+          "fact": "24K金中空微晶印章与光疗伴侣次抛精华复购率突破50%，成行业最高毛利引擎。",
+          "action": "所有S级与延展导入仪优先采用自带出液阀卡匣或雾化胶囊物理锁客。"
+        },
+        {
+          "periodId": "2026-12-01-w2",
+          "periodLabel": "2026-12-01 (第2周)",
+          "signalTag": "核心成分爆发",
+          "fact": "PDRN(三文鱼DNA)+植物外泌体在TikTok与抖音季度增速超185%，成超导头号黄金搭档。",
+          "action": "术原卡匣水光笔首发耗材直接锁定“高纯PDRN+重组III型胶原”院线同源心智。"
+        },
+        {
+          "periodId": "2026-11-24-w1",
+          "periodLabel": "2026-11-24 (第1周)",
+          "signalTag": "海外标杆放量",
+          "fact": "韩国Medicube Age-R系列累计销量破600万台，验证平价主机带动高毛利安瓶模式。",
+          "action": "规划299元口红级随身水光棒做年轻人群拉新，承接次抛耗材连带。"
+        }
+      ],
+      "longTermSummary": "通过NFC识别卡匣、自带雾化网胶囊或0.25mm微晶印章实现物理锁客，是术原与金茉水光生态最确定的破亿路径。"
     },
     {
       "id": "track-scalp-optical",
-      "name": "高频大众刚需 × 光电升维与情绪头疗",
+      "radarCategory": "scene_mindset",
+      "radarCategoryLabel": "🌊 跨界新场景与心智",
+      "name": "高频大众日常刚需 × 光电化重做浪潮",
+      "lifecycleStage": 3,
+      "lifecycleLabel": "第3阶：🔥 加速爆发窗口",
       "statusBadge": "🔥 新物种跨界窗口",
-      "trendDirection": "up",
-      "keyMetricName": "光学美发/卫浴刚需化新品涌现度",
-      "metricSeries": [
-        { "period": "2025基准", "value": 35, "note": "传统生发帽闷汗低坚持率" },
-        { "period": "11-24 第1周", "value": 62, "note": "红外光能低温干发吹风机获欧莱雅重金入局" },
-        { "period": "12-01 第2周", "value": 78, "note": "洗发护发向温感香氛情绪头疗升级" },
-        { "period": "12-08 第3周", "value": 92, "note": "直发造型梳、化妆镜、花洒、冲牙器全面光电化" }
+      "quantHeadline": "光学美发/卫浴刚需新品 +140%",
+      "cumulativeGain": "+140%",
+      "oneLineVerdict": "从“买回家吃灰的专用美容仪”跨界至“每天100%必用的刚需光电个护”",
+      "ulikeAction": "沿红光吹风机逻辑，在独立新赛道优先立项650nm红光直卷造型梳与光疗美妆镜",
+      "chartUnitDesc": "全球光学美发/卫浴/桌面刚需化新品上市与搜索热度指数（2026.09=100）",
+      "keyMetricName": "光学刚需个护新品热度指数",
+      "foundedAt": "2026-09",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "nt-redlight-straightener",
+        "nt-phototherapy-mirror",
+        "nt-microbubble-led-shower",
+        "nt-gum-redlight-flosser"
       ],
-      "longTermSummary": "把医疗级红光/红外/微气泡植入用户每天必用的吹风机、造型梳、化妆镜、淋浴花洒和冲牙器中，消除“专门腾时间做美容”的惰性摩擦，是集团孵化独立大众科技新品牌的黄金富矿。"
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (传统生发帽吃灰)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 145,
+          "note": "145 (欧莱雅重押红外吹风机)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 192,
+          "note": "192 (洗护向温感导液头疗升级)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 240,
+          "note": "240 (+140%·直发梳/镜/花洒光电化)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "多品类扩散",
+          "fact": "北美与日韩直发造型梳、好莱坞化妆镜、除氯花洒纷纷植入633–660nm红光实现3–5倍溢价。",
+          "action": "将红光直发梳、光疗美妆镜、红光花洒、红光冲牙器成体系规划为独立光学个护新品牌。"
+        },
+        {
+          "periodId": "2026-12-01-w2",
+          "periodLabel": "2026-12-01 (第2周)",
+          "signalTag": "体验破界验证",
+          "fact": "头皮赛道从功能防脱跨入“导液+温感按摩情绪头疗”，客单价成功突破千元带。",
+          "action": "在防脱超导梳中加入温感与次抛精油卡弹，强化睡前10分钟放松享受动机。"
+        },
+        {
+          "periodId": "2026-11-24-w1",
+          "periodLabel": "2026-11-24 (第1周)",
+          "signalTag": "巨头背书",
+          "fact": "欧莱雅AirLight红外光能低温护发吹风机全面铺开，教育大众“光能护发不伤鳞片”心智。",
+          "action": "借势巨头教育红利，快速抢占千元内红光直卷造型梳大众走量空白。"
+        }
+      ],
+      "longTermSummary": "把医疗级红光/微气泡植入用户每天必用的造型梳、化妆镜、花洒和冲牙器中，零坚持成本，是集团孵化独立大众科技新品牌的黄金富矿。"
+    },
+    {
+      "id": "track-opto-reg",
+      "radarCategory": "regulation",
+      "radarCategoryLabel": "⚖️ 法规政策与洗牌",
+      "name": "NMPA三类射频出清与海内外双轨光学合规",
+      "lifecycleStage": 4,
+      "lifecycleLabel": "第4阶：⚠️ 强监管洗牌红利期",
+      "statusBadge": "⚠️ 洗牌替代红利",
+      "quantHeadline": "无证射频清退释放 ≈70% 换机盘",
+      "cumulativeGain": "+88%",
+      "oneLineVerdict": "无证射频彻底清零，免凝胶超声微电流与窄谱激光全面接管抗衰预算",
+      "ulikeAction": "国内极萌/金茉主推非三类声波微电流现货收割；高客单点阵激光依托FDA 21证优势跨境先行",
+      "chartUnitDesc": "非射频合规抗衰器械（声波微电/面阵激光/水光）线上承接份额指数（2026.09=100）",
+      "keyMetricName": "非射频合规抗衰线上承接指数",
+      "foundedAt": "2026-09",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "new-medicube-ultratune",
+        "new-jovs-4d-laser-mask",
+        "tria-smoothbeauty",
+        "new-nira-pro-laser"
+      ],
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (射频清退过渡尾声)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 136,
+          "note": "136 (FDA年批71项·Ulike 21证第一)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 164,
+          "note": "164 (VCSEL激光面罩高客单放量)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 188,
+          "note": "188 (非射频多模承接超70%换机盘)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "市场格局落定",
+          "fact": "天猫抖音无证射频清零，免凝胶多极微电流声波仪与LED/激光面罩承接超70%抗衰换机预算。",
+          "action": "加速极萌/金茉“免凝胶干打3MHz声波+多极微电流”现货旗舰铺市抢占30亿替代盘。"
+        },
+        {
+          "periodId": "2026-12-01-w2",
+          "periodLabel": "2026-12-01 (第2周)",
+          "signalTag": "光源迭代",
+          "fact": "穿戴光疗从普通硬壳LED向170g超轻软硅胶1064nm VCSEL窄谱面阵激光演进。",
+          "action": "金茉/Ulike确立“高端1064nm激光面罩 + 平价局部红光眼盾”高低协同矩阵。"
+        },
+        {
+          "periodId": "2026-11-24-w1",
+          "periodLabel": "2026-11-24 (第1周)",
+          "signalTag": "海外合规壁垒",
+          "fact": "FDA家用美容器械单年新批71项创10年新高，深圳Ulike累计21项许可稳居全球第一。",
+          "action": "充分发挥FDA快审护城河，高毛利1450nm眼周激光优先收割欧美$500+市场再反哺国内。"
+        }
+      ],
+      "longTermSummary": "短期国内由非三类多极微电流、高频声波与水光促渗现货收割；高客单激光依托集团FDA 510(k)全球第一通道跨境先行。"
     },
     {
       "id": "track-ai-neuro",
-      "name": "AI闭环测肤与神经情绪美容（Neurocosmetics）",
-      "statusBadge": "📈 范式跃迁期",
-      "trendDirection": "up",
-      "keyMetricName": "AI+情绪降皮质醇硬件创新指数",
-      "metricSeries": [
-        { "period": "2025基准", "value": 30, "note": "早期App拍照测肤噱头大于实用" },
-        { "period": "11-24 第1周", "value": 55, "note": "皮肤-大脑轴抗高皮质醇衰老成社媒顶流" },
-        { "period": "12-01 第2周", "value": 76, "note": "欧莱雅CES发布Mood Mirror情绪美妆镜，科玛AI设备获奖" },
-        { "period": "12-08 第3周", "value": 89, "note": "日落琥珀光助眠、胸骨迷走神经共振与AI主动接觉融合" }
+      "radarCategory": "scene_mindset",
+      "radarCategoryLabel": "🌊 跨界新场景与心智",
+      "name": "神经情绪美容 (Neurocosmetics) × 助眠声光硬件",
+      "lifecycleStage": 2,
+      "lifecycleLabel": "第2阶：🌱 快速起势期",
+      "statusBadge": "🌱 快速起势期",
+      "quantHeadline": "降皮质醇助眠美容硬件 +115%",
+      "cumulativeGain": "+115%",
+      "oneLineVerdict": "抗衰从“单一治表皮纹路”跨入“晚间10分钟降皮质醇助眠五感疗愈”",
+      "ulikeAction": "新赛道储备670nm零蓝光落日助眠香氛舱，并在现有面罩/头疗仪中植入温感呼吸节律",
+      "chartUnitDesc": "全球神经美容与声光助眠抗衰硬件社媒及CES创新热度指数（2026.09=100）",
+      "keyMetricName": "神经情绪与助眠硬件热度指数",
+      "foundedAt": "2026-10",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "nt-sunset-sleep-lamp",
+        "new-sensate2-vagus",
+        "new-apollo-neuro-sleep"
       ],
-      "longTermSummary": "“累丑”与高压失眠催生身心同治刚需：硬件通过AI阻抗/心率传感感知状态，配合温感、声波共振、670nm助眠红光与疗愈香氛降低皮质醇，把抗衰从表皮延伸至卧室睡眠场景。"
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (纯拍照测肤App退潮)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 138,
+          "note": "138 (皮肤-大脑轴抗累丑出圈)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 176,
+          "note": "176 (欧莱雅CES展出Mood Mirror)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 215,
+          "note": "215 (+115%·670nm落日光+迷走神经热销)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "硬件形态跑通",
+          "fact": "670nm零蓝光落日助眠灯与胸骨迷走神经骨传导鹅卵石在北美中产卧室场景复购高企。",
+          "action": "立项评估“670nm日落光疗+无水纯精油微雾胶囊”床头助眠舱，构建香氛弹订阅。"
+        },
+        {
+          "periodId": "2026-12-01-w2",
+          "periodLabel": "2026-12-01 (第2周)",
+          "signalTag": "CES风向标",
+          "fact": "欧莱雅CES展示情绪感知美妆镜，韩国科玛AI光电定制护肤设备斩获创新大奖。",
+          "action": "在桌面光疗美妆镜中集成基础肤色状态识别与早晚自动色温光疗配方推荐。"
+        }
+      ],
+      "longTermSummary": "“压力性累丑”与失眠催生身心同治刚需，把晚间抗老仪器做成助眠享受仪式能根本提升用户开机率。"
     },
     {
       "id": "track-femtech-longevity",
-      "name": "女性全周期轻医疗（FemTech）与家庭轻康复",
+      "radarCategory": "tech_ingredient",
+      "radarCategoryLabel": "🧬 核心技术与轻医疗",
+      "name": "去羞耻化女性轻医疗 (FemTech) 与模块化激光轻康复",
+      "lifecycleStage": 2,
+      "lifecycleLabel": "第2阶：🌱 高壁垒蓝海起势",
       "statusBadge": "📈 高壁垒蓝海",
-      "trendDirection": "up",
-      "keyMetricName": "非侵入女性与家庭轻器械渗透指数",
-      "metricSeries": [
-        { "period": "2025基准", "value": 40, "note": "传统置入式盆底仪与明火艾灸门槛高" },
-        { "period": "11-24 第1周", "value": 60, "note": "免置入外贴盆底仪获FDA OTC进入美英药房" },
-        { "period": "12-01 第2周", "value": 73, "note": "围绝经期潮热温控与无试纸阻抗备孕受硅谷热捧" },
-        { "period": "12-08 第3周", "value": 85, "note": "家用深层关节/鼻腔窄谱激光理疗向家庭健康标配演进" }
+      "quantHeadline": "非侵入私密与穿戴康复 +95%",
+      "cumulativeGain": "+95%",
+      "oneLineVerdict": "传统医院笨重侵入式器械全面转向“外贴免置入、无线时装化、模块化”",
+      "ulikeAction": "Ulike健康线推进外贴盆底仪与无烟红光艾灸；新赛道布局AirPods级无线磁吸808nm激光镇痛豆",
+      "chartUnitDesc": "非侵入女性私密健康与穿戴激光轻康复线上需求增长指数（2026.09=100）",
+      "keyMetricName": "穿戴轻医疗与FemTech增长指数",
+      "foundedAt": "2026-10",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "elitone-pelvic",
+        "ijoou-moxibustion",
+        "nt-redlight-rhinitis-clip",
+        "wrist-thumb-wrap"
       ],
-      "longTermSummary": "中国1.2亿围绝经期女性、8000万盆底困扰女性及中产家庭轻康复需求长期被低颜值医院器械忽视，“去羞耻化、去医院化、无线穿戴化”是集团消费医疗第二曲线核心抓手。"
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (传统内置探头依从率低)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 135,
+          "note": "135 (外贴盆底仪获FDA OTC入药房)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 162,
+          "note": "162 (无烟暖宫与阻抗备孕获追捧)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 195,
+          "note": "195 (+95%·无线模块化808nm激光兴起)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "形态模块化",
+          "fact": "家用808nm+650nm疼痛理疗从插电大灯板进化为充电盒收纳的三核无线磁吸激光贴豆。",
+          "action": "依托集团激光供应链储备无线多部位轻康复舱，切入运动损伤与父母孝心礼赠盘。"
+        },
+        {
+          "periodId": "2026-11-24-w1",
+          "periodLabel": "2026-11-24 (第1周)",
+          "signalTag": "免置入突破",
+          "fact": "美国Elitone免置入外贴式盆底修复仪凭FDA OTC资质进入主流妇产科与家庭药房推荐。",
+          "action": "Ulike重点拆机评估外贴多频NMES波形，打造零侵入羞耻感的产后私密修复爆品。"
+        }
+      ],
+      "longTermSummary": "去羞耻化、去医院化、无线穿戴化是由莱兑现“美丽与健康共融消费医疗集团”第二曲线的核心抓手。"
     },
     {
       "id": "track-giants-talent",
-      "name": "全球美妆与科技个护巨头战略及人事动向",
+      "radarCategory": "giant_landscape",
+      "radarCategoryLabel": "🏢 巨头战略与竞争格局",
+      "name": "全球美妆个护巨头高管换帅与美容科技硬件押注",
+      "lifecycleStage": 3,
+      "lifecycleLabel": "第3阶：👀 巨头密集变阵期",
       "statusBadge": "👀 核心竞品盯防",
-      "trendDirection": "steady",
-      "keyMetricName": "头部集团高层换帅与研发架构重组密度",
-      "metricSeries": [
-        { "period": "2025下半年", "value": 65, "note": "雅诗兰黛司泰峰上任启动扁平化重组" },
-        { "period": "11-24 第1周", "value": 75, "note": "资生堂藤原宪太郎全面接棒CEO推进CO/DO新架构" },
-        { "period": "12-01 第2周", "value": 84, "note": "欧莱雅执委会大换防：原中国区功臣执掌消费品与北美大盘" },
-        { "period": "12-08 第3周", "value": 86, "note": "日系美容仪巨头收缩无证射频，重仓头皮筋膜与穿戴EMS" }
+      "quantHeadline": "TOP5巨头美妆科技投入 +60%",
+      "cumulativeGain": "+60%",
+      "oneLineVerdict": "传统涂抹护肤见顶，欧莱雅/资生堂新帅全面转向光学美发与仪料协同硬件",
+      "ulikeAction": "趁国际巨头架构重组落地滞后期（6-12个月），抢先卡位红光刚需个护与头面筋膜电梳心智",
+      "chartUnitDesc": "国际美妆个护巨头科技硬件专利与战略并购活跃度指数（2026.09=100）",
+      "keyMetricName": "巨头美容科技硬件布局活跃指数",
+      "foundedAt": "2026-09",
+      "updatedAt": "2026-12-08",
+      "relatedProductIds": [
+        "new-loreal-airlight-dryer",
+        "new-panasonic-vitalift-brush",
+        "new-yaman-medilift-vface"
       ],
-      "longTermSummary": "国际美妆巨头普遍面临传统涂抹护肤增长放缓，纷纷提拔兼具中国数字化实战与科技硬件视野的高管，并通过投资并购切入光学美发与AI皮肤器械，留给本土品牌的品类卡位窗口极为关键。"
+      "metricSeries": [
+        {
+          "period": "2026.09",
+          "periodId": "baseline",
+          "value": 100,
+          "note": "基线 100 (雅诗兰黛启动扁平重组)"
+        },
+        {
+          "period": "11.24 (第1周)",
+          "periodId": "2026-11-24-w1",
+          "value": 122,
+          "note": "122 (资生堂藤原宪太郎推新架构)"
+        },
+        {
+          "period": "12.01 (第2周)",
+          "periodId": "2026-12-01-w2",
+          "value": 146,
+          "note": "146 (欧莱雅执委会提拔中国功臣押科技)"
+        },
+        {
+          "period": "12.08 (第3周)",
+          "periodId": "2026-12-08-w3",
+          "value": 160,
+          "note": "160 (日系巨头收缩射频重仓头皮EMS)"
+        }
+      ],
+      "milestones": [
+        {
+          "periodId": "2026-12-08-w3",
+          "periodLabel": "2026-12-08 (第3周)",
+          "signalTag": "日系转向",
+          "fact": "雅萌与松下在中国区全面收缩无证射频投放，将预算集中投向头面筋膜EMS电梳与穿戴眼罩。",
+          "action": "极萌应以更高性价比的32针软弹EMS导液电梳与穿戴眼罩正面拦截日系千元份额。"
+        },
+        {
+          "periodId": "2026-12-01-w2",
+          "periodLabel": "2026-12-01 (第2周)",
+          "signalTag": "欧莱雅换防",
+          "fact": "欧莱雅公布2026新执委会任命，原中国区高管执掌全球消费品与北美大盘并重押光学美护发。",
+          "action": "高度关注欧莱雅在红外美发与光学测肤的专利动向，加快我方光学个护矩阵专利卡位。"
+        },
+        {
+          "periodId": "2026-11-24-w1",
+          "periodLabel": "2026-11-24 (第1周)",
+          "signalTag": "资生堂/雅诗兰黛",
+          "fact": "资生堂藤原宪太郎接棒CEO、雅诗兰黛司泰峰推进敏捷研发重组，均将医美级仪料协同列为重点。",
+          "action": "利用本土供应链4–6个月极速迭代优势，在国际巨头新品漫长审批前抢占消费者首因心智。"
+        }
+      ],
+      "longTermSummary": "国际巨头纷纷提拔兼具中国数字化与硬件视野的高管切入光学美发与AI皮肤器械，本土敏捷卡位窗口极为关键。"
     }
   ],
   "items": [
@@ -127,7 +488,11 @@
       "title": "NMPA射频三类械字号新规全面执行后市场洗牌落定：无证射频清零，非射频多模与水光仪承接超70%换机盘",
       "summary": "自2026年4月1日手持式射频皮肤治疗仪全面纳入三类医疗器械监管以来，中小白牌全面退场，仅极少数头部品牌持证在售。奥维云网及电商监测显示，抖音占线上美容仪60%–70%份额，LED大排灯/面罩、免凝胶多极微电流声波仪及家用水光导入仪成为承接抗衰预算的三大绝对主力。",
       "ulikeImplication": "短期极萌与术原应全力放大「免凝胶声波微电流」与「无创电穿孔卡匣水光」现货合规优势抢占30亿射频替代盘；金茉与Ulike同步推进长周期高壁垒械字号储备。",
-      "relatedProductIds": ["new-medicube-ultratune", "sy-hydra-pen", "new-jovs-4d-laser-mask"],
+      "relatedProductIds": [
+        "new-medicube-ultratune",
+        "sy-hydra-pen",
+        "new-jovs-4d-laser-mask"
+      ],
       "sourceName": "国家药监局 / 奥维云网",
       "sourceUrl": "https://www.nmpa.gov.cn/"
     },
@@ -141,7 +506,11 @@
       "title": "「情绪护肤 Neurocosmetics × 声光硬件」成2026现象级新物种：从治痛点工具转向降皮质醇五感疗愈",
       "summary": "围绕“皮肤-大脑轴（Skin-Brain Axis）”抵御高皮质醇压力性衰老的神经美容学全面爆发。欧莱雅在CES展出情绪识别Mood Mirror，海外Sensate胸骨共振与670nm日落助眠光疗硬件热销，验证了“把晚间抗老仪器做成10分钟减压助眠享受仪式”能大幅破解家用仪器吃灰难题。",
       "ulikeImplication": "新品企划须跳出纯工程参数思维：在头皮防脱梳、光疗面罩与蒸脸水光舱中植入温感、疗愈木质香氛弹与呼吸光节律，打造“功能+情绪”双轮驱动的新物种。",
-      "relatedProductIds": ["nt-sunset-sleep-lamp", "new-sensate2-vagus", "new-apollo-neuro-sleep"],
+      "relatedProductIds": [
+        "nt-sunset-sleep-lamp",
+        "new-sensate2-vagus",
+        "new-apollo-neuro-sleep"
+      ],
       "sourceName": "Personal Care Insights / CES Beauty Tech",
       "sourceUrl": "https://www.personalcareinsights.com/"
     },
@@ -155,7 +524,11 @@
       "title": "高频大众刚需个护掀起「光电化重做」浪潮：继红外吹风机后，直发蓬松梳、化妆镜与淋浴花洒纷纷植入光疗模组",
       "summary": "北美与日韩个护市场出现显著跨界趋势：BondiBoost/TYMO将红外低温护发引入每日直发造型梳，Canopy/Qure以除氯美肤滤芯花洒切入每日15分钟淋浴场景，好莱坞化妆镜品牌探索妆前光疗融合——无需教育用户养成新习惯，借力100%日活刚需载体实现光电溢价3–5倍。",
       "ulikeImplication": "直接印证集团红光吹风机延伸逻辑！建议在【新赛道孵化池】重点立项评估「650nm红光养毛囊直卷造型梳」与「日光级化妆镜+隐形大排灯二合一」两款零收纳摩擦刚需大单品。",
-      "relatedProductIds": ["nt-redlight-straightener", "nt-phototherapy-mirror", "nt-microbubble-led-shower"],
+      "relatedProductIds": [
+        "nt-redlight-straightener",
+        "nt-phototherapy-mirror",
+        "nt-microbubble-led-shower"
+      ],
       "sourceName": "Beauty Independent / 行业新品追踪",
       "sourceUrl": "https://www.beautyindependent.com/"
     },
@@ -169,7 +542,10 @@
       "title": "欧莱雅集团2026新执委会人事调整全面生效：多位曾掌舵中国数字化增长的核心老将执掌全球消费品与北美大盘",
       "summary": "欧莱雅集团高层换防正式落地：原消费品部门总裁Alexis Perakis-Valat（曾任中国区总经理）出任欧莱雅美国CEO，原全球增长官Fabrice Megarbane（前北亚及中国区负责人）接掌全球最大消费品事业部；中国市场由Vincent Boinay与副CEO马晓宇深化高端及科技美妆本土化。",
       "ulikeImplication": "国际巨头正将中国内容电商敏捷打法与光学硬件（如AirLight Pro）向欧美复制；Ulike出海与金茉高端化需加速专利布局与TikTok/Amazon本土视觉锤抢位。",
-      "relatedProductIds": ["new-loreal-airlight-dryer", "new-nira-pro-laser"],
+      "relatedProductIds": [
+        "new-loreal-airlight-dryer",
+        "new-nira-pro-laser"
+      ],
       "sourceName": "L'Oréal Finance / 华丽志",
       "sourceUrl": "https://www.loreal-finance.com/"
     },
@@ -183,7 +559,11 @@
       "title": "美容仪配件与专研耗材成为行业唯一全渠道逆势高增子类，24K金微晶印章与光疗伴侣精华复购率超50%",
       "summary": "三平台零售监测与海外DTC财报显示，纯硬件单机增长受换机周期制约，而绑定器械使用的次抛安瓶、光疗前导修护精华及居家微晶印章水光盒（如Qure、Droplette）毛利率超70%且月度订阅复购强劲。",
       "ulikeImplication": "所有S级与延展新品立项必须回答“耗材怎么绑”：优先采用卡匣自带出液嘴/雾化网或NFC波段识别等物理结构锁死复购。",
-      "relatedProductIds": ["sy-light-serum", "new-qure-micro-infusion", "new-droplette-mist"],
+      "relatedProductIds": [
+        "sy-light-serum",
+        "new-qure-micro-infusion",
+        "new-droplette-mist"
+      ],
       "sourceName": "什么值得买行业数据 / DTC品牌追踪",
       "sourceUrl": "https://post.smzdm.com/p/ak8l2pq9/"
     },
@@ -197,11 +577,13 @@
       "title": "家用深层窄谱808nm激光模块小型化突破：Kineon等穿戴式光生物调节仪从运动关节扩展至鼻炎黏膜与痛经家庭轻康复",
       "summary": "以往仅存在于医院康复科的808nm近红外半导体激光实现磁吸模块化无线穿戴（如Kineon Move+ Pro全球热销破千万美元），无药消炎镇痛与微循环激活获大量临床支持，正在快速渗透中产家庭日常轻康复。",
       "ulikeImplication": "高度契合集团“美丽与健康共融消费医疗”定位，可复用Ulike激光二极管供应链切入高客单家庭模块化光疗康复新赛道。",
-      "relatedProductIds": ["nt-redlight-rhinitis-clip", "wrist-thumb-wrap"],
+      "relatedProductIds": [
+        "nt-redlight-rhinitis-clip",
+        "wrist-thumb-wrap"
+      ],
       "sourceName": "Kineon Clinical / 医疗光生物调节前沿",
       "sourceUrl": "https://kineon.io/"
     },
-
     {
       "id": "intel-w2-01",
       "periodId": "2026-12-01-w2",
@@ -212,7 +594,10 @@
       "title": "资生堂CEO交接暨2026扁平化高管新架构启动：藤原宪太郎全面掌舵，重整数字与科技美肤事业部",
       "summary": "资生堂完成最高管理层交接，鱼谷雅彦卸任，藤原宪太郎全面接任总裁兼CEO，并推行全新首席官(CO)与部门主管(DO)精简决策体系；同时雅诗兰黛新帅司泰峰（Stéphane de La Faverie）推进Beauty Reimagined重组，强化中国区直报敏捷创新。",
       "ulikeImplication": "日欧美传统护肤巨头处于内部组织阵痛与砍SKU收缩期，正是术原与金茉用“器械超导赋能高浓成分”切走其千元面霜精华老客的黄金时间窗。",
-      "relatedProductIds": ["new-panasonic-eh-sa0b", "co2lift-carboxy"],
+      "relatedProductIds": [
+        "new-panasonic-eh-sa0b",
+        "co2lift-carboxy"
+      ],
       "sourceName": "资生堂全球公告 / WWD",
       "sourceUrl": "https://corp.shiseido.com/"
     },
@@ -226,7 +611,10 @@
       "title": "PDRN（三文鱼DNA片段）与外泌体成2026水光超导头号黄金搭档，院线再生材料加速居家次抛化",
       "summary": "中国轻医美再生抗衰与合规水光需求高涨，韩国Medicube、Rejuran等将PDRN与外泌体做成电穿孔超导仪专属次抛耗材在Olive Young和TikTok卖断货，解决了大分子再生原料纯手涂难以穿透角质层的痛点。",
       "ulikeImplication": "术原卡匣水光笔与金茉免凝胶超频仪首发配套耗材建议直接锁定「高纯PDRN+重组III型胶原」高认知院线同源心智。",
-      "relatedProductIds": ["sy-hydra-pen", "new-medicube-booster-mini"],
+      "relatedProductIds": [
+        "sy-hydra-pen",
+        "new-medicube-booster-mini"
+      ],
       "sourceName": "沙利文医美白皮书 / Olive Young榜单",
       "sourceUrl": "https://www.oliveyoung.com/"
     },
@@ -240,7 +628,11 @@
       "title": "日本「头面一体筋膜电梳」与国内线上头皮精护双双暴涨，长美甲与油扁塌人群催生百亿洗护工具升级",
       "summary": "魔镜洞察数据显示中国线上头发头皮护理稳居124亿元以上，其中头皮防脱导液与蓬松高颅顶工具增速领跑；日本松下Vitalift电梳与SALONIA筋膜笔横扫各大美容家电大赏，证明“不涂凝胶、梳头顺便提拉脸”极受懒人欢迎。",
       "ulikeImplication": "极萌可快速跟进内置胜肽喷雾的头面筋膜电梳；Ulike以负离子声波洗头梳做百元拉新，向上承接2499元二类激光育发发箍。",
-      "relatedProductIds": ["new-panasonic-vitalift-brush", "new-refa-ion-scalp-brush", "salonia-current-pointer"],
+      "relatedProductIds": [
+        "new-panasonic-vitalift-brush",
+        "new-refa-ion-scalp-brush",
+        "salonia-current-pointer"
+      ],
       "sourceName": "魔镜洞察 / 日经Trendy",
       "sourceUrl": "https://prtimes.jp/"
     },
@@ -254,7 +646,10 @@
       "title": "穿戴式光疗进入「VCSEL面阵窄谱激光」与「眼唇局部补盲」细分时代，硬壳大面罩向170g超柔立体硅胶演进",
       "summary": "随着普通红光LED面罩同质化，海外高端新品一方面引入1064nm深层窄谱激光芯片拉升抗衰深度与客单价（$700+），另一方面针对大排灯护目镜遮挡眼周痛点推出3分钟太阳镜式红光美眼盾，连带购买率极高。",
       "ulikeImplication": "Ulike与金茉光学线应确立“高端1064nm面阵激光旗舰面罩 + 699元3分钟大排灯补盲红光墨镜”高低协同矩阵。",
-      "relatedProductIds": ["new-jovs-4d-laser-mask", "new-solawave-eye-pro"],
+      "relatedProductIds": [
+        "new-jovs-4d-laser-mask",
+        "new-solawave-eye-pro"
+      ],
       "sourceName": "全球光电新品监测",
       "sourceUrl": "https://jovs.com/"
     },
@@ -268,11 +663,13 @@
       "title": "GLP-1减重浪潮引爆欧美TikTok身体紧致塑形仪Q2单季狂销4700万美元，免冲洗身体导电精华成新刚需",
       "summary": "快速减重后出现的面部松垂与大臂大腿皮肤松弛（橘皮组织）带动居家非射频身体微电流及负压淋巴滚轮设备销量井喷，FOREO BEAR 2 Body等高客单身体仪在欧美持续断货。",
       "ulikeImplication": "极萌面部微电流技术跨界大导头身体熨斗成本极低，关键体验突破点在于配制“免二次洗澡冲洗的咖啡因紧致导电身体乳”。",
-      "relatedProductIds": ["bear2body", "ems-vacuum-body"],
+      "relatedProductIds": [
+        "bear2body",
+        "ems-vacuum-body"
+      ],
       "sourceName": "Glossy / TikTok Shop美妆季报",
       "sourceUrl": "https://www.glossy.co/"
     },
-
     {
       "id": "intel-w1-01",
       "periodId": "2026-11-24-w1",
@@ -283,7 +680,10 @@
       "title": "FDA家用美容器械OTC获批加速：单年新增71项超历史十年总和，深圳Ulike以21项许可高居全球第一",
       "summary": "据AestheticMedGuide统计，美国FDA非处方家用美容器械510(k)许可中光学除皱已达150项；按申请人排名深圳Ulike以21项稳居全球榜首。其中NIRA 1450nm眼周无痛非点阵激光与Tria点阵激光证明家用激光除皱合规路径完全跑通。",
       "ulikeImplication": "充分发挥集团全球第一的FDA合规护城河，将蓝宝石冰点与1450nm/点阵除皱激光结合，优先收割欧美$500+高毛利抗衰市场并同步推进国内注册。",
-      "relatedProductIds": ["tria-smoothbeauty", "new-nira-pro-laser"],
+      "relatedProductIds": [
+        "tria-smoothbeauty",
+        "new-nira-pro-laser"
+      ],
       "sourceName": "AestheticMedGuide FDA数据库",
       "sourceUrl": "https://aestheticmedguide.com/blog/at-home-aesthetic-devices-fda-clearances"
     },
@@ -297,7 +697,11 @@
       "title": "无药生发双路线突破：德国Niostem毛囊干细胞生物电头戴与HairMax 90秒拨发激光箍解决传统生发帽痛点",
       "summary": "针对长发女性戴传统生发头盔“70%光线被头发挡住且闷汗25分钟难坚持”的死穴，物理拨发导光齿将照射时间压缩至90秒；同时德国干细胞科学家研发的微安级生物电生发头戴临床6个月密度提升19.3%，开辟非光非药新前沿。",
       "ulikeImplication": "Ulike头皮线短期主推二类械字号「90秒拨发导光激光育发箍」快速破亿，研发实验室同步立项预研「光电+生物电干细胞」下一代双模技术。",
-      "relatedProductIds": ["new-hairmax-laserband", "new-niostem-bioelectric", "new-breo-scalp-infuser"],
+      "relatedProductIds": [
+        "new-hairmax-laserband",
+        "new-niostem-bioelectric",
+        "new-breo-scalp-infuser"
+      ],
       "sourceName": "HairMax / Niostem Clinical",
       "sourceUrl": "https://niostem.com/"
     },
@@ -311,7 +715,11 @@
       "title": "医院同源居家轻医疗加速破圈：Elitone免置入外贴盆底仪进驻英国药房，Withings床下无感睡眠呼吸垫获FDA许可",
       "summary": "女性与家庭居家轻医疗呈现明显“零侵入、零穿戴负担”趋势：外贴式电刺激彻底消除传统阴道置入探头的羞耻与感染顾虑（中国成年女性压力性漏尿患病率18.9%但就诊率不足25%）；床垫下气压传感实现零佩戴筛查睡眠呼吸暂停。",
       "ulikeImplication": "免置入无线外贴盆底肌修复仪具备极高用户痛点穿透力与月度水凝胶贴复购价值，建议列为集团消费医疗重点二类器械项目。",
-      "relatedProductIds": ["elitone-pelvic", "withings-sleep", "ijoou-moxibustion"],
+      "relatedProductIds": [
+        "elitone-pelvic",
+        "withings-sleep",
+        "ijoou-moxibustion"
+      ],
       "sourceName": "FemTech Insider / AASM",
       "sourceUrl": "https://femtechinsider.com/"
     },
@@ -325,7 +733,10 @@
       "title": "可穿戴健康设备从「被动监测焦虑」迈向「AI主动神经干预」：Apollo Neuro凌晨惊醒前触觉接觉获7项临床支持",
       "summary": "消费者对“只会给睡眠打低分制造焦虑”的传统手环产生审美疲劳。匹兹堡大学医学院转化的Apollo Neuro在心率微升即将浅眠惊醒前主动发出低频触觉波安抚自主神经，平均每晚增加30分钟深睡。",
       "ulikeImplication": "为集团切入围绝经期失眠与都市高压人群提供了“监测+主动声波/温感闭环干预”的高溢价产品范式。",
-      "relatedProductIds": ["new-apollo-neuro-sleep", "new-kegg-pelvic-fertility"],
+      "relatedProductIds": [
+        "new-apollo-neuro-sleep",
+        "new-kegg-pelvic-fertility"
+      ],
       "sourceName": "Apollo Neuroscience",
       "sourceUrl": "https://apolloneuro.com/"
     },
@@ -339,9 +750,224 @@
       "title": "日系美容仪巨头雅萌与松下战略重心迁移：避开射频红海，重仓「免手持分区穿戴EMS」与「1500元主力带温感动态刮板」",
       "summary": "面对中国三类证壁垒与全球消费分级，雅萌大力推广免手持颧肌/眼轮匝肌穿戴硅胶EMS面罩，松下则凭Vitalift Kassa温感双频EMS刮板长期霸榜日本美容家电销冠，锁定千元黄金价格带与全身湿用高频场景。",
       "ulikeImplication": "极萌应迅速布局高颜值珠光肤色穿戴V脸/美眼面罩（固态水凝胶贴免脏衣），并在1299元价格带卡位淋浴湿用双频动态EMS轮廓刀。",
-      "relatedProductIds": ["new-yaman-medilift-vface", "new-yaman-medilift-eye", "new-panasonic-vitalift-kassa"],
+      "relatedProductIds": [
+        "new-yaman-medilift-vface",
+        "new-yaman-medilift-eye",
+        "new-panasonic-vitalift-kassa"
+      ],
       "sourceName": "日本@cosme / 富士经济报告",
       "sourceUrl": "https://panasonic.jp/face/"
     }
-  ]
+  ],
+  "radarCategories": [
+    {
+      "id": "regulation",
+      "label": "⚖️ 法规政策与洗牌"
+    },
+    {
+      "id": "tech_ingredient",
+      "label": "🧬 核心技术与成分演进"
+    },
+    {
+      "id": "scene_mindset",
+      "label": "🌊 跨界新场景与情绪心智"
+    },
+    {
+      "id": "giant_landscape",
+      "label": "🏢 巨头战略与竞争格局"
+    }
+  ],
+  "opportunityTracks": [
+    {
+      "id": "trk-daily-opto",
+      "name": "🌟 高频大众刚需个护 × 光电科技升维",
+      "shortName": "大众刚需×光电重做",
+      "camp": "independent",
+      "campLabel": "🌟 建议独立新品牌",
+      "suggestedBrand": "🌟 光学生活个护新品牌",
+      "createdMonth": "2026-12",
+      "createdPeriodLabel": "2026年12月（第3周新拓）",
+      "isNewMonth": true,
+      "motherPoolRMB": "93.5 亿¥",
+      "motherPoolNumeric": 93.5,
+      "cagr": "CAGR +31%",
+      "groupFitLogic": "紧扣“美丽与健康共融的全球消费医疗集团”母定位，沿袭集团红光吹风机成功范式，将医疗级633–660nm红光/近红外光电底层能力降维植入女性每天100%必用的直卷造型梳、美妆镜、淋浴花洒与冲牙器，彻底攻克传统美容仪“买回家吃灰”死穴，同时独立建牌避免稀释 Ulike 医疗脱毛主心智。"
+    },
+    {
+      "id": "trk-sleep-neuro",
+      "name": "🌟 睡眠神经调节与五感助眠光疗",
+      "shortName": "睡眠神经与情绪光疗",
+      "camp": "independent",
+      "campLabel": "🌟 建议独立新品牌",
+      "suggestedBrand": "🌟 身心睡眠与轻康复新品牌",
+      "createdMonth": "2026-12",
+      "createdPeriodLabel": "2026年12月（第2周新拓）",
+      "isNewMonth": true,
+      "motherPoolRMB": "56.0 亿¥",
+      "motherPoolNumeric": 56.0,
+      "cagr": "CAGR +36%",
+      "groupFitLogic": "围绕“皮肤-大脑轴（Skin-Brain Axis）降皮质醇抗衰”与国民超3亿睡眠障碍刚需，以670nm零蓝光日落光疗、胸骨迷走神经骨传导共振及无水纯精油胶囊占据中产卧室床头，开辟“外照胶原光+内养美容觉”的高粘性耗材订阅赛道。"
+    },
+    {
+      "id": "trk-home-rehab",
+      "name": "🌟 家庭模块化激光镇痛与物理轻康复",
+      "shortName": "家庭模块化激光轻康复",
+      "camp": "independent",
+      "campLabel": "🌟 建议独立新品牌",
+      "suggestedBrand": "🌟 身心睡眠与轻康复新品牌",
+      "createdMonth": "2026-11",
+      "createdPeriodLabel": "2026年11月（第1周开辟）",
+      "isNewMonth": false,
+      "motherPoolRMB": "72.0 亿¥",
+      "motherPoolNumeric": 72.0,
+      "cagr": "CAGR +29%",
+      "groupFitLogic": "直接兑现集团“全球消费医疗集团”第二增长曲线！复用集团半导体激光器与二类医疗器械临床注册护城河，把笨重冰冷的医院理疗设备重构为无线磁吸穿戴化、高颜值礼赠化的居家疼痛与关节颈肩康复产品。"
+    },
+    {
+      "id": "trk-rf-alt-antiaging",
+      "name": "射频清退合规抗衰替代（声波微电流/非剥脱激光/穿戴面罩）",
+      "shortName": "射频清退合规抗衰替代",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "极萌 / 金茉 / Ulike",
+      "createdMonth": "2026-10",
+      "createdPeriodLabel": "常驻战略主航道",
+      "isNewMonth": false,
+      "motherPoolRMB": "168.0 亿¥",
+      "motherPoolNumeric": 168.0,
+      "cagr": "CAGR +28%",
+      "groupFitLogic": "NMPA三类射频新规清退超70%无证中小白牌，释放百亿级面部紧致抗衰替代真空。依托集团全球领先的FDA 510(k)光学获批壁垒与极萌/金茉高客单心智，以免凝胶声波微电流、1064/1450nm真皮胶原激光及分区穿戴EMS面罩实现合规现货全面接管。"
+    },
+    {
+      "id": "trk-transdermal-consumable",
+      "name": "无针水光透皮促渗 × 专研次抛耗材锁客",
+      "shortName": "无针水光透皮+耗材锁客",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "术原 / 金茉",
+      "createdMonth": "2026-10",
+      "createdPeriodLabel": "常驻战略主航道",
+      "isNewMonth": false,
+      "motherPoolRMB": "112.0 亿¥",
+      "motherPoolNumeric": 112.0,
+      "cagr": "CAGR +42%",
+      "groupFitLogic": "彻底破解美容仪“一锤子硬件买卖”瓶颈！契合术原品牌院线级超导定位，通过无针电穿孔卡匣、超音速微雾胶囊、0.25mm镀金中空微晶与CO2波尔效应凝胶，构建“低门槛器械开通道 + NFC/物理卡扣锁死PDRN专研耗材持续复购”的破亿飞轮。"
+    },
+    {
+      "id": "trk-scalp-hair",
+      "name": "防脱育发激光与头面筋膜情绪头疗",
+      "shortName": "防脱育发与情绪头疗",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "Ulike / 极萌 / 术原",
+      "createdMonth": "2026-11",
+      "createdPeriodLabel": "常驻高增主航道",
+      "isNewMonth": false,
+      "motherPoolRMB": "88.0 亿¥",
+      "motherPoolNumeric": 88.0,
+      "cagr": "CAGR +33%",
+      "groupFitLogic": "国内2.5亿脱发与头皮亚健康人群消费动机已从单纯清洁防脱升级为“精准给药育发 + 头皮带动脸部抗衰提拉 + 温感放松情绪头疗”。复用集团LLLT低能量激光、软弹EMS梳针与真空次抛导液技术即可快速建立代差。"
+    },
+    {
+      "id": "trk-body-pore",
+      "name": "浴室身体紧致塑形与微晶冰感毛孔净澈",
+      "shortName": "身体紧致与毛孔净澈",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "极萌 / Ulike",
+      "createdMonth": "2026-10",
+      "createdPeriodLabel": "常驻冲量主航道",
+      "isNewMonth": false,
+      "motherPoolRMB": "96.0 亿¥",
+      "motherPoolNumeric": 96.0,
+      "cagr": "CAGR +25%",
+      "groupFitLogic": "面部抗衰高渗透后，“全身露肤紧致去橘皮”与“无痛吸黑头铲皮服帖底妆”具备极强的抖音前3秒视觉转化爆发力。结合集团拿手的蓝宝石冰点缩毛孔与IPX7浴室免洗导电凝露，既是冲量抓手又能带动身体凝露耗材复购。"
+    },
+    {
+      "id": "trk-eye-lip-precision",
+      "name": "眼唇局部抗衰精雕与免手持微区域护理",
+      "shortName": "眼唇局部抗衰精雕",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "金茉 / 极萌 / Ulike",
+      "createdMonth": "2026-11",
+      "createdPeriodLabel": "高连带细分赛道",
+      "isNewMonth": false,
+      "motherPoolRMB": "52.0 亿¥",
+      "motherPoolNumeric": 52.0,
+      "cagr": "CAGR +26%",
+      "groupFitLogic": "针对大导头美容仪无法触及的眼袋泪沟、鱼尾纹与唇周纵纹盲区，以穿戴式免拉扯EMS眼罩、3分钟纹路橡皮擦笔及红光眼盾切入千元内高转化礼赠与旗舰机连带加购盘。"
+    },
+    {
+      "id": "trk-femtech-intimate",
+      "name": "女性盆底私密健康与智能无烟温控艾灸（FemTech）",
+      "shortName": "女性盆底与无烟暖宫",
+      "camp": "existing",
+      "campLabel": "🏰 现有四品牌主航道",
+      "suggestedBrand": "Ulike 消费医疗健康线",
+      "createdMonth": "2026-11",
+      "createdPeriodLabel": "消费医疗战略赛道",
+      "isNewMonth": false,
+      "motherPoolRMB": "64.5 亿¥",
+      "motherPoolNumeric": 64.5,
+      "cagr": "CAGR +32%",
+      "groupFitLogic": "面向8000万产后盆底松弛漏尿与亿级经期体寒女性，彻底摒弃传统侵入式探头羞耻感与明火艾烟痛点，通过“免置入外贴电刺激”与“穿戴时装化无烟红光艾灸+艾片耗材”深耕女性全生命周期健康。"
+    }
+  ],
+  "brandProfiles": [
+    {
+      "id": "Ulike",
+      "name": "Ulike",
+      "camp": "existing",
+      "campLabel": "🏰 现有四大品牌",
+      "positioning": "全球光学美肤与家庭消费医疗领导品牌（蓝宝石冰点/窄谱激光/女性全周期轻医疗）",
+      "opportunityLogic": "依托全球第一的21项FDA光学器械获批背书，纵向深挖非剥脱点阵激光焕肤、1064nm激光面罩与拨发激光育发，横向拓展免置入盆底修复与无烟红光艾灸等高信任度女性健康器械。"
+    },
+    {
+      "id": "极萌",
+      "name": "极萌",
+      "camp": "existing",
+      "campLabel": "🏰 现有四大品牌",
+      "positioning": "极速大能量抗衰与强视觉奇观爆款先锋（大导头/穿戴EMS/浴室身体与毛孔净澈）",
+      "opportunityLogic": "在抖音直播主战场充分发挥“大能量、快见效、强实验奇观”心智，重点承接免凝胶声波微电流紧致、穿戴V脸面罩、IPX7浴室四极身体塑形及超声水光铲皮/冰感吸黑头爆量单品。"
+    },
+    {
+      "id": "金茉",
+      "name": "金茉",
+      "camp": "existing",
+      "campLabel": "🏰 现有四大品牌",
+      "positioning": "高奢院线级抗衰科技与东方高定美学标杆（瑞士高奢心智/高溢价礼赠旗舰）",
+      "opportunityLogic": "锁定¥2,000–¥5,000+高净值精致抗衰人群，布局1450nm眼周无痛胶原激光、4D窄谱激光面罩、桌面纳米热蒸冷雾水光舱与穿戴抗衰眼罩，拉升集团毛利天花板。"
+    },
+    {
+      "id": "术原",
+      "name": "术原",
+      "camp": "existing",
+      "campLabel": "🏰 现有四大品牌",
+      "positioning": "院线级无创透皮超导器械 × 专研活性耗材复购专家（仪料协同商业闭环）",
+      "opportunityLogic": "专注“硬件开通道+专研次抛/卡匣持续复购”商业模型：全面布局卡匣无针电穿孔水光笔、压电超音速微雾仪、0.25mm黄金中空微晶印章与CO2碳氧凝胶膜，绑定PDRN/外泌体耗材。"
+    },
+    {
+      "id": "🌟 光学生活个护新品牌",
+      "name": "🌟 光学生活个护新品牌",
+      "camp": "independent",
+      "campLabel": "🌟 建议独立孵化新品牌",
+      "positioning": "把医疗级光电植入每天100%必用日常刚需的新一代光学生活个护品牌（零吃灰国民科技个护）",
+      "opportunityLogic": "为什么建议独立建牌：Ulike/金茉强绑定低频严肃医疗美容心智，而红光直卷造型梳、光疗智能美妆镜、水力红光净氯花洒、光纤红光护龈冲牙器属于大众高频日用百货/美发卫浴心智，独立新品牌可与红光吹风机形成百亿级大众光学生活矩阵。"
+    },
+    {
+      "id": "🌟 身心睡眠与轻康复新品牌",
+      "name": "🌟 身心睡眠与轻康复新品牌",
+      "camp": "independent",
+      "campLabel": "🌟 建议独立孵化新品牌",
+      "positioning": "聚焦睡眠神经疗愈与模块化家庭激光轻康复的身心健康科技新品牌（消费医疗跨人群破圈）",
+      "opportunityLogic": "为什么建议独立建牌：打破传统美容仪纯女性颜值边界，以670nm落日助眠香氛舱与AirPods级三核无线磁吸深层激光镇痛贴覆盖高压失眠白领、运动人群与父母长辈家庭药箱。"
+    }
+  ],
+  "monthlyTrackQuota": {
+    "currentMonth": "2026-12",
+    "targetMinNewTracks": 2,
+    "actualNewTracks": 2,
+    "policyNote": "每周按需补充新赛道，若当周无高契合度方向则不硬凑，但确保月度至少新拓 ≥2 个战略新赛道"
+  }
 }

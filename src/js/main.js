@@ -1,11 +1,13 @@
 /* ==========================================================================
-   Ulike Hub v3.0 — Main Controller, Event Delegation, Hash Routing & Hydrator
+   Ulike Hub v3.1 — Main Controller, Event Delegation, Scroll-Sticky & Routing
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const App = global.UlikeApp;
-  const { BUNDLE, PRODUCTS, PRODUCT_MAP, state, esc } = App;
+  const { BUNDLE, PRODUCTS, PRODUCT_MAP, state } = App;
+
+  let isImeComposing = false;
 
   function syncTopNavCounts() {
     const setTxt = (id, val) => {
@@ -30,42 +32,40 @@
     if (pkBar) pkBar.classList.toggle('show', state.pkList.length > 0);
   }
 
-  function syncFilterControlsUI() {
+  function syncWorkspacePanelsUI() {
     document.querySelectorAll('.nav-tab[data-workspace]').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-workspace') === state.workspace);
     });
     document.querySelectorAll('.workspace-panel').forEach((panel) => {
       panel.classList.toggle('active', panel.id === `ws-${state.workspace}`);
     });
+    updateStickyBarVisibility();
+  }
 
-    document.querySelectorAll('.role-tab[data-role]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-role') === state.roleLens);
-    });
-    document.querySelectorAll('.tier-card[data-tier]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-tier') === state.tier);
-    });
-    document.querySelectorAll('.brand-pill[data-brand]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-brand') === state.brand);
-    });
-    document.querySelectorAll('.view-btn[data-view]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-view') === state.viewMode);
-    });
+  function syncTopbarHeightVar() {
+    const tb = document.querySelector('.topbar');
+    if (tb && document.documentElement) {
+      document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+    }
+  }
 
-    const syncSelect = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && el.value !== val) el.value = val;
-    };
-    syncSelect('f-period', state.period);
-    syncSelect('f-tech', state.techType);
-    syncSelect('f-track', state.track);
-    syncSelect('f-market', state.marketLevel);
-    const searchEl = document.getElementById('f-search');
-    if (searchEl && searchEl.value !== state.search) searchEl.value = state.search;
+  function updateStickyBarVisibility() {
+    syncTopbarHeightVar();
+    const stickyEl = document.getElementById('global-sticky-bar');
+    if (!stickyEl) return;
+    const shouldShow =
+      state.workspace === 'catalog' &&
+      state.filterLayout === 'top' &&
+      (global.scrollY || global.pageYOffset || 0) > 210;
+    stickyEl.classList.toggle('visible', shouldShow);
+    if (!shouldShow && state.stickyMatrixExpanded) {
+      state.stickyMatrixExpanded = false;
+    }
   }
 
   function renderActiveWorkspace() {
     syncTopNavCounts();
-    syncFilterControlsUI();
+    syncWorkspacePanelsUI();
 
     if (state.workspace === 'catalog') {
       App.renderCatalogWorkspace();
@@ -76,48 +76,7 @@
     } else if (state.workspace === 'intel') {
       App.renderIntelWorkspace();
     }
-  }
-
-  function populateCatalogDropdowns() {
-    const periodEl = document.getElementById('f-period');
-    if (periodEl) {
-      const periods = BUNDLE.taxonomy?.periods || [];
-      periodEl.innerHTML =
-        `<option value="ALL">全部期数 (${PRODUCTS.length}款)</option>` +
-        periods.map((pr) => {
-          const cnt = PRODUCTS.filter((p) => p.periodId === pr.id).length;
-          return `<option value="${esc(pr.id)}">${esc(pr.label)} (${cnt}款)</option>`;
-        }).join('');
-    }
-
-    const techEl = document.getElementById('f-tech');
-    if (techEl) {
-      const techs = BUNDLE.taxonomy?.techTypes || [];
-      techEl.innerHTML =
-        `<option value="ALL">6大技术类型：全部</option>` +
-        techs.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
-    }
-
-    const trackEl = document.getElementById('f-track');
-    if (trackEl) {
-      const tracks = (BUNDLE.taxonomy?.channelTracks || []).map((t) => t.name);
-      trackEl.innerHTML =
-        `<option value="ALL">寻源方向：全部</option>` +
-        tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
-    }
-  }
-
-  function resetCatalogFilters() {
-    state.period = 'ALL';
-    state.tier = 'ALL';
-    state.brand = 'ALL';
-    state.subCategory = 'ALL';
-    state.techType = 'ALL';
-    state.track = 'ALL';
-    state.marketLevel = 'ALL';
-    state.onlySignalUpgrade = false;
-    state.search = '';
-    renderActiveWorkspace();
+    updateStickyBarVisibility();
   }
 
   function parseInitialHash() {
@@ -125,7 +84,7 @@
     if (!h) return;
     if (h.startsWith('#snapshot=')) {
       if (App.tryHydrateShareSnapshot(h)) {
-        setTimeout(() => App.showToast('已从团队分享链接同步意向库快照'), 280);
+        setTimeout(() => App.showToast('已从团队分享链接同步意向库与视图状态'), 280);
       }
       return;
     }
@@ -140,30 +99,56 @@
   }
 
   function bindEvents() {
-    // Direct select & search listeners
-    const bindSelect = (id, key) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('change', (e) => {
-          state[key] = e.target.value;
-          renderActiveWorkspace();
-        });
-      }
-    };
-    bindSelect('f-period', 'period');
-    bindSelect('f-tech', 'techType');
-    bindSelect('f-track', 'track');
-    bindSelect('f-market', 'marketLevel');
-
-    const searchEl = document.getElementById('f-search');
-    if (searchEl) {
-      searchEl.addEventListener('input', (e) => {
-        state.search = e.target.value.trim();
-        renderActiveWorkspace();
-      });
+    // Smooth Scroll Listener for Scheme A Sticky Shrink Bar
+    global.addEventListener('scroll', updateStickyBarVisibility, { passive: true });
+    global.addEventListener('resize', syncTopbarHeightVar, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const tb = document.querySelector('.topbar');
+      if (tb) new ResizeObserver(syncTopbarHeightVar).observe(tb);
     }
 
-    // Delegated click handling across entire app
+    document.addEventListener('compositionstart', () => { isImeComposing = true; });
+    document.addEventListener('compositionend', (e) => {
+      isImeComposing = false;
+      handleDynamicInput(e.target);
+    });
+
+    function handleDynamicInput(t) {
+      if (!t || !t.matches) return;
+      if (t.matches('[data-global-search-input], [data-sticky-search-input]')) {
+        state.search = t.value;
+        App.renderCatalogSearchResultsOnly();
+        return;
+      }
+      if (t.matches('[data-opptrack-search]')) {
+        state.oppTrackQuery = t.value;
+        App.renderCatalogSearchResultsOnly();
+        return;
+      }
+      if (t.matches('[data-radar-search]')) {
+        state.radarQuery = t.value;
+        App.renderIntelWorkspace();
+        return;
+      }
+      if (t.matches('[data-sample-bom]')) {
+        App.updateSampleMeta(t.getAttribute('data-sample-bom'), { bom: t.value });
+      } else if (t.matches('[data-sample-score]')) {
+        App.updateSampleMeta(t.getAttribute('data-sample-score'), { score: t.value });
+      } else if (t.matches('[data-note-id]')) {
+        App.setNote(t.getAttribute('data-note-id'), t.value);
+      } else if (t.matches('[data-prd-field]')) {
+        const pid = t.getAttribute('data-prd-id');
+        const field = t.getAttribute('data-prd-field');
+        App.updatePrdEdit(pid, { [field]: t.value });
+      }
+    }
+
+    document.addEventListener('input', (e) => {
+      if (isImeComposing) return;
+      handleDynamicInput(e.target);
+    });
+
+    // Delegated Click Handling
     document.addEventListener('click', (e) => {
       const target = e.target;
 
@@ -175,36 +160,175 @@
         const added = App.toggleIntentQuick(pid);
         const prod = PRODUCT_MAP.get(pid);
         App.showToast(added
-          ? `★ 已加入意向立项库：${prod ? prod.name.slice(0, 18) : pid}`
-          : `已从意向立项库移出：${prod ? prod.name.slice(0, 18) : pid}`
+          ? `★ 已加入意向深化库：${prod ? prod.name.slice(0, 18) : pid}`
+          : `已移出意向深化库：${prod ? prod.name.slice(0, 18) : pid}`
         );
         renderActiveWorkspace();
         if (state.activeDrawerId === pid) App.openDrawer(pid);
         return;
       }
 
-      // 2. Signal upgrade quick filter inside macro header (intercept BEFORE toggle-macro!)
-      const sigBtn = target.closest('[data-toggle-signal]');
-      if (sigBtn) {
+      // 2. Single-product One-Pager PRD & Visual Hammer Export
+      const expPrdBtn = target.closest('[data-export-single-prd]');
+      if (expPrdBtn) {
+        const pid = expPrdBtn.getAttribute('data-export-single-prd');
+        App.exportSinglePrdProposalHtml(pid);
+        return;
+      }
+
+      // 3. Toggle Online PRD / Visual Hammer Editing in Intent Workbench
+      const editPrdBtn = target.closest('[data-toggle-prd-edit]');
+      if (editPrdBtn) {
+        const pid = editPrdBtn.getAttribute('data-toggle-prd-edit');
+        state.editingPrdId = state.editingPrdId === pid ? null : pid;
+        App.renderIntentWorkspace();
+        if (!state.editingPrdId) App.showToast('已保存 PRD 与记忆点视觉锤微调内容');
+        return;
+      }
+
+      // 4. Dual-Mode Filter Layout Switch (C+A Top Matrix <-> D Left Tree)
+      const flBtn = target.closest('[data-filter-layout]');
+      if (flBtn) {
+        const nextLayout = flBtn.getAttribute('data-filter-layout');
+        App.setFilterLayout(nextLayout);
+        renderActiveWorkspace();
+        App.showToast(nextLayout === 'left'
+          ? '◧ 已切换为左栏多维筛选导航树模式（每个维度顶部突出『全部』）'
+          : '▤ 已切换为顶栏压缩矩阵 + 下滑吸顶模式');
+        return;
+      }
+
+      // 5. Sticky Bar Popover Matrix Toggle & Scroll Top & Single Crumb Delete
+      if (target.closest('[data-toggle-sticky-matrix]')) {
+        state.stickyMatrixExpanded = !state.stickyMatrixExpanded;
+        App.renderCatalogWorkspace();
+        return;
+      }
+      if (target.closest('[data-scroll-top]')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const clearSingle = target.closest('[data-clear-single]');
+      if (clearSingle) {
+        App.clearSingleFilter(clearSingle.getAttribute('data-clear-single'));
+        renderActiveWorkspace();
+        return;
+      }
+
+      // 6. Hot Search Keyword Pill
+      const hotKw = target.closest('[data-hot-kw]');
+      if (hotKw) {
+        const q = hotKw.getAttribute('data-hot-kw');
+        state.search = state.search === q ? '' : q;
+        renderActiveWorkspace();
+        return;
+      }
+
+      // 7. Catalog Primary Lens (`opp_track` | `brand_camp` | `flat`)
+      const lensBtn = target.closest('[data-catalog-lens]');
+      if (lensBtn) {
+        App.setCatalogLens(lensBtn.getAttribute('data-catalog-lens'));
+        renderActiveWorkspace();
+        return;
+      }
+
+      // 8. Scalable Opportunity Track Camp & Track Card Selection
+      const campBtn = target.closest('[data-opptrack-camp]');
+      if (campBtn) {
+        const nextCamp = campBtn.getAttribute('data-opptrack-camp');
+        state.oppTrackCamp = nextCamp;
+        if (nextCamp === 'ALL') state.selectedOppTrackId = 'ALL';
+        renderActiveWorkspace();
+        return;
+      }
+      const oppTrkBtn = target.closest('[data-select-opptrack]');
+      if (oppTrkBtn) {
+        state.selectedOppTrackId = oppTrkBtn.getAttribute('data-select-opptrack');
+        state.catalogLens = 'opp_track';
+        renderActiveWorkspace();
+        return;
+      }
+      const bpBtn = target.closest('[data-select-brandprof]');
+      if (bpBtn) {
+        state.selectedBrandProfileId = bpBtn.getAttribute('data-select-brandprof');
+        renderActiveWorkspace();
+        return;
+      }
+
+      // 9. Multi-Facet Filter Pills (Period, Tier, Brand, CategoryGroup, SubCategory, Tech, Sourcing Track)
+      const periodBtn = target.closest('[data-period]');
+      if (periodBtn) {
+        const v = periodBtn.getAttribute('data-period');
+        state.period = (state.period === v && v !== 'ALL') ? 'ALL' : v;
+        renderActiveWorkspace();
+        return;
+      }
+      const tierBtn = target.closest('[data-tier]');
+      if (tierBtn) {
+        const v = tierBtn.getAttribute('data-tier');
+        state.tier = (state.tier === v && v !== 'ALL') ? 'ALL' : v;
+        renderActiveWorkspace();
+        return;
+      }
+      const brandBtn = target.closest('[data-brand]');
+      if (brandBtn) {
+        const v = brandBtn.getAttribute('data-brand');
+        state.brand = (state.brand === v && v !== 'ALL') ? 'ALL' : v;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-clear-cats]')) {
+        state.categoryGroup = 'ALL';
+        state.subCategory = 'ALL';
+        renderActiveWorkspace();
+        return;
+      }
+      const catGrpBtn = target.closest('[data-cat-group]');
+      if (catGrpBtn) {
+        const g = catGrpBtn.getAttribute('data-cat-group');
+        state.subCategory = 'ALL';
+        state.categoryGroup = state.categoryGroup === g ? 'ALL' : g;
+        renderActiveWorkspace();
+        return;
+      }
+      const subBtn = target.closest('[data-subcat]');
+      if (subBtn) {
+        const sc = subBtn.getAttribute('data-subcat');
+        state.categoryGroup = 'ALL';
+        state.subCategory = (state.subCategory === sc && sc !== 'ALL') ? 'ALL' : sc;
+        renderActiveWorkspace();
+        return;
+      }
+      const techBtn = target.closest('[data-tech]');
+      if (techBtn) {
+        const tc = techBtn.getAttribute('data-tech');
+        state.techType = (state.techType === tc && tc !== 'ALL') ? 'ALL' : tc;
+        renderActiveWorkspace();
+        return;
+      }
+      const trkFilterBtn = target.closest('[data-track-filter]');
+      if (trkFilterBtn) {
+        const tr = trkFilterBtn.getAttribute('data-track-filter');
+        state.track = (state.track === tr && tr !== 'ALL') ? 'ALL' : tr;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-clear-track-market]')) {
+        state.track = 'ALL';
+        state.marketLevel = 'ALL';
+        renderActiveWorkspace();
+        return;
+      }
+
+      // 10. Signal Upgrade & Macro Overview
+      if (target.closest('[data-toggle-signal]')) {
         e.stopPropagation();
         state.onlySignalUpgrade = !state.onlySignalUpgrade;
         renderActiveWorkspace();
         return;
       }
-
-      // 3. Macro overview expand/collapse
-      const macroToggle = target.closest('[data-toggle-macro]');
-      if (macroToggle) {
+      if (target.closest('[data-toggle-macro]')) {
         state.macroExpanded = !state.macroExpanded;
-        renderActiveWorkspace();
-        return;
-      }
-
-      // 4. Macro bar quick filter clicks
-      const macroSub = target.closest('[data-macro-subcat]');
-      if (macroSub) {
-        const sc = macroSub.getAttribute('data-macro-subcat');
-        state.subCategory = state.subCategory === sc ? 'ALL' : sc;
         renderActiveWorkspace();
         return;
       }
@@ -216,35 +340,28 @@
         return;
       }
 
-      // 5. Open product detail drawer
+      // 11. Open Detail Drawer
       const detailTrigger = target.closest('[data-open-detail]');
       if (detailTrigger) {
-        const pid = detailTrigger.getAttribute('data-open-detail');
-        App.openDrawer(pid);
+        App.openDrawer(detailTrigger.getAttribute('data-open-detail'));
         return;
       }
 
-      // 6. Feishu modal mini-product click -> open detail drawer
+      // 12. Feishu Modal Interactions
       const feishuProd = target.closest('[data-feishu-open-prod]');
       if (feishuProd) {
-        const pid = feishuProd.getAttribute('data-feishu-open-prod');
         App.closeFeishuModal();
-        App.openDrawer(pid);
+        App.openDrawer(feishuProd.getAttribute('data-feishu-open-prod'));
         return;
       }
-
-      // 7. Feishu modal CTA workspace jump
       const feishuJump = target.closest('[data-feishu-jump]');
       if (feishuJump) {
-        const ws = feishuJump.getAttribute('data-feishu-jump');
         App.closeFeishuModal();
-        state.workspace = ws;
+        state.workspace = feishuJump.getAttribute('data-feishu-jump');
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-
-      // 8. Feishu modal period switch
       const feishuPeriodBtn = target.closest('[data-feishu-period]');
       if (feishuPeriodBtn) {
         state.feishuPeriod = feishuPeriodBtn.getAttribute('data-feishu-period');
@@ -252,7 +369,7 @@
         return;
       }
 
-      // 9. Workspace top tabs
+      // 13. Workspace Top Tabs & Grid/Table Toggle
       const wsTab = target.closest('[data-workspace]');
       if (wsTab) {
         state.workspace = wsTab.getAttribute('data-workspace');
@@ -260,49 +377,12 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-
-      // 10. Role perspective tabs
-      const roleTab = target.closest('[data-role]');
-      if (roleTab) {
-        state.roleLens = roleTab.getAttribute('data-role');
-        renderActiveWorkspace();
-        return;
-      }
-
-      // 11. Tier strip cards
-      const tierBtn = target.closest('[data-tier]');
-      if (tierBtn) {
-        const nextTier = tierBtn.getAttribute('data-tier');
-        state.tier = (state.tier === nextTier && nextTier !== 'ALL') ? 'ALL' : nextTier;
-        renderActiveWorkspace();
-        return;
-      }
-
-      // 12. Sub-category counter chips
-      const subBtn = target.closest('[data-subcat]');
-      if (subBtn) {
-        state.subCategory = subBtn.getAttribute('data-subcat');
-        renderActiveWorkspace();
-        return;
-      }
-
-      // 13. Catalog brand filter pills
-      const brandBtn = target.closest('[data-brand]');
-      if (brandBtn) {
-        state.brand = brandBtn.getAttribute('data-brand');
-        renderActiveWorkspace();
-        return;
-      }
-
-      // 14. Grid vs 11-Col Table view toggle
       const viewBtn = target.closest('[data-view]');
       if (viewBtn) {
         state.viewMode = viewBtn.getAttribute('data-view');
         renderActiveWorkspace();
         return;
       }
-
-      // 15. Table 11-col vs 8-col preset toggle
       const colPresetBtn = target.closest('[data-col-preset]');
       if (colPresetBtn) {
         state.tableColPreset = colPresetBtn.getAttribute('data-col-preset');
@@ -310,7 +390,13 @@
         return;
       }
 
-      // 16. Intent workspace stage & brand filters
+      // 14. Intent Workspace Controls
+      const intentViewBtn = target.closest('[data-intent-view]');
+      if (intentViewBtn) {
+        state.intentViewMode = intentViewBtn.getAttribute('data-intent-view');
+        App.renderIntentWorkspace();
+        return;
+      }
       const intentStageBtn = target.closest('[data-intent-stage]');
       if (intentStageBtn) {
         state.intentStageFilter = intentStageBtn.getAttribute('data-intent-stage');
@@ -324,11 +410,10 @@
         return;
       }
 
-      // 17. Strategy workspace bubble selection, brand filter & heatmap jump
+      // 15. Strategy Bubble & Heatmap Jump
       const bubbleNode = target.closest('[data-select-bubble]');
       if (bubbleNode) {
-        const pid = bubbleNode.getAttribute('data-select-bubble');
-        state.selectedBubbleId = pid;
+        state.selectedBubbleId = bubbleNode.getAttribute('data-select-bubble');
         App.renderStrategyWorkspace();
         return;
       }
@@ -342,9 +427,10 @@
       if (heatCell) {
         const sc = heatCell.getAttribute('data-heat-subcat');
         const br = heatCell.getAttribute('data-heat-brand');
-        resetCatalogFilters();
+        App.resetAllCatalogFilters();
         state.subCategory = sc;
         state.brand = br;
+        App.setCatalogLens('flat');
         state.workspace = 'catalog';
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -352,7 +438,7 @@
         return;
       }
 
-      // 18. Industry Intel workspace controls
+      // 16. Industry Intel & Redesigned 4-Category Long-Cycle Radar Controls
       const intelModeBtn = target.closest('[data-intel-mode]');
       if (intelModeBtn) {
         state.intelMode = intelModeBtn.getAttribute('data-intel-mode');
@@ -371,10 +457,38 @@
         App.renderIntelWorkspace();
         return;
       }
+      const radarCatBtn = target.closest('[data-radar-cat]');
+      if (radarCatBtn) {
+        state.radarCategory = radarCatBtn.getAttribute('data-radar-cat');
+        state.selectedRadarPointPeriodId = null;
+        App.renderIntelWorkspace();
+        return;
+      }
+      const radarTrkBtn = target.closest('[data-select-radartrack]');
+      if (radarTrkBtn) {
+        state.selectedRadarTrackId = radarTrkBtn.getAttribute('data-select-radartrack');
+        state.selectedRadarPointPeriodId = null;
+        App.renderIntelWorkspace();
+        return;
+      }
+      const radarPt = target.closest('[data-radar-point]');
+      if (radarPt) {
+        const pid = radarPt.getAttribute('data-radar-point');
+        if (pid === 'baseline') return;
+        state.selectedRadarPointPeriodId = (!pid || state.selectedRadarPointPeriodId === pid) ? null : pid;
+        App.renderIntelWorkspace();
+        return;
+      }
 
-      // 19. Named action buttons
-      if (target.closest('#btn-reset-filters') || target.closest('#btn-empty-reset')) {
-        resetCatalogFilters();
+      // 17. Global Named Buttons
+      if (
+        target.closest('#btn-reset-filters') ||
+        target.closest('#btn-empty-reset') ||
+        target.closest('#btn-sticky-reset') ||
+        target.closest('#btn-tree-reset')
+      ) {
+        App.resetAllCatalogFilters();
+        renderActiveWorkspace();
         App.showToast('已重置全部筛选条件');
         return;
       }
@@ -436,7 +550,7 @@
           const added = App.toggleIntentQuick(state.activeDrawerId);
           App.openDrawer(state.activeDrawerId);
           renderActiveWorkspace();
-          App.showToast(added ? '★ 已加入意向立项库' : '已移出意向立项库');
+          App.showToast(added ? '★ 已加入意向立项深化库' : '已移出意向立项深化库');
         }
         return;
       }
@@ -455,9 +569,19 @@
       }
     });
 
-    // Delegated change handling (PK checkbox, Pipeline stage select, Archive reason)
+    // Delegated Change Handling
     document.addEventListener('change', (e) => {
       const t = e.target;
+      if (t.matches('[data-market-select]')) {
+        state.marketLevel = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-period-select]')) {
+        state.period = t.value;
+        renderActiveWorkspace();
+        return;
+      }
       if (t.matches('[data-toggle-pk]')) {
         const pid = t.getAttribute('data-toggle-pk');
         if (t.checked) {
@@ -473,15 +597,13 @@
         syncTopNavCounts();
         return;
       }
-
       if (t.matches('[data-stage-select]')) {
         const pid = t.getAttribute('data-stage-select');
         App.setStage(pid, t.value);
         renderActiveWorkspace();
-        App.showToast(`已更新立项流转阶段：${App.STAGE_META[t.value]?.label || '已移出'}`);
+        App.showToast(`已更新立项阶段：${App.STAGE_META[t.value]?.label || '已移出'}`);
         return;
       }
-
       if (t.matches('[data-archive-reason]')) {
         const pid = t.getAttribute('data-archive-reason');
         App.updateSampleMeta(pid, { archiveReason: t.value });
@@ -490,22 +612,21 @@
       }
     });
 
-    // Delegated input handling for BOM, sample score, and collaborative notes (persisted smoothly)
-    document.addEventListener('input', (e) => {
-      const t = e.target;
-      if (t.matches('[data-sample-bom]')) {
-        App.updateSampleMeta(t.getAttribute('data-sample-bom'), { bom: t.value });
-      } else if (t.matches('[data-sample-score]')) {
-        App.updateSampleMeta(t.getAttribute('data-sample-score'), { score: t.value });
-      } else if (t.matches('[data-note-id]')) {
-        App.setNote(t.getAttribute('data-note-id'), t.value);
-      }
-    });
-
-    // Keyboard accessibility (Esc / Left / Right)
+    // Keyboard Shortcuts ('/' focuses global search, Esc closes modals/drawer, Left/Right navigates drawer)
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+        if (e.key === 'Escape') e.target.blur();
+        return;
+      }
+
+      if (e.key === '/' && state.workspace === 'catalog' && !state.activeDrawerId) {
+        e.preventDefault();
+        const stickyVis = document.getElementById('global-sticky-bar')?.classList.contains('visible');
+        const inp = document.querySelector(stickyVis ? 'input[data-sticky-search-input="1"]' : 'input[data-global-search-input="1"]');
+        if (inp) inp.focus();
+        return;
+      }
 
       if (e.key === 'Escape') {
         const feishuOpen = document.getElementById('feishu-modal-backdrop')?.classList.contains('open');
@@ -513,6 +634,10 @@
         if (feishuOpen) App.closeFeishuModal();
         else if (pkOpen) document.getElementById('pk-modal-backdrop').classList.remove('open');
         else if (state.activeDrawerId) App.closeDrawer();
+        else if (state.stickyMatrixExpanded) {
+          state.stickyMatrixExpanded = false;
+          App.renderCatalogWorkspace();
+        }
       } else if (state.activeDrawerId && e.key === 'ArrowLeft') {
         App.stepDrawer(-1);
       } else if (state.activeDrawerId && e.key === 'ArrowRight') {
@@ -524,7 +649,6 @@
   function bootstrap() {
     App.applyTheme(state.theme);
     parseInitialHash();
-    populateCatalogDropdowns();
     bindEvents();
     renderActiveWorkspace();
   }

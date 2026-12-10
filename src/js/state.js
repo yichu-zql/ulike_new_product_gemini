@@ -1,17 +1,24 @@
 /* ==========================================================================
-   Ulike Hub v3.0 — Central State, Theme, Share Snapshot & Safe Persistence
+   Ulike Hub v3.1 — Central State, Theme, Dual-Filter Layout, Share Snapshot
    ========================================================================== */
 (function (global) {
   'use strict';
 
-  const BUNDLE = global.ULIKE_HUB_V3 || { products: [], industryIntel: { periods: [], items: [], monitoredTracks: [], categories: [] }, taxonomy: {}, feishuDigests: {} };
+  const BUNDLE = global.ULIKE_HUB_V3 || {
+    products: [],
+    industryIntel: { periods: [], items: [], monitoredTracks: [], categories: [], radarCategories: [] },
+    taxonomy: { techTypes: [], categoryGroups: [], subCategories: [], channelTracks: [], opportunityTracks: [], brandProfiles: [], periods: [] },
+    feishuDigests: {}
+  };
   const PRODUCTS = BUNDLE.products || [];
   const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 
   const KEY_THEME = 'ulike_v3_theme';
+  const KEY_FILTER_LAYOUT = 'ulike_v3_filter_layout';
   const KEY_PIPELINE = 'ulike_v3_pipeline_stages';
   const KEY_NOTES = 'ulike_v3_product_notes';
   const KEY_SAMPLES = 'ulike_v3_sample_teardown';
+  const KEY_PRD_EDITS = 'ulike_v3_prd_edits';
 
   const TIER_META = {
     S: { label: 'S级战略主推', short: 'S级主推', cls: 'tier-S', color: '#9E1B5E' },
@@ -21,7 +28,6 @@
     B: { label: 'B级前沿雷达', short: 'B级雷达', cls: 'tier-B', color: '#B45309' }
   };
 
-  // Pipeline stages: 'none' | 'intent' (★已入意向) | 'sample' (📦买样拆机) | 'approved' (✅正式立项) | 'archived' (🗄淘汰避坑)
   const STAGE_META = {
     none: { label: '待评审', inPool: false },
     intent: { label: '★ 已入意向池', inPool: true },
@@ -49,7 +55,6 @@
     PRODUCTS.forEach((p) => {
       if (p.initialIntent) map[p.id] = 'intent';
     });
-    // Pre-seed cold-lipolysis-belt note example if archived later
     return map;
   }
 
@@ -84,18 +89,41 @@
     return 'light';
   }
 
+  function detectInitialFilterLayout() {
+    const saved = safeGetStorage(KEY_FILTER_LAYOUT);
+    return saved === 'left' ? 'left' : 'top';
+  }
+
+  const firstRadarTrackId = (BUNDLE.industryIntel?.monitoredTracks?.[0]?.id) || null;
+
   const state = {
     theme: detectInitialTheme(),
-    workspace: 'catalog',       // 'catalog' | 'intent' | 'strategy' | 'intel'
-    roleLens: 'all',            // 'all' | 'strategy' | 'product' | 'marketing' | 'rd'
-    macroExpanded: false,
-    viewMode: 'grid',           // 'grid' | 'table'
-    tableColPreset: 'full',     // 'full' (11 cols) | 'compact' (7 cols)
+    workspace: 'catalog',          // 'catalog' | 'intent' | 'strategy' | 'intel'
 
-    // Catalog filters
+    // Dual-Mode Filter Console ('top' = Compressed C + Sticky A | 'left' = Redesigned D Tree)
+    filterLayout: detectInitialFilterLayout(),
+    stickyMatrixExpanded: false,
+    macroExpanded: false,
+
+    // Primary Catalog Viewing Axis (Replaces old 5 departmental role tabs)
+    catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
+    roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
+    viewMode: 'grid',              // 'grid' | 'table'
+    tableColPreset: 'full',        // 'full' | 'compact'
+
+    // Scalable Opportunity Track Directory Sub-State
+    oppTrackCamp: 'ALL',           // 'ALL' | 'new_month' | 'independent' | 'existing'
+    oppTrackQuery: '',
+    selectedOppTrackId: 'ALL',     // 'ALL' or specific trackId (e.g. 'trk-daily-opto')
+
+    // Brand Camp Sub-State ('existing' 4 brands + 'independent' suggested new brands)
+    selectedBrandProfileId: 'ALL',
+
+    // Unified Multi-Facet Catalog Filters
     period: 'ALL',
     tier: 'ALL',
     brand: 'ALL',
+    categoryGroup: 'ALL',
     subCategory: 'ALL',
     techType: 'ALL',
     track: 'ALL',
@@ -103,11 +131,13 @@
     onlySignalUpgrade: false,
     search: '',
 
-    // Intent workspace filters
-    intentStageFilter: 'ALL_POOL', // 'ALL_POOL' | 'intent' | 'sample' | 'approved' | 'archived'
+    // Intent Deepening Workbench State
+    intentViewMode: 'workbench',   // 'workbench' (4-in-1 PRD/Diff/Hammer/Tech) | 'cards'
+    intentStageFilter: 'ALL_POOL',
     intentBrandFilter: 'ALL',
+    editingPrdId: null,
 
-    // Strategy bubble workspace filters
+    // Strategy Bubble Workspace Filters
     stratPeriod: 'ALL',
     stratBrand: 'ALL',
     stratCategory: 'ALL',
@@ -115,18 +145,23 @@
     stratTech: 'ALL',
     selectedBubbleId: PRODUCTS[0] ? PRODUCTS[0].id : null,
 
-    // Industry Intel workspace filters
-    intelMode: 'weekly',        // 'weekly' | 'longcycle'
+    // Industry Intel & 4-Category Long-Cycle Radar Filters
+    intelMode: 'weekly',           // 'weekly' | 'longcycle'
     intelPeriod: 'ALL',
     intelCategory: 'ALL',
+    radarCategory: 'ALL',          // 'ALL' | 'regulation' | 'tech_ingredient' | 'scene_mindset' | 'giant_landscape'
+    radarQuery: '',
+    selectedRadarTrackId: firstRadarTrackId,
+    selectedRadarPointPeriodId: null,
 
-    // Feishu preview period
+    // Feishu Preview Period
     feishuPeriod: (BUNDLE.industryIntel?.periods?.[0]?.id) || '2026-12-08-w3',
 
-    // Persisted collaborative data
-    pipeline: loadPipeline(),   // { [productId]: 'intent' | 'sample' | 'approved' | 'archived' }
+    // Persisted Collaborative Data
+    pipeline: loadPipeline(),
     notes: loadJsonMap(KEY_NOTES),
-    samples: loadJsonMap(KEY_SAMPLES), // { [productId]: { score: '8.5', bom: '¥185', archiveReason: '法规红线' } }
+    samples: loadJsonMap(KEY_SAMPLES),
+    prdEdits: loadJsonMap(KEY_PRD_EDITS),
 
     pkList: [],
     activeDrawerId: null,
@@ -139,6 +174,90 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function highlightMatch(str) {
+    const safe = esc(str);
+    const q = String(state.search || '').trim();
+    if (!q || q.length < 2) return safe;
+    const escapedQ = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="kw-hit">$1</mark>');
+    } catch (e) {
+      return safe;
+    }
+  }
+
+  function setFilterLayout(mode) {
+    state.filterLayout = mode === 'left' ? 'left' : 'top';
+    state.stickyMatrixExpanded = false;
+    safeSetStorage(KEY_FILTER_LAYOUT, state.filterLayout);
+  }
+
+  function setCatalogLens(lens) {
+    if (['opp_track', 'brand_camp', 'flat'].includes(lens)) {
+      state.catalogLens = lens;
+      state.roleLens = lens;
+    }
+  }
+
+  function getActiveFilterBreadcrumbs() {
+    const crumbs = [];
+    if (state.period !== 'ALL') {
+      const pObj = (BUNDLE.taxonomy?.periods || []).find((x) => x.id === state.period);
+      crumbs.push({ key: 'period', label: `期数: ${pObj ? pObj.shortLabel || pObj.label : state.period}` });
+    }
+    if (state.tier !== 'ALL') {
+      crumbs.push({ key: 'tier', label: `分层: ${TIER_META[state.tier]?.short || state.tier}` });
+    }
+    if (state.brand !== 'ALL') {
+      crumbs.push({ key: 'brand', label: `品牌: ${state.brand}` });
+    }
+    if (state.categoryGroup !== 'ALL') {
+      crumbs.push({ key: 'categoryGroup', label: `品类组: ${state.categoryGroup}` });
+    }
+    if (state.subCategory !== 'ALL') {
+      crumbs.push({ key: 'subCategory', label: `品类: ${state.subCategory}` });
+    }
+    if (state.techType !== 'ALL') {
+      crumbs.push({ key: 'techType', label: `技术: ${state.techType}` });
+    }
+    if (state.track !== 'ALL') {
+      crumbs.push({ key: 'track', label: `寻源: ${state.track}` });
+    }
+    if (state.marketLevel !== 'ALL') {
+      crumbs.push({ key: 'marketLevel', label: `口径: ${state.marketLevel}` });
+    }
+    if (state.onlySignalUpgrade) {
+      crumbs.push({ key: 'onlySignalUpgrade', label: '🔥 仅信号升级' });
+    }
+    if (state.search) {
+      crumbs.push({ key: 'search', label: `关键词: "${state.search}"` });
+    }
+    return crumbs;
+  }
+
+  function clearSingleFilter(key) {
+    if (key === 'onlySignalUpgrade') state.onlySignalUpgrade = false;
+    else if (key === 'search') state.search = '';
+    else if (Object.prototype.hasOwnProperty.call(state, key)) state[key] = 'ALL';
+  }
+
+  function resetAllCatalogFilters() {
+    state.period = 'ALL';
+    state.tier = 'ALL';
+    state.brand = 'ALL';
+    state.categoryGroup = 'ALL';
+    state.subCategory = 'ALL';
+    state.techType = 'ALL';
+    state.track = 'ALL';
+    state.marketLevel = 'ALL';
+    state.onlySignalUpgrade = false;
+    state.search = '';
+    state.selectedOppTrackId = 'ALL';
+    state.oppTrackCamp = 'ALL';
+    state.oppTrackQuery = '';
+    state.selectedBrandProfileId = 'ALL';
   }
 
   function getStage(id) {
@@ -169,19 +288,21 @@
     if (isInIntentPool(id)) {
       setStage(id, 'none');
       return false;
-    } else {
-      setStage(id, 'intent');
-      return true;
     }
+    setStage(id, 'intent');
+    return true;
   }
 
   function resetPipelineDefault() {
     state.pipeline = buildDefaultPipeline();
     state.samples = {};
     state.notes = {};
+    state.prdEdits = {};
+    state.editingPrdId = null;
     safeSetStorage(KEY_PIPELINE, JSON.stringify(state.pipeline));
     safeSetStorage(KEY_SAMPLES, '{}');
     safeSetStorage(KEY_NOTES, '{}');
+    safeSetStorage(KEY_PRD_EDITS, '{}');
   }
 
   function setNote(id, text) {
@@ -194,6 +315,11 @@
     safeSetStorage(KEY_SAMPLES, JSON.stringify(state.samples));
   }
 
+  function updatePrdEdit(id, patch) {
+    state.prdEdits[id] = Object.assign({}, state.prdEdits[id] || {}, patch);
+    safeSetStorage(KEY_PRD_EDITS, JSON.stringify(state.prdEdits));
+  }
+
   function applyTheme(theme) {
     state.theme = theme === 'dark' ? 'dark' : 'light';
     if (global.document && global.document.documentElement) {
@@ -202,10 +328,9 @@
     safeSetStorage(KEY_THEME, state.theme);
   }
 
-  // Encode shareable snapshot URL hash (solves single-browser localStorage isolation!)
   function encodeShareSnapshot() {
     const activeIds = PRODUCTS.filter((p) => isInIntentPool(p.id)).map((p) => p.orderIndex);
-    const payload = { i: activeIds, w: state.workspace, r: state.roleLens };
+    const payload = { i: activeIds, w: state.workspace, l: state.catalogLens, fl: state.filterLayout };
     return '#snapshot=' + encodeURIComponent(btoa(JSON.stringify(payload)));
   }
 
@@ -223,7 +348,9 @@
         state.pipeline = nextPipe;
         safeSetStorage(KEY_PIPELINE, JSON.stringify(state.pipeline));
         if (payload.w) state.workspace = payload.w;
-        if (payload.r) state.roleLens = payload.r;
+        if (payload.l) setCatalogLens(payload.l);
+        else if (payload.r) state.roleLens = payload.r;
+        if (payload.fl) setFilterLayout(payload.fl);
         return true;
       }
     } catch (e) {
@@ -262,6 +389,12 @@
     STAGE_META,
     state,
     esc,
+    highlightMatch,
+    setFilterLayout,
+    setCatalogLens,
+    getActiveFilterBreadcrumbs,
+    clearSingleFilter,
+    resetAllCatalogFilters,
     getStage,
     isInIntentPool,
     getIntentPoolCount,
@@ -270,6 +403,7 @@
     resetPipelineDefault,
     setNote,
     updateSampleMeta,
+    updatePrdEdit,
     applyTheme,
     encodeShareSnapshot,
     tryHydrateShareSnapshot,

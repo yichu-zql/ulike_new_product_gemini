@@ -74,12 +74,34 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             for field in ("oldBoundary", "newMotive", "newSpecies"):
                 self.assertTrue(cb.get(field), f"Missing categoryBreakthrough.{field} on {pid}")
 
-            rg = p.get("roleGroupings") or {}
-            for field in ("strategyGroup", "productArchetype", "marketingMoment", "rdComplianceTrack"):
-                self.assertTrue(rg.get(field), f"Missing roleGroupings.{field} on {pid}")
+            self.assertTrue(p.get("categoryGroup"), f"Missing categoryGroup on {pid}")
+            self.assertTrue(p.get("opportunityTrackId"), f"Missing opportunityTrackId on {pid}")
+            self.assertTrue(p.get("techToCrack"), f"Missing techToCrack on {pid}")
+
+            mem = p.get("visualHammer", {}).get("memoryAnchor") or {}
+            self.assertTrue(mem.get("symbol", "").startswith("「") and mem.get("symbol", "").endswith("」"), f"Invalid memoryAnchor.symbol on {pid}")
+            self.assertTrue(mem.get("sellingPoint"), f"Missing memoryAnchor.sellingPoint on {pid}")
+            self.assertTrue(mem.get("vividAnalogy"), f"Missing memoryAnchor.vividAnalogy on {pid}")
 
             self.assertEqual(len(p["definitionCard"]["steps"]), 4, f"Must have 4 UX steps on {pid}")
             self.assertTrue(p["visualHammer"]["liveExperiment"], f"Missing liveExperiment on {pid}")
+
+    def test_scalable_opportunity_tracks_and_4cat_radar(self):
+        tax = self.bundle["taxonomy"]
+        self.assertEqual(len(tax["categoryGroups"]), 4)
+        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 48)
+        self.assertGreaterEqual(len(tax["opportunityTracks"]), 8)
+        quota = tax["monthlyTrackQuota"]
+        self.assertGreaterEqual(quota["actualNewTracks"], quota["targetMinNewTracks"])
+
+        radar_cat_ids = {c["id"] for c in self.intel["radarCategories"]}
+        self.assertEqual(len(radar_cat_ids), 4)
+        for trk in self.intel["monitoredTracks"]:
+            self.assertIn(trk["radarCategory"], radar_cat_ids)
+            self.assertIn(trk["lifecycleStage"], (1, 2, 3, 4))
+            self.assertTrue(trk["oneLineVerdict"])
+            self.assertTrue(trk["ulikeAction"])
+            self.assertGreaterEqual(len(trk["milestones"]), 2)
 
     def test_all_48_product_images_valid_and_zero_orphans(self):
         referenced = set()

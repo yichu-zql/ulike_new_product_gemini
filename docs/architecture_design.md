@@ -1,6 +1,6 @@
-# 由莱集团 · 机会新品决策引擎技术架构设计 (v3.0.0)
+# 由莱集团 · 机会新品决策引擎技术架构设计 (v3.1.0)
 
-> **架构原则**：零外部 CDN 依赖（内外网通吃）、白天/黑夜双主题 Token 驱动、数据编译与静态渲染解耦、严格自动化校验。
+> **架构原则**：零外部 CDN 依赖（内外网通吃）、白天/黑夜双主题 Token 驱动、双态筛选与两段式深化工作流解耦、离线 Base64/Canvas 零裂图导出、严格自动化门禁校验。
 
 ---
 
@@ -9,13 +9,13 @@
 ```mermaid
 flowchart LR
   subgraph Raw["1. 原始数据层 (data/raw/)"]
-    P["products_source.json\n(48款新品全维源数据)"]
-    I["industry_intel_source.json\n(多期资讯 + 6大长周期赛道)"]
+    P["products_source.json\n(48款新品 + 记忆点视觉锤 + 赛道/品牌归属)"]
+    I["industry_intel_source.json\n(9大机会赛道 + 4分类长周期雷达 + 多期资讯)"]
     A["assets/products/*\n(48张本地校验实拍图)"]
   end
 
   subgraph Pipeline["2. 编译与推送管道 (src/pipeline/)"]
-    B["build_dataset.py\nSchema强校验 + 聚合统计 + 早报卡片编译"]
+    B["build_dataset.py\nSchema强校验 + 赛道母盘聚合 + 早报卡片编译"]
     F["feishu_push.py\n企业自建应用(群+个人) & Dry-Run质检"]
   end
 
@@ -23,15 +23,17 @@ flowchart LR
     J1["hub_bundle_v3.json"]
     J2["hub_bundle_v3.js"]
     O1["outputs/feishu_weekly_card_preview_*.json"]
+    O2["outputs/ulike_hub_weekly_brief_audit_*.md"]
   end
 
   subgraph WebApp["4. 双主题模块化前端 (index.html + src/)"]
-    S["state.js\n主题切换 / 四阶立项持久化 / #snapshot分享"]
-    V1["render-catalog.js\n5角色异构布局 + 11维冻结列表"]
-    V2["render-intent.js\n买样BOM评分 + 淘汰避坑库"]
-    V3["render-strategy.js\n交互SVG气泡图 + 空白热力图"]
-    V4["render-intel.js\n周报归档 + 长周期Sparkline时间轴"]
-    V5["render-feishu.js\n一页纸早报预览 + 5项自动质检"]
+    S["state.js\n双态筛选状态 / PRD在线微调持久化 / #snapshot分享"]
+    V1["render-catalog.js\nC+A<->D双态筛选 + 赛道/品牌抬头卡 + 6要素卡片 + 11维表"]
+    V2["render-intent.js\n四位一体深化工作台 + 单品Base64离线提案卡导出"]
+    V3["render-strategy.js\n交互SVG气泡图 + 品牌×二级品类空白热力图"]
+    V4["render-intel.js\n周报归档 + 4分类左目录右画布长周期坐标趋势图"]
+    V5["render-drawer.js\n详情抽屉 + 「给桃子剃毛」式记忆点视觉锤画板"]
+    V6["render-feishu.js\n早报预览校验 + Base64离线HTML导出 + 2x高清PNG海报导出"]
   end
 
   Raw --> B --> Bundle
@@ -41,22 +43,15 @@ flowchart LR
 
 ---
 
-## 2. 前端工程化与内外网部署兼容性
+## 2. 核心工程机制
 
-1. **零外部运行时依赖（Zero External CDN）**：
-   - 不加载任何 Google Fonts、外部图标库、第三方 JS CDN 或外链图片；所有 48 张参考标杆产品图均持久化在本地 `assets/products/`，所有图表（战略气泡图、长周期折线图）均采用原生内联矢量 SVG 渲染。
-   - **收益**：当前托管于 GitHub Pages，后续平移至公司内网 Nginx / Node / Docker 静态服务器时，只需拷贝仓库目录即可 100% 离线秒开。
-2. **白天 / 黑夜双主题设计系统（`src/styles/tokens.css`）**：
-   - 采用语义化 CSS Custom Properties（`--bg`, `--surface`, `--fg`, `--primary`, `--photo-stage-bg`, `--chart-grid` 等），在 `[data-theme="light"]` 与 `[data-theme="dark"]` 下分别校准对比度。
-   - 针对白底产品实拍图在黑夜模式下易刺眼的问题，设计独立 `--photo-stage-bg` 柔化画框，保证产品工业设计细节清晰且整体暗色界面和谐统一。
-3. **跨成员免后端协同快照（`#snapshot=` URL Hash）**：
-   - 纯静态页面下 `localStorage` 仅保存在单人浏览器；`state.js` 内置 `encodeShareSnapshot()` 与 `tryHydrateShareSnapshot()`，将当前勾选的意向立项池、工作区与角色视角压缩编码为 URL Hash，一键复制发入飞书群，同事点开即刻同步同一份选品清单。
-
----
-
-## 3. 飞书每周一 09:10 定时推送架构
-
-- **调度时间**：`CRON_TZ=Asia/Shanghai 10 9 * * 1`（UTC `10 1 * * 1`，每周一上午 09:10）。
-- **认证与投递双模式**：
-  1. **企业自建应用模式（主通道）**：读取 `FEISHU_APP_ID` 与 `FEISHU_APP_SECRET` 换取 `tenant_access_token`，调用 `POST /open-apis/im/v1/messages` 同时向多个飞书群 (`receive_id_type=chat_id`) 及指定个人 (`receive_id_type=email` 或 `open_id`) 投递 Interactive Card。
-  2. **安全静默机制**：当 `FEISHU_APP_ID` / `FEISHU_APP_SECRET` 为空时（当前阶段），脚本自动执行本地内容精炼度、必填维度与 `<28KB` 接口载荷审计并安全退出，绝不误发或报错崩溃。
+1. **零外部运行时依赖（Zero External CDN）与缓存指纹**：
+   - 不加载任何第三方字体、图标或 JS CDN；48 张标杆产品实拍图均存于本地 `assets/products/`，所有气泡图与长周期坐标演进图均使用原生内联 SVG 绘制，`index.html` 静态资源统一携带 `?v=3.1.0` 版本指纹防止升级后样式缓存错位。
+2. **双态筛选控制台与全视口无缝吸顶架构（`C+A ↔ D`）**：
+   - 键盘搜索采用无损局部更新 `renderCatalogSearchResultsOnly()`，在毫秒级刷新命中结果、计数与置顶面包屑的同时保持 `<input>` 焦点与 IME 中文输入法组词零中断。
+   - 全局置顶精简栏 `#global-sticky-bar` 内嵌锚定于 `header.topbar` 底部（`position: absolute; top: 100%`），在桌面宽屏与窄视口多行折叠顶栏下均保持 0px 重叠与零滚动抖动。
+3. **离线零裂图双擎导出（Base64 Data URI + 2x Retina Canvas）**：
+   - 针对飞书周一早报与单品一页纸立项提案卡，`render-feishu.js` 与 `render-intent.js` 在导出独立 `.html` 前自动并发读取本地产品实拍图并编码为 `data:image/...;base64,...` 内联 URI，彻底解决离线打开或跨设备转发时的相对路径图片加载失败问题。
+   - 同时提供原生 HTML5 2D Canvas 2x 高清长图导出（`1280px` 渲染宽度 + `fitCanvasText` 动态防截断），一键生成可直发飞书/微信群的 `.png` 早报长图。
+4. **飞书每周一 09:10 安全推送架构**：
+   - `CRON_TZ=Asia/Shanghai 10 9 * * 1` 定时调度，支持企业自建应用同时推送群组 (`chat_id`) 与个人 (`email`/`open_id`)；当 `FEISHU_APP_ID` / `FEISHU_APP_SECRET` 留空时自动执行本地 5 项内容质量与 `<28KB` 载荷校验并安全静默退出。

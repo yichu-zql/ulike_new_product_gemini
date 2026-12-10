@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v3.0</title>
-  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 机会新品总库、意向立项漏斗、战略交互气泡矩阵、长周期行业雷达与飞书周一09:10早报引擎" />
+  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v3.1</title>
+  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 双态融合筛选控制台、可扩展机会赛道大盘、意向品PRD与记忆点视觉锤深化工作台、四分类长周期雷达与飞书周一09:10早报引擎" />
   <script>
     (function () {
       try {
@@ -16,9 +16,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="src/styles/tokens.css" />
-  <link rel="stylesheet" href="src/styles/layout.css" />
-  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=3.1.0" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=3.1.0" />
+  <link rel="stylesheet" href="src/styles/components.css?v=3.1.0" />
 </head>
 <body>
   <!-- Sticky Global Topbar -->
@@ -29,9 +29,9 @@
         <div>
           <div class="brand-title">
             <span>由莱集团 · 机会新品决策引擎</span>
-            <span class="batch-pill">v3.0 · 2026年12月08日（第3周）</span>
+            <span class="batch-pill">v3.1 · 2026年12月08日（第3周）</span>
           </div>
-          <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 🌟新赛道孵化</div>
+          <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 🌟建议独立新品牌</div>
         </div>
       </div>
 
@@ -42,7 +42,7 @@
           <span class="nav-count" id="nav-cnt-catalog">48</span>
         </button>
         <button type="button" class="nav-tab intent-tab" data-workspace="intent">
-          <span>★ 意向立项库</span>
+          <span>★ 意向深化库</span>
           <span class="nav-count" id="nav-cnt-intent">17</span>
         </button>
         <button type="button" class="nav-tab" data-workspace="strategy">
@@ -67,137 +67,28 @@
         </button>
       </div>
     </div>
+
+    <!-- Scheme A Global Scroll-Shrink Sticky Filter Bar (Auto-revealed directly below topbar on scroll in Top Filter Mode) -->
+    <div class="global-sticky-bar" id="global-sticky-bar" aria-label="全局置顶精简筛选栏"></div>
   </header>
 
   <!-- Main Workspace Container -->
   <main class="container">
-    <!-- ==================== WORKSPACE 1: 机会新品总库 ==================== -->
+    <!-- ==================== WORKSPACE 1: 机会新品总库 (双态筛选 C+A<->D + 机会赛道/品牌看盘) ==================== -->
     <section id="ws-catalog" class="workspace-panel active" aria-label="机会新品总库">
-      <!-- 5 Differentiated Role Perspectives -->
-      <div class="role-bar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:12.5px;font-weight:800;color:var(--fg);">👥 角色决策视角切换：</span>
-          <div class="role-tabs">
-            <button type="button" class="role-tab active" data-role="all">标准全览视角</button>
-            <button type="button" class="role-tab" data-role="strategy">高管 / 战略看盘</button>
-            <button type="button" class="role-tab" data-role="product">产品 / 新物种定义</button>
-            <button type="button" class="role-tab" data-role="marketing">品牌 / 营销视觉锤</button>
-            <button type="button" class="role-tab" data-role="rd">研发 / 法规预审</button>
-          </div>
-        </div>
-        <span style="font-size:11.5px;color:var(--fg-muted);">不同视角自动重组分区架构与卡片核心决策指标</span>
-      </div>
-
-      <!-- Collapsible Multi-Period Macro Overview Dashboard -->
-      <div id="macro-mount"></div>
-
-      <!-- 6-Card Strategic Tier Strip -->
-      <div class="tier-strip" aria-label="战略优先级分层">
-        <button type="button" class="tier-card active" data-tier="ALL">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--fg);"></span>全部机会新品</span>
-            <span class="tier-num" id="cnt-tier-all">48</span>
-          </div>
-          <div class="tier-desc">42款四品牌 + 6款新赛道</div>
-        </button>
-        <button type="button" class="tier-card" data-tier="S">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-s);"></span>S级战略主推</span>
-            <span class="tier-num" id="cnt-tier-s" style="color:var(--tier-s);">16</span>
-          </div>
-          <div class="tier-desc">破亿营收锚点 · 核心立项池</div>
-        </button>
-        <button type="button" class="tier-card nt-card" data-tier="NEW_TRACK">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--newtrack);"></span>🌟 新赛道孵化</span>
-            <span class="tier-num" id="cnt-tier-nt" style="color:var(--newtrack);">6</span>
-          </div>
-          <div class="tier-desc">大众刚需×光电升维 · 准新品牌</div>
-        </button>
-        <button type="button" class="tier-card" data-tier="EXT">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-ext);"></span>延展品（非主推）</span>
-            <span class="tier-num" id="cnt-tier-ext" style="color:var(--tier-ext);">16</span>
-          </div>
-          <div class="tier-desc">防卫配件 · 连带礼盒与下沉款</div>
-        </button>
-        <button type="button" class="tier-card" data-tier="A">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-a);"></span>A级赛道机会</span>
-            <span class="tier-num" id="cnt-tier-a" style="color:var(--tier-a);">5</span>
-          </div>
-          <div class="tier-desc">高增长潜力 · 买样拆机验证</div>
-        </button>
-        <button type="button" class="tier-card" data-tier="B">
-          <div class="tier-card-top">
-            <span class="tier-label"><span class="tier-dot" style="background:var(--tier-b);"></span>B级前沿雷达</span>
-            <span class="tier-num" id="cnt-tier-b" style="color:var(--tier-b);">5</span>
-          </div>
-          <div class="tier-desc">前沿技术储备 · 避坑观察哨</div>
-        </button>
-      </div>
-
-      <!-- 10 Sub-Category Live Counter Chips -->
-      <div id="subcat-mount"></div>
-
-      <!-- Multi-Dimensional Filter & View Mode Toolbar -->
-      <div class="filter-bar">
-        <div class="filter-left">
-          <select class="f-select" id="f-period" aria-label="按期数筛选"></select>
-
-          <div class="brand-pills" role="group" aria-label="按品牌或新赛道筛选">
-            <button type="button" class="brand-pill active" data-brand="ALL">全部品牌/赛道</button>
-            <button type="button" class="brand-pill" data-brand="Ulike">Ulike</button>
-            <button type="button" class="brand-pill" data-brand="极萌">极萌</button>
-            <button type="button" class="brand-pill" data-brand="金茉">金茉</button>
-            <button type="button" class="brand-pill" data-brand="术原">术原</button>
-            <button type="button" class="brand-pill" data-brand="新赛道孵化">🌟新赛道</button>
-          </div>
-
-          <select class="f-select" id="f-tech" aria-label="按6大技术类型筛选"></select>
-          <select class="f-select" id="f-track" aria-label="按寻源方向筛选"></select>
-
-          <select class="f-select" id="f-market" aria-label="按市场规模数据口径筛选">
-            <option value="ALL">规模口径：全部三级</option>
-            <option value="国内精准细分">国内精准细分</option>
-            <option value="国内需求测算">国内需求测算</option>
-            <option value="全球研报兜底">全球研报兜底</option>
-          </select>
-
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input type="search" class="search-input" id="f-search" placeholder="搜品名/参考品/技术/破界词…" aria-label="搜索机会新品" />
-          </div>
-
-          <button type="button" class="btn-outline" id="btn-reset-filters" style="padding:5px 10px;font-size:12px;">重置</button>
-        </div>
-
-        <div class="filter-right">
-          <span style="font-size:12px;color:var(--fg-muted);white-space:nowrap;">显示 <strong id="shown-count" style="color:var(--fg);">48</strong> 款</span>
-          <div class="view-toggle" role="group" aria-label="切换卡片视角或全景列表视角">
-            <button type="button" class="view-btn active" data-view="grid">🗂 卡片画廊视角</button>
-            <button type="button" class="view-btn" data-view="table">📋 全景列表视角 (11维)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dynamic Role Banner -->
-      <div id="role-banner-mount"></div>
-
-      <!-- Main Product Gallery / 11-Column Frozen Table Mount -->
-      <div id="catalog-mount"></div>
+      <div id="catalog-workspace-root"></div>
     </section>
 
-    <!-- ==================== WORKSPACE 2: ★ 意向立项库 ==================== -->
-    <section id="ws-intent" class="workspace-panel" aria-label="意向立项库">
+    <!-- ==================== WORKSPACE 2: ★ 意向品 PRD · 差异化卖点 · 记忆点视觉锤深化工作台 ==================== -->
+    <section id="ws-intent" class="workspace-panel" aria-label="意向立项深化库">
       <div class="role-bar" style="margin-bottom:14px;">
         <div>
-          <h2 style="font-size:17px;font-weight:800;margin-bottom:2px;">★ 集团意向新品立项漏斗与买样避坑记忆库</h2>
-          <p style="font-size:12px;color:var(--fg-muted);">已预置原看板 17 款核心意向品；支持四阶立项流转（待评估 → 买样拆机实测 → 正式立项 → 淘汰避坑记忆归档）及一键导出评审表</p>
+          <h2 style="font-size:17px;font-weight:800;margin-bottom:2px;">★ 意向新品 PRD 定义卡 · 差异化卖点 · 营销视觉锤深化工作台</h2>
+          <p style="font-size:12px;color:var(--fg-muted);">承接总库圈定的意向好苗子（预置 17 款基线）；集中细化产品定义卡、差异化破界点、「给桃子剃毛」式记忆点可视化与待攻克工程点，支持在线微调并导出一页纸提案卡</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-outline" id="btn-reset-intent">恢复初始17款基线</button>
-          <button type="button" class="btn-outline" id="btn-export-md">导出 Markdown 简报</button>
+          <button type="button" class="btn-outline" id="btn-export-md">导出 Markdown 汇编</button>
           <button type="button" class="btn-primary" id="btn-export-csv">⬇ 导出 CSV 立项评审表</button>
         </div>
       </div>
@@ -212,8 +103,8 @@
       <div id="strategy-mount"></div>
     </section>
 
-    <!-- ==================== WORKSPACE 4: 📰 行业资讯与长周期雷达 ==================== -->
-    <section id="ws-intel" class="workspace-panel" aria-label="行业资讯与长周期雷达">
+    <!-- ==================== WORKSPACE 4: 📰 行业资讯与四分类长周期风向雷达 ==================== -->
+    <section id="ws-intel" class="workspace-panel" aria-label="行业资讯与长周期风向雷达">
       <div id="intel-mount"></div>
     </section>
   </main>
@@ -269,14 +160,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Local Bundled Dataset & Modular Application Scripts (Zero External CDN Dependency) -->
-  <script src="data/processed/hub_bundle_v3.js"></script>
-  <script src="src/js/state.js"></script>
-  <script src="src/js/render-catalog.js"></script>
-  <script src="src/js/render-intent.js"></script>
-  <script src="src/js/render-strategy.js"></script>
-  <script src="src/js/render-intel.js"></script>
-  <script src="src/js/render-drawer.js"></script>
-  <script src="src/js/render-feishu.js"></script>
-  <script src="src/js/main.js"></script>
+  <script src="data/processed/hub_bundle_v3.js?v=3.1.0"></script>
+  <script src="src/js/state.js?v=3.1.0"></script>
+  <script src="src/js/render-catalog.js?v=3.1.0"></script>
+  <script src="src/js/render-intent.js?v=3.1.0"></script>
+  <script src="src/js/render-strategy.js?v=3.1.0"></script>
+  <script src="src/js/render-intel.js?v=3.1.0"></script>
+  <script src="src/js/render-drawer.js?v=3.1.0"></script>
+  <script src="src/js/render-feishu.js?v=3.1.0"></script>
+  <script src="src/js/main.js?v=3.1.0"></script>
 </body>
 </html>

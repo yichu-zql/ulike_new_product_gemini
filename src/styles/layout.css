@@ -246,7 +246,9 @@ a:hover {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(1060px, 95vw);
+  width: 1060px;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   z-index: 210;
   box-shadow: var(--shadow-xl);
