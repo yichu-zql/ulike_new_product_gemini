@@ -135,7 +135,7 @@ def audit_period_digest(bundle: dict[str, Any], period_id: str | None = None, ma
         raise FeishuBriefError("Card contains ellipsis truncation ('…' or '...'); all sentences must be complete.")
 
     # Check required business sections exist in card markdown
-    required_markers = ["本期核心风向", "关键信息精要汇总", "行业资讯", "集团启示", "破界创新"]
+    required_markers = ["本期核心风向", "关键信息精要汇总", "行业资讯", "集团启示", "推荐理由"]
     missing_markers = [m for m in required_markers if m not in plain_text]
     if missing_markers:
         raise FeishuBriefError(f"Card missing core semantic sections: {missing_markers}")

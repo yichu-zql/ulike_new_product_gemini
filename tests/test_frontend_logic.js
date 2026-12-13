@@ -80,11 +80,11 @@
   }
 
   function runTestsInEnv(loadBundleAndModules) {
-    // 1. Core v4.0 State, 4 Consolidated Tiers (17+17+6+8=48), 17 Initial Intent Items
+    // 1. Core v4.4 State, 4 Consolidated Tiers (16+17+6+8=47 unlaunched), 17 Initial Intent Items
     var env1 = loadBundleAndModules(false);
     var App = env1.UlikeApp;
-    assertEq(App.PRODUCTS.length, 48, 'Expected 48 products in v4.0 bundle');
-    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length, 17, '17 MAIN flagship items');
+    assertEq(App.PRODUCTS.length, 47, 'Expected 47 unlaunched opportunity products in v4.4 bundle');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length, 16, '16 MAIN flagship items');
     assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length, 17, '17 EXT traffic/consumable items');
     assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length, 6, '6 NEW_TRACK incubation items');
     assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length, 8, '8 RESERVE teardown/frontier items');
@@ -108,7 +108,7 @@
     assertEq(App.filterCatalogProducts().length, 5, 'L1 + L2 subcategory matches 5 items');
     assertEq(App.getActiveFilterBreadcrumbs().length, 2, '2 active breadcrumbs for L1 + L2');
     App.resetAllCatalogFilters();
-    assertEq(App.filterCatalogProducts().length, 48, 'Reset restores all 48 items');
+    assertEq(App.filterCatalogProducts().length, 47, 'Reset restores all 47 items');
 
     App.state.tier = 'EXT';
     assertEq(App.filterCatalogProducts().length, 17, 'Tier EXT filter matches 17 items');
@@ -152,11 +152,18 @@
     var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
     var combHtml = App3.renderProductCard(combProd);
     assertOk(combHtml.indexOf('🔗') !== -1 && combHtml.indexOf('引流') !== -1, 'EXT card renders main-product traffic synergy anchor');
+    assertOk(combHtml.indexOf('ref-link-bar') !== -1 && combHtml.indexOf('target="_blank"') !== -1, 'Card renders clickable external benchmark product link');
+    assertOk(combHtml.indexOf('推荐理由') !== -1 && combHtml.indexOf('比原来省哪一步') === -1, 'Card renders multi-dimension 推荐理由');
     assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product cards');
 
-    // 6. Workspace 1, 3, 4 & Two-Column Feishu Renderers Smoke & Zero-Ellipsis Check
+    // 6. Workspace 1, 2, 3, 4 & Two-Column Feishu Renderers Smoke & Zero-Ellipsis Check
     App3.renderCatalogWorkspace();
     assertOk(env3.document._mounts['catalog-workspace-root'].innerHTML.indexOf('uf-console') !== -1, 'Catalog renders Image-1 left-aligned uf-console');
+
+    App3.renderIntentWorkspace();
+    var intentHtml = env3.document._mounts['intent-mount'].innerHTML;
+    assertOk(intentHtml.indexOf('intent-master-detail') !== -1, 'Intent workspace renders clean Master-Detail focus workbench');
+    assertOk(intentHtml.indexOf('淘汰避坑记忆库') === -1, 'Intent workspace removed empty 5-stage workflow tabs');
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
@@ -170,10 +177,12 @@
 
     App3.state.stratSubView = 'scenario_map';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('scn-combo-card') !== -1, 'Strategy step 2 visual persona combo storyboards render');
+    var p24Html = env3.document._mounts['strategy-mount'].innerHTML;
+    assertOk(p24Html.indexOf('p24-sheet') !== -1 && p24Html.indexOf('p24-lane') !== -1, 'Strategy step 2 renders horizontal persona 24H swimlane map');
+    assertOk(p24Html.indexOf('Ulike 头皮光养吹风机') !== -1, 'Launched ¥1,299 Ulike hair dryer appears as existing product in 24H map');
 
-    App3.updateIntentMeta('new-loreal-airlight-dryer', { recommender: '产品企划部', reason: '承接¥1299一代升级Pro精华风嘴', docUrl: 'https://feishu.cn/docx/demo' });
-    assertEq(App3.state.intentReasons['new-loreal-airlight-dryer'].recommender, '产品企划部', 'Intent reason metadata persisted');
+    App3.updateIntentMeta('sy-hydra-pen', { recommender: '术原产品组', reason: '卡匣物理锁死50%+次抛复购', docUrl: 'https://feishu.cn/docx/demo' });
+    assertEq(App3.state.intentReasons['sy-hydra-pen'].recommender, '术原产品组', 'Intent reason metadata persisted');
 
     App3.state.intelMode = 'weekly';
     App3.renderIntelWorkspace();
@@ -233,6 +242,7 @@
     'data/processed/hub_bundle_v3.js',
     'src/js/state.js',
     'src/js/render-catalog.js',
+    'src/js/render-intent.js',
     'src/js/render-strategy.js',
     'src/js/render-intel.js',
     'src/js/render-feishu.js'
@@ -277,6 +287,7 @@
       g.UlikeApp = {};
       g.document = makeMockDoc();
       load('src/js/state.js');
+      load('src/js/render-intent.js');
       load('src/js/render-catalog.js');
       load('src/js/render-strategy.js');
       load('src/js/render-intel.js');

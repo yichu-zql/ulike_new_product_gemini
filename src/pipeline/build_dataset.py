@@ -23,7 +23,7 @@ RAW_PRODUCTS_PATH = ROOT_DIR / "data" / "raw" / "products_source.json"
 RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261213_v4.3.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261213_v4.4.0.json"
 
 VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
 VALID_TECH_TYPES = (
@@ -103,12 +103,12 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, monitor
         syn_str = f" ｜ 协同：**{p.get('synergyAnchor', '')}**" if include_synergy and p.get("synergyAnchor") else ""
         short_nm = p.get("shortName") or p["name"]
         rec_price = p.get("recommendedPriceRMB", "")
-        pitch = p.get("crispPitch") or p["categoryBreakthrough"]["newSpecies"]
+        pitch = p.get("recommendReason") or p.get("crispPitch") or p["categoryBreakthrough"]["newSpecies"]
         deep_link = f"{dashboard_url}#product={p['id']}"
         return (
             f"{prefix}[**{short_nm}**]({deep_link})（{brand_str} · 规划价 `¥{rec_price}`{syn_str}）\n"
             f"• 对标：{p['refProduct']['brandModel']} `{price_short}` ｜ 规模：**{p['market']['headline']}**\n"
-            f"• 破界创新：{pitch} ｜ 记忆点：{mem_sym}"
+            f"• 推荐理由：{pitch} ｜ 记忆点：{mem_sym}"
         )
 
     main_md = "\n\n".join(fmt_prod("【战略主推】", p) for p in main_picks) or "本期重点围绕存量旗舰做引流与跨界孵化。"
@@ -253,8 +253,10 @@ def compile_bundle():
             raise ValueError(f"Missing techToCrack on {pid}")
         if not item.get("synergyAnchor"):
             raise ValueError(f"Missing synergyAnchor on {pid}")
-        if not item.get("shortName") or not item.get("roleNote") or not item.get("crispPitch"):
-            raise ValueError(f"Missing v4.3 editorial fields (shortName/roleNote/crispPitch) on {pid}")
+        if not item.get("shortName") or not item.get("roleNote") or not item.get("recommendReason") or not item.get("recommendReasonTag"):
+            raise ValueError(f"Missing v4.4 editorial fields (shortName/roleNote/recommendReason/recommendReasonTag) on {pid}")
+        if not (item.get("refProduct", {}).get("productUrl") or "").startswith("http"):
+            raise ValueError(f"Missing clickable refProduct.productUrl on {pid}")
         if not isinstance(item.get("drawerQA"), dict) or len(item["drawerQA"]) < 5:
             raise ValueError(f"Incomplete drawerQA on {pid}")
 
@@ -355,8 +357,25 @@ def compile_bundle():
             ),
         }
 
+    # Validate persona24hLanes references against live baselines and opportunity products
+    baseline_ids = {b["id"] for b in intel_data.get("groupBaselineProducts", [])}
+    time_space_ids = [ts["id"] for ts in intel_data.get("timeSpaces24h", [])]
+    if len(time_space_ids) != 5:
+        raise ValueError(f"Expected 5 timeSpaces24h, got {len(time_space_ids)}")
+    for lane in intel_data.get("persona24hLanes", []):
+        for ts_id in time_space_ids:
+            slot = lane.get("slots", {}).get(ts_id)
+            if not slot:
+                raise ValueError(f"Persona lane {lane['id']} missing slot {ts_id}")
+            for bid in slot.get("liveIds", []):
+                if bid not in baseline_ids:
+                    raise ValueError(f"Broken baseline ID {bid} in persona lane {lane['id']}.{ts_id}")
+            for oid in slot.get("oppIds", []):
+                if oid not in seen_ids:
+                    raise ValueError(f"Broken opportunity ID {oid} in persona lane {lane['id']}.{ts_id}")
+
     bundle = {
-        "version": "4.3.0",
+        "version": "4.4.0",
         "updatedAt": "2026-12-13",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
@@ -385,6 +404,8 @@ def compile_bundle():
         },
         "groupBaselineProducts": intel_data.get("groupBaselineProducts", []),
         "scenarioMatrix": intel_data.get("scenarioMatrix", []),
+        "timeSpaces24h": intel_data.get("timeSpaces24h", []),
+        "persona24hLanes": intel_data.get("persona24hLanes", []),
         "products": products,
         "industryIntel": intel_data,
         "feishuDigests": feishu_digests,
@@ -406,8 +427,9 @@ def compile_bundle():
     )
 
     print(
-        f"[OK] Compiled v4.3.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"[OK] Compiled v4.4.0 bundle: {len(products)} products ({dict(tier_counts)}), "
         f"{len(intel_data.get('groupBaselineProducts', []))} baselines, "
+        f"{len(intel_data.get('persona24hLanes', []))} persona 24H lanes, "
         f"{len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items."
     )
 

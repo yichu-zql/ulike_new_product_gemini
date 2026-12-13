@@ -18,12 +18,12 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.intel = cls.bundle["industryIntel"]
 
     def test_v4_consolidated_four_tiers_and_counts(self):
-        self.assertEqual(self.bundle["version"], "4.3.0")
-        self.assertEqual(len(self.products), 48, "Total products must be 48")
+        self.assertEqual(self.bundle["version"], "4.4.0")
+        self.assertEqual(len(self.products), 47, "Total unlaunched opportunity products must be 47")
         tiers = Counter(p["tier"] for p in self.products)
         self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
         self.assertEqual(set(tiers.keys()), {"MAIN", "EXT", "NEW_TRACK", "RESERVE"})
-        self.assertEqual(tiers["MAIN"], 17)
+        self.assertEqual(tiers["MAIN"], 16)
         self.assertEqual(tiers["EXT"], 17)
         self.assertEqual(tiers["NEW_TRACK"], 6)
         self.assertEqual(tiers["RESERVE"], 8)
@@ -32,6 +32,7 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         prod_map = {p["id"]: p for p in self.products}
         self.assertNotIn("nt-phototherapy-mirror", prod_map)
         self.assertNotIn("nt-microbubble-led-shower", prod_map)
+        self.assertNotIn("new-loreal-airlight-dryer", prod_map, "Launched Ulike hair dryer must not sit in opportunity products")
         self.assertIn("nt-periodontal-gum-tray", prod_map)
         self.assertIn("nt-pelvic-nir-belt", prod_map)
 
@@ -42,32 +43,34 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         self.assertIn("660/810nm", tray["name"])
         self.assertIn("850nm", belt["name"])
 
-        dryer = prod_map["new-loreal-airlight-dryer"]
         comb = prod_map["nt-redlight-straightener"]
-        self.assertEqual(dryer["tier"], "MAIN", "Hair dryer Pro iteration must be MAIN flagship")
-        self.assertIn("Pro", dryer["shortName"])
-        self.assertEqual(dryer["recommendedPriceRMB"], 1999)
-        self.assertEqual(comb["tier"], "EXT", "Styling comb must be EXT traffic driver for hair dryer")
+        self.assertEqual(comb["tier"], "EXT", "Styling comb must be EXT traffic driver for existing ¥1,299 hair dryer")
         self.assertIn("1,299", comb["synergyAnchor"])
 
         # Verify calibrated Main pricing ladders
         self.assertEqual(prod_map["sy-hydra-pen"]["recommendedPriceRMB"], 1299)
         self.assertEqual(prod_map["new-droplette-mist"]["recommendedPriceRMB"], 1699)
 
-        # Verify exact 3 weekly spotlight picks
+        # Verify exact 3 unlaunched weekly spotlight picks
         spots = [p for p in self.products if p.get("isWeeklySpotlight") is True]
         self.assertEqual(len(spots), 3, "Must have exactly 3 distinct-angle weekly spotlight picks")
         for sp in spots:
-            self.assertTrue(sp.get("editorAngle"))
+            self.assertTrue(sp.get("spotlightAngle") or sp.get("editorAngle"))
 
-        # Verify single-source-of-truth editorial fields across all 48 products
+        # Verify single-source-of-truth v4.4 editorial fields & clickable productUrl across all 47 products
+        prod_ids = set(prod_map.keys())
         for p in self.products:
             self.assertTrue(p.get("shortName") and len(p["shortName"]) <= 16, f"Bad shortName on {p['id']}")
             self.assertTrue(p.get("roleNote"), f"Missing roleNote on {p['id']}")
-            self.assertTrue(p.get("crispPitch"), f"Missing crispPitch on {p['id']}")
+            self.assertTrue(p.get("recommendReason"), f"Missing recommendReason on {p['id']}")
+            self.assertTrue(p.get("recommendReasonTag"), f"Missing recommendReasonTag on {p['id']}")
+            self.assertTrue(
+                (p.get("refProduct", {}).get("productUrl") or "").startswith("http"),
+                f"Missing clickable refProduct.productUrl on {p['id']}",
+            )
             self.assertEqual(len(p.get("drawerQA") or {}), 5, f"Must have 5 QA items on {p['id']}")
             if p.get("siblingProductId"):
-                self.assertIn(p["siblingProductId"], prod_ids := set(prod_map.keys()))
+                self.assertIn(p["siblingProductId"], prod_ids)
 
     def test_initial_17_intent_baseline(self):
         intent_items = [p for p in self.products if p.get("initialIntent") is True]
@@ -163,10 +166,23 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             self.assertIn(scn.get("primaryId"), prod_ids)
             self.assertIn(scn.get("secondaryId"), prod_ids)
 
+        time_spaces = self.bundle.get("timeSpaces24h") or []
+        lanes = self.bundle.get("persona24hLanes") or []
+        self.assertEqual(len(time_spaces), 5, "Must define 5 real-life 24H physical time spaces")
+        self.assertEqual(len(lanes), 4, "Must define 4 authentic high-value persona horizontal swimlanes")
+        ts_ids = [t["id"] for t in time_spaces]
+        for lane in lanes:
+            for ts_id in ts_ids:
+                slot = lane["slots"][ts_id]
+                for bid in slot.get("liveIds", []):
+                    self.assertIn(bid, base_ids)
+                for oid in slot.get("oppIds", []):
+                    self.assertIn(oid, prod_ids)
+
     def test_period_key_info_summaries_and_10yr_historical_eras(self):
         tax = self.bundle["taxonomy"]
         self.assertEqual(len(tax["categoryGroups"]), 4)
-        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 48)
+        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 47)
         self.assertGreaterEqual(len(tax["opportunityTracks"]), 9)
 
         for pr in self.intel["periods"]:
@@ -200,6 +216,13 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
                 or (raw[:4] == b"RIFF" and raw[8:12] == b"WEBP")
             )
             self.assertTrue(is_valid_img, f"Invalid image magic header: {full_path}")
+
+        # Include live baseline product images (such as launched Ulike ¥1,299 hair dryer)
+        for b in self.bundle.get("groupBaselineProducts") or []:
+            rel_path = b.get("image")
+            if rel_path:
+                referenced.add(Path(rel_path).name)
+                self.assertTrue((ROOT_DIR / rel_path).exists(), f"Missing baseline image {rel_path}")
 
         actual_files = {f.name for f in ASSETS_DIR.iterdir() if f.is_file() and not f.name.startswith(".")}
         self.assertEqual(referenced, actual_files, f"Orphan or missing image files: {actual_files ^ referenced}")

@@ -151,6 +151,11 @@
         App.renderIntelWorkspace();
         return;
       }
+      if (t.matches('[data-intent-search]')) {
+        state.intentSearch = t.value;
+        App.renderIntentWorkspace();
+        return;
+      }
       if (t.matches('[data-sample-bom]')) {
         App.updateSampleMeta(t.getAttribute('data-sample-bom'), { bom: t.value });
       } else if (t.matches('[data-sample-score]')) {
@@ -178,6 +183,12 @@
     // Delegated Click Handling
     document.addEventListener('click', (e) => {
       const target = e.target;
+
+      // 0. Clickable external benchmark product link inside cards/tables — open new tab without triggering drawer!
+      if (target.closest('[data-ref-link]')) {
+        e.stopPropagation();
+        return;
+      }
 
       // 1. Intent star toggle (intercept BEFORE open-detail!)
       const intentBtn = target.closest('[data-toggle-intent]');
@@ -477,8 +488,27 @@
         App.renderIntentWorkspace();
         return;
       }
+      const intentFocusBtn = target.closest('[data-select-intent-focus]');
+      if (intentFocusBtn) {
+        state.intentSelectedId = intentFocusBtn.getAttribute('data-select-intent-focus');
+        state.intentViewMode = 'focus';
+        App.renderIntentWorkspace();
+        return;
+      }
+      const intentActionBtn = target.closest('[data-intent-action]');
+      if (intentActionBtn) {
+        const act = intentActionBtn.getAttribute('data-intent-action');
+        if (act === 'export-csv') App.exportIntentCSV();
+        else if (act === 'export-md') App.exportIntentMarkdown();
+        else if (act === 'reset-intent') {
+          App.resetIntentBaseline();
+          renderActiveWorkspace();
+          App.showToast('已恢复初始 17 款意向立项基线');
+        }
+        return;
+      }
 
-      // 15. Strategy Panorama, Track x Price Band Product Map & Scenario Matrix Controls
+      // 15. Strategy Panorama, Track x Price Band Product Map & Persona 24H Swimlane Controls
       const stratSubBtn = target.closest('[data-strat-subview]');
       if (stratSubBtn) {
         state.stratSubView = stratSubBtn.getAttribute('data-strat-subview');
@@ -545,6 +575,28 @@
       const scnTrackBtn = target.closest('[data-scn-track]');
       if (scnTrackBtn) {
         state.scenarioTrackFilter = scnTrackBtn.getAttribute('data-scn-track');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const jumpBaseMapBtn = target.closest('[data-jump-base-map]');
+      if (jumpBaseMapBtn) {
+        e.stopPropagation();
+        const bid = jumpBaseMapBtn.getAttribute('data-jump-base-map');
+        state.stratSubView = 'product_map';
+        state.selectedMapNodeKey = `base:${bid}`;
+        App.renderStrategyWorkspace();
+        App.showToast('已定位至集团现有品价格带卡位');
+        return;
+      }
+      const personaFilterBtn = target.closest('[data-persona-filter]');
+      if (personaFilterBtn) {
+        state.personaLaneFilter = personaFilterBtn.getAttribute('data-persona-filter');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const personaLaneEl = target.closest('[data-select-persona-lane]');
+      if (personaLaneEl && !target.closest('[data-open-detail]') && !target.closest('[data-jump-base-map]')) {
+        state.selectedPersonaLaneId = personaLaneEl.getAttribute('data-select-persona-lane');
         App.renderStrategyWorkspace();
         return;
       }

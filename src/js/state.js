@@ -138,13 +138,14 @@
     onlySignalUpgrade: false,
     search: '',
 
-    // Intent Deepening Workbench State
-    intentViewMode: 'workbench',   // 'workbench' (4-in-1 PRD/Diff/Hammer/Tech) | 'cards'
-    intentStageFilter: 'ALL_POOL',
+    // Intent Deepening Workbench State (v4.4: Master-Detail Focus Workbench + Compact Summary Table)
+    intentViewMode: 'focus',       // 'focus' (Left Queue + Right Single-SKU Deepening) | 'table' (Compact 5-Col Overview)
     intentBrandFilter: 'ALL',
+    intentSelectedId: null,
+    intentSearch: '',
     editingPrdId: null,
 
-    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Product Map -> Step 2 Persona Scenarios -> Step 3 Photo Quadrant)
+    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Product Map -> Step 2 Persona 24H Swimlanes -> Step 3 Photo Quadrant)
     stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble'
     mapAxisMode: 'brand',          // 'brand' (5 Brand Camps x 4 Price Bands, zero scroll) | 'track' (9 Tracks x 4 Price Bands)
     stratPeriod: 'ALL',
@@ -152,10 +153,12 @@
     stratCategory: 'ALL',
     stratTrack: 'ALL',
     stratTech: 'ALL',
-    selectedBubbleId: (PRODUCTS.find((p) => p.id === 'new-loreal-airlight-dryer') || PRODUCTS[0] || {}).id || null,
+    selectedBubbleId: (PRODUCTS.find((p) => p.id === 'sy-hydra-pen') || PRODUCTS[0] || {}).id || null,
     mapBrandFilter: 'ALL',
     mapStatusFilter: 'ALL',        // 'ALL' | 'in_market' | 'MAIN' | 'EXT' | 'NEW_TRACK' | 'planned'
     selectedMapNodeKey: 'base:base-ulike-hairdryer',
+    selectedPersonaLaneId: 'p-urban-pro',
+    personaLaneFilter: 'ALL',      // 'ALL' | 'blanks_only'
     scenarioTrackFilter: 'ALL',
 
     // Industry Intel & 10-Year Historical Long-Cycle Radar Filters

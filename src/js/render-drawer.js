@@ -30,6 +30,7 @@
     const qa = item.drawerQA || {};
     const sibling = item.siblingProductId ? PRODUCT_MAP.get(item.siblingProductId) : null;
     const reasonMeta = state.intentReasons[id] || {};
+    const refUrl = item.refProduct?.productUrl || (item.refProduct?.links?.[0]?.url) || '';
 
     const brandTags = item.tier === 'NEW_TRACK'
       ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
@@ -72,9 +73,15 @@
           <div style="font-size:12px;color:var(--fg-muted);">${esc(item.name)}</div>
 
           <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;">
-            <div><strong>标杆原品与海外实价：</strong>${esc(item.refProduct.brandModel)} ｜ <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(item.refProduct.priceDisplay)}</strong></div>
+            <div>
+              <strong>标杆原品与海外实价：</strong>
+              ${refUrl
+                ? `<a href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">🔗 ${esc(item.refProduct.brandModel)} ↗</a>`
+                : esc(item.refProduct.brandModel)}
+              ｜ <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(item.refProduct.priceDisplay)}</strong>
+            </div>
             <div><strong>市场规模（${esc(item.market.level)}）：</strong>${marketLevelBadge(item.market.level)} <strong>${esc(item.market.headline)}</strong> · ${esc(item.market.growthShort || item.market.growth)}</div>
-            <div><strong>主辅协同角色：</strong><span style="color:var(--ok);font-weight:700;">${esc(item.synergyAnchor)}</span></div>
+            <div><strong>推荐理由（${esc(item.recommendReasonTag || '核心胜率')}）：</strong><span style="color:var(--fg);font-weight:600;">${esc(item.recommendReason || item.crispPitch)}</span></div>
           </div>
         </div>
       </section>
@@ -92,12 +99,15 @@
               <td>${esc(qa.howToUse || item.listSummary?.designAndUsage)}</td>
             </tr>
             <tr>
-              <th>哪里新<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">省了哪一步</span></th>
-              <td>${esc(qa.whatsNew || item.categoryBreakthrough?.newSpecies)}</td>
+              <th>推荐理由<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">${esc(item.recommendReasonTag || '核心破界')}</span></th>
+              <td>${esc(item.recommendReason || qa.whatsNew || item.categoryBreakthrough?.newSpecies)}</td>
             </tr>
             <tr>
-              <th>参考谁<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">标杆与盘子</span></th>
-              <td>${esc(qa.benchmarkNote || item.refProduct.brandModel)}</td>
+              <th>参考谁<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">原品链接与盘子</span></th>
+              <td>
+                ${refUrl ? `<div style="margin-bottom:4px;"><a href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">🔗 打开对标原品商品页：${esc(item.refProduct.productLinkTitle || item.refProduct.brandModel)} ↗</a></div>` : ''}
+                <div>${esc(qa.benchmarkNote || item.refProduct.brandModel)}</div>
+              </td>
             </tr>
             <tr>
               <th>由莱怎么做<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">定位/耗材/合规</span></th>
@@ -213,7 +223,7 @@
       ['我方规划价 vs 海外实价', (it) => `<strong style="color:var(--primary);">规划 ¥${Number(it.recommendedPriceRMB).toLocaleString()}</strong><br/><span style="font-size:11.5px;color:var(--fg-muted);">对标 ${esc(it.refProduct.priceDisplay)}</span>`],
       ['适配品牌 & 主辅协同', (it) => `<strong>${esc(it.recommendedBrandLine || it.brands.join('/'))}</strong><br/><span style="font-size:11.5px;color:var(--ok);">${esc(it.synergyAnchor)}</span>`],
       ['市场机会盘规模', (it) => `${marketLevelBadge(it.market.level)} <strong>${esc(it.market.headline)}</strong><br/><span style="font-size:11.5px;color:var(--ok);">${esc(it.market.growthShort)}</span>`],
-      ['比原来省哪一步', (it) => esc(it.crispPitch)],
+      ['推荐理由', (it) => esc(it.recommendReason || it.crispPitch)],
       ['🎬 记忆点视觉锤', (it) => `<strong style="color:var(--primary);">${esc(it.visualHammer?.memoryAnchor?.symbol)}</strong><br/>${esc(it.visualHammer?.memoryAnchor?.sellingPoint)}`],
       ['待攻克工程点与合规', (it) => `${esc(it.techToCrack)}<br/><span style="font-size:11.5px;color:var(--fg-muted);">${esc(it.dualCompliance)}</span>`]
     ];

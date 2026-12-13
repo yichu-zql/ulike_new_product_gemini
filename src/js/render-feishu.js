@@ -425,7 +425,7 @@ ${clone.outerHTML}
     ctx.fillStyle = '#9E1B5E';
     ctx.font = `bold 11.5px ${FONT}`;
     ctx.fillText(
-      `完整 48 款机会新品定义卡、集团赛道×价格带产品地图与十年长周期雷达：${BUNDLE.liveUrl || 'https://yichu-zql.github.io/ulike_new_product_gemini/'}`,
+      `完整 ${PRODUCTS.length} 款机会新品定义卡、集团赛道×价格带产品地图与十年长周期雷达：${BUNDLE.liveUrl || 'https://yichu-zql.github.io/ulike_new_product_gemini/'}`,
       PAD + 14,
       colsEndY + 29
     );

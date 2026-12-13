@@ -406,7 +406,20 @@
     `;
   }
 
-  /* Upgraded Plain-Spoken Strategic 6-Element Product Card (ShortName + PlanPrice + Plain Pitch + Market + Hammer + Sibling Link!) */
+  function getRefUrl(item) {
+    return (item.refProduct && (item.refProduct.productUrl || (item.refProduct.links && item.refProduct.links[0] && item.refProduct.links[0].url))) || '';
+  }
+
+  function getRefHost(url) {
+    if (!url) return '';
+    try {
+      return url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+    } catch (e) {
+      return '';
+    }
+  }
+
+  /* Upgraded Strategic 6-Element Product Card (Clickable Benchmark Link + Multi-Dim 推荐理由 + Market + Hammer + Sibling Link) */
   function renderProductCard(item, opts) {
     const options = opts || {};
     const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
@@ -415,6 +428,8 @@
     const shortPeriod = (item.periodLabel || '').replace('2026年', '');
     const mem = item.visualHammer?.memoryAnchor || {};
     const sibling = item.siblingProductId ? PRODUCT_MAP.get(item.siblingProductId) : null;
+    const refUrl = getRefUrl(item);
+    const refHost = getRefHost(refUrl);
 
     const brandBadges = item.tier === 'NEW_TRACK'
       ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
@@ -427,12 +442,26 @@
         : '';
 
     const growthDisplay = item.market?.growthShort || (item.market?.growth || '').split('；')[0];
-    const angleHtml = options.showAngle && item.editorAngle
+    const angleTxt = item.spotlightAngle || item.editorAngle || '';
+    const angleHtml = options.showAngle && angleTxt
       ? `<div class="angle-ribbon ${item.tier === 'NEW_TRACK' ? 'is-nt' : ''}">
-           <span>✦ ${esc(item.editorAngle)}</span>
+           <span>${esc(angleTxt.startsWith('✦') ? angleTxt : '✦ ' + angleTxt)}</span>
            <span>${esc(item.recommendedBrandLine || (item.brands || [])[0] || '')}</span>
          </div>`
       : '';
+
+    const refBarHtml = refUrl
+      ? `<a class="ref-price-bar ref-link-bar" href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" data-ref-link="1" title="新标签页打开对标参考品商品页：${esc(refUrl)}">
+           <span class="ref-name-wrap">
+             <span class="ref-name">🔗 对标原品：${highlightMatch(item.refProduct.brandModel)} ↗</span>
+             ${refHost ? `<span class="ref-host">点击直达商品页 · ${esc(refHost)}</span>` : ''}
+           </span>
+           <span class="ref-price">${esc(item.refProduct.priceDisplay.split('·')[0].trim())}</span>
+         </a>`
+      : `<div class="ref-price-bar">
+           <span class="ref-name">对标原品：${highlightMatch(item.refProduct.brandModel)}</span>
+           <span class="ref-price">${esc(item.refProduct.priceDisplay.split('·')[0].trim())}</span>
+         </div>`;
 
     return `
       <article class="p-card ${item.tier === 'NEW_TRACK' ? 'is-newtrack' : ''}" data-id="${esc(item.id)}">
@@ -449,10 +478,7 @@
             </button>
           </div>
           <img src="${esc(item.refProduct.image)}" alt="${esc(item.shortName || item.name)}" ${item.orderIndex <= 6 || options.showAngle ? '' : 'loading="lazy"'} />
-          <div class="ref-price-bar">
-            <span class="ref-name">对标原品：${highlightMatch(item.refProduct.brandModel)}</span>
-            <span class="ref-price">${esc(item.refProduct.priceDisplay.split('·')[0].trim())}</span>
-          </div>
+          ${refBarHtml}
         </div>
 
         <div class="p-body">
@@ -473,7 +499,11 @@
           <div class="card-fullname-sub">${highlightMatch(item.name)}</div>
 
           <div class="plain-pitch-box">
-            <strong>比原来省哪一步：</strong>${highlightMatch(item.crispPitch || item.categoryBreakthrough?.newSpecies)}
+            <div class="reason-head-row">
+              <strong>推荐理由</strong>
+              ${item.recommendReasonTag ? `<span class="reason-dim-pill">${esc(item.recommendReasonTag)}</span>` : ''}
+            </div>
+            <div>${highlightMatch(item.recommendReason || item.crispPitch || item.categoryBreakthrough?.newSpecies)}</div>
           </div>
 
           <div class="p-audience-box">
@@ -597,11 +627,19 @@
             ${it.tier === 'EXT' ? `<div style="margin-top:3px;"><span class="synergy-tag">🔗 ${esc(it.synergyAnchor)}</span></div>` : ''}
           </td>
           <td>
-            <div style="font-weight:700;color:var(--fg);margin-bottom:3px;">${esc(it.refProduct.brandModel)}</div>
+            ${(() => {
+              const rUrl = getRefUrl(it);
+              return rUrl
+                ? `<a href="${esc(rUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link" style="display:inline-block;margin-bottom:3px;">🔗 ${esc(it.refProduct.brandModel)} ↗</a>`
+                : `<div style="font-weight:700;color:var(--fg);margin-bottom:3px;">${esc(it.refProduct.brandModel)}</div>`;
+            })()}
             <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--primary);font-weight:700;margin-bottom:3px;">${esc(it.refProduct.priceDisplay)}</div>
             <div style="font-size:11px;color:var(--fg-secondary);">${esc(it.market.headline)}</div>
           </td>
-          <td>${highlightMatch(it.crispPitch || ls.recommendReason)}</td>
+          <td>
+            ${it.recommendReasonTag ? `<div style="margin-bottom:4px;"><span class="reason-dim-pill">${esc(it.recommendReasonTag)}</span></div>` : ''}
+            <div>${highlightMatch(it.recommendReason || it.crispPitch || ls.recommendReason)}</div>
+          </td>
           ${isCompact ? '' : `<td><span class="tech-pill">${esc(it.primaryTechType)}</span><div style="margin-top:4px;font-size:11.5px;">${esc(it.subCategory)}</div></td>`}
           ${isCompact ? '' : `<td>${esc(ls.designAndUsage)}</td>`}
           <td>${esc(ls.targetAudienceShort)}</td>
@@ -643,8 +681,8 @@
                 <th style="min-width:170px;">
                   <button type="button" class="sort-th-btn" data-table-sort="price">适配品牌 & 我方规划价 ${sortInd('price')}</button>
                 </th>
-                <th style="min-width:185px;">对标标杆原品 & 实价</th>
-                <th style="min-width:225px;">白话亮点（比原来省哪一步）</th>
+                <th style="min-width:185px;">对标标杆原品 & 直达链接</th>
+                <th style="min-width:235px;">推荐理由 & 核心胜率</th>
                 ${isCompact ? '' : '<th style="min-width:140px;">技术底座 & 品类</th>'}
                 ${isCompact ? '' : '<th style="min-width:205px;">设计形态与使用说明</th>'}
                 <th style="min-width:185px;">核心目标人群</th>

@@ -45,8 +45,8 @@
 
   function renderThreeStepStepper() {
     const steps = [
-      { id: 'product_map', num: '1', title: '第一步 · 看全局版图与价格卡位', desc: '品牌阵营 / 赛道 × 4大价格带实拍产品地图（在售 vs 规划）' },
-      { id: 'scenario_map', num: '2', title: '第二步 · 看人群生活场景与主辅配对', desc: '6大真实用户场景：主推旗舰 + 低费引流品视觉组合画报' },
+      { id: 'product_map', num: '1', title: '第一步 · 看全局版图与价格卡位', desc: '品牌阵营 / 赛道 × 4大价格带实拍产品地图（现有品 vs 规划新品）' },
+      { id: 'scenario_map', num: '2', title: '第二步 · 人群 × 24H 生活时空地图', desc: '4大真实人群横看一天 5 大时空：现有品、机会品与空白点' },
       { id: 'bubble', num: '3', title: '第三步 · 看投入产出与立项优先级', desc: '机会盘规模 × 技术复用度四象限图（含商品实拍头像）' }
     ];
     return `
@@ -110,7 +110,7 @@
           title="【集团已在售基线】${esc(b.name)} · ¥${b.priceRMB} — ${esc(b.scaleNote)}">
           <img src="${esc(b.image || 'assets/products/tria-smoothbeauty.jpg')}" alt="${esc(b.shortName)}" loading="lazy" />
           <div class="vp-info">
-            <div class="vp-top"><span class="vp-tag">● 在售基线</span><strong>¥${Number(b.priceRMB).toLocaleString()}</strong></div>
+            <div class="vp-top"><span class="vp-tag">● 现有品</span><strong>¥${Number(b.priceRMB).toLocaleString()}</strong></div>
             <div class="vp-name">${esc(b.shortName || b.name)}</div>
             <div class="vp-note">${esc(b.roleNote || b.brand)}</div>
           </div>
@@ -178,7 +178,7 @@
             <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1;">
               <img src="${esc(bObj.image || 'assets/products/tria-smoothbeauty.jpg')}" alt="${esc(bObj.shortName)}" style="width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--border);padding:3px;flex-shrink:0;" />
               <div style="min-width:0;">
-                <div style="font-size:11.5px;font-weight:800;color:var(--fg-secondary);">● 当前选中【集团已在售基线商品】</div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--fg-secondary);">● 当前选中【集团已上市现有品】</div>
                 <div style="font-size:14.5px;font-weight:800;margin-top:2px;">[${esc(bObj.brand)}] ${esc(bObj.name)} — 官方参考价 ¥${Number(bObj.priceRMB).toLocaleString()}</div>
                 <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(bObj.scaleNote)}</div>
               </div>
@@ -202,7 +202,7 @@
                   <strong style="font-size:12px;color:var(--primary);">规划价 ¥${Number(pObj.recommendedPriceRMB).toLocaleString()} ｜ 对标 ${esc(pObj.refProduct.priceDisplay.split('·')[0])} ｜ ${esc(pObj.market?.headline)}</strong>
                 </div>
                 <div style="font-size:14.5px;font-weight:800;margin-top:3px;">${esc(pObj.shortName)} <span style="font-size:12px;font-weight:500;color:var(--fg-muted);">（${esc(pObj.name)}）</span></div>
-                <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(pObj.crispPitch)}</div>
+                <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(pObj.recommendReason || pObj.crispPitch)}</div>
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
@@ -216,12 +216,16 @@
       }
     }
 
+    const mainCnt = PRODUCTS.filter((p) => p.tier === 'MAIN').length;
+    const extCnt = PRODUCTS.filter((p) => p.tier === 'EXT').length;
+    const ntCnt = PRODUCTS.filter((p) => p.tier === 'NEW_TRACK').length;
+
     return `
       <!-- Plain-Language 3-Sentence Executive Takeaway -->
       <div class="takeaway-3strip">
-        <div><strong>① 在售基本盘（${baselines.length}款）：</strong><span style="color:var(--fg-secondary);">涵盖百亿脱毛/大排灯/胶原机及 <strong>12/10 刚上市的 Ulike 头皮光养吹风机（¥1,299）</strong>，¥600以下年轻引流带与口腔/盆腔轻医疗尚空白。</span></div>
-        <div><strong>② 战略主推扩容（17款）：</strong><span style="color:var(--fg-secondary);">在主力利润带推进 <strong>光养吹风机 Pro(¥1,999)、卡匣水光笔(¥1,299)、免凝胶微电流(¥2,399)、冰点点阵激光(¥3,299)</strong> 破亿抓手。</span></div>
-        <div><strong>③ 引流与新赛道补盲（23款）：</strong><span style="color:var(--fg-secondary);">用 ¥329–799 <strong>红光造型梳 / 口红水光棒</strong>做低费拉新；新赛道切入 <strong>贴龈牙周光疗牙托(¥799) 与 850nm 痛经带(¥899)</strong>。</span></div>
+        <div><strong>① 集团现有品基本盘（${baselines.length}款）：</strong><span style="color:var(--fg-secondary);">涵盖百亿脱毛/大排灯/胶原机及 <strong>12/10 已上市的 Ulike 头皮光养吹风机（¥1,299）</strong>，¥600以下年轻引流带与口腔/盆腔轻医疗尚空白。</span></div>
+        <div><strong>② 战略主推扩容（${mainCnt}款）：</strong><span style="color:var(--fg-secondary);">在主力利润带推进 <strong>免凝胶微电流(¥2,399)、卡匣水光笔(¥1,299)、磁吸盆底仪(¥1,799)、冰点点阵激光(¥3,299)</strong> 破亿抓手。</span></div>
+        <div><strong>③ 引流与新赛道补盲（${extCnt + ntCnt}款）：</strong><span style="color:var(--fg-secondary);">用 ¥399–799 <strong>红光造型梳 / 口红水光棒</strong>承接现有品低费拉新；新赛道切入 <strong>贴龈牙周牙托(¥799) 与 850nm 痛经带(¥899)</strong>。</span></div>
       </div>
 
       <div class="panel-card">
@@ -235,10 +239,10 @@
           </div>
           <div class="uf-seg">
             <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'ALL' ? 'active' : ''}" data-map-status="ALL">全部对标 (${baselines.length + PRODUCTS.length})</button>
-            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'in_market' ? 'active' : ''}" data-map-status="in_market">● 在售基线 (${baselines.length})</button>
-            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'MAIN' ? 'active' : ''}" data-map-status="MAIN">◎ 规划主推 (17)</button>
-            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'EXT' ? 'active' : ''}" data-map-status="EXT">◌ 引流延展 (17)</button>
-            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'NEW_TRACK' ? 'active' : ''}" data-map-status="NEW_TRACK">◆ 新物种 (6)</button>
+            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'in_market' ? 'active' : ''}" data-map-status="in_market">● 现有品 (${baselines.length})</button>
+            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'MAIN' ? 'active' : ''}" data-map-status="MAIN">◎ 规划主推 (${mainCnt})</button>
+            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'EXT' ? 'active' : ''}" data-map-status="EXT">◌ 引流延展 (${extCnt})</button>
+            <button type="button" class="uf-seg-btn ${state.mapStatusFilter === 'NEW_TRACK' ? 'active' : ''}" data-map-status="NEW_TRACK">◆ 新物种 (${ntCnt})</button>
           </div>
         </div>
 
@@ -265,65 +269,107 @@
   }
 
   /* --------------------------------------------------------------------------
-     STEP 2: Persona x 6 Real-Life Scenarios Visual Combo Storyboards + Heatmap
+     STEP 2: TRUE Persona x 24H Physical Space Horizontal Swimlane Map (Zero Box-Soup!)
      -------------------------------------------------------------------------- */
   function renderPersonaScenarioStoryboards(filtered) {
-    const scenarios = BUNDLE.scenarioMatrix || [];
-    const allTrackLabels = Array.from(new Set(scenarios.flatMap((s) => s.trackLabels || [])));
-    const visibleScenarios = state.scenarioTrackFilter === 'ALL'
-      ? scenarios
-      : scenarios.filter((s) => (s.trackLabels || []).includes(state.scenarioTrackFilter));
+    const timeSpaces = BUNDLE.timeSpaces24h || BUNDLE.industryIntel?.timeSpaces24h || [];
+    const lanes = BUNDLE.persona24hLanes || BUNDLE.industryIntel?.persona24hLanes || [];
+    const baselines = BUNDLE.groupBaselineProducts || [];
+    const baseMap = new Map(baselines.map((b) => [b.id, b]));
 
-    const cardsHtml = visibleScenarios.map((scn, idx) => {
-      const p1 = PRODUCT_MAP.get(scn.primaryId);
-      const p2 = PRODUCT_MAP.get(scn.secondaryId);
-      const renderBox = (p, isPrimary) => {
-        if (!p) return '';
-        const tm = TIER_META[p.tier] || TIER_META.MAIN;
-        const bLbl = p.tier === 'NEW_TRACK' ? '新赛道' : (p.brands[0] || '');
-        return `
-          <button type="button" class="scn-prod-box ${isPrimary ? 'is-primary' : ''}" data-open-detail="${esc(p.id)}" title="点击打开完整定义卡">
-            <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" loading="lazy" />
-            <div style="min-width:0;">
-              <span class="tier-badge ${tm.cls}" style="font-size:9.8px;padding:1px 6px;margin-bottom:2px;display:inline-block;">${esc(bLbl)} · ${esc(tm.short)}</span>
-              <div style="font-size:12px;font-weight:800;color:var(--fg);line-height:1.3;">${esc(p.shortName)}</div>
-              <div style="font-size:11px;font-weight:700;color:var(--primary);margin-top:1px;">规划价 ¥${Number(p.recommendedPriceRMB).toLocaleString()}</div>
+    if (lanes.length && !lanes.some((l) => l.id === state.selectedPersonaLaneId)) {
+      state.selectedPersonaLaneId = lanes[0].id;
+    }
+    const activeLane = lanes.find((l) => l.id === state.selectedPersonaLaneId) || lanes[0] || null;
+    const onlyBlanks = state.personaLaneFilter === 'blanks_only';
+
+    function renderLaneLiveChip(bid) {
+      const b = baseMap.get(bid);
+      if (!b) return '';
+      return `
+        <button type="button" class="p24-chip is-live ${onlyBlanks ? 'is-dim' : ''}" data-jump-base-map="${esc(b.id)}"
+          title="【集团现有品】${esc(b.name)} (¥${b.priceRMB}) — 点击切至产品地图查看卡位">
+          <img src="${esc(b.image)}" alt="${esc(b.shortName || b.name)}" loading="lazy" />
+          <div class="p24-info">
+            <div class="p24-top"><span class="p24-t-live">● 现有品</span><strong class="p24-price">¥${Number(b.priceRMB).toLocaleString()}</strong></div>
+            <div class="p24-name">${esc(b.shortName || b.name)}</div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderLaneOppChip(pid) {
+      const p = PRODUCT_MAP.get(pid);
+      if (!p) return '';
+      const isNt = p.tier === 'NEW_TRACK';
+      return `
+        <button type="button" class="p24-chip ${isNt ? 'is-nt' : 'is-opp'} ${onlyBlanks ? 'is-dim' : ''}" data-open-detail="${esc(p.id)}"
+          title="【${esc(isNt ? '跨界新赛道' : '规划机会品')}】${esc(p.shortName || p.name)} (规划价 ¥${p.recommendedPriceRMB}) — 点击直达 5 问定义卡">
+          <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName || p.name)}" loading="lazy" />
+          <div class="p24-info">
+            <div class="p24-top">
+              <span class="${isNt ? 'p24-t-nt' : 'p24-t-opp'}">${isNt ? '◆ 新赛道' : '◎ 机会品'}</span>
+              <strong class="p24-price">¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</strong>
             </div>
-          </button>
+            <div class="p24-name">${esc(p.shortName || p.name)}</div>
+          </div>
+        </button>
+      `;
+    }
+
+    const lanesHtml = lanes.map((lane, idx) => {
+      const isSel = activeLane && lane.id === activeLane.id;
+      const tintCls = isSel ? 'is-selected' : (idx % 2 === 1 ? 'is-alt' : 'is-plain');
+      const slotsHtml = timeSpaces.map((ts) => {
+        const slot = (lane.slots && lane.slots[ts.id]) || {};
+        const chipsHtml = (slot.liveIds || []).map(renderLaneLiveChip).join('')
+          + (slot.oppIds || []).map(renderLaneOppChip).join('');
+        const bodyHtml = chipsHtml || `
+          <div class="p24-blank ${onlyBlanks ? 'is-hl' : ''}">
+            <strong>＋ 空白机会</strong>
+            <span>${esc(slot.blankHint || '当前生活时空空白，可定向寻源')}</span>
+          </div>
         `;
-      };
+        return `<div class="p24-slot">${bodyHtml}</div>`;
+      }).join('');
 
       return `
-        <article class="scn-combo-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="tier-badge tier-MAIN" style="font-size:10.5px;">场景 0${idx + 1}</span>
-              <strong style="font-size:14.5px;color:var(--fg);">${esc(scn.scenarioName)}</strong>
-              <span class="tech-pill">${esc(scn.sceneTag)}</span>
+        <div class="p24-lane ${tintCls}" data-select-persona-lane="${esc(lane.id)}">
+          <button type="button" class="p24-persona" data-select-persona-lane="${esc(lane.id)}" title="点击高亮「${esc(lane.name)}」的一天 24H 扩品动线">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="p24-num">${esc(lane.num)}</span>
+              <span class="p24-tag">${esc(lane.tag)}</span>
             </div>
-            <strong style="font-size:12px;color:var(--primary);">赛道母盘 ${esc(scn.poolRMB || '')}</strong>
-          </div>
-
-          <div style="font-size:12px;color:var(--fg-secondary);background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:6px 10px;line-height:1.48;">
-            <strong style="color:var(--fg);">🎯 目标人群与痛点：</strong>${esc(scn.targetPersona)}
-            <div style="margin-top:3px;font-size:11.2px;color:var(--fg-muted);"><strong>● 集团在售基线：</strong>${esc(scn.inMarketAnchor || '当前在售空白')}</div>
-          </div>
-
-          <div class="scn-combo-stage">
-            ${renderBox(p1, true)}
-            <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;">
-              <span class="synergy-tag" style="font-size:10px;padding:2px 7px;white-space:nowrap;">${esc(scn.synergyBadge || '🔗 主辅协同')}</span>
-              <span style="font-size:12px;font-weight:900;color:var(--ok);letter-spacing:-1px;">←──────</span>
-            </div>
-            ${renderBox(p2, false)}
-          </div>
-
-          <div style="font-size:12px;color:var(--fg);background:var(--primary-soft);border-left:3px solid var(--primary);padding:6.5px 10px;border-radius:0 8px 8px 0;line-height:1.48;">
-            <strong style="color:var(--primary);">💡 一句话协同打法：</strong>${esc(scn.layoutVerdict)}
-          </div>
-        </article>
+            <div class="p24-pname">${esc(lane.name)}</div>
+            <div class="p24-pmeta">${esc(lane.meta)}</div>
+            <div class="p24-pltv">→ ${esc(lane.ltv)}</div>
+          </button>
+          <div class="p24-track">${slotsHtml}</div>
+        </div>
       `;
     }).join('');
+
+    const storyFootHtml = activeLane ? `
+      <div class="p24-story-foot">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;">
+          <span class="tier-badge tier-MAIN" style="font-size:11.5px;padding:3px 11px;">
+            当前聚焦泳道 ${esc(activeLane.num)} ·「${esc(activeLane.name)}」一天 24H 单客扩品路径（${esc(activeLane.ltv)}）
+          </span>
+          <span style="font-size:11.5px;color:var(--fg-muted);">点击上方 01–04 任意整行人群泳道实时切换拆解</span>
+        </div>
+        <div class="p24-story-steps">
+          ${timeSpaces.map((ts) => {
+            const slot = (activeLane.slots && activeLane.slots[ts.id]) || {};
+            return `
+              <div class="p24-story-item">
+                <strong>${esc(ts.icon)} ${esc(ts.timeLabel)}</strong>
+                <span>${esc(slot.story || '该时空待进一步补充用户触点策略。')}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
 
     // White-Space Brand x 10 SubCategories Quick Reference Heatmap
     const subCats = (BUNDLE.taxonomy?.subCategories || []).map((s) => s.name);
@@ -343,23 +389,49 @@
     }).join('');
 
     return `
-      <div class="panel-card" style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-          <div>
-            <h3 style="font-size:16px;font-weight:800;margin-bottom:2px;">人群 × 6 大高频生活场景 · 主辅选品视觉配对画报（点击商品图直达 5 问定义卡）</h3>
-            <p style="font-size:12px;color:var(--fg-muted);">3 秒看清每个真实生活动线下，哪款旗舰打主力利润盘、哪款副品免高额品宣做前端拉新与耗材锁客。</p>
+      <section class="p24-sheet" aria-label="真实人群与24小时生活时空横向泳道地图">
+        <div class="p24-toolbar">
+          <div class="p24-read-cue">
+            <span>阅读方向：选定左侧 1 类人群 ──▶ 横向顺着 24H 时间轴从早看到晚</span>
           </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button type="button" class="uf-pill uf-pill-sm ${state.scenarioTrackFilter === 'ALL' ? 'active' : ''}" data-scn-track="ALL">全部 6 大场景</button>
-            ${allTrackLabels.map((tl) => `
-              <button type="button" class="uf-pill uf-pill-sm ${state.scenarioTrackFilter === tl ? 'active' : ''}" data-scn-track="${esc(tl)}">${esc(tl)}</button>
-            `).join('')}
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="p24-legend">
+              <span><i style="background:var(--fg);"></i>● 现有品（含 ¥1,299 光养吹风机）</span>
+              <span><i style="background:var(--primary);"></i>◎ 机会品（点击看定义卡）</span>
+              <span><i style="background:var(--newtrack);"></i>◆ 新赛道</span>
+              <span><i style="background:var(--fg-muted);"></i>＋ 空白待挖</span>
+            </div>
+            <div class="uf-seg">
+              <button type="button" class="uf-seg-btn ${!onlyBlanks ? 'active' : ''}" data-persona-filter="ALL">全景展示</button>
+              <button type="button" class="uf-seg-btn ${onlyBlanks ? 'active' : ''}" data-persona-filter="blanks_only">仅高亮空白</button>
+            </div>
           </div>
         </div>
-        <div class="scn-grid-2">${cardsHtml}</div>
-      </div>
 
-      <div class="panel-card">
+        <div class="p24-scroll">
+          <div class="p24-canvas">
+            <div class="p24-ruler">
+              <div class="p24-ruler-left">
+                <strong>4 大核心人群（每行横看一天）</strong>
+                <span>点行高亮，底部联动 24H 扩品动线</span>
+              </div>
+              <div class="p24-ruler-track">
+                ${timeSpaces.map((ts) => `
+                  <div class="p24-tstop" style="color:${esc(ts.color)};">
+                    <div class="p24-tdot-row"><span class="p24-tnode"></span><span class="p24-ttime">${esc(ts.icon)} ${esc(ts.timeLabel)}</span></div>
+                    <span class="p24-tsub">${esc(ts.sub)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            ${lanesHtml}
+          </div>
+        </div>
+
+        ${storyFootHtml}
+      </section>
+
+      <div class="panel-card" style="margin-top:14px;">
         <h3 style="font-size:15px;font-weight:800;margin-bottom:4px;">四大现有品牌 + 新赛道孵化 × 10大二级品类 空白机会速查热力表</h3>
         <p style="font-size:12px;color:var(--fg-muted);margin-bottom:10px;">点击任意有数字单元格一键穿透总库查看对应单品；标记「· 空白」代表可定向挖掘的跨界或连带空位。</p>
         <div style="overflow-x:auto;">
@@ -392,7 +464,7 @@
 
     // Curated hero photo-avatar bubbles with collision-free coordinates (% inside chart stage)
     const HERO_SLOTS = {
-      'new-loreal-airlight-dryer': { x: 84, y: 16 },
+      'elitone-pelvic': { x: 84, y: 16 },
       'nt-redlight-straightener': { x: 83, y: 33 },
       'new-medicube-ultratune': { x: 61, y: 16 },
       'sy-hydra-pen': { x: 60, y: 33 },
@@ -523,7 +595,7 @@
       <div class="quad-layout-v43">
         <div class="panel-card" style="display:flex;flex-direction:column;gap:10px;">
           <div>
-            <h3 style="font-size:15.5px;font-weight:800;margin-bottom:2px;">48 款机会新品 · 市场规模 × 集团技术供应链复用度四象限图（核心重点品直显实拍头像）</h3>
+            <h3 style="font-size:15.5px;font-weight:800;margin-bottom:2px;">${PRODUCTS.length} 款机会新品 · 市场规模 × 集团技术供应链复用度四象限图（核心重点品直显实拍头像）</h3>
             <p style="font-size:11.5px;color:var(--fg-muted);">横轴：国内细分可切市场规模（对数坐标 4亿–48亿¥） ｜ 纵轴：集团光电/电脉冲/耗材能力复用度（强 / 中 / 弱）</p>
           </div>
 

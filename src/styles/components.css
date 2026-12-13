@@ -3169,3 +3169,682 @@ mark.kw-hit {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   v4.4 Upgrades: Clickable Reference Links, Multi-Dim 推荐理由,
+   Clean Master-Detail Intent Workbench & Zero-Box-Soup Persona 24H Swimlanes
+   ========================================================================== */
+
+/* 1. Clickable Reference Product Links */
+.ref-link-bar {
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.14s ease, filter 0.14s ease;
+}
+.ref-link-bar:hover {
+  background: rgba(15, 23, 42, 0.96);
+}
+.ref-link-bar .ref-name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 56%;
+  min-width: 0;
+}
+.ref-link-bar .ref-name {
+  color: #7DD3FC;
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 211, 252, 0.6);
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+.ref-link-bar:hover .ref-name {
+  color: #BAE6FD;
+  text-decoration-color: #BAE6FD;
+}
+.ref-host {
+  font-size: 10px;
+  color: #94A3B8;
+  line-height: 1.2;
+}
+.ref-inline-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--primary-border);
+  text-underline-offset: 2px;
+}
+.ref-inline-link:hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
+}
+[data-theme="dark"] .ref-inline-link {
+  color: #7DD3FC;
+  text-decoration-color: rgba(125, 211, 252, 0.45);
+}
+
+/* Multi-Dimension 推荐理由 Header inside Card */
+.reason-head-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+.reason-dim-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+}
+
+/* 2. Clean Master-Detail Intent Deepening Workbench (Workspace 2) */
+.intent-clean-toolbar {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 9px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ict-left, .ict-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ict-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--fg);
+  margin-right: 4px;
+}
+.intent-master-detail {
+  display: grid;
+  grid-template-columns: 335px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.intent-rail {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: sticky;
+  top: 74px;
+  max-height: calc(100vh - 96px);
+}
+.intent-rail-search {
+  width: 100%;
+  height: 33px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  color: var(--fg);
+  outline: none;
+}
+.intent-rail-search:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.intent-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.intent-q-item {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+.intent-q-item:hover {
+  border-color: var(--primary-border);
+  background: var(--surface-subtle);
+}
+.intent-q-item.active {
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+}
+.intent-q-item img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.iq-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.iq-name {
+  font-size: 13px;
+  color: var(--fg);
+  line-height: 1.28;
+}
+.intent-q-item.active .iq-name {
+  color: var(--primary);
+}
+.iq-doc-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid var(--ok-border);
+  white-space: nowrap;
+}
+.iq-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fg-secondary);
+  margin-top: 2px;
+}
+.iq-reason {
+  font-size: 11px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.intent-focus-canvas {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.ifc-head {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.ifc-photo {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ifc-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ifc-actions .is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.ifc-remove-btn {
+  color: var(--danger);
+  border-color: rgba(185, 28, 28, 0.28);
+}
+.ifc-memo-bar {
+  background: var(--intent-gold-bg);
+  border: 1px solid var(--intent-gold-border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  display: grid;
+  grid-template-columns: auto 128px 1fr 215px auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.ifc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.ifc-mod {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ifc-mod-hl {
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
+}
+.ifc-mod-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--fg);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ifc-mod-hl .ifc-mod-title {
+  border-bottom-color: var(--primary-border);
+}
+.ifc-pain {
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--danger);
+  line-height: 1.48;
+}
+.ifc-gain {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--ok);
+  line-height: 1.48;
+  font-weight: 600;
+}
+.ifc-mem-card {
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.ifc-eng-strip {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ifc-eng-inputs {
+  display: grid;
+  grid-template-columns: 185px 185px 1fr;
+  gap: 8px;
+}
+
+/* 3. Zero-Box-Soup Persona x 24H Horizontal Swimlane Timeline Map (Workspace 3 Step 2) */
+.p24-sheet {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+.p24-toolbar {
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.p24-read-cue {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.p24-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--fg-secondary);
+  font-weight: 600;
+}
+.p24-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.p24-legend i {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.p24-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.p24-canvas {
+  min-width: 1120px;
+}
+.p24-ruler {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  background: var(--surface-subtle);
+  border-bottom: 2px solid var(--border-strong);
+}
+.p24-ruler-left {
+  padding: 11px 16px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.p24-ruler-left strong {
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.p24-ruler-left span {
+  font-size: 11px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+.p24-ruler-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  padding: 10px 8px 11px;
+}
+.p24-ruler-track::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 8%;
+  top: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, #F59E0B 0%, #3B82F6 28%, #0D9488 54%, #9E1B5E 78%, #6D28D9 100%);
+  opacity: 0.45;
+}
+.p24-tstop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px;
+}
+.p24-tdot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.p24-tnode {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1.5px currentColor;
+  flex-shrink: 0;
+}
+.p24-ttime {
+  font-size: 12px;
+  font-weight: 900;
+  background: var(--surface-subtle);
+  padding: 0 4px;
+}
+.p24-tsub {
+  font-size: 10.8px;
+  color: var(--fg-muted);
+  padding-left: 16px;
+}
+
+/* Continuous Horizontal Persona Swimlanes — Zero Grid Cell Boxes! */
+.p24-lane {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.p24-lane:last-child {
+  border-bottom: none;
+}
+.p24-lane.is-plain {
+  background: var(--surface);
+}
+.p24-lane.is-alt {
+  background: var(--surface-subtle);
+}
+.p24-lane.is-selected {
+  background: var(--primary-soft);
+  box-shadow: inset 4px 0 0 var(--primary);
+}
+.p24-persona {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 13px 14px 13px 18px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.p24-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.p24-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+.p24-pname {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--fg);
+  margin-top: 2px;
+}
+.p24-lane.is-selected .p24-pname {
+  color: var(--primary);
+}
+.p24-pmeta {
+  font-size: 11px;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+.p24-pltv {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 3px;
+}
+.p24-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 9px 6px;
+}
+.p24-slot {
+  padding: 4px 9px;
+  border-left: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 114px;
+  justify-content: center;
+}
+.p24-slot:first-child {
+  border-left: none;
+}
+
+.p24-chip {
+  width: 100%;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5.5px 8px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.14s ease;
+}
+.p24-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.p24-chip.is-dim {
+  opacity: 0.28;
+}
+.p24-chip.is-live {
+  background: var(--surface-muted);
+  border-left: 3px solid var(--fg);
+}
+.p24-chip.is-opp {
+  background: var(--surface);
+  border-left: 3px solid var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.p24-chip.is-nt {
+  background: var(--surface);
+  border-left: 3px solid var(--newtrack);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.p24-chip img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.p24-info {
+  min-width: 0;
+  flex: 1;
+}
+.p24-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.p24-t-live {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--fg);
+}
+.p24-t-opp {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.p24-t-nt {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--newtrack);
+}
+.p24-price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--fg-secondary);
+}
+.p24-name {
+  font-size: 11.6px;
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.26;
+  margin-top: 1px;
+}
+.p24-blank {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  text-align: center;
+  padding: 14px 8px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.p24-blank span {
+  font-size: 10.5px;
+  line-height: 1.38;
+}
+.p24-blank.is-hl {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1.5px dashed var(--primary);
+}
+.p24-story-foot {
+  background: var(--primary-soft);
+  border-top: 1.5px solid var(--primary-border);
+  padding: 13px 18px;
+}
+.p24-story-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.p24-story-item {
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: var(--fg-secondary);
+  padding-left: 10px;
+  border-left: 2px solid var(--primary-border);
+}
+.p24-story-item strong {
+  display: block;
+  color: var(--primary);
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 1180px) {
+  .intent-master-detail {
+    grid-template-columns: 1fr;
+  }
+  .intent-rail {
+    position: static;
+    max-height: 300px;
+  }
+  .ifc-memo-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ifc-grid-2, .ifc-eng-inputs, .p24-story-steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,32 @@
 
 ---
 
+## [v4.4.0] - 2026-12-13
+
+### 调整时间
+- `2026-12-13 23:55 (Asia/Shanghai)`
+
+### 变更内容
+1. **彻底移出已上市老品 `Ulike 头皮光养吹风机`，仅归入集团「● 现有品」基线**：
+   - 将 `new-loreal-airlight-dryer` 从机会新品总库移出（总库精简为 **47 款 100% 未上市真机会新品**：`16 MAIN + 17 EXT + 6 NEW_TRACK + 8 RESERVE`，保留全部 17 款初始意向品基线），同步更新首排 3 款精选为 `术原 卡匣精华导入笔`、`极萌 免凝胶微电流仪`、`口腔 贴龈光疗牙托`。
+   - `Ulike 头皮光养吹风机 (¥1,299)` 完整保留在集团 **11 款 `● 现有品` 基线**中，在产品地图与人群 24H 泳道地图中作为现有坐标锚点呈现，并清除全站硬编码的 `48` 计数改为动态 `${PRODUCTS.length}`。
+2. **全站 47 款对标参考品升级为可点击直达的具体商品页链接**：
+   - 为全部 47 款产品校验并补齐直达官方/零售商品详情页的 `refProduct.productUrl` 字段，并在卡片深色参考条（点击新标签页打开且不误触详情抽屉）、11 维全景列表、5 问详情抽屉与意向深化库四处统一支持一键跳转。
+3. **「比原来省哪一步」全面升级为多维「推荐理由」**：
+   - 为 47 款产品补齐多维度 `recommendReasonTag` 与 `recommendReason`（涵盖耗材锁客、合规替代、真剂量蓝海、低费引流等真实商业逻辑），同步更新卡片、11 维列表表头、详情抽屉、PK 对比与飞书周一早报。
+4. **`★ 意向深化库` 彻底减负重构（取消空置流程阶段条 · 左清单右聚焦）**：
+   - 取消原顶部 5 个空置流程阶段标签（`待评估 / 已买样 / 正式立项 / 淘汰`）与厚重 6 格品牌大卡片，收拢为单行紧凑工具条。
+   - 重构为 **「左 335px 意向清单栏（含检索与文档标） · 右单品聚焦画布（单屏文字直降 85%）」**，并支持 1 键切换 **「极简总览表」** 供周会快速过品。
+5. **战略全景第二步重构为《真实人群 × 24H 生活时空横向联通泳道地图（零框堆砌）》**：
+   - 彻底废弃旧版 24 格独立棋盘框与品类伪场景卡，顶部改用连续 24H 彩色时间轴标尺串联 5 大真实物理时空（`洗漱台·晨起 → 办公通勤 → 浴室·沐浴 → 梳妆台·晚间 → 卧室床头·睡前`），下方以 4 条横向联通的人群泳道（`1px` 灰线 + 交替微底色分隔，零格子外框）同屏展示 `● 现有品`、`◎ 机会品`、`◆ 新赛道` 与 `＋ 空白机会`；点击任意人群行，底部实时联动展开该人群的 24H 单客扩品路径。
+
+### 影响范围
+- 源数据与编译/飞书管道（`data/raw/products_source.json`, `data/raw/industry_intel_source.json`, `src/pipeline/build_dataset.py`, `src/pipeline/feishu_push.py`, `data/processed/hub_bundle_v3.*`, `outputs/*_20261213_v4.4.0.*`）
+- 前端入口、样式与核心模块（`index.html`, `src/styles/components.css`, `src/js/state.js`, `src/js/render-catalog.js`, `src/js/render-intent.js`, `src/js/render-strategy.js`, `src/js/render-drawer.js`, `src/js/render-feishu.js`, `src/js/main.js`）
+- 自动化测试与工程文档（`tests/test_data_integrity.py`, `tests/test_frontend_logic.js`, `README.md`, `CHANGELOG.md`, `docs/prd_v3.0.md`, `docs/architecture_design.md`）
+
+---
+
 ## [v4.3.0] - 2026-12-13
 
 ### 调整时间
