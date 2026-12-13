@@ -1,78 +1,56 @@
 /* ==========================================================================
-   Ulike Hub v4.0 — Workspace 1: Opportunity Product Catalog
-   - 4 Consolidated Business Categories (`MAIN` / `EXT` / `NEW_TRACK` / `RESERVE`)
-   - Image-1 Style Compact Left-Aligned Unified Filter Card + Global Sticky Bar
-   - Consistent Active Accent Background (Zero Black Pills!)
-   - Preserved Classic 6-Element Cards + 100% Zero Truncation + 11-Col Table
+   Ulike Hub v4.3 — Workspace 1: <=20% Compact 3-Row Navigation & Filter Console,
+   Top-3 Editorial Spotlight, Plain-Spoken Strategic 6-Element Cards &
+   Dual-Axis Viewport-Locked Sticky-Header 11-Col List View
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const App = global.UlikeApp;
-  const {
-    BUNDLE,
-    PRODUCTS,
-    TIER_META,
-    state,
-    esc,
-    highlightMatch,
-    isInIntentPool,
-    marketLevelBadge,
-    getActiveFilterBreadcrumbs
-  } = App;
+  const { BUNDLE, PRODUCTS, PRODUCT_MAP, TIER_META, state, esc, highlightMatch, isInIntentPool, marketLevelBadge } = App;
 
   const TIER_KEYS = ['MAIN', 'EXT', 'NEW_TRACK', 'RESERVE'];
 
-  function matchesBrandFilter(item, brandFilterVal) {
-    if (!brandFilterVal || brandFilterVal === 'ALL') return true;
-    if (brandFilterVal === '新赛道孵化') {
-      return item.tier === 'NEW_TRACK' || (item.brands || []).includes('新赛道孵化');
-    }
-    if (item.recommendedBrandLine === brandFilterVal) return true;
-    return (item.brands || []).includes(brandFilterVal);
+  function getLatestPeriodId() {
+    const periods = BUNDLE.taxonomy?.periods || BUNDLE.industryIntel?.periods || [];
+    return (periods[0] && periods[0].id) || '2026-12-08-w3';
   }
 
-  function filterCatalogProducts(items) {
-    return (items || PRODUCTS).filter((item) => {
+  function matchesBrandFilter(item, brandVal) {
+    if (brandVal === 'ALL') return true;
+    if (brandVal === '新赛道孵化') return item.tier === 'NEW_TRACK' || (item.brands || []).includes('新赛道孵化');
+    return (item.brands || []).includes(brandVal) || item.recommendedBrandLine === brandVal;
+  }
+
+  function filterCatalogProducts() {
+    const q = String(state.search || '').trim().toLowerCase();
+    return PRODUCTS.filter((item) => {
       if (state.period !== 'ALL' && item.periodId !== state.period) return false;
       if (state.tier !== 'ALL' && item.tier !== state.tier) return false;
       if (!matchesBrandFilter(item, state.brand)) return false;
-      if (state.selectedOppTrackId !== 'ALL' && item.opportunityTrackId !== state.selectedOppTrackId) return false;
       if (state.categoryGroup !== 'ALL' && item.categoryGroup !== state.categoryGroup) return false;
       if (state.subCategory !== 'ALL' && item.subCategory !== state.subCategory) return false;
       if (state.techType !== 'ALL' && item.primaryTechType !== state.techType) return false;
       if (state.track !== 'ALL' && item.channelTrack !== state.track) return false;
       if (state.marketLevel !== 'ALL' && item.market?.level !== state.marketLevel) return false;
       if (state.onlySignalUpgrade && !item.signalUpgrade) return false;
-
-      if (state.search) {
-        const q = state.search.toLowerCase();
-        const mem = item.visualHammer?.memoryAnchor || {};
+      if (state.selectedOppTrackId !== 'ALL' && item.opportunityTrackId !== state.selectedOppTrackId) return false;
+      if (state.catalogLens === 'brand_camp' && state.selectedBrandProfileId !== 'ALL') {
+        const bp = (BUNDLE.taxonomy?.brandProfiles || []).find((x) => x.id === state.selectedBrandProfileId);
+        if (bp) {
+          if (bp.camp === 'existing' && !(item.brands || []).includes(bp.id)) return false;
+          if (bp.camp === 'independent' && item.recommendedBrandLine !== bp.id) return false;
+        }
+      }
+      if (q) {
         const hay = [
-          item.name,
-          item.category,
-          item.categoryGroup,
-          item.subCategory,
-          item.opportunityTrackName,
-          item.recommendedBrandLine,
-          item.synergyAnchor,
-          item.primaryTechType,
-          (item.techStack || []).join(' '),
-          item.channelTrack,
-          (item.brands || []).join(' '),
-          item.refProduct?.brandModel,
-          item.refProduct?.priceDisplay,
-          item.definitionCard?.conceptName,
-          item.definitionCard?.oneLiner,
-          item.categoryBreakthrough?.oldBoundary,
-          item.categoryBreakthrough?.newMotive,
-          item.categoryBreakthrough?.newSpecies,
-          item.visualHammer?.hookTitle,
-          mem.symbol,
-          mem.sellingPoint,
-          mem.vividAnalogy,
-          item.targetAudience?.persona,
-          item.targetAudience?.searchKeywords
+          item.shortName, item.name, item.roleNote, item.crispPitch,
+          item.subCategory, item.categoryGroup, item.opportunityTrackName,
+          item.primaryTechType, item.channelTrack, item.recommendedBrandLine, item.synergyAnchor,
+          (item.brands || []).join(' '), item.refProduct?.brandModel, item.market?.headline,
+          item.definitionCard?.oneLiner, item.categoryBreakthrough?.newSpecies,
+          item.visualHammer?.memoryAnchor?.symbol, item.visualHammer?.memoryAnchor?.sellingPoint,
+          item.targetAudience?.persona, (item.techTags || []).join(' ')
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -80,34 +58,20 @@
     });
   }
 
-  function renderTopStatStrip() {
-    const basePool = state.period === 'ALL' ? PRODUCTS : PRODUCTS.filter((p) => p.periodId === state.period);
-    const cnt = (t) => basePool.filter((p) => p.tier === t).length;
-
-    const cards = [
-      { key: 'ALL', title: '全部机会新品', num: basePool.length, desc: '现有四品牌 + 跨界新赛道全库', dot: '#9E1B5E' },
-      { key: 'MAIN', title: '战略主推品', num: cnt('MAIN'), desc: '核心重投旗舰 · 单品破亿锚点', dot: '#9E1B5E' },
-      { key: 'EXT', title: '引流与延展品', num: cnt('EXT'), desc: '为主推引流 · 补盲连带与耗材复购', dot: '#334155' },
-      { key: 'NEW_TRACK', title: '新赛道孵化', num: cnt('NEW_TRACK'), desc: '口腔牙周 / 盆腔热脉 / 睡眠 / 轻康复', dot: '#5B21B6' },
-      { key: 'RESERVE', title: '潜力与前沿储备', num: cnt('RESERVE'), desc: '原A/B级整合 · 买样验证与技术雷达', dot: '#64748B' }
-    ];
-
-    return `
-      <div class="tier-strip-v4">
-        ${cards.map((c) => `
-          <button type="button" class="tier-card ${state.tier === c.key ? 'active' : ''}" data-tier="${esc(c.key)}">
-            <div class="tier-card-top">
-              <span class="tier-label"><span class="tier-dot" style="background:${c.dot};"></span>${esc(c.title)}</span>
-              <span class="tier-num">${c.num}</span>
-            </div>
-            <div class="tier-desc">${esc(c.desc)}</div>
-          </button>
-        `).join('')}
-        <button type="button" class="macro-toggle-btn ${state.macroExpanded ? 'active' : ''}" data-toggle-macro="1">
-          <span>${state.macroExpanded ? '▴ 收起分布图' : '📊 赛道/技术分布 ▾'}</span>
-        </button>
-      </div>
-    `;
+  function hasAnyActiveFilter() {
+    return (
+      state.period !== 'ALL' ||
+      state.tier !== 'ALL' ||
+      state.brand !== 'ALL' ||
+      state.categoryGroup !== 'ALL' ||
+      state.subCategory !== 'ALL' ||
+      state.techType !== 'ALL' ||
+      state.track !== 'ALL' ||
+      state.marketLevel !== 'ALL' ||
+      state.onlySignalUpgrade ||
+      state.selectedOppTrackId !== 'ALL' ||
+      Boolean(String(state.search || '').trim())
+    );
   }
 
   function renderMacroOverview(filtered) {
@@ -147,7 +111,7 @@
     const stApproved = PRODUCTS.filter((p) => App.getStage(p.id) === 'approved').length;
 
     return `
-      <section class="macro-panel expanded" style="margin-bottom:12px;">
+      <section class="macro-panel expanded" style="margin-bottom:10px;">
         <div class="macro-grid" style="display:grid;">
           <div class="macro-box">
             <h4><span>9 大机会赛道新品分布（点击筛选）</span><span>款数</span></h4>
@@ -158,14 +122,14 @@
             <div class="bar-list">${techBars}</div>
           </div>
           <div class="macro-box">
-            <h4><span>当前结果统计与意向漏斗</span><span>命中 ${filtered.length} 款</span></h4>
+            <h4><span>当前命中统计与意向漏斗</span><span>命中 ${filtered.length} 款</span></h4>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;text-align:center;">
               <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--intent-gold);">${stIntent}</div><div style="font-size:11px;color:var(--fg-muted);">待评估意向</div></div>
               <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--primary);">${stSample}</div><div style="font-size:11px;color:var(--fg-muted);">买样实测中</div></div>
               <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--ok);">${stApproved}</div><div style="font-size:11px;color:var(--fg-muted);">正式立项</div></div>
             </div>
             <div style="font-size:11.5px;color:var(--fg-muted);margin-top:10px;line-height:1.5;">
-              月度赛道拓展进度：2026-12月已新拓 <strong style="color:var(--primary);">2 个</strong> 机会赛道（达标月度 ≥2 个目标）。
+              已上市基线：<strong>11 款</strong>（含 12/10 刚上市 <strong style="color:var(--primary);">Ulike 头皮光养吹风机 ¥1,299</strong>）。
             </div>
           </div>
         </div>
@@ -173,8 +137,13 @@
     `;
   }
 
+  /* Compact <=20% Screen-Ratio 3-Row Unified Filter Console (Zero duplicate tier strips, on-demand L2!) */
   function renderUnifiedFilterConsole(filtered, insideStickyPopover) {
     const periods = BUNDLE.taxonomy?.periods || [];
+    const latestPid = getLatestPeriodId();
+    const latestCnt = PRODUCTS.filter((p) => p.periodId === latestPid).length;
+    const isLatestOnly = state.period === latestPid;
+
     const catGroups = BUNDLE.taxonomy?.categoryGroups || [];
     const oppTracks = BUNDLE.taxonomy?.opportunityTracks || [];
     const techs = BUNDLE.taxonomy?.techTypes || [];
@@ -183,34 +152,30 @@
     const tierCnt = (t) => PRODUCTS.filter((p) => p.tier === t).length;
     const totalPoolRMB = filtered.reduce((acc, p) => acc + (Number(p.market?.numericRMB) || 0), 0).toFixed(1);
 
-    // Determine L2 subcategories shown based on selected L1 category group
     const activeGroupObj = state.categoryGroup !== 'ALL'
       ? catGroups.find((g) => g.groupName === state.categoryGroup)
       : null;
 
-    const l2Items = activeGroupObj
-      ? activeGroupObj.subCategories
-      : (BUNDLE.taxonomy?.subCategories || []);
-
-    const l2AllCount = activeGroupObj ? activeGroupObj.count : PRODUCTS.length;
-    const l2AllLabel = activeGroupObj ? `全部${activeGroupObj.groupName} (${l2AllCount})` : `全部二级细分 (${l2AllCount})`;
-
     return `
-      <div class="uf-console" ${insideStickyPopover ? 'style="margin-bottom:0;"' : ''}>
-        <!-- Row 1: Rounded Global Search + 4 Consolidated Tiers Directly Behind It -->
+      <div class="uf-console uf-console-v43" ${insideStickyPopover ? 'style="margin-bottom:0;"' : ''}>
+        <!-- Row 1: Search + Quick "仅看本期新上" + Merged 4 Business Categories (No duplicate giant stat cards!) -->
         ${insideStickyPopover ? '' : `
-        <div class="uf-row uf-row-search">
+        <div class="uf-row uf-row-search" style="gap:7px;">
+          <span class="uf-label">全局检索</span>
           <div class="uf-search-pill">
-            <span class="uf-search-icon">⌕</span>
+            <span class="uf-search-icon" style="left:10px;font-size:12px;">⌕</span>
             <input type="search" data-global-search-input="1" value="${esc(state.search)}"
-              placeholder="全局搜索：输入品名 / 对标参考品 / 核心技术波长 (如 660nm、850nm) / 记忆点词…"
+              placeholder="搜短名 / 原品 / 波长 / 用法亮点…"
               aria-label="全局关键词检索" />
-            <span class="uf-search-kbd">按 / 键直达</span>
+            <span class="uf-search-kbd" style="right:7px;padding:1px 6px;">/</span>
           </div>
 
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="uf-pill ${state.tier === 'ALL' ? 'active' : ''}" data-tier="ALL">
-              全部 ${PRODUCTS.length}
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1;">
+            <button type="button" class="uf-pill ${state.tier === 'ALL' && !isLatestOnly ? 'active' : ''}" data-tier="ALL" data-clear-period-if-all="1">
+              全部总库 ${PRODUCTS.length}
+            </button>
+            <button type="button" class="uf-pill is-latest-batch ${isLatestOnly ? 'active' : ''}" data-latest-batch="1" title="一键仅看最新第3周上新批次">
+              🔥 仅看本期新上 ${latestCnt}
             </button>
             ${TIER_KEYS.map((tk) => {
               const tm = TIER_META[tk];
@@ -220,11 +185,65 @@
                 </button>
               `;
             }).join('')}
+
+            <button type="button" class="uf-pill ${state.macroExpanded ? 'active' : ''}" data-toggle-macro="1" style="margin-left:auto;">
+              ${state.macroExpanded ? '▴ 收起分布' : '📊 分布概览 ▾'}
+            </button>
           </div>
         </div>
         `}
 
-        <!-- Row 2: Compact Left-Aligned Dropdown Filters + Reset + Hit Summary & Card/Table Toggle -->
+        <!-- Row 2: L1 Categories ONLY by default (L2 slides open on-demand when an L1 group is selected!) + Hit Count & View Toggle -->
+        <div class="uf-row" style="align-items:flex-start;">
+          <span class="uf-label">所属品类</span>
+          <div class="uf-cat-stack" style="gap:5px;">
+            <div class="uf-cat-l1-line" style="justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="uf-pill ${state.categoryGroup === 'ALL' && state.subCategory === 'ALL' ? 'active' : ''}" data-clear-cats="1">
+                  全部品类 ${PRODUCTS.length}
+                </button>
+                ${catGroups.map((cg) => `
+                  <button type="button" class="uf-pill ${state.categoryGroup === cg.groupName ? 'active' : ''}" data-cat-group="${esc(cg.groupName)}">
+                    ${esc(cg.groupName)} ${cg.count} ${state.categoryGroup === cg.groupName ? '▴' : '▾'}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="uf-right-meta" style="gap:8px;">
+                <span style="font-size:11.5px;color:var(--fg-muted);white-space:nowrap;" data-catalog-hit-badge="1">
+                  命中 <strong style="color:var(--fg);">${filtered.length}</strong> 款 · 可切盘 <strong style="color:var(--primary);">≈${totalPoolRMB}亿¥</strong>
+                </span>
+                <div class="uf-seg">
+                  <button type="button" class="uf-seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-view="grid">卡片视角</button>
+                  <button type="button" class="uf-seg-btn ${state.viewMode === 'table' ? 'active' : ''}" data-view="table">11维列表</button>
+                </div>
+              </div>
+            </div>
+
+            ${activeGroupObj ? `
+              <div class="uf-cat-l2-line">
+                <span class="uf-l2-prefix">${esc(activeGroupObj.groupName)} · 二级细分：</span>
+                <button type="button" class="uf-pill uf-pill-sm ${state.subCategory === 'ALL' ? 'active' : ''}" data-subcat="ALL">
+                  全部${esc(activeGroupObj.groupName)} (${activeGroupObj.count})
+                </button>
+                ${activeGroupObj.subCategories.map((sc) => `
+                  <button type="button" class="uf-pill uf-pill-sm ${state.subCategory === sc.name ? 'active' : ''}" data-subcat="${esc(sc.name)}">
+                    ${esc(sc.name)} ${sc.count}
+                  </button>
+                `).join('')}
+              </div>
+            ` : (state.subCategory !== 'ALL' ? `
+              <div class="uf-cat-l2-line">
+                <span class="uf-l2-prefix">当前二级细分：</span>
+                <button type="button" class="uf-pill uf-pill-sm active" data-subcat="${esc(state.subCategory)}">
+                  ${esc(state.subCategory)} ✕
+                </button>
+              </div>
+            ` : '')}
+          </div>
+        </div>
+
+        <!-- Row 3: Strictly Left-Aligned Single-Line Compact Dropdown Filters -->
         <div class="uf-row" style="align-items:center;">
           <span class="uf-label">精准过滤</span>
           <div class="uf-body">
@@ -276,88 +295,50 @@
               <option value="flat" ${state.catalogLens === 'flat' ? 'selected' : ''}>分组：全量平铺</option>
             </select>
 
-            <button type="button" class="uf-reset-link" id="btn-reset-filters">↺ 重置</button>
-
-            <div class="uf-right-meta">
-              <span style="font-size:12px;color:var(--fg-muted);white-space:nowrap;" data-catalog-hit-badge="1">
-                命中 <strong style="color:var(--fg);">${filtered.length}</strong> 款 · 可切盘 <strong style="color:var(--primary);">≈${totalPoolRMB}亿¥</strong>
-              </span>
-              <div class="uf-seg">
-                <button type="button" class="uf-seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-view="grid">卡片视角</button>
-                <button type="button" class="uf-seg-btn ${state.viewMode === 'table' ? 'active' : ''}" data-view="table">11维列表</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 3: Left-Aligned L1 / L2 Category Hierarchy (Consistent Active Background, Zero Black Pills!) -->
-        <div class="uf-row">
-          <span class="uf-label">所属品类</span>
-          <div class="uf-cat-stack">
-            <div class="uf-cat-l1-line">
-              <button type="button" class="uf-pill ${state.categoryGroup === 'ALL' && state.subCategory === 'ALL' ? 'active' : ''}" data-clear-cats="1">
-                全部品类 ${PRODUCTS.length}
-              </button>
-              ${catGroups.map((cg) => `
-                <button type="button" class="uf-pill ${state.categoryGroup === cg.groupName ? 'active' : ''}" data-cat-group="${esc(cg.groupName)}">
-                  ${esc(cg.groupName)} ${cg.count}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="uf-cat-l2-line">
-              <span class="uf-l2-prefix">二级细分：</span>
-              <button type="button" class="uf-pill uf-pill-sm ${state.subCategory === 'ALL' ? 'active' : ''}" data-subcat="ALL">
-                ${esc(l2AllLabel)}
-              </button>
-              ${l2Items.map((sc) => `
-                <button type="button" class="uf-pill uf-pill-sm ${state.subCategory === sc.name ? 'active' : ''}" data-subcat="${esc(sc.name)}">
-                  ${esc(sc.name)} ${sc.count}
-                </button>
-              `).join('')}
-            </div>
+            <button type="button" class="uf-reset-link" id="btn-reset-filters" style="height:26px;">↺ 重置</button>
           </div>
         </div>
       </div>
     `;
   }
 
+  /* Ultra-Slim Scroll-Shrink Global Sticky Bar (<= 10.4% viewport height!) */
   function renderGlobalStickyBar(filtered) {
-    const stickyEl = document.getElementById('global-sticky-bar');
-    if (!stickyEl) return;
+    const mount = document.getElementById('global-sticky-bar');
+    if (!mount) return;
 
-    const crumbs = getActiveFilterBreadcrumbs();
+    const crumbs = App.getActiveFilterBreadcrumbs();
     const crumbsHtml = crumbs.length
-      ? `<span style="font-size:11.5px;color:var(--fg-muted);font-weight:600;white-space:nowrap;">已选条件：</span>` +
-        crumbs.map((c) => `<button type="button" class="sticky-crumb" data-clear-single="${esc(c.key)}" title="点击移除该筛选条件">${esc(c.label)} ×</button>`).join('') +
-        `<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:auto;padding:0 4px;">清空</button>`
-      : `<span style="font-size:11.5px;color:var(--fg-muted);">当前展示全量 ${PRODUCTS.length} 款（无过滤条件）</span>`;
+      ? crumbs.map((c) => `
+          <span class="sticky-crumb">${esc(c.label)}<button type="button" data-clear-single="${esc(c.key)}" title="移除该筛选">✕</button></span>
+        `).join('') + `<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:22px;font-size:11px;">清空</button>`
+      : `<span style="font-size:11.5px;color:var(--fg-muted);">全部 ${PRODUCTS.length} 款机会新品</span>`;
 
-    stickyEl.innerHTML = `
-      <div class="global-sticky-inner">
+    mount.innerHTML = `
+      <div class="global-sticky-inner" style="padding:6px 20px;">
         <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap;">
-          <div class="uf-search-pill" style="flex:0 1 255px;min-width:190px;">
-            <span class="uf-search-icon" style="font-size:12px;">⌕</span>
+          <div class="uf-search-pill" style="flex:0 1 240px;min-width:165px;">
+            <span class="uf-search-icon" style="left:10px;font-size:11.5px;">⌕</span>
             <input type="search" data-sticky-search-input="1" value="${esc(state.search)}"
-              placeholder="随时搜品名 / 参考品 / 技术 / 关键词…"
-              aria-label="全局置顶搜索框" style="height:31px;padding:0 30px 0 28px;font-size:12px;" />
-            <span class="uf-search-kbd" style="padding:1px 6px;">/</span>
+              placeholder="随时搜短名 / 原品 / 波长…"
+              aria-label="全局置顶搜索框" style="height:28px;padding:0 26px 0 26px;font-size:11.5px;" />
+            <span class="uf-search-kbd" style="right:6px;padding:0.5px 5px;font-size:10px;">/</span>
           </div>
           <div data-sticky-crumbs="1" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${crumbsHtml}</div>
         </div>
 
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-          <span data-sticky-hit-count="1" style="font-size:12px;font-weight:700;white-space:nowrap;">
+        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+          <span data-sticky-hit-count="1" style="font-size:11.5px;font-weight:700;white-space:nowrap;">
             命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款
           </span>
           <button type="button" class="sticky-expand-btn ${state.stickyMatrixExpanded ? 'open' : ''}" data-toggle-sticky-matrix="1">
-            ${state.stickyMatrixExpanded ? '▴ 收起筛选面板' : '展开完整筛选面板 ▾'}
+            ${state.stickyMatrixExpanded ? '▴ 收起筛选' : '筛选抽屉 ▾'}
           </button>
           <div class="uf-seg">
             <button type="button" class="uf-seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-view="grid">卡片</button>
             <button type="button" class="uf-seg-btn ${state.viewMode === 'table' ? 'active' : ''}" data-view="table">列表</button>
           </div>
-          <button type="button" class="btn-outline" data-scroll-top="1" style="padding:3px 8px;font-size:11.5px;" title="回到顶部">↑</button>
+          <button type="button" class="btn-outline" data-scroll-top="1" style="padding:3px 8px;font-size:11px;" title="回到顶部">↑</button>
         </div>
       </div>
       ${state.stickyMatrixExpanded ? `
@@ -376,17 +357,17 @@
         <div>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
             <span class="tier-badge ${isInd ? 'tier-NEW_TRACK' : 'tier-MAIN'}">赛道机会盘抬头卡</span>
-            <strong style="font-size:15.5px;font-weight:800;color:var(--fg);">${esc(trk.name)}</strong>
+            <strong style="font-size:15px;font-weight:800;color:var(--fg);">${esc(trk.name)}</strong>
             ${trk.isNewMonth ? '<span class="rec-pill rec-重点推荐">本月新拓赛道</span>' : ''}
             <span class="tech-pill">建议落位：<strong>${esc(trk.suggestedBrand)}</strong></span>
           </div>
-          <p style="font-size:12.5px;color:var(--fg-secondary);line-height:1.52;">
+          <p style="font-size:12.2px;color:var(--fg-secondary);line-height:1.5;">
             <strong style="color:var(--fg);">与由莱集团战略定位契合逻辑：</strong>${esc(trk.groupFitLogic)}
           </p>
         </div>
         <div class="track-hero-stat">
           <div style="font-size:11px;color:var(--fg-muted);">该赛道国内去重总机会盘 / 增速</div>
-          <div style="font-size:19px;font-weight:900;color:${isInd ? 'var(--newtrack)' : 'var(--primary)'};line-height:1.25;margin:2px 0;">
+          <div style="font-size:18.5px;font-weight:900;color:${isInd ? 'var(--newtrack)' : 'var(--primary)'};line-height:1.25;margin:2px 0;">
             ≈ ${esc(trk.motherPoolRMB)} <span style="font-size:12px;color:var(--ok);font-weight:800;">${esc(trk.cagr)}</span>
           </div>
           <div style="font-size:11px;color:var(--fg-secondary);">
@@ -405,16 +386,16 @@
         <div>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
             <span class="tier-badge ${isInd ? 'tier-NEW_TRACK' : 'tier-MAIN'}">${isInd ? '跨界新赛道孵化档案' : '现有品牌矩阵机会盘'}</span>
-            <strong style="font-size:15.5px;font-weight:800;color:var(--fg);">${esc(bp.name)}</strong>
+            <strong style="font-size:15px;font-weight:800;color:var(--fg);">${esc(bp.name)}</strong>
             <span class="tech-pill">${esc(bp.positioning)}</span>
           </div>
-          <p style="font-size:12.5px;color:var(--fg-secondary);line-height:1.52;">
+          <p style="font-size:12.2px;color:var(--fg-secondary);line-height:1.5;">
             <strong style="color:var(--fg);">选品落位与主辅协同逻辑：</strong>${esc(bp.opportunityLogic)}
           </p>
         </div>
         <div class="track-hero-stat">
           <div style="font-size:11px;color:var(--fg-muted);">适配单品累计参考可切盘</div>
-          <div style="font-size:19px;font-weight:900;color:${isInd ? 'var(--newtrack)' : 'var(--primary)'};line-height:1.25;margin:2px 0;">
+          <div style="font-size:18.5px;font-weight:900;color:${isInd ? 'var(--newtrack)' : 'var(--primary)'};line-height:1.25;margin:2px 0;">
             ≈ ${sumRMB} 亿¥
           </div>
           <div style="font-size:11px;color:var(--fg-secondary);">
@@ -425,14 +406,15 @@
     `;
   }
 
-  /* Classic Beloved 6-Element Product Card (Preserved Fig 3 Structure + Clean Palette + 100% Zero Truncation) */
-  function renderProductCard(item) {
+  /* Upgraded Plain-Spoken Strategic 6-Element Product Card (ShortName + PlanPrice + Plain Pitch + Market + Hammer + Sibling Link!) */
+  function renderProductCard(item, opts) {
+    const options = opts || {};
     const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
     const inIntent = isInIntentPool(item.id);
     const inPk = state.pkList.includes(item.id);
     const shortPeriod = (item.periodLabel || '').replace('2026年', '');
     const mem = item.visualHammer?.memoryAnchor || {};
-    const cb = item.categoryBreakthrough || {};
+    const sibling = item.siblingProductId ? PRODUCT_MAP.get(item.siblingProductId) : null;
 
     const brandBadges = item.tier === 'NEW_TRACK'
       ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
@@ -445,10 +427,17 @@
         : '';
 
     const growthDisplay = item.market?.growthShort || (item.market?.growth || '').split('；')[0];
+    const angleHtml = options.showAngle && item.editorAngle
+      ? `<div class="angle-ribbon ${item.tier === 'NEW_TRACK' ? 'is-nt' : ''}">
+           <span>✦ ${esc(item.editorAngle)}</span>
+           <span>${esc(item.recommendedBrandLine || (item.brands || [])[0] || '')}</span>
+         </div>`
+      : '';
 
     return `
       <article class="p-card ${item.tier === 'NEW_TRACK' ? 'is-newtrack' : ''}" data-id="${esc(item.id)}">
-        ${item.signalUpgrade ? `<div class="signal-upgrade-strip">${esc(item.signalUpgrade)}</div>` : ''}
+        ${angleHtml}
+        ${!angleHtml && item.signalUpgrade ? `<div class="signal-upgrade-strip">${esc(item.signalUpgrade)}</div>` : ''}
         <div class="p-media" data-open-detail="${esc(item.id)}">
           <div class="p-badges-top">
             <div class="p-badges-left">
@@ -459,7 +448,7 @@
               ${inIntent ? '★ 已在意向库' : '☆ 加入意向库'}
             </button>
           </div>
-          <img src="${esc(item.refProduct.image)}" alt="${esc(item.refProduct.brandModel)}" ${item.orderIndex <= 6 ? '' : 'loading="lazy"'} />
+          <img src="${esc(item.refProduct.image)}" alt="${esc(item.shortName || item.name)}" ${item.orderIndex <= 6 || options.showAngle ? '' : 'loading="lazy"'} />
           <div class="ref-price-bar">
             <span class="ref-name">对标原品：${highlightMatch(item.refProduct.brandModel)}</span>
             <span class="ref-price">${esc(item.refProduct.priceDisplay.split('·')[0].trim())}</span>
@@ -477,10 +466,14 @@
             </span>
           </div>
 
-          <h3 class="p-title" data-open-detail="${esc(item.id)}">${highlightMatch(item.name)}</h3>
+          <div class="card-title-row">
+            <h3 class="p-title" data-open-detail="${esc(item.id)}">${highlightMatch(item.shortName || item.name)}</h3>
+            <span class="plan-price-badge">规划价 ¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</span>
+          </div>
+          <div class="card-fullname-sub">${highlightMatch(item.name)}</div>
 
-          <div class="breakthrough-box">
-            <strong>💡 一句话机会切口：</strong>${highlightMatch(cb.newSpecies || item.definitionCard?.oneLiner)}
+          <div class="plain-pitch-box">
+            <strong>比原来省哪一步：</strong>${highlightMatch(item.crispPitch || item.categoryBreakthrough?.newSpecies)}
           </div>
 
           <div class="p-audience-box">
@@ -488,265 +481,362 @@
           </div>
 
           ${mem.symbol ? `
-          <div class="metaphor-preview-strip">
-            <strong style="color:var(--primary);">🎬 ${highlightMatch(mem.symbol)}</strong>
-            <span style="color:var(--fg-secondary);margin-left:4px;">对应卖点：${highlightMatch(mem.sellingPoint)}</span>
-          </div>
+            <div class="peach-hammer-box">
+              <strong>🎬 ${highlightMatch(mem.symbol)}</strong>
+              <span style="color:var(--fg-muted);margin-left:4px;">对应卖点：${highlightMatch(mem.sellingPoint)}</span>
+            </div>
+          ` : ''}
+
+          ${sibling ? `
+            <button type="button" class="sibling-mini-bar" data-open-detail="${esc(sibling.id)}" title="点击顺手查看同场景关联品详情">
+              <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <img src="${esc(sibling.refProduct.image)}" alt="${esc(sibling.shortName)}" />
+                <span style="line-height:1.35;"><strong>🔗 顺手看关联款：</strong>${esc(sibling.shortName)}（¥${Number(sibling.recommendedPriceRMB || 0).toLocaleString()}）</span>
+              </div>
+              <strong style="flex-shrink:0;">查看 →</strong>
+            </button>
           ` : ''}
 
           <div class="p-footer">
-            <label style="font-size:11.5px;color:var(--fg-muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;">
-              <input type="checkbox" data-toggle-pk="${esc(item.id)}" ${inPk ? 'checked' : ''} style="accent-color:var(--primary);" />
-              PK对比
+            <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--fg-muted);cursor:pointer;">
+              <input type="checkbox" data-toggle-pk="${esc(item.id)}" ${inPk ? 'checked' : ''} /> PK对比
             </label>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-              <span style="font-size:11px;color:var(--fg-muted);">${esc(growthDisplay)}</span>
-              <button type="button" class="btn-detail" data-open-detail="${esc(item.id)}">定义卡 & 视觉锤 →</button>
-            </div>
+            <span style="font-size:11px;color:var(--fg-muted);flex:1;margin:0 8px;">${esc(growthDisplay)}</span>
+            <button type="button" class="btn-detail" data-open-detail="${esc(item.id)}">定义卡 & 视觉锤 →</button>
           </div>
         </div>
       </article>
     `;
   }
 
-  function renderFullSpectrumTable(items) {
-    const isCompact = state.tableColPreset === 'compact';
+  /* Default-State Top-3 Editorial Spotlight ("🔥 第3周首排精选 · 先看这3款不同角度的新做法") */
+  function renderWeeklySpotlightSection() {
+    if (state.viewMode !== 'grid' || hasAnyActiveFilter()) return '';
+    const picks = PRODUCTS.filter((p) => p.isWeeklySpotlight).slice(0, 3);
+    if (!picks.length) return '';
 
-    const rows = items.map((item) => {
-      const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
-      const inIntent = isInIntentPool(item.id);
-      const ls = item.listSummary || {};
-      const cb = item.categoryBreakthrough || {};
-      const mem = item.visualHammer?.memoryAnchor || {};
-      const brandTags = item.tier === 'NEW_TRACK'
-        ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
-        : (item.brands || []).map((b) => `<span class="b-tag">${esc(b)}</span>`).join(' ');
-      const platTags = (item.platforms || []).map((pl) => `<span class="plat-pill">${esc(pl)}</span>`).join('');
-      const subTechs = (item.techStack || []).slice(0, 2).map((t) => `<span class="plat-pill">${esc(t)}</span>`).join('');
-      const sellPts = (ls.sellingPoints || []).map((sp) => `<div style="font-size:12px;">• ${esc(sp)}</div>`).join('');
+    return `
+      <section class="spot-section" aria-label="本周首排3大看点精选">
+        <div class="spot-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tier-badge tier-MAIN" style="font-size:11.5px;padding:2.5px 9px;">🔥 第3周首排精选 · 先看这 3 款不同角度的新做法</span>
+            <span style="font-size:12px;color:var(--fg-muted);">主推旗舰占主位，同场景引流副品挂底部“顺手看”；往下继续按赛道浏览全库 ${PRODUCTS.length} 款</span>
+          </div>
+          <button type="button" class="uf-reset-link" data-toggle-spotlight="1" style="height:24px;">
+            ${state.spotlightExpanded ? '收起首排精选 ▴' : '展开本周3款精选 ▾'}
+          </button>
+        </div>
+        ${state.spotlightExpanded ? `
+          <div class="product-grid">
+            ${picks.map((p) => renderProductCard(p, { showAngle: true })).join('')}
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
+  function sortTableItems(items) {
+    if (state.tableSortKey === 'default') return items;
+    const copy = items.slice();
+    const dir = state.tableSortDir === 'asc' ? 1 : -1;
+    copy.sort((a, b) => {
+      if (state.tableSortKey === 'market') {
+        return ((Number(a.market?.numericRMB) || 0) - (Number(b.market?.numericRMB) || 0)) * dir;
+      }
+      if (state.tableSortKey === 'price') {
+        return ((Number(a.recommendedPriceRMB) || 0) - (Number(b.recommendedPriceRMB) || 0)) * dir;
+      }
+      return 0;
+    });
+    return copy;
+  }
+
+  /* 11-Column Full-Spectrum List View with Dual-Axis Locked Sticky Header & Click Sorting */
+  function render11ColTable(filtered) {
+    const isCompact = state.tableColPreset === 'compact';
+    const sorted = sortTableItems(filtered);
+
+    const sortInd = (key) => {
+      if (state.tableSortKey !== key) return '<span class="sort-pill">⇅</span>';
+      return `<span class="sort-pill">${state.tableSortDir === 'desc' ? '↓降序' : '↑升序'}</span>`;
+    };
+
+    const rows = sorted.map((it) => {
+      const tMeta = TIER_META[it.tier] || TIER_META.MAIN;
+      const inIntent = isInIntentPool(it.id);
+      const ls = it.listSummary || {};
+      const cb = it.categoryBreakthrough || {};
+      const mem = it.visualHammer?.memoryAnchor || {};
+      const shortDate = (it.periodLabel || '').replace('2026年', '');
+      const brandLabel = it.tier === 'NEW_TRACK' ? (it.recommendedBrandLine || '新赛道孵化') : (it.brands || []).join(' / ');
 
       return `
-        <tr data-row-id="${esc(item.id)}">
+        <tr>
           <td class="col-frozen">
-            <div class="ft-prod-cell">
-              <img class="ft-thumb" src="${esc(item.refProduct.image)}" alt="${esc(item.name)}" data-open-detail="${esc(item.id)}" loading="lazy" />
-              <div style="min-width:0;flex:1;">
-                <div style="font-weight:800;font-size:13px;line-height:1.35;cursor:pointer;margin-bottom:4px;" data-open-detail="${esc(item.id)}">
-                  ${highlightMatch(item.name)}
+            <div style="display:flex;gap:9px;align-items:flex-start;">
+              <img src="${esc(it.refProduct.image)}" alt="${esc(it.shortName)}" data-open-detail="${esc(it.id)}"
+                   style="width:42px;height:42px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:7px;padding:2px;cursor:pointer;flex-shrink:0;" />
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:var(--fg);cursor:pointer;line-height:1.34;margin-bottom:3px;" data-open-detail="${esc(it.id)}">
+                  ${highlightMatch(it.shortName || it.name)}
                 </div>
-                <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
                   <span class="tier-badge ${tMeta.cls}" style="font-size:10px;padding:1px 6px;">${esc(tMeta.short)}</span>
-                  <span style="font-size:11px;color:var(--fg-muted);font-family:var(--font-mono);">${esc((item.periodLabel || '').replace('2026年', ''))}</span>
-                  <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(item.id)}" style="font-size:10.5px;padding:1px 7px;">
-                    ${inIntent ? '★ 意向' : '☆ 选入'}
+                  <span style="font-size:10.5px;color:var(--fg-muted);">${esc(shortDate)}</span>
+                  <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(it.id)}" style="font-size:10px;padding:1px 6px;">
+                    ${inIntent ? '★意向' : '☆加入'}
                   </button>
                 </div>
               </div>
             </div>
           </td>
-
-          <td style="width:155px;">
-            <div class="pill-stack" style="margin-bottom:5px;">${brandTags}</div>
-            ${item.tier === 'EXT' && item.synergyAnchor ? `<div class="synergy-tag" style="margin-bottom:5px;">🔗 ${esc(item.synergyAnchor)}</div>` : ''}
-            <div class="pill-stack">${platTags}</div>
+          <td>
+            <div style="font-weight:700;color:var(--fg);margin-bottom:3px;">${esc(brandLabel)}</div>
+            <div style="font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">规划价 ¥${Number(it.recommendedPriceRMB || 0).toLocaleString()}</div>
+            <div style="font-size:11px;color:var(--fg-muted);">${esc(it.opportunityTrackName)}</div>
+            ${it.tier === 'EXT' ? `<div style="margin-top:3px;"><span class="synergy-tag">🔗 ${esc(it.synergyAnchor)}</span></div>` : ''}
           </td>
-
-          <td style="width:138px;">
-            <div style="font-weight:700;font-size:12px;margin-bottom:4px;">${esc(item.opportunityTrackName)}</div>
-            <span class="tech-pill">${esc(item.subCategory)}</span>
+          <td>
+            <div style="font-weight:700;color:var(--fg);margin-bottom:3px;">${esc(it.refProduct.brandModel)}</div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--primary);font-weight:700;margin-bottom:3px;">${esc(it.refProduct.priceDisplay)}</div>
+            <div style="font-size:11px;color:var(--fg-secondary);">${esc(it.market.headline)}</div>
           </td>
-
-          <td style="width:155px;">
-            <div style="font-weight:700;color:var(--primary);font-size:12px;margin-bottom:4px;">${esc(item.primaryTechType)}</div>
-            <div class="pill-stack">${subTechs}</div>
+          <td>${highlightMatch(it.crispPitch || ls.recommendReason)}</td>
+          ${isCompact ? '' : `<td><span class="tech-pill">${esc(it.primaryTechType)}</span><div style="margin-top:4px;font-size:11.5px;">${esc(it.subCategory)}</div></td>`}
+          ${isCompact ? '' : `<td>${esc(ls.designAndUsage)}</td>`}
+          <td>${esc(ls.targetAudienceShort)}</td>
+          <td>
+            <div style="font-weight:700;color:var(--primary);margin-bottom:3px;">🎬 ${esc(mem.symbol)}</div>
+            <div style="font-size:11.5px;color:var(--fg-secondary);">${esc(mem.sellingPoint)}</div>
           </td>
-
-          <td style="width:165px;">
-            <div style="font-weight:700;font-size:12px;">${highlightMatch(item.refProduct.brandModel)}</div>
-            <div style="font-family:var(--font-mono);font-size:12px;color:var(--primary);font-weight:700;margin-top:2px;">
-              ${esc(item.refProduct.priceDisplay.split('·')[0].trim())}
-            </div>
+          <td>
+            <div style="font-weight:800;color:var(--ok);margin-bottom:3px;">${esc(ls.growthRate)}</div>
+            <div style="font-size:11px;color:var(--fg-muted);">可切盘 ≈${esc(it.market.numericRMB)} 亿¥</div>
           </td>
-
-          <td style="width:205px;">
-            <span class="rec-pill rec-${esc(ls.recommendDegree || item.recommendDegree)}" style="display:inline-block;margin-bottom:4px;">
-              ${esc(ls.recommendDegree || item.recommendDegree)}
-            </span>
-            <div style="font-size:12px;color:var(--fg-secondary);">${esc(ls.recommendReason)}</div>
-          </td>
-
-          ${isCompact ? '' : `
-          <td style="width:200px;font-size:12px;color:var(--fg-secondary);">
-            <div style="font-weight:700;color:var(--fg);margin-bottom:2px;">${esc(ls.formFactor || item.formFactor)}</div>
-            ${esc(ls.designAndUsage)}
-          </td>
-          <td style="width:170px;font-size:12px;color:var(--fg-secondary);">
-            ${highlightMatch(ls.targetAudienceShort || item.targetAudience?.persona)}
-          </td>
-          `}
-
-          <td style="width:175px;">${sellPts}</td>
-
-          <td style="width:180px;">
-            <div style="margin-bottom:3px;">${marketLevelBadge(item.market.level)}</div>
-            <div style="font-weight:800;font-size:12.5px;">${esc(item.market.headline)}</div>
-            <div style="font-size:11.5px;color:var(--ok);margin-top:2px;">${esc(ls.growthRate || item.market.growth)}</div>
-          </td>
-
-          ${isCompact ? '' : `
-          <td style="width:185px;font-size:12px;color:var(--fg-secondary);">
-            <strong style="color:var(--fg);">${esc(ls.userDemandLevel)}：</strong>${esc(ls.userDemandNote)}
-          </td>
-          `}
-
-          <td style="width:270px;">
-            <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
-              <div style="font-weight:800;color:var(--fg);">${highlightMatch(cb.newSpecies)}</div>
-              ${mem.symbol ? `<div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:6px;padding:4px 7px;font-size:11.5px;"><strong style="color:var(--primary);">🎬 ${esc(mem.symbol)}</strong><div style="color:var(--fg-secondary);">${esc(mem.sellingPoint)}</div></div>` : ''}
-            </div>
+          ${isCompact ? '' : `<td><span class="rec-pill rec-协同推荐">${esc(ls.userDemandLevel)}</span><div style="margin-top:4px;font-size:11.5px;">${esc(ls.userDemandNote)}</div></td>`}
+          <td>
+            <div style="font-weight:700;color:var(--primary);margin-bottom:3px;">新物种：${esc(cb.newSpecies)}</div>
+            <div style="font-size:11px;color:var(--fg-muted);">技术攻克：${esc(it.techToCrack)}</div>
           </td>
         </tr>
       `;
     }).join('');
 
     return `
-      <div class="full-table-shell">
-        <div class="table-col-toolbar">
-          <div>
-            <strong>全景列表对比总表（首列冻结 + 4大整合分类 + 主辅协同与完整无残句总结）</strong>
-            <span style="color:var(--fg-muted);margin-left:8px;">左右滑动横向对比全部核心指标，点击任意品名查看定义卡与视觉锤</span>
-          </div>
-          <div class="uf-seg">
-            <button type="button" class="uf-seg-btn ${!isCompact ? 'active' : ''}" data-col-preset="full">完整 11 维列</button>
-            <button type="button" class="uf-seg-btn ${isCompact ? 'active' : ''}" data-col-preset="compact">核心 8 维精简列</button>
+      <div class="full-table-shell" id="catalog-list-shell">
+        <div style="padding:9px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--surface-subtle);">
+          <span style="font-size:12px;color:var(--fg-secondary);">
+            <strong>11 维全景比品总表（下滑表头永久置顶 + 首列商品图横向冻结）</strong> · 点击「规划价 / 增速规模」列头支持一键排序
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="uf-seg">
+              <button type="button" class="uf-seg-btn ${!isCompact ? 'active' : ''}" data-col-preset="full">11列全维</button>
+              <button type="button" class="uf-seg-btn ${isCompact ? 'active' : ''}" data-col-preset="compact">8列精简</button>
+            </div>
           </div>
         </div>
-        <div class="full-table-scroll">
-          <table class="full-table">
+        <div class="full-table-scroll" id="catalog-table-scroll">
+          <table class="full-table" id="catalog-full-table">
             <thead>
               <tr>
-                <th class="col-frozen">机会新品（图 / 品名 / 期数 / 分层）</th>
-                <th>适配品牌 & 主辅协同</th>
-                <th>机会赛道 & 子类</th>
-                <th>6大技术归类</th>
-                <th>对标参考品 & 售价</th>
-                <th>推荐程度 & 协同理由</th>
-                ${isCompact ? '' : '<th>产品形态 & 使用说明</th><th>目标人群</th>'}
-                <th>差异化卖点</th>
-                <th>市场规模 & 增速</th>
-                ${isCompact ? '' : '<th>真实用户需求痛点</th>'}
-                <th>品类破界 & 记忆点可视化</th>
+                <th class="col-frozen" style="min-width:265px;">📌 冻结首列：机会新品（${sorted.length}款）</th>
+                <th style="min-width:170px;">
+                  <button type="button" class="sort-th-btn" data-table-sort="price">适配品牌 & 我方规划价 ${sortInd('price')}</button>
+                </th>
+                <th style="min-width:185px;">对标标杆原品 & 实价</th>
+                <th style="min-width:225px;">白话亮点（比原来省哪一步）</th>
+                ${isCompact ? '' : '<th style="min-width:140px;">技术底座 & 品类</th>'}
+                ${isCompact ? '' : '<th style="min-width:205px;">设计形态与使用说明</th>'}
+                <th style="min-width:185px;">核心目标人群</th>
+                <th style="min-width:195px;">🎬 记忆点营销可视化</th>
+                <th style="min-width:140px;">
+                  <button type="button" class="sort-th-btn" data-table-sort="market">增速 & 可切规模 ${sortInd('market')}</button>
+                </th>
+                ${isCompact ? '' : '<th style="min-width:155px;">用户需求强弱</th>'}
+                <th style="min-width:240px;">品类破界新物种 & 工程攻克点</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
       </div>
+      <div id="list-sticky-thead-dock" class="sticky-thead-dock"></div>
     `;
   }
 
-  function renderMainContentByLens(filtered) {
+  /* Synchronize Viewport-Locked Sticky Table Header on vertical scroll, horizontal scroll & resize */
+  function syncListStickyHeader() {
+    if (typeof document === 'undefined') return;
+    const dock = document.getElementById('list-sticky-thead-dock');
+    const scrollWrap = document.getElementById('catalog-table-scroll');
+    const table = document.getElementById('catalog-full-table');
+    if (!dock || !scrollWrap || !table || !table.querySelector || state.workspace !== 'catalog' || state.viewMode !== 'table') {
+      if (dock && dock.classList) dock.classList.remove('visible');
+      return;
+    }
+
+    const thead = table.querySelector('thead');
+    const tbody = table.querySelector('tbody');
+    if (!thead || !tbody) return;
+
+    const topbar = document.querySelector('.topbar');
+    const stickyBar = document.getElementById('global-sticky-bar');
+    const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 60;
+    const stickyVisible = Boolean(stickyBar && stickyBar.classList.contains('visible'));
+    const stickyBarH = stickyVisible ? (stickyBar.offsetHeight || stickyBar.getBoundingClientRect().height || 0) : 0;
+    // Tuck 2px cleanly behind #global-sticky-bar's bottom border (z-index 121 > 117) for a 0px airtight seam
+    const lockTop = Math.max(0, Math.floor(topbarBottom + stickyBarH) - 2);
+
+    const theadRect = thead.getBoundingClientRect();
+    const tbodyRect = tbody.getBoundingClientRect();
+    const wrapRect = scrollWrap.getBoundingClientRect();
+
+    const shouldShow = theadRect.top < lockTop && tbodyRect.bottom > lockTop + 48;
+    if (!shouldShow) {
+      dock.classList.remove('visible');
+      return;
+    }
+
+    // Rebuild mirrored header cells + pinned frozen first column overlay
+    const origThs = Array.from(thead.querySelectorAll('th'));
+    const totalW = Math.round(table.getBoundingClientRect().width);
+    const firstTh = origThs[0];
+    const firstW = firstTh ? Math.round(firstTh.getBoundingClientRect().width) : 265;
+    const thHtml = origThs.map((th) => {
+      const w = Math.round(th.getBoundingClientRect().width);
+      const cls = th.classList.contains('col-frozen') ? ' class="col-frozen"' : '';
+      return `<th${cls} style="width:${w}px;min-width:${w}px;max-width:${w}px;">${th.innerHTML}</th>`;
+    }).join('');
+
+    dock.style.top = `${lockTop}px`;
+    dock.style.left = `${Math.round(wrapRect.left)}px`;
+    dock.style.width = `${Math.round(wrapRect.width)}px`;
+
+    // Clone structure only when column count, sort state or width changed
+    const sig = `${origThs.length}|${state.tableSortKey}|${state.tableSortDir}|${totalW}|${firstW}`;
+    if (dock.getAttribute('data-sig') !== sig) {
+      dock.setAttribute('data-sig', sig);
+      const frozenHtml = firstTh
+        ? `<div class="sticky-thead-frozen" style="width:${firstW}px;">${firstTh.innerHTML}</div>`
+        : '';
+      dock.innerHTML = `${frozenHtml}<div class="sticky-thead-inner" style="width:${totalW}px;"><table><thead><tr>${thHtml}</tr></thead></table></div>`;
+    }
+    const inner = dock.querySelector('.sticky-thead-inner');
+    if (inner) {
+      inner.style.transform = `translateX(${-scrollWrap.scrollLeft}px)`;
+    }
+    dock.classList.add('visible');
+  }
+
+  function renderResultsBodyHtml(filtered) {
     if (!filtered.length) {
       return `
-        <div class="panel-card" style="text-align:center;padding:44px 20px;">
-          <div style="font-size:16px;font-weight:800;margin-bottom:6px;">未找到符合当前筛选条件的机会新品</div>
-          <p style="font-size:12.5px;color:var(--fg-muted);margin-bottom:14px;">请清除部分筛选条件或重置筛选器查看全量 48 款战略单品</p>
-          <button type="button" class="btn-primary" id="btn-empty-reset">↺ 一键重置全部筛选</button>
+        <div class="panel-card" style="text-align:center;padding:52px 20px;">
+          <div style="font-size:17px;font-weight:800;margin-bottom:6px;">当前组合筛选条件下暂无匹配新品</div>
+          <p style="color:var(--fg-muted);margin-bottom:14px;">请调整筛选条件，或一键恢复全部 ${PRODUCTS.length} 款机会新品。</p>
+          <button type="button" class="btn-primary" id="btn-empty-reset">↺ 重置全部筛选</button>
         </div>
       `;
     }
 
     if (state.viewMode === 'table') {
-      return renderFullSpectrumTable(filtered);
+      return render11ColTable(filtered);
     }
 
-    // Lens 1: By Scalable Opportunity Track (`opp_track`)
+    const spotlightHtml = renderWeeklySpotlightSection();
+
     if (state.catalogLens === 'opp_track') {
       const oppTracks = BUNDLE.taxonomy?.opportunityTracks || [];
-      const tracksToShow = state.selectedOppTrackId === 'ALL'
-        ? oppTracks
-        : oppTracks.filter((t) => t.id === state.selectedOppTrackId);
+      const tracksToShow = state.selectedOppTrackId !== 'ALL'
+        ? oppTracks.filter((t) => t.id === state.selectedOppTrackId)
+        : oppTracks;
 
       const sections = tracksToShow.map((trk) => {
         const itemsInTrack = filtered.filter((p) => p.opportunityTrackId === trk.id);
         if (!itemsInTrack.length) return '';
         return `
-          <section class="role-group-section">
+          <div style="margin-bottom:18px;">
             ${renderTrackOpportunityHeroCard(trk, itemsInTrack)}
-            <div class="product-grid">${itemsInTrack.map(renderProductCard).join('')}</div>
-          </section>
+            <div class="product-grid">${itemsInTrack.map((p) => renderProductCard(p)).join('')}</div>
+          </div>
         `;
-      }).filter(Boolean).join('');
-
-      return sections || `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`;
+      }).join('');
+      return spotlightHtml + (sections || `<div class="product-grid">${filtered.map((p) => renderProductCard(p)).join('')}</div>`);
     }
 
-    // Lens 2: By Brand Placement (`brand_camp`)
     if (state.catalogLens === 'brand_camp') {
-      const profiles = BUNDLE.taxonomy?.brandProfiles || [];
-      const sections = profiles.map((bp) => {
-        const itemsInBrand = filtered.filter((p) =>
-          bp.camp === 'existing' ? (p.brands || []).includes(bp.id) : p.recommendedBrandLine === bp.id
-        );
+      const bps = BUNDLE.taxonomy?.brandProfiles || [];
+      const sections = bps.map((bp) => {
+        const itemsInBrand = bp.camp === 'existing'
+          ? filtered.filter((p) => (p.brands || []).includes(bp.id))
+          : filtered.filter((p) => p.recommendedBrandLine === bp.id);
         if (!itemsInBrand.length) return '';
         return `
-          <section class="role-group-section">
+          <div style="margin-bottom:18px;">
             ${renderBrandOpportunityHeroCard(bp, itemsInBrand)}
-            <div class="product-grid">${itemsInBrand.map(renderProductCard).join('')}</div>
-          </section>
+            <div class="product-grid">${itemsInBrand.map((p) => renderProductCard(p)).join('')}</div>
+          </div>
         `;
-      }).filter(Boolean).join('');
-
-      return sections || `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`;
+      }).join('');
+      return spotlightHtml + (sections || `<div class="product-grid">${filtered.map((p) => renderProductCard(p)).join('')}</div>`);
     }
 
-    // Lens 3: Flat Grid (`flat`)
-    return `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`;
+    return spotlightHtml + `<div class="product-grid">${filtered.map((p) => renderProductCard(p)).join('')}</div>`;
+  }
+
+  function bindTableHorizontalScrollSync() {
+    const scrollWrap = document.getElementById('catalog-table-scroll');
+    if (scrollWrap && scrollWrap.dataset && !scrollWrap.dataset.syncBound) {
+      scrollWrap.dataset.syncBound = '1';
+      scrollWrap.addEventListener('scroll', syncListStickyHeader, { passive: true });
+    }
   }
 
   function renderCatalogSearchResultsOnly() {
-    const filtered = filterCatalogProducts(PRODUCTS);
-    state.currentFilteredIds = filtered.map((i) => i.id);
+    const filtered = filterCatalogProducts();
+    state.currentFilteredIds = filtered.map((p) => p.id);
 
-    const resultsZone = document.getElementById('catalog-results-zone');
-    if (resultsZone) {
-      resultsZone.innerHTML = renderMainContentByLens(filtered);
+    const resultsSlot = document.getElementById('catalog-results-mount');
+    if (resultsSlot) {
+      resultsSlot.innerHTML = renderResultsBodyHtml(filtered);
+      bindTableHorizontalScrollSync();
     }
 
     const totalPoolRMB = filtered.reduce((acc, p) => acc + (Number(p.market?.numericRMB) || 0), 0).toFixed(1);
     document.querySelectorAll('[data-catalog-hit-badge]').forEach((el) => {
       el.innerHTML = `命中 <strong style="color:var(--fg);">${filtered.length}</strong> 款 · 可切盘 <strong style="color:var(--primary);">≈${totalPoolRMB}亿¥</strong>`;
     });
-    const stickyHit = document.querySelector('[data-sticky-hit-count]');
-    if (stickyHit) {
-      stickyHit.innerHTML = `命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款`;
-    }
-    const stickyCrumbs = document.querySelector('[data-sticky-crumbs]');
-    if (stickyCrumbs) {
-      const crumbs = getActiveFilterBreadcrumbs();
-      stickyCrumbs.innerHTML = crumbs.length
-        ? `<span style="font-size:11.5px;color:var(--fg-muted);font-weight:600;white-space:nowrap;">已选条件：</span>` +
-          crumbs.map((c) => `<button type="button" class="sticky-crumb" data-clear-single="${esc(c.key)}">${esc(c.label)} ×</button>`).join('') +
-          `<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:auto;padding:0 4px;">清空</button>`
-        : `<span style="font-size:11.5px;color:var(--fg-muted);">当前展示全量 ${PRODUCTS.length} 款（无过滤条件）</span>`;
+    document.querySelectorAll('[data-sticky-hit-count]').forEach((el) => {
+      el.innerHTML = `命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款`;
+    });
+
+    const stickyCrumbsSlot = document.querySelector('[data-sticky-crumbs]');
+    if (stickyCrumbsSlot) {
+      const crumbs = App.getActiveFilterBreadcrumbs();
+      stickyCrumbsSlot.innerHTML = crumbs.length
+        ? crumbs.map((c) => `<span class="sticky-crumb">${esc(c.label)}<button type="button" data-clear-single="${esc(c.key)}" title="移除该筛选">✕</button></span>`).join('')
+          + `<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:22px;font-size:11px;">清空</button>`
+        : `<span style="font-size:11.5px;color:var(--fg-muted);">全部 ${PRODUCTS.length} 款机会新品</span>`;
     }
 
     const activeEl = document.activeElement;
     document.querySelectorAll('input[data-global-search-input], input[data-sticky-search-input]').forEach((inp) => {
       if (inp !== activeEl && inp.value !== state.search) inp.value = state.search;
     });
+    syncListStickyHeader();
   }
 
   function renderCatalogWorkspace() {
     const activeEl = document.activeElement;
-    const focusAttr = activeEl && activeEl.getAttribute
-      ? ['data-global-search-input', 'data-sticky-search-input'].find((a) => activeEl.hasAttribute(a))
+    const focusRole = activeEl && activeEl.getAttribute
+      ? (activeEl.getAttribute('data-global-search-input') ? 'global-search'
+        : activeEl.getAttribute('data-sticky-search-input') ? 'sticky-search' : null)
       : null;
-    const selStart = focusAttr ? activeEl.selectionStart : null;
-    const selEnd = focusAttr ? activeEl.selectionEnd : null;
+    const selStart = focusRole ? activeEl.selectionStart : null;
+    const selEnd = focusRole ? activeEl.selectionEnd : null;
 
-    const filtered = filterCatalogProducts(PRODUCTS);
-    state.currentFilteredIds = filtered.map((i) => i.id);
+    const filtered = filterCatalogProducts();
+    state.currentFilteredIds = filtered.map((p) => p.id);
 
     renderGlobalStickyBar(filtered);
 
@@ -754,28 +844,29 @@
     if (!root) return;
 
     root.innerHTML = `
-      ${renderTopStatStrip()}
-      ${renderMacroOverview(filtered)}
       ${renderUnifiedFilterConsole(filtered, false)}
-      <div id="catalog-results-zone">
-        ${renderMainContentByLens(filtered)}
-      </div>
+      ${renderMacroOverview(filtered)}
+      <div id="catalog-results-mount">${renderResultsBodyHtml(filtered)}</div>
     `;
 
-    if (focusAttr) {
-      const nextInp = document.querySelector(`input[${focusAttr}]`);
+    bindTableHorizontalScrollSync();
+    syncListStickyHeader();
+
+    if (focusRole) {
+      const selector = focusRole === 'sticky-search'
+        ? 'input[data-sticky-search-input="1"]'
+        : 'input[data-global-search-input="1"]';
+      const nextInp = document.querySelector(selector);
       if (nextInp) {
         nextInp.focus({ preventScroll: true });
-        try {
-          if (selStart !== null && selEnd !== null) nextInp.setSelectionRange(selStart, selEnd);
-        } catch (e) {}
+        try { if (selStart != null) nextInp.setSelectionRange(selStart, selEnd); } catch (e) {}
       }
     }
   }
 
   App.filterCatalogProducts = filterCatalogProducts;
   App.renderProductCard = renderProductCard;
-  App.renderFullSpectrumTable = renderFullSpectrumTable;
   App.renderCatalogSearchResultsOnly = renderCatalogSearchResultsOnly;
   App.renderCatalogWorkspace = renderCatalogWorkspace;
+  App.syncListStickyHeader = syncListStickyHeader;
 })(typeof window !== 'undefined' ? window : globalThis);

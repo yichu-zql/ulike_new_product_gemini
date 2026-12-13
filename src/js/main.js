@@ -52,23 +52,25 @@
   function updateStickyBarVisibility() {
     syncTopbarHeightVar();
     const stickyEl = document.getElementById('global-sticky-bar');
-    if (!stickyEl) return;
-    const shouldShow =
-      state.workspace === 'catalog' &&
-      (global.scrollY || global.pageYOffset || 0) > 180;
-    stickyEl.classList.toggle('visible', shouldShow);
-    if (!shouldShow) {
-      if (state.stickyMatrixExpanded) {
-        state.stickyMatrixExpanded = false;
-      }
-      const pop = stickyEl.querySelector('.sticky-matrix-popover');
-      if (pop) pop.remove();
-      const expBtn = stickyEl.querySelector('[data-toggle-sticky-matrix]');
-      if (expBtn) {
-        expBtn.classList.remove('open');
-        expBtn.textContent = '展开完整筛选面板 ▾';
+    if (stickyEl) {
+      const shouldShow =
+        state.workspace === 'catalog' &&
+        (global.scrollY || global.pageYOffset || 0) > 140;
+      stickyEl.classList.toggle('visible', shouldShow);
+      if (!shouldShow) {
+        if (state.stickyMatrixExpanded) {
+          state.stickyMatrixExpanded = false;
+        }
+        const pop = stickyEl.querySelector('.sticky-matrix-popover');
+        if (pop) pop.remove();
+        const expBtn = stickyEl.querySelector('[data-toggle-sticky-matrix]');
+        if (expBtn) {
+          expBtn.classList.remove('open');
+          expBtn.textContent = '筛选抽屉 ▾';
+        }
       }
     }
+    if (App.syncListStickyHeader) App.syncListStickyHeader();
   }
 
   function renderActiveWorkspace() {
@@ -101,6 +103,15 @@
       if (['catalog', 'intent', 'strategy', 'intel'].includes(ws)) {
         state.workspace = ws;
       }
+    } else if (h.startsWith('#product=')) {
+      const pid = decodeURIComponent(h.replace('#product=', '').trim());
+      if (PRODUCT_MAP.has(pid)) {
+        setTimeout(() => App.openDrawer(pid), 120);
+      }
+    } else if (h.startsWith('#period=')) {
+      const perId = decodeURIComponent(h.replace('#period=', '').trim());
+      state.workspace = 'catalog';
+      state.period = perId;
     } else if (h === '#feishu') {
       setTimeout(() => App.openFeishuModal(), 150);
     }
@@ -108,7 +119,10 @@
 
   function bindEvents() {
     global.addEventListener('scroll', updateStickyBarVisibility, { passive: true });
-    global.addEventListener('resize', syncTopbarHeightVar, { passive: true });
+    global.addEventListener('resize', () => {
+      syncTopbarHeightVar();
+      if (App.syncListStickyHeader) App.syncListStickyHeader();
+    }, { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
       const tb = document.querySelector('.topbar');
       if (tb) new ResizeObserver(syncTopbarHeightVar).observe(tb);
@@ -147,6 +161,12 @@
         const pid = t.getAttribute('data-prd-id');
         const field = t.getAttribute('data-prd-field');
         App.updatePrdEdit(pid, { [field]: t.value });
+      } else if (t.matches('[data-intent-recommender]')) {
+        App.updateIntentMeta(t.getAttribute('data-intent-recommender'), { recommender: t.value });
+      } else if (t.matches('[data-intent-reason]')) {
+        App.updateIntentMeta(t.getAttribute('data-intent-reason'), { reason: t.value });
+      } else if (t.matches('[data-intent-docurl]')) {
+        App.updateIntentMeta(t.getAttribute('data-intent-docurl'), { docUrl: t.value });
       }
     }
 
@@ -278,6 +298,32 @@
       if (tierBtn) {
         const v = tierBtn.getAttribute('data-tier');
         state.tier = (state.tier === v && v !== 'ALL') ? 'ALL' : v;
+        if (tierBtn.getAttribute('data-clear-period-if-all') === '1') {
+          state.period = 'ALL';
+        }
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-latest-batch]')) {
+        const latestPid = (BUNDLE.taxonomy?.periods?.[0]?.id) || '2026-12-08-w3';
+        state.period = state.period === latestPid ? 'ALL' : latestPid;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-toggle-spotlight]')) {
+        state.spotlightExpanded = !state.spotlightExpanded;
+        renderActiveWorkspace();
+        return;
+      }
+      const sortBtn = target.closest('[data-table-sort]');
+      if (sortBtn) {
+        const key = sortBtn.getAttribute('data-table-sort');
+        if (state.tableSortKey === key) {
+          state.tableSortDir = state.tableSortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          state.tableSortKey = key;
+          state.tableSortDir = 'desc';
+        }
         renderActiveWorkspace();
         return;
       }
@@ -467,6 +513,23 @@
         App.renderStrategyWorkspace();
         return;
       }
+      const mapAxisBtn = target.closest('[data-map-axis]');
+      if (mapAxisBtn) {
+        state.mapAxisMode = mapAxisBtn.getAttribute('data-map-axis');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const jumpBrandBtn = target.closest('[data-jump-brand]');
+      if (jumpBrandBtn) {
+        const br = jumpBrandBtn.getAttribute('data-jump-brand');
+        App.resetAllCatalogFilters();
+        state.brand = br;
+        state.workspace = 'catalog';
+        renderActiveWorkspace();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        App.showToast(`已切换至总库查看 ${br} 规划新品`);
+        return;
+      }
       const mapStatusBtn = target.closest('[data-map-status]');
       if (mapStatusBtn) {
         state.mapStatusFilter = mapStatusBtn.getAttribute('data-map-status');
@@ -516,6 +579,12 @@
       const intelCatBtn = target.closest('[data-intel-cat]');
       if (intelCatBtn) {
         state.intelCategory = intelCatBtn.getAttribute('data-intel-cat');
+        App.renderIntelWorkspace();
+        return;
+      }
+      const intelTypeBtn = target.closest('[data-intel-type]');
+      if (intelTypeBtn) {
+        state.intelTypeFilter = intelTypeBtn.getAttribute('data-intel-type');
         App.renderIntelWorkspace();
         return;
       }

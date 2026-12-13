@@ -121,9 +121,10 @@
   }
 
   function renderWorkbenchItem(item) {
-    const tMeta = TIER_META[item.tier] || TIER_META.S;
+    const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
     const curStage = getStage(item.id);
     const sm = state.samples[item.id] || {};
+    const rm = state.intentReasons[item.id] || {};
     const noteVal = state.notes[item.id] || '';
     const edit = state.prdEdits[item.id] || {};
     const isEditing = state.editingPrdId === item.id;
@@ -151,7 +152,7 @@
                 <span class="tech-pill">${esc(item.opportunityTrackName)}</span>
                 <span style="font-size:12px;font-weight:800;color:var(--primary);">${marketLevelBadge(item.market.level)} ${esc(item.market.headline)}</span>
               </div>
-              <h3 class="p-title" data-open-detail="${esc(item.id)}" style="font-size:16px;">${esc(item.name)}</h3>
+              <h3 class="p-title" data-open-detail="${esc(item.id)}" style="font-size:16px;">${esc(item.shortName || item.name)} <span class="plan-price-badge" style="margin-left:5px;">规划价 ¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</span></h3>
               <div style="font-size:11.5px;color:var(--fg-muted);">
                 对标原品：<strong>${esc(item.refProduct.brandModel)}</strong>（<strong style="color:var(--primary);">${esc(item.refProduct.priceDisplay.split('·')[0])}</strong>） ｜ 营收目标：${esc(item.market.revenueTarget)}
               </div>
@@ -173,6 +174,14 @@
               ⬇ 导出一页纸提案卡
             </button>
           </div>
+        </div>
+
+        <!-- Collaborative Intent Reason, Recommender & External Deep-Research Doc Link -->
+        <div style="margin-top:10px;padding:8px 11px;border-radius:9px;background:var(--surface-subtle);border:1px solid var(--border);display:grid;grid-template-columns:145px 1fr 230px auto;gap:8px;align-items:center;">
+          <input type="text" class="uf-select" data-intent-recommender="${esc(item.id)}" value="${esc(rm.recommender || '')}" placeholder="推荐人/业务组" style="background:var(--surface);cursor:text;" />
+          <input type="text" class="uf-select" data-intent-reason="${esc(item.id)}" value="${esc(rm.reason || '')}" placeholder="一句话看中理由（为什么优先推进这款？）…" style="background:var(--surface);cursor:text;" />
+          <input type="url" class="uf-select" data-intent-docurl="${esc(item.id)}" value="${esc(rm.docUrl || '')}" placeholder="挂回外部飞书专项立项文档 URL…" style="background:var(--surface);cursor:text;" />
+          ${rm.docUrl ? `<a href="${esc(rm.docUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:4px 9px;font-size:11px;text-decoration:none;">打开专项文档 ↗</a>` : '<span style="font-size:11px;color:var(--fg-muted);white-space:nowrap;">可挂飞书长文档</span>'}
         </div>
 
         <div class="iw-grid-4">
@@ -321,12 +330,13 @@
       return;
     }
     const headers = [
-      '序号', '期数', '立项阶段', '机会赛道', '战略层级', '机会新品名称', '适配品牌/建议新品牌',
+      '序号', '期数', '立项阶段', '机会赛道', '战略层级', '短品名', '完整品名', '我方规划价RMB', '适配品牌/建议新品牌',
       '6大技术类型', '参考标杆原品', '参考售价', '市场规模口径', '机会盘规模', '增速',
-      '品类破界新物种定义', '宣传可视化记忆符号', '对应卖点', '待攻克技术点', '预估BOM', '真机体感分', '跟进备注'
+      '白话省步骤亮点', '宣传可视化记忆符号', '对应卖点', '待攻克技术点', '推荐人', '看中理由', '专项文档链接', '预估BOM', '真机体感分', '跟进备注'
     ];
     const rows = items.map((it, idx) => {
       const sm = state.samples[it.id] || {};
+      const rm = state.intentReasons[it.id] || {};
       const mem = it.visualHammer?.memoryAnchor || {};
       return [
         idx + 1,
@@ -334,7 +344,9 @@
         STAGE_META[getStage(it.id)]?.label || '',
         it.opportunityTrackName || '',
         TIER_META[it.tier]?.label || it.tier,
+        it.shortName || '',
         it.name,
+        it.recommendedPriceRMB || '',
         it.recommendedBrandLine || (it.brands || []).join('/'),
         it.primaryTechType,
         it.refProduct?.brandModel || '',
@@ -342,10 +354,13 @@
         it.market?.level || '',
         it.market?.headline || '',
         it.market?.growth || '',
-        it.categoryBreakthrough?.newSpecies || '',
+        it.crispPitch || it.categoryBreakthrough?.newSpecies || '',
         mem.symbol || '',
         mem.sellingPoint || '',
         it.techToCrack || '',
+        rm.recommender || '',
+        rm.reason || '',
+        rm.docUrl || '',
         sm.bom || '',
         sm.score || '',
         state.notes[it.id] || ''
@@ -356,7 +371,7 @@
       .join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    a.download = `ulike_intent_pool_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v4.0.csv`;
+    a.download = `ulike_intent_pool_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}_v4.3.csv`;
     a.click();
     App.showToast(`已导出 ${items.length} 款在研意向新品 CSV 立项评审表`);
   }

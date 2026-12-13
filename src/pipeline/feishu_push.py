@@ -168,6 +168,8 @@ def http_post_json(url: str, body: dict[str, Any], headers: dict[str, str] | Non
         raise FeishuBriefError(f"HTTP {exc.code} calling {url}: {detail}") from exc
     except urllib.error.URLError as exc:
         raise FeishuBriefError(f"Network error calling {url}: {exc.reason}") from exc
+    except OSError as exc:
+        raise FeishuBriefError(f"Network timeout/socket error calling {url}: {exc}") from exc
 
 
 def fetch_tenant_access_token(app_id: str, app_secret: str, timeout: int = 10) -> str:

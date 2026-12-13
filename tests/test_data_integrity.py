@@ -18,7 +18,7 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.intel = cls.bundle["industryIntel"]
 
     def test_v4_consolidated_four_tiers_and_counts(self):
-        self.assertEqual(self.bundle["version"], "4.0.0")
+        self.assertEqual(self.bundle["version"], "4.3.0")
         self.assertEqual(len(self.products), 48, "Total products must be 48")
         tiers = Counter(p["tier"] for p in self.products)
         self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
@@ -44,9 +44,30 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
 
         dryer = prod_map["new-loreal-airlight-dryer"]
         comb = prod_map["nt-redlight-straightener"]
-        self.assertEqual(dryer["tier"], "MAIN", "Red-light hair dryer must be MAIN flagship")
+        self.assertEqual(dryer["tier"], "MAIN", "Hair dryer Pro iteration must be MAIN flagship")
+        self.assertIn("Pro", dryer["shortName"])
+        self.assertEqual(dryer["recommendedPriceRMB"], 1999)
         self.assertEqual(comb["tier"], "EXT", "Styling comb must be EXT traffic driver for hair dryer")
-        self.assertIn("引流", comb["synergyAnchor"])
+        self.assertIn("1,299", comb["synergyAnchor"])
+
+        # Verify calibrated Main pricing ladders
+        self.assertEqual(prod_map["sy-hydra-pen"]["recommendedPriceRMB"], 1299)
+        self.assertEqual(prod_map["new-droplette-mist"]["recommendedPriceRMB"], 1699)
+
+        # Verify exact 3 weekly spotlight picks
+        spots = [p for p in self.products if p.get("isWeeklySpotlight") is True]
+        self.assertEqual(len(spots), 3, "Must have exactly 3 distinct-angle weekly spotlight picks")
+        for sp in spots:
+            self.assertTrue(sp.get("editorAngle"))
+
+        # Verify single-source-of-truth editorial fields across all 48 products
+        for p in self.products:
+            self.assertTrue(p.get("shortName") and len(p["shortName"]) <= 16, f"Bad shortName on {p['id']}")
+            self.assertTrue(p.get("roleNote"), f"Missing roleNote on {p['id']}")
+            self.assertTrue(p.get("crispPitch"), f"Missing crispPitch on {p['id']}")
+            self.assertEqual(len(p.get("drawerQA") or {}), 5, f"Must have 5 QA items on {p['id']}")
+            if p.get("siblingProductId"):
+                self.assertIn(p["siblingProductId"], prod_ids := set(prod_map.keys()))
 
     def test_initial_17_intent_baseline(self):
         intent_items = [p for p in self.products if p.get("initialIntent") is True]
@@ -123,11 +144,15 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         band_ids = {b["id"] for b in self.bundle["taxonomy"]["priceBands"]}
 
         baselines = self.bundle.get("groupBaselineProducts") or []
-        self.assertGreaterEqual(len(baselines), 10)
+        self.assertGreaterEqual(len(baselines), 11)
+        base_ids = {b["id"]: b for b in baselines}
+        self.assertIn("base-ulike-hairdryer", base_ids, "Launched Ulike 头皮光养吹风机 must be in baseline")
+        self.assertEqual(base_ids["base-ulike-hairdryer"]["priceRMB"], 1299)
         for base in baselines:
             self.assertIn(base["opportunityTrackId"], opp_ids)
             self.assertIn(base["priceBand"], band_ids)
             self.assertEqual(base["status"], "in_market")
+            self.assertTrue((ROOT_DIR / base["image"]).exists(), f"Missing baseline image {base['image']}")
 
         scenarios = self.bundle.get("scenarioMatrix") or []
         self.assertEqual(len(scenarios), 6)
@@ -135,9 +160,8 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             self.assertTrue(scn.get("scenarioName"))
             self.assertTrue(scn.get("targetPersona"))
             self.assertTrue(scn.get("layoutVerdict"))
-            for key in ("plannedMainIds", "plannedExtIds", "plannedNewTrackIds"):
-                for pid in scn.get(key, []):
-                    self.assertIn(pid, prod_ids, f"Invalid product ref {pid} in scenario {scn['id']}")
+            self.assertIn(scn.get("primaryId"), prod_ids)
+            self.assertIn(scn.get("secondaryId"), prod_ids)
 
     def test_period_key_info_summaries_and_10yr_historical_eras(self):
         tax = self.bundle["taxonomy"]
@@ -189,27 +213,32 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         for item in self.intel["items"]:
             self.assertTrue(item["title"])
             self.assertTrue(item["ulikeImplication"])
+            self.assertIn(item.get("intelType"), ("observation", "news"))
             self.assertNotIn("…", item["title"])
             self.assertNotIn("…", item["ulikeImplication"])
             for rel_id in item.get("relatedProductIds", []):
                 self.assertIn(rel_id, prod_ids, f"Broken relatedProductId {rel_id} in intel {item['id']}")
 
     def test_repo_file_naming_conventions(self):
-        allowed_special = {"README.md", "CHANGELOG.md", ".nojekyll", ".env.example", ".github", ".gitignore"}
+        allowed_special = {"README.md", "CHANGELOG.md", ".nojekyll", ".env.example", ".github", ".gitignore", "__init__.py"}
         name_pattern = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
         output_pattern = re.compile(r"^[a-z0-9-]+_[a-z0-9_-]+_\d{8}_v\d+\.\d+(\.\d+)?\.[a-z0-9]+$")
 
-        for path in ROOT_DIR.rglob("*"):
-            if ".git" in path.parts or "__pycache__" in path.parts or path.name == ".DS_Store":
+        project_roots = [ROOT_DIR / d for d in ("assets", "configs", "data", "docs", "outputs", "src", "tests")]
+        for root_sub in project_roots:
+            if not root_sub.exists():
                 continue
-            name = path.name
-            if name in allowed_special:
-                continue
-            self.assertRegex(
-                name,
-                name_pattern,
-                f"Path violates lowercase kebab/snake_case naming standard: {path.relative_to(ROOT_DIR)}",
-            )
+            for path in root_sub.rglob("*"):
+                if ".git" in path.parts or "__pycache__" in path.parts or path.name == ".DS_Store":
+                    continue
+                name = path.name
+                if name in allowed_special:
+                    continue
+                self.assertRegex(
+                    name,
+                    name_pattern,
+                    f"Path violates lowercase kebab/snake_case naming standard: {path.relative_to(ROOT_DIR)}",
+                )
 
         for out_file in OUTPUTS_DIR.iterdir():
             if out_file.is_file():

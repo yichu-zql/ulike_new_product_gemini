@@ -23,7 +23,7 @@ RAW_PRODUCTS_PATH = ROOT_DIR / "data" / "raw" / "products_source.json"
 RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261210_v4.0.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261213_v4.3.0.json"
 
 VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
 VALID_TECH_TYPES = (
@@ -94,15 +94,21 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, monitor
     )
 
     # Right Column Block 1: Main Flagships (战略主推)
+    dashboard_url = "https://yichu-zql.github.io/ulike_new_product_gemini/"
+
     def fmt_prod(prefix, p, include_synergy=False):
         brand_str = p.get("recommendedBrandLine") or "/".join(p.get("brands") or [])
         price_short = p["refProduct"]["priceDisplay"].split("·")[0].strip()
         mem_sym = p.get("visualHammer", {}).get("memoryAnchor", {}).get("symbol", "")
         syn_str = f" ｜ 协同：**{p.get('synergyAnchor', '')}**" if include_synergy and p.get("synergyAnchor") else ""
+        short_nm = p.get("shortName") or p["name"]
+        rec_price = p.get("recommendedPriceRMB", "")
+        pitch = p.get("crispPitch") or p["categoryBreakthrough"]["newSpecies"]
+        deep_link = f"{dashboard_url}#product={p['id']}"
         return (
-            f"{prefix}**{p['name']}**（{brand_str}{syn_str}）\n"
+            f"{prefix}[**{short_nm}**]({deep_link})（{brand_str} · 规划价 `¥{rec_price}`{syn_str}）\n"
             f"• 对标：{p['refProduct']['brandModel']} `{price_short}` ｜ 规模：**{p['market']['headline']}**\n"
-            f"• 破界创新：{p['categoryBreakthrough']['newSpecies']} ｜ 记忆点：{mem_sym}"
+            f"• 破界创新：{pitch} ｜ 记忆点：{mem_sym}"
         )
 
     main_md = "\n\n".join(fmt_prod("【战略主推】", p) for p in main_picks) or "本期重点围绕存量旗舰做引流与跨界孵化。"
@@ -110,12 +116,10 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, monitor
     nt_md = "\n\n".join(fmt_prod("【新赛道孵化】", p) for p in nt_picks) or "持续评估跨界消费医疗新品。"
 
     right_col_md = (
-        "🔥 **四、当期战略主推旗舰精选（重投破亿锚点）**\n" + main_md +
+        "🔥 **四、当期战略主推旗舰精选（重投破亿锚点 · 点击直达详情）**\n" + main_md +
         "\n\n🔗 **五、主辅协同引流与耗材延展推荐（省品宣费互相带量）**\n" + ext_md +
         "\n\n🌟 **六、跨界新赛道真剂量孵化物种**\n" + nt_md
     )
-
-    dashboard_url = "https://yichu-zql.github.io/ulike_new_product_gemini/"
 
     card = {
         "msg_type": "interactive",
@@ -178,19 +182,19 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, monitor
                     "actions": [
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "打开机会新品总库"},
+                            "text": {"tag": "plain_text", "content": f"查看本期 {len(period_products)} 款新品"},
                             "type": "primary",
-                            "url": dashboard_url
+                            "url": f"{dashboard_url}#period={p_id}"
                         },
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "查看意向立项深化库"},
+                            "text": {"tag": "plain_text", "content": "查看全库与意向深化台"},
                             "type": "default",
                             "url": f"{dashboard_url}#workspace=intent"
                         },
                         {
                             "tag": "button",
-                            "text": {"tag": "plain_text", "content": "查看集团产品地图与长周期雷达"},
+                            "text": {"tag": "plain_text", "content": "查看实拍产品地图与场景画报"},
                             "type": "default",
                             "url": f"{dashboard_url}#workspace=strategy"
                         }
@@ -249,6 +253,10 @@ def compile_bundle():
             raise ValueError(f"Missing techToCrack on {pid}")
         if not item.get("synergyAnchor"):
             raise ValueError(f"Missing synergyAnchor on {pid}")
+        if not item.get("shortName") or not item.get("roleNote") or not item.get("crispPitch"):
+            raise ValueError(f"Missing v4.3 editorial fields (shortName/roleNote/crispPitch) on {pid}")
+        if not isinstance(item.get("drawerQA"), dict) or len(item["drawerQA"]) < 5:
+            raise ValueError(f"Incomplete drawerQA on {pid}")
 
         # Verify zero ellipsis / chopped strings in listSummary
         for lk, lv in item.get("listSummary", {}).items():
@@ -348,8 +356,8 @@ def compile_bundle():
         }
 
     bundle = {
-        "version": "4.0.0",
-        "updatedAt": "2026-12-10",
+        "version": "4.3.0",
+        "updatedAt": "2026-12-13",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
         "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期双栏一页纸早报",
@@ -398,7 +406,8 @@ def compile_bundle():
     )
 
     print(
-        f"[OK] Compiled v4.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"[OK] Compiled v4.3.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"{len(intel_data.get('groupBaselineProducts', []))} baselines, "
         f"{len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items."
     )
 

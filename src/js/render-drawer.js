@@ -1,156 +1,162 @@
 /* ==========================================================================
-   Ulike Hub v3.1 — Slide-Over Detail Drawer (Definition Card, Peach Visual
-   Metaphor Hammer, Tech-to-Crack, Category Breakthrough & Side-by-Side PK)
+   Ulike Hub v4.3 — Zero-Repetition 1-Minute 5-QA Product Definition Drawer
+   (with "顺手看同场景关联款", Intent Reason + External Doc Link & PK Modal)
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const App = global.UlikeApp;
-  const { PRODUCTS, PRODUCT_MAP, TIER_META, state, esc, isInIntentPool, marketLevelBadge } = App;
+  const { PRODUCT_MAP, TIER_META, state, esc, isInIntentPool, marketLevelBadge } = App;
 
   function openDrawer(id) {
     const item = PRODUCT_MAP.get(id);
     if (!item) return;
     state.activeDrawerId = id;
 
-    const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
-    const inIntent = isInIntentPool(item.id);
-    const dBtn = document.getElementById('drawer-intent-btn');
-    dBtn.className = `intent-btn ${inIntent ? 'active' : ''}`;
-    dBtn.textContent = inIntent ? '★ 已在意向库（点击移出）' : '☆ 加入意向立项库';
+    const list = state.currentFilteredIds.length ? state.currentFilteredIds : [id];
+    const idx = list.indexOf(id);
+    const posEl = document.getElementById('drawer-pos-indicator');
+    if (posEl) posEl.textContent = idx >= 0 ? `${idx + 1} / ${list.length}` : '';
 
-    const listIds = state.currentFilteredIds.length ? state.currentFilteredIds : PRODUCTS.map((p) => p.id);
-    const posIdx = listIds.indexOf(id);
-    document.getElementById('drawer-pos-indicator').textContent = posIdx >= 0 ? `${posIdx + 1} / ${listIds.length}` : '';
+    const inIntent = isInIntentPool(id);
+    const intentBtn = document.getElementById('drawer-intent-btn');
+    if (intentBtn) {
+      intentBtn.className = `intent-btn ${inIntent ? 'active' : ''}`;
+      intentBtn.textContent = inIntent ? '★ 已在意向立项库' : '☆ 加入意向立项库';
+    }
+
+    const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
+    const mem = item.visualHammer?.memoryAnchor || {};
+    const qa = item.drawerQA || {};
+    const sibling = item.siblingProductId ? PRODUCT_MAP.get(item.siblingProductId) : null;
+    const reasonMeta = state.intentReasons[id] || {};
 
     const brandTags = item.tier === 'NEW_TRACK'
-      ? `<span class="b-tag b-新赛道孵化" style="font-size:12px;padding:3px 9px;">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
-      : (item.brands || []).map((b) => `<span class="b-tag" style="font-size:12px;padding:3px 9px;">${esc(b)}</span>`).join(' ');
-    const refLinks = (item.refProduct?.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-weight:700;">${esc(l.title)} ↗</a>`).join(' · ');
+      ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
+      : (item.brands || []).map((b) => `<span class="b-tag">${esc(b)}</span>`).join(' ');
 
-    const def = item.definitionCard || {};
-    const vis = item.visualHammer || {};
-    const mem = vis.memoryAnchor || {};
-    const cb = item.categoryBreakthrough || {};
-    const nt = item.newTrackMeta;
-
-    document.getElementById('drawer-content').innerHTML = `
-      <!-- Hero Reference Benchmark & Strategic Positioning -->
-      <div class="d-hero">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="d-photo-frame">
-            <img src="${esc(item.refProduct.image)}" alt="${esc(item.refProduct.brandModel)}" />
-          </div>
-          <div class="info-tile">
-            <h5>对标参考原品 & 官方真实售价</h5>
-            <div style="font-weight:800;font-size:13px;margin-bottom:3px;">${esc(item.refProduct.brandModel)}</div>
-            <div style="font-family:var(--font-mono);font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">${esc(item.refProduct.priceDisplay)}</div>
-            <div style="font-size:12px;color:var(--fg-secondary);line-height:1.45;">${esc(item.refProduct.salesOrProof)}</div>
-            <div style="margin-top:6px;font-size:12px;">${refLinks}</div>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:11px;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="tier-badge ${tMeta.cls}" style="font-size:12px;padding:3px 10px;">${esc(tMeta.label)}</span>
-            ${brandTags}
-            <span class="rec-pill rec-${esc(item.recommendDegree)}">${esc(item.recommendDegree)}</span>
-            <span class="tech-pill">${esc(item.opportunityTrackName)}</span>
-            <span class="tech-pill">${esc(item.periodLabel)}</span>
-          </div>
-
-          <h2 style="font-size:21px;font-weight:800;line-height:1.32;">${esc(item.name)}</h2>
-
-          ${item.signalUpgrade ? `<div class="signal-upgrade-strip" style="border-radius:8px;">${esc(item.signalUpgrade)}</div>` : ''}
-          ${(item.parentTrack || (item.tier === 'EXT' && item.synergyAnchor)) ? `<div class="info-tile" style="border-left:3px solid var(--primary);"><strong>🔗 主辅协同与引流逻辑：</strong>${esc(item.parentTrack || item.synergyAnchor)}</div>` : ''}
-
-          <div class="grid-3">
-            <div class="info-tile"><h5>单品机会盘 ${marketLevelBadge(item.market.level)}</h5><strong style="font-size:13.5px;">${esc(item.market.headline)}</strong></div>
-            <div class="info-tile"><h5>我方技术基础 & 指导价带</h5><strong style="font-size:13px;">${esc(item.market.capabilityFit)}（规划约 ¥${esc(item.recommendedPriceRMB || 1299)}）</strong></div>
-            <div class="info-tile"><h5>形态 & 主销平台</h5><strong style="font-size:13px;">${esc(item.formFactor)}（${esc((item.platforms || []).join('/'))}）</strong></div>
-          </div>
-
-          <div class="info-tile" style="background:var(--primary-soft);border-color:var(--primary-border);">
-            <h5 style="color:var(--primary);font-weight:700;">集团品牌落位逻辑 & 1亿+商业营收模型</h5>
-            <p style="font-size:12.5px;margin-bottom:4px;"><strong>战略协同：</strong>${esc(item.brandReason)}</p>
-            <p style="font-size:12.5px;"><strong>商业测算：</strong>${esc(item.market.revenueTarget)}</p>
-          </div>
-
-          <!-- First-Principles Category Breakthrough -->
-          <div class="info-tile" style="border-left:4px solid var(--newtrack);">
-            <h5 style="color:var(--newtrack);font-weight:800;">★ 品类破界与新物种升级逻辑（还原真实用户体验与情绪动机）</h5>
-            <div style="font-size:12.5px;display:flex;flex-direction:column;gap:4px;margin-top:3px;">
-              <div><strong>1. 旧品类功能边界：</strong><span style="color:var(--fg-secondary);">${esc(cb.oldBoundary)}</span></div>
-              <div><strong>2. 真实用户新动机：</strong><span style="color:var(--fg-secondary);">${esc(cb.newMotive)}</span></div>
-              <div style="color:var(--newtrack);font-weight:800;"><strong>3. 破界新物种定义：</strong>${esc(cb.newSpecies)}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      ${nt ? `
+    const newTrackBlock = item.newTrackMeta ? `
       <section class="mod-section" style="border-color:var(--newtrack-border);">
         <div class="mod-head" style="background:var(--newtrack-soft);">
-          <strong style="color:var(--newtrack);font-size:15px;">🌟 集团新赛道 / 建议独立新品牌孵化论证卡 · ${esc(nt.trackName)}</strong>
-          <span class="tier-badge tier-NEW_TRACK">${esc(item.recommendedBrandLine || '独立新品牌储备')}</span>
+          <strong style="font-size:14px;color:var(--newtrack);">新赛道孵化论证 · 与集团战略定位承接</strong>
+          <span class="tier-badge tier-NEW_TRACK">${esc(item.newTrackMeta.trackName)}</span>
         </div>
         <div class="mod-body">
           <div class="grid-3">
-            <div class="info-tile"><h5>新赛道主打定位</h5><p style="font-size:12.5px;">${esc(nt.trackPositioning)}</p></div>
-            <div class="info-tile"><h5>与由莱集团母定位及能力关联</h5><p style="font-size:12.5px;">${esc(nt.groupSynergy)}</p></div>
-            <div class="info-tile"><h5>为何建议独立于现有四大品牌</h5><p style="font-size:12.5px;">${esc(nt.whyIndependentBrand)}</p></div>
+            <div class="info-tile"><h5>新赛道核心定位</h5><div>${esc(item.newTrackMeta.trackPositioning)}</div></div>
+            <div class="info-tile"><h5>与集团母定位/技术关联</h5><div>${esc(item.newTrackMeta.groupSynergy)}</div></div>
+            <div class="info-tile"><h5>为何建议独立/跨界孵化</h5><div>${esc(item.newTrackMeta.whyIndependentBrand)}</div></div>
           </div>
         </div>
       </section>
-      ` : ''}
+    ` : '';
 
-      <!-- Core Module 01: 机会新品 · 产品定义卡 & 待攻克工程点 -->
+    document.getElementById('drawer-content').innerHTML = `
+      <!-- Top Hero: Photo + ShortName + Plan Price vs Overseas Benchmark + Market Scale -->
+      <section class="d-hero">
+        <div class="d-photo-frame">
+          <img src="${esc(item.refProduct.image)}" alt="${esc(item.shortName || item.name)}" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="tier-badge ${tMeta.cls}">${esc(tMeta.label)}</span>
+            <span class="period-chip">${esc(item.periodLabel)}</span>
+            ${brandTags}
+            <span class="tech-pill">${esc(item.primaryTechType)}</span>
+            <span class="tech-pill">${esc(item.opportunityTrackName)}</span>
+          </div>
+          <h2 style="font-size:20px;font-weight:900;line-height:1.3;color:var(--fg);">
+            ${esc(item.shortName || item.name)}
+            <span class="plan-price-badge" style="font-size:14px;margin-left:6px;vertical-align:middle;">我方规划价 ¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</span>
+          </h2>
+          <div style="font-size:12px;color:var(--fg-muted);">${esc(item.name)}</div>
+
+          <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;">
+            <div><strong>标杆原品与海外实价：</strong>${esc(item.refProduct.brandModel)} ｜ <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(item.refProduct.priceDisplay)}</strong></div>
+            <div><strong>市场规模（${esc(item.market.level)}）：</strong>${marketLevelBadge(item.market.level)} <strong>${esc(item.market.headline)}</strong> · ${esc(item.market.growthShort || item.market.growth)}</div>
+            <div><strong>主辅协同角色：</strong><span style="color:var(--ok);font-weight:700;">${esc(item.synergyAnchor)}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core 1-Minute Zero-Repetition 5-QA Table (All key decision facts upfront, zero accordion hiding!) -->
       <section class="mod-section">
         <div class="mod-head">
-          <strong style="font-size:15px;">模块 01 · 机会新品产品定义卡 / 轻量 PRD（${esc(def.conceptName || item.name)}）</strong>
-          <button type="button" class="btn-outline" data-export-single-prd="${esc(item.id)}" style="padding:4px 10px;font-size:12px;">⬇ 导出一页纸提案卡</button>
+          <strong style="font-size:14.5px;">一分钟看懂产品定义卡（5 问直出 · 零重复文案）</strong>
+          <span style="font-size:11.5px;color:var(--fg-muted);">单品可切目标：${esc(item.market.revenueTarget)}</span>
+        </div>
+        <div class="mod-body" style="padding:12px 16px;">
+          <table class="qa-table">
+            <tr>
+              <th>怎么用</th>
+              <td>${esc(qa.howToUse || item.listSummary?.designAndUsage)}</td>
+            </tr>
+            <tr>
+              <th>哪里新<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">省了哪一步</span></th>
+              <td>${esc(qa.whatsNew || item.categoryBreakthrough?.newSpecies)}</td>
+            </tr>
+            <tr>
+              <th>参考谁<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">标杆与盘子</span></th>
+              <td>${esc(qa.benchmarkNote || item.refProduct.brandModel)}</td>
+            </tr>
+            <tr>
+              <th>由莱怎么做<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">定位/耗材/合规</span></th>
+              <td>${esc(qa.ulikePlay || item.definitionCard?.pricingAndChannel)}<div style="margin-top:4px;font-size:12px;color:var(--fg-secondary);"><strong>硬件ID与耗材闭环：</strong>${esc(item.definitionCard?.idAndConsumable)} ｜ <strong>待攻克工程点：</strong>${esc(item.techToCrack)}</div></td>
+            </tr>
+            <tr>
+              <th style="background:var(--primary-soft);color:var(--primary);">🎬 怎么展示<br/><span style="font-size:10.5px;font-weight:600;">记忆点视觉锤</span></th>
+              <td style="background:var(--primary-soft);">
+                <div><strong style="color:var(--primary);font-size:13.5px;">${esc(mem.symbol || '')}</strong> <span style="font-size:12px;color:var(--fg-secondary);">（对应卖点：${esc(mem.sellingPoint || '')}）</span></div>
+                <div style="margin-top:4px;">${esc(mem.vividAnalogy || '')}</div>
+                <div style="margin-top:5px;font-size:12px;color:var(--fg-secondary);">
+                  <strong>前3秒痛点钩子：</strong>${esc(item.visualHammer?.threeSecHook)}<br/>
+                  <strong>10秒直播对比实验：</strong>${esc(item.visualHammer?.liveExperiment)}
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          ${sibling ? `
+            <div class="drawer-sib-card">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <img src="${esc(sibling.refProduct.image)}" alt="${esc(sibling.shortName)}" />
+                <div style="min-width:0;">
+                  <div style="font-size:12.5px;font-weight:800;color:var(--ok);">🔗 顺手看同场景关联款：${esc(sibling.shortName)}（规划价 ¥${Number(sibling.recommendedPriceRMB).toLocaleString()}）</div>
+                  <div style="font-size:11.8px;color:var(--fg-secondary);margin-top:2px;">${esc(item.siblingNote || sibling.crispPitch)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-outline" data-open-detail="${esc(sibling.id)}" style="border-color:var(--ok);color:var(--ok);">切换查看 →</button>
+            </div>
+          ` : ''}
+        </div>
+      </section>
+
+      ${newTrackBlock}
+
+      <!-- Target Audience & Market Evidence -->
+      <section class="mod-section">
+        <div class="mod-head">
+          <strong style="font-size:14px;">目标人群画像 · 规模口径依据 · 主销平台</strong>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${(item.platforms || []).map((pl) => `<span class="plat-pill">${esc(pl)}</span>`).join('')}</div>
         </div>
         <div class="mod-body">
-          <div class="implication-box" style="font-size:13.5px;font-weight:700;">
-            一句话产品定义：${esc(def.oneLiner)}
-          </div>
-
-          <div class="grid-2">
-            <div class="info-tile" style="background:var(--danger-bg);border-color:var(--danger-border);">
-              <h5 style="color:var(--danger);font-weight:800;">✕ 市面现有方案 / 竞品劝退痛点（Before）</h5>
-              <p style="font-size:12.5px;">${esc(def.uxIteration?.beforePain)}</p>
-            </div>
-            <div class="info-tile" style="background:var(--ok-bg);border-color:var(--ok-border);">
-              <h5 style="color:var(--ok);font-weight:800;">✓ 由莱差异化微创新重构（After）</h5>
-              <p style="font-size:12.5px;margin-bottom:6px;">${esc(def.uxIteration?.afterInnovation)}</p>
-              <div class="pill-stack">${(def.uxIteration?.tags || []).map((t) => `<span class="rec-pill rec-重点推荐">✦ ${esc(t)}</span>`).join('')}</div>
-            </div>
-          </div>
-
           <div class="grid-2">
             <div class="info-tile">
-              <h5>硬件工业设计锚点 & 耗材绑定复购机制</h5>
-              <p style="font-size:12.5px;">${esc(def.idAndConsumable)}</p>
+              <h5>精准目标人群画像</h5>
+              <div style="font-size:12.5px;line-height:1.55;">${esc(item.targetAudience?.persona)}</div>
             </div>
             <div class="info-tile">
-              <h5>⚙ 核心待攻克技术点 & 海内外双轨合规</h5>
-              <p style="font-size:12.5px;margin-bottom:5px;"><strong>工程攻克重点：</strong>${esc(item.techToCrack)}</p>
-              <p style="font-size:12px;color:var(--fg-secondary);"><strong>6大技术与合规：</strong>${esc(item.primaryTechType)} ｜ ${esc(item.dualCompliance)}</p>
+              <h5>市场规模与增速数据来源</h5>
+              <div style="font-size:12.5px;line-height:1.55;">${esc(item.market?.growth)}<div style="margin-top:4px;font-size:11.5px;color:var(--fg-muted);">依据：${esc(item.market?.sourceNote)}</div></div>
             </div>
           </div>
-
           <div class="info-tile">
-            <h5>拟定商业定价带与核心首发渠道</h5>
-            <p style="font-size:13px;font-weight:700;">${esc(def.pricingAndChannel)}</p>
-          </div>
-
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--fg-muted);margin-bottom:8px;">30 秒极简用户体验闭环（4 步零摩擦坚持）</div>
-            <div class="steps-row">
-              ${(def.steps || []).map((s, idx) => `
-                <div class="info-tile">
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--primary);margin-bottom:3px;">STEP 0${idx + 1}</div>
-                  <div style="font-size:12px;">${esc(s)}</div>
+            <h5>4 步用户体验流程</h5>
+            <div class="steps-row" style="margin-top:6px;">
+              ${(item.definitionCard?.steps || []).map((st, i) => `
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;">
+                  <strong style="color:var(--primary);">STEP 0${i + 1}</strong>
+                  <div style="margin-top:3px;color:var(--fg-secondary);line-height:1.45;">${esc(typeof st === 'string' ? st.replace(/^\d+\.\s*/, '') : st.detail)}</div>
                 </div>
               `).join('')}
             </div>
@@ -158,136 +164,72 @@
         </div>
       </section>
 
-      <!-- Core Module 02: 可视化宣传锤画板 (Topped by the new "给桃子剃毛" Memory Anchor!) -->
-      <section class="mod-section">
-        <div class="mod-head">
-          <strong style="font-size:15px;">模块 02 · 营销可视化与宣传锤画板 · ${esc(mem.symbol || vis.hookTitle)}</strong>
-          <span style="font-size:12px;color:var(--fg-muted);">功效记忆点联想 + 抖音/小红书前3秒转化验证</span>
+      <!-- Collaborative Intent Reason & External Deep-Research Doc Mount -->
+      <section class="drawer-intent-reason-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:var(--intent-gold);">★ 意向立项留存：记录一句话看中理由、推荐人与外部专项研究文档链接</strong>
+          <button type="button" class="btn-primary" data-export-single-prd="${esc(item.id)}" style="padding:4.5px 11px;font-size:11.5px;">⬇ 导出一页纸提案卡</button>
         </div>
-        <div class="mod-body">
-          ${mem.symbol ? `
-          <!-- 1:1 Benchmark "给桃子剃毛" Style Memory Anchor Callout -->
-          <div class="peach-callout-grid">
-            <div style="font-size:12.5px;font-weight:800;color:var(--fg-muted);line-height:1.45;">
-              宣传可视化<br>记忆点方向
-            </div>
-            <div class="peach-callout-box">
-              <div style="margin-bottom:5px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                <strong style="font-size:15.5px;color:var(--primary);font-weight:900;">${esc(mem.symbol)}</strong>
-                <span style="font-size:12.5px;color:var(--fg-muted);font-weight:600;">对应卖点：${esc(mem.sellingPoint)}</span>
-              </div>
-              <div style="font-size:13.5px;color:var(--fg);line-height:1.58;font-weight:500;">
-                ${esc(mem.vividAnalogy)}
-              </div>
-            </div>
-          </div>
-          ` : ''}
-
-          <div class="grid-2">
-            <div class="info-tile">
-              <h5 style="color:var(--fg);font-weight:700;">⚡ 黄金前 3 秒痛点视觉钩子</h5>
-              <p style="font-size:12.5px;">${esc(vis.threeSecHook)}</p>
-            </div>
-            <div class="info-tile">
-              <h5 style="color:var(--fg);font-weight:700;">🔬 硬核科技原理透视动效（CG）</h5>
-              <p style="font-size:12.5px;">${esc(vis.mechanismVisual)}</p>
-            </div>
-            <div class="info-tile" style="background:var(--warn-bg);border-color:var(--warn-border);">
-              <h5 style="color:var(--warn-fg);font-weight:800;">🧪 直播间 10 秒肉眼可见极端对比实验</h5>
-              <p style="font-size:12.5px;color:var(--warn-fg);font-weight:600;">${esc(vis.liveExperiment)}</p>
-            </div>
-            <div class="info-tile">
-              <h5 style="color:var(--fg);font-weight:700;">📱 达人种草切角 & 平台真实搜索词</h5>
-              <p style="font-size:12.5px;margin-bottom:5px;">${esc(vis.seedingAngles)}</p>
-              <p style="font-size:11.5px;color:var(--fg-muted);">${esc(item.targetAudience?.searchKeywords)}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Market Sizing Formula & Persona -->
-      <section class="mod-section">
-        <div class="mod-head">
-          <strong style="font-size:14.5px;">三级市场规模测算依据、增速与目标人群画像</strong>
-        </div>
-        <div class="mod-body">
-          <div class="grid-2">
-            <div class="info-tile">
-              <h5>市场规模测算明细（${esc(item.market.level)}）</h5>
-              <p style="font-size:12.5px;margin-bottom:5px;">${esc(item.market.detail)}</p>
-              <p style="font-size:12px;color:var(--fg-muted);"><strong>增速指标：</strong>${esc(item.market.growth)}</p>
-            </div>
-            <div class="info-tile">
-              <h5>具象人群画像 & 机会窗口</h5>
-              <p style="font-size:12.5px;margin-bottom:6px;">${esc(item.targetAudience?.persona)}</p>
-              <p style="font-size:12px;color:var(--fg-secondary);"><strong>未满足痛点：</strong>${esc(item.opportunityAndDemand)}</p>
-            </div>
-          </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 220px;gap:8px;">
+          <input type="text" class="uf-select" data-intent-recommender="${esc(item.id)}" value="${esc(reasonMeta.recommender || '')}" placeholder="推荐人/业务组" style="background:var(--surface);cursor:text;" />
+          <input type="text" class="uf-select" data-intent-reason="${esc(item.id)}" value="${esc(reasonMeta.reason || '')}" placeholder="一句话看中理由（自动同步至意向深化库）…" style="background:var(--surface);cursor:text;" />
+          <input type="url" class="uf-select" data-intent-docurl="${esc(item.id)}" value="${esc(reasonMeta.docUrl || '')}" placeholder="挂回飞书专项研究文档 URL…" style="background:var(--surface);cursor:text;" />
         </div>
       </section>
     `;
 
     document.getElementById('drawer-backdrop').classList.add('open');
-    const drawer = document.getElementById('detail-drawer');
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    const drawerEl = document.getElementById('detail-drawer');
+    drawerEl.classList.add('open');
+    drawerEl.setAttribute('aria-hidden', 'false');
+    document.getElementById('drawer-content').scrollTop = 0;
   }
 
   function closeDrawer() {
     state.activeDrawerId = null;
-    document.getElementById('drawer-backdrop').classList.remove('open');
-    const drawer = document.getElementById('detail-drawer');
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.getElementById('drawer-backdrop')?.classList.remove('open');
+    const drawerEl = document.getElementById('detail-drawer');
+    if (drawerEl) {
+      drawerEl.classList.remove('open');
+      drawerEl.setAttribute('aria-hidden', 'true');
+    }
   }
 
   function stepDrawer(delta) {
     if (!state.activeDrawerId) return;
-    const listIds = state.currentFilteredIds.length ? state.currentFilteredIds : PRODUCTS.map((p) => p.id);
-    const idx = listIds.indexOf(state.activeDrawerId);
+    const list = state.currentFilteredIds.length ? state.currentFilteredIds : [state.activeDrawerId];
+    const idx = list.indexOf(state.activeDrawerId);
     if (idx < 0) return;
-    openDrawer(listIds[(idx + delta + listIds.length) % listIds.length]);
+    const nextIdx = (idx + delta + list.length) % list.length;
+    openDrawer(list[nextIdx]);
   }
 
   function openPkModal() {
     const items = state.pkList.map((id) => PRODUCT_MAP.get(id)).filter(Boolean);
-    if (items.length < 2) {
-      App.showToast('请至少勾选 2 款新品进行并排立项 PK');
-      return;
-    }
-    const cols = items.map((it) => `
-      <th style="width:${Math.floor(82 / items.length)}%;vertical-align:top;white-space:normal;">
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          <img src="${esc(it.refProduct.image)}" alt="" style="height:96px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--border);" />
-          <strong style="font-size:13.5px;color:var(--fg);">${esc(it.name)}</strong>
-          <div><span class="tier-badge ${TIER_META[it.tier]?.cls}">${esc(TIER_META[it.tier]?.short)}</span> ${it.brands.map((b) => `<span class="b-tag b-${esc(b)}">${esc(b)}</span>`).join(' ')}</div>
-        </div>
-      </th>
-    `).join('');
-
-    const specs = [
-      ['所属机会赛道', (it) => `<strong>${esc(it.opportunityTrackName)}</strong><br/><span style="color:var(--fg-muted);font-size:11.5px;">${esc(it.subCategory)}</span>`],
-      ['对标原品 & 售价', (it) => `<strong>${esc(it.refProduct.brandModel)}</strong><br/><span style="color:var(--primary);font-weight:700;">${esc(it.refProduct.priceDisplay)}</span>`],
-      ['机会盘规模 & 增速', (it) => `${marketLevelBadge(it.market.level)} <strong>${esc(it.market.headline)}</strong><br/><span style="font-size:11.5px;color:var(--fg-muted);">${esc(it.market.growth)}</span>`],
-      ['★ 品类破界新物种', (it) => `<strong style="color:var(--newtrack);">${esc(it.categoryBreakthrough?.newSpecies)}</strong>`],
-      ['🎬 记忆点可视化方向', (it) => `<strong style="color:var(--primary);">${esc(it.visualHammer?.memoryAnchor?.symbol || '')}</strong>（${esc(it.visualHammer?.memoryAnchor?.sellingPoint || '')}）<br/><span style="font-size:11.5px;">${esc(it.visualHammer?.memoryAnchor?.vividAnalogy || '')}</span>`],
-      ['⚙ 待攻克技术 & 合规', (it) => `<strong>${esc(it.techToCrack)}</strong><br/><span style="font-size:11.5px;color:var(--fg-muted);">${esc(it.dualCompliance)}</span>`]
+    if (!items.length) return;
+    const rows = [
+      ['标杆产品实拍', (it) => `<img src="${esc(it.refProduct.image)}" style="width:92px;height:74px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--border);"/>`],
+      ['短名 & 业务分类', (it) => `<strong>${esc(it.shortName)}</strong><br/><span class="tier-badge ${(TIER_META[it.tier] || TIER_META.MAIN).cls}">${esc((TIER_META[it.tier] || TIER_META.MAIN).short)}</span>`],
+      ['我方规划价 vs 海外实价', (it) => `<strong style="color:var(--primary);">规划 ¥${Number(it.recommendedPriceRMB).toLocaleString()}</strong><br/><span style="font-size:11.5px;color:var(--fg-muted);">对标 ${esc(it.refProduct.priceDisplay)}</span>`],
+      ['适配品牌 & 主辅协同', (it) => `<strong>${esc(it.recommendedBrandLine || it.brands.join('/'))}</strong><br/><span style="font-size:11.5px;color:var(--ok);">${esc(it.synergyAnchor)}</span>`],
+      ['市场机会盘规模', (it) => `${marketLevelBadge(it.market.level)} <strong>${esc(it.market.headline)}</strong><br/><span style="font-size:11.5px;color:var(--ok);">${esc(it.market.growthShort)}</span>`],
+      ['比原来省哪一步', (it) => esc(it.crispPitch)],
+      ['🎬 记忆点视觉锤', (it) => `<strong style="color:var(--primary);">${esc(it.visualHammer?.memoryAnchor?.symbol)}</strong><br/>${esc(it.visualHammer?.memoryAnchor?.sellingPoint)}`],
+      ['待攻克工程点与合规', (it) => `${esc(it.techToCrack)}<br/><span style="font-size:11.5px;color:var(--fg-muted);">${esc(it.dualCompliance)}</span>`]
     ];
 
-    const trs = specs.map(([k, fn]) => `
-      <tr>
-        <td style="font-weight:700;background:var(--surface-subtle);width:150px;">${esc(k)}</td>
-        ${items.map((it) => `<td style="white-space:normal;">${fn(it)}</td>`).join('')}
-      </tr>
-    `).join('');
-
     document.getElementById('pk-table-mount').innerHTML = `
-      <div class="full-table-scroll">
-        <table class="full-table" style="min-width:760px;">
-          <thead><tr><th>立项 PK 维度</th>${cols}</tr></thead>
-          <tbody>${trs}</tbody>
+      <div style="overflow-x:auto;">
+        <table class="full-table" style="min-width:720px;">
+          <thead>
+            <tr>
+              <th style="width:155px;">评审维度</th>
+              ${items.map((it) => `<th>${esc(it.shortName)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([lbl, fn]) => `<tr><td style="font-weight:800;background:var(--surface-subtle);">${lbl}</td>${items.map((it) => `<td>${fn(it)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
         </table>
       </div>
     `;

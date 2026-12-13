@@ -160,15 +160,20 @@
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('strategy-top-layout') !== -1, 'Strategy subview 1 bubble matrix renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('quad-photo-stage') !== -1, 'Strategy step 3 photo-avatar quadrant renders');
 
     App3.state.stratSubView = 'product_map';
+    App3.state.mapAxisMode = 'brand';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('pmap-table') !== -1, 'Strategy subview 2 Track x Price Band map renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('vmap-table') !== -1, 'Strategy step 1 brand visual product map renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('Ulike 头皮光养吹风机') !== -1, 'Launched ¥1,299 Ulike hair dryer baseline renders on map');
 
     App3.state.stratSubView = 'scenario_map';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('scn-card') !== -1, 'Strategy subview 3 Scenario x Persona matrix renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('scn-combo-card') !== -1, 'Strategy step 2 visual persona combo storyboards render');
+
+    App3.updateIntentMeta('new-loreal-airlight-dryer', { recommender: '产品企划部', reason: '承接¥1299一代升级Pro精华风嘴', docUrl: 'https://feishu.cn/docx/demo' });
+    assertEq(App3.state.intentReasons['new-loreal-airlight-dryer'].recommender, '产品企划部', 'Intent reason metadata persisted');
 
     App3.state.intelMode = 'weekly';
     App3.renderIntelWorkspace();

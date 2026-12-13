@@ -19,6 +19,7 @@
   const KEY_NOTES = 'ulike_v3_product_notes';
   const KEY_SAMPLES = 'ulike_v3_sample_teardown';
   const KEY_PRD_EDITS = 'ulike_v3_prd_edits';
+  const KEY_INTENT_META = 'ulike_v4_intent_reasons';
 
   const TIER_META = {
     MAIN: { label: '战略主推品', short: '战略主推', cls: 'tier-MAIN', color: '#9E1B5E', desc: '核心重投旗舰 · 单品破亿锚点' },
@@ -108,11 +109,14 @@
     stickyMatrixExpanded: false,
     macroExpanded: false,
 
-    // Primary Catalog Viewing Axis (Replaces old 5 departmental role tabs)
+    // Primary Catalog Viewing Axis
     catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
     roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
     viewMode: 'grid',              // 'grid' | 'table'
     tableColPreset: 'full',        // 'full' | 'compact'
+    tableSortKey: 'default',       // 'default' | 'market' | 'price'
+    tableSortDir: 'desc',          // 'desc' | 'asc'
+    spotlightExpanded: true,       // Default-state Top-3 Editorial Spotlight strip
 
     // Scalable Opportunity Track Directory Sub-State
     oppTrackCamp: 'ALL',           // 'ALL' | 'new_month' | 'independent' | 'existing'
@@ -140,23 +144,25 @@
     intentBrandFilter: 'ALL',
     editingPrdId: null,
 
-    // Strategy Panorama, Track x Price Band Product Map & Scenario Matrix Filters
-    stratSubView: 'bubble',        // 'bubble' | 'product_map' | 'scenario_map'
+    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Product Map -> Step 2 Persona Scenarios -> Step 3 Photo Quadrant)
+    stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble'
+    mapAxisMode: 'brand',          // 'brand' (5 Brand Camps x 4 Price Bands, zero scroll) | 'track' (9 Tracks x 4 Price Bands)
     stratPeriod: 'ALL',
     stratBrand: 'ALL',
     stratCategory: 'ALL',
     stratTrack: 'ALL',
     stratTech: 'ALL',
-    selectedBubbleId: PRODUCTS[0] ? PRODUCTS[0].id : null,
+    selectedBubbleId: (PRODUCTS.find((p) => p.id === 'new-loreal-airlight-dryer') || PRODUCTS[0] || {}).id || null,
     mapBrandFilter: 'ALL',
-    mapStatusFilter: 'ALL',        // 'ALL' | 'in_market' | 'planned'
-    selectedMapNodeKey: PRODUCTS[0] ? `prod:${PRODUCTS[0].id}` : null,
+    mapStatusFilter: 'ALL',        // 'ALL' | 'in_market' | 'MAIN' | 'EXT' | 'NEW_TRACK' | 'planned'
+    selectedMapNodeKey: 'base:base-ulike-hairdryer',
     scenarioTrackFilter: 'ALL',
 
-    // Industry Intel & 4-Category Long-Cycle Radar Filters
+    // Industry Intel & 10-Year Historical Long-Cycle Radar Filters
     intelMode: 'weekly',           // 'weekly' | 'longcycle'
     intelPeriod: 'ALL',
     intelCategory: 'ALL',
+    intelTypeFilter: 'ALL',        // 'ALL' | 'observation' | 'news'
     radarCategory: 'ALL',          // 'ALL' | 'regulation' | 'tech_ingredient' | 'scene_mindset' | 'giant_landscape'
     radarQuery: '',
     selectedRadarTrackId: firstRadarTrackId,
@@ -170,6 +176,7 @@
     notes: loadJsonMap(KEY_NOTES),
     samples: loadJsonMap(KEY_SAMPLES),
     prdEdits: loadJsonMap(KEY_PRD_EDITS),
+    intentReasons: loadJsonMap(KEY_INTENT_META),
 
     pkList: [],
     activeDrawerId: null,
@@ -310,11 +317,18 @@
     state.samples = {};
     state.notes = {};
     state.prdEdits = {};
+    state.intentReasons = {};
     state.editingPrdId = null;
     safeSetStorage(KEY_PIPELINE, JSON.stringify(state.pipeline));
     safeSetStorage(KEY_SAMPLES, '{}');
     safeSetStorage(KEY_NOTES, '{}');
     safeSetStorage(KEY_PRD_EDITS, '{}');
+    safeSetStorage(KEY_INTENT_META, '{}');
+  }
+
+  function updateIntentMeta(id, patch) {
+    state.intentReasons[id] = Object.assign({}, state.intentReasons[id] || {}, patch);
+    safeSetStorage(KEY_INTENT_META, JSON.stringify(state.intentReasons));
   }
 
   function setNote(id, text) {
@@ -416,6 +430,7 @@
     setNote,
     updateSampleMeta,
     updatePrdEdit,
+    updateIntentMeta,
     applyTheme,
     encodeShareSnapshot,
     tryHydrateShareSnapshot,

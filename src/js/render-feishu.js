@@ -434,7 +434,7 @@ ${clone.outerHTML}
       if (!blob) return;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `ulike_feishu_monday_brief_${periodId}_v4.0.png`;
+      a.download = `ulike_feishu_monday_brief_${periodId}_v4.3.png`;
       a.click();
       App.showToast('🖼 已导出 2x 高清双栏零截断早报 PNG 长图，可直接拖入飞书/微信群发送！');
     }, 'image/png');
@@ -594,16 +594,17 @@ ${clone.outerHTML}
       const thirdLine = mode === 'ext'
         ? `<div style="font-size:11.5px;color:#0F766E;line-height:1.45;margin-top:3px;"><strong>🔗 协同引流逻辑：</strong>${esc(p.synergyAnchor)}</div>`
         : `<div style="font-size:11.5px;color:#334155;line-height:1.45;margin-top:3px;">
-            ${mem.symbol ? `<strong style="color:#9E1B5E;">🎬 记忆点 ${esc(mem.symbol)}</strong>（${esc(mem.sellingPoint)}） · ` : ''}<strong style="color:${accentColor};">破界：</strong>${esc(p.categoryBreakthrough?.newSpecies)}
+            ${mem.symbol ? `<strong style="color:#9E1B5E;">🎬 记忆点 ${esc(mem.symbol)}</strong> · ` : ''}${esc(p.crispPitch || p.categoryBreakthrough?.newSpecies)}
           </div>`;
 
       return `
-        <div class="feishu-mini-prod" data-feishu-open-prod="${esc(p.id)}" style="cursor:pointer;align-items:flex-start;" title="点击查看完整产品定义卡与视觉锤">
-          <img src="${esc(p.refProduct?.image)}" alt="${esc(p.name)}" style="width:56px;height:56px;margin-top:2px;" />
+        <div class="feishu-mini-prod" data-feishu-open-prod="${esc(p.id)}" style="cursor:pointer;align-items:flex-start;" title="点击查看5问定义卡与视觉锤">
+          <img src="${esc(p.refProduct?.image)}" alt="${esc(p.shortName || p.name)}" style="width:56px;height:56px;margin-top:2px;" />
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
               <span style="font-size:10.5px;font-weight:800;padding:1.5px 7px;border-radius:4px;background:${accentColor};color:#fff;flex-shrink:0;">${esc(badgeText)}</span>
-              <span style="font-size:12.5px;font-weight:800;color:#1F2329;line-height:1.38;">${esc(p.name)}</span>
+              <span style="font-size:12.5px;font-weight:800;color:#1F2329;line-height:1.38;">${esc(p.shortName || p.name)}</span>
+              <span style="font-size:11px;font-weight:800;color:#9E1B5E;background:#FDF2F8;padding:0.5px 6px;border-radius:4px;">规划价 ¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</span>
             </div>
             <div style="font-size:11.5px;color:#4E5969;line-height:1.45;">
               落位 <strong>${esc(p.recommendedBrandLine || (p.brands || []).join('/'))}</strong> ｜ 规模 <strong>${esc(p.market?.headline)}</strong> ｜ 对标 <strong style="color:#9E1B5E;">${esc(p.refProduct?.priceDisplay)}</strong>
@@ -822,7 +823,7 @@ ${clone.outerHTML}
           const htmlDoc = await buildStandaloneFeishuHtml(cardEl, curPid);
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' }));
-          a.download = `ulike_feishu_monday_brief_${curPid}_v4.0.html`;
+          a.download = `ulike_feishu_monday_brief_${curPid}_v4.3.html`;
           a.click();
           App.showToast('已导出 100% Base64 内嵌实拍图的双栏早报 HTML（离线打开永不裂图）');
         } finally {

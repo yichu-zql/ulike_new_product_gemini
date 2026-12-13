@@ -331,6 +331,17 @@
       </div>
     `;
 
+    const typeFilterBar = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div class="uf-seg">
+          <button type="button" class="uf-seg-btn ${state.intelTypeFilter === 'ALL' ? 'active' : ''}" data-intel-type="ALL">全部资讯体例</button>
+          <button type="button" class="uf-seg-btn ${state.intelTypeFilter === 'observation' ? 'active' : ''}" data-intel-type="observation">🔎 编辑选品横向观察（带产品发现）</button>
+          <button type="button" class="uf-seg-btn ${state.intelTypeFilter === 'news' ? 'active' : ''}" data-intel-type="news">📰 客观行业新闻（法规/巨头动态）</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--fg-muted);">分清“跨产品横向观察”与“客观行业新闻”，巨头人事不强行硬绑新品</span>
+      </div>
+    `;
+
     const catPills = `
       <div class="subcat-strip" style="margin-bottom:12px;">
         <button type="button" class="uf-pill ${state.intelCategory === 'ALL' ? 'active' : ''}" data-intel-cat="ALL">全部 6 大资讯维度</button>
@@ -345,26 +356,43 @@
     const filteredIntel = (intel.items || []).filter((it) => {
       if (state.intelPeriod !== 'ALL' && it.periodId !== state.intelPeriod) return false;
       if (state.intelCategory !== 'ALL' && it.category !== state.intelCategory) return false;
+      if (state.intelTypeFilter !== 'ALL' && (it.intelType || 'news') !== state.intelTypeFilter) return false;
       return true;
     });
 
     const cardsHtml = filteredIntel.map((it) => {
       const cMeta = catMap.get(it.category) || { label: it.category };
-      const relProds = (it.relatedProductIds || [])
+      const isObs = it.intelType === 'observation';
+      const relList = (it.relatedProductIds || [])
         .map((pid) => PRODUCT_MAP.get(pid))
-        .filter(Boolean)
-        .map((p) => {
-          const tm = TIER_META[p.tier] || TIER_META.MAIN;
-          return `<button type="button" class="f-chip" style="font-size:11.5px;" data-open-detail="${esc(p.id)}">🔗 [${esc(tm.short)}] ${esc(p.name)}</button>`;
-        })
-        .join(' ');
+        .filter(Boolean);
+
+      const relProdsHtml = (isObs && relList.length) ? `
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--fg-muted);margin-bottom:5px;">顺着本条观察直接发现关联新品（点击直达 5 问定义卡）：</div>
+          <div class="intel-mini-prod-grid">
+            ${relList.map((p) => {
+              const tm = TIER_META[p.tier] || TIER_META.MAIN;
+              return `
+                <button type="button" class="intel-mini-prod" data-open-detail="${esc(p.id)}">
+                  <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" loading="lazy" />
+                  <div style="min-width:0;">
+                    <div style="font-size:11.5px;font-weight:800;color:var(--fg);line-height:1.3;">${esc(p.shortName || p.name)}</div>
+                    <div style="font-size:10.5px;color:var(--primary);font-weight:700;margin-top:1px;">${esc(tm.short)} · 规划 ¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
 
       return `
-        <article class="intel-card">
+        <article class="intel-card ${isObs ? 'intel-card-obs' : 'intel-card-news'}">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="tier-badge ${isObs ? 'tier-MAIN' : 'tier-EXT'}" style="font-size:10.5px;">${esc(it.intelTypeLabel || (isObs ? '🔎 编辑选品观察' : '📰 客观行业新闻'))}</span>
               <span class="b-tag">${esc(cMeta.label)}</span>
-              <span class="rec-pill ${it.impactLevel === '高优战略信号' ? 'rec-重点推荐' : 'rec-协同推荐'}">${esc(it.impactLevel)}</span>
               <span style="font-size:11.5px;color:var(--fg-muted);font-family:var(--font-mono);">${esc(it.periodLabel)}</span>
             </div>
             <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;">来源：${esc(it.sourceName)} ↗</a>
@@ -374,10 +402,10 @@
           <p style="font-size:12.8px;color:var(--fg-secondary);line-height:1.62;">${esc(it.summary)}</p>
 
           <div class="implication-box">
-            <strong>对由莱集团的选品与主辅协同启示：</strong>${esc(it.ulikeImplication)}
+            <strong>${isObs ? '选品结构启示：' : '客观动态归档说明：'}</strong>${esc(it.ulikeImplication)}
           </div>
 
-          ${relProds ? `<div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px;">${relProds}</div>` : ''}
+          ${relProdsHtml}
         </article>
       `;
     }).join('');
@@ -388,8 +416,9 @@
         <aside>${periodTreeHtml}</aside>
         <div>
           ${renderPeriodKeyInfoOverview(intel)}
+          ${typeFilterBar}
           ${catPills}
-          ${cardsHtml || '<div class="panel-card" style="text-align:center;padding:40px;color:var(--fg-muted);">该期数/分类下暂无资讯记录</div>'}
+          ${cardsHtml || '<div class="panel-card" style="text-align:center;padding:40px;color:var(--fg-muted);">该期数/体例/分类下暂无资讯记录</div>'}
         </div>
       </div>
     `;
