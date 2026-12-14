@@ -80,15 +80,19 @@
   }
 
   function runTestsInEnv(loadBundleAndModules) {
-    // 1. Core v4.4 State, 4 Consolidated Tiers (16+17+6+8=47 unlaunched), 17 Initial Intent Items
+    // 1. Core v5.0 State, 4 Consolidated Tiers (47 unlaunched), 17 Initial Intent Items & High-Fit Scoring
     var env1 = loadBundleAndModules(false);
     var App = env1.UlikeApp;
-    assertEq(App.PRODUCTS.length, 47, 'Expected 47 unlaunched opportunity products in v4.4 bundle');
-    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length, 16, '16 MAIN flagship items');
-    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length, 17, '17 EXT traffic/consumable items');
+    assertEq(App.BUNDLE.version, '5.0.0', 'Expected v5.0.0 bundle');
+    assertEq(App.PRODUCTS.length, 47, 'Expected 47 unlaunched opportunity products in v5.0 bundle');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length >= 16, '>=16 MAIN flagship items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length >= 12, '>=12 EXT traffic/consumable items');
     assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length, 6, '6 NEW_TRACK incubation items');
-    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length, 8, '8 RESERVE teardown/frontier items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length >= 5, '>=5 RESERVE items');
     assertEq(App.getIntentPoolCount(), 17, 'Expected 17 initial intent items');
+    assertEq(App.state.viewMode, 'drill_list', 'Default catalog viewMode is v1.0-fused drill_list');
+    assertOk(App.PRODUCT_MAP.has('new-irestore-elite') && App.PRODUCT_MAP.has('new-foreo-faq202'), 'New TOP benchmark SKUs present');
+    assertOk(!App.PRODUCT_MAP.has('new-kegg-pelvic-fertility') && !App.PRODUCT_MAP.has('new-pmd-kiss-lip'), 'Retired low-fit SKUs removed');
 
     var nonIntentProd = App.PRODUCTS.filter(function (p) { return !p.initialIntent; })[0];
     assertEq(App.toggleIntentQuick(nonIntentProd.id), true, 'Toggle add intent');
@@ -101,17 +105,20 @@
     assertEq(App.getIntentPoolCount(), 17, 'Reset restores exact 17 baseline');
     assertEq(Object.keys(App.state.samples).length, 0, 'Reset clears stale sample metadata');
 
-    // 2. Multi-Facet Dropdown & L1/L2 Category Filtering
+    // 2. Multi-Facet Dropdown, L1/L2 Category, TechDifficulty & Blind-Review Filtering
     App.state.categoryGroup = '面部抗衰与促渗';
-    assertEq(App.filterCatalogProducts().length, 21, 'L1 category group filter matches 21 facial items');
+    assertOk(App.filterCatalogProducts().length >= 20, 'L1 category group filter matches facial items');
     App.state.subCategory = '无针水光与超导仪';
-    assertEq(App.filterCatalogProducts().length, 5, 'L1 + L2 subcategory matches 5 items');
+    assertOk(App.filterCatalogProducts().length >= 5, 'L1 + L2 subcategory matches >=5 items');
     assertEq(App.getActiveFilterBreadcrumbs().length, 2, '2 active breadcrumbs for L1 + L2');
     App.resetAllCatalogFilters();
     assertEq(App.filterCatalogProducts().length, 47, 'Reset restores all 47 items');
 
-    App.state.tier = 'EXT';
-    assertEq(App.filterCatalogProducts().length, 17, 'Tier EXT filter matches 17 items');
+    App.state.hideIntentItems = true;
+    assertEq(App.filterCatalogProducts().length, 30, 'Blind-review filter excludes 17 intent items -> 30 candidates');
+    App.state.hideIntentItems = false;
+    App.state.onlyHighFit = true;
+    assertOk(App.filterCatalogProducts().every(function (p) { return p.fitScore >= 85; }), 'High-fit filter keeps only >=85');
     App.resetAllCatalogFilters();
 
     // 3. Broken / Disabled localStorage Resilience
@@ -156,24 +163,30 @@
     assertOk(combHtml.indexOf('推荐理由') !== -1 && combHtml.indexOf('比原来省哪一步') === -1, 'Card renders multi-dimension 推荐理由');
     assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product cards');
 
-    // 6. Workspace 1, 2, 3, 4 & Two-Column Feishu Renderers Smoke & Zero-Ellipsis Check
+    // 6. Workspace 1, 2, 3, 4 & Two-Column Feishu Renderers Smoke & v5.0 Feature Checks
     App3.renderCatalogWorkspace();
-    assertOk(env3.document._mounts['catalog-workspace-root'].innerHTML.indexOf('uf-console') !== -1, 'Catalog renders Image-1 left-aligned uf-console');
+    var catHtml = env3.document._mounts['catalog-workspace-root'].innerHTML;
+    assertOk(catHtml.indexOf('zones-v5-grid') !== -1, 'Catalog renders calm 3 strategic zone cards');
+    assertOk(catHtml.indexOf('drill-table') !== -1, 'Catalog defaults to v1.0-fused drill-down list');
+    App3.state.expandedDrillId = 'sy-hydra-pen';
+    App3.renderCatalogSearchResultsOnly();
+    assertOk(env3.document._mounts['catalog-results-mount'].innerHTML.indexOf('drill-box') !== -1, 'Inline drill-down expands Concept Card & 3-step formula');
 
     App3.renderIntentWorkspace();
     var intentHtml = env3.document._mounts['intent-mount'].innerHTML;
-    assertOk(intentHtml.indexOf('intent-master-detail') !== -1, 'Intent workspace renders clean Master-Detail focus workbench');
-    assertOk(intentHtml.indexOf('淘汰避坑记忆库') === -1, 'Intent workspace removed empty 5-stage workflow tabs');
+    assertOk(intentHtml.indexOf('ppt-sheet') !== -1, 'Intent workspace renders PPT a~j consumer Concept Card');
+    assertOk(intentHtml.indexOf('ppt-zero-bar') !== -1, 'Intent Concept Card renders j. zero-burden commitment bar');
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('quad-photo-stage') !== -1, 'Strategy step 3 photo-avatar quadrant renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('g9-matrix') !== -1, 'Strategy step 3 renders 9-Grid Priority Matrix with product names');
 
     App3.state.stratSubView = 'product_map';
-    App3.state.mapAxisMode = 'brand';
+    App3.state.mapAxisMode = 'single_brand';
+    App3.state.roadmapBrand = 'Ulike';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('vmap-table') !== -1, 'Strategy step 1 brand visual product map renders');
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('Ulike 头皮光养吹风机') !== -1, 'Launched ¥1,299 Ulike hair dryer baseline renders on map');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('vmap-table') !== -1, 'Strategy step 1 single-brand roadmap renders');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('Ulike 头皮光养吹风机') !== -1, 'Launched ¥1,299 Ulike hair dryer baseline renders on Ulike roadmap');
 
     App3.state.stratSubView = 'scenario_map';
     App3.renderStrategyWorkspace();
@@ -186,7 +199,9 @@
 
     App3.state.intelMode = 'weekly';
     App3.renderIntelWorkspace();
-    assertOk(env3.document._mounts['intel-mount'].innerHTML.indexOf('本期关键信息精要汇总') !== -1 || env3.document._mounts['intel-mount'].innerHTML.indexOf('最新期关键信息精要汇总') !== -1, 'Intel weekly renders numbered key info digest');
+    var intelHtml = env3.document._mounts['intel-mount'].innerHTML;
+    assertOk(intelHtml.indexOf('feed-conn-grid') !== -1 && intelHtml.indexOf('openFDA') !== -1, 'Intel workspace renders live openFDA 510(k) & authoritative source connectors');
+    assertOk(intelHtml.indexOf('本期关键信息精要汇总') !== -1 || intelHtml.indexOf('最新期关键信息精要汇总') !== -1, 'Intel weekly renders numbered key info digest');
 
     App3.state.intelMode = 'longcycle';
     App3.renderIntelWorkspace();

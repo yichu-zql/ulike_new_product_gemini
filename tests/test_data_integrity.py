@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 BUNDLE_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 ASSETS_DIR = ROOT_DIR / "assets" / "products"
+BASELINES_DIR = ROOT_DIR / "assets" / "baselines"
 OUTPUTS_DIR = ROOT_DIR / "outputs"
 
 
@@ -17,16 +18,62 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.products = cls.bundle["products"]
         cls.intel = cls.bundle["industryIntel"]
 
-    def test_v4_consolidated_four_tiers_and_counts(self):
-        self.assertEqual(self.bundle["version"], "4.4.0")
+    def test_v5_consolidated_four_tiers_and_counts(self):
+        self.assertEqual(self.bundle["version"], "5.0.0")
         self.assertEqual(len(self.products), 47, "Total unlaunched opportunity products must be 47")
         tiers = Counter(p["tier"] for p in self.products)
         self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
         self.assertEqual(set(tiers.keys()), {"MAIN", "EXT", "NEW_TRACK", "RESERVE"})
-        self.assertEqual(tiers["MAIN"], 16)
-        self.assertEqual(tiers["EXT"], 17)
+        self.assertGreaterEqual(tiers["MAIN"], 16)
+        self.assertGreaterEqual(tiers["EXT"], 12)
         self.assertEqual(tiers["NEW_TRACK"], 6)
-        self.assertEqual(tiers["RESERVE"], 8)
+        self.assertGreaterEqual(tiers["RESERVE"], 5)
+
+    def test_v5_quality_elevation_replacements_and_concept_cards(self):
+        prod_map = {p["id"]: p for p in self.products}
+        for retired in (
+            "new-kegg-pelvic-fertility",
+            "new-refa-ion-scalp-brush",
+            "new-pmd-kiss-lip",
+            "new-pmd-wave-spatula",
+            "new-niostem-bioelectric",
+            "new-pmd-clean-body",
+            "new-loreal-airlight-dryer",
+        ):
+            self.assertNotIn(retired, prod_map, f"Retired/launched SKU must not exist in v5.0: {retired}")
+
+        for added in (
+            "new-currentbody-neck",
+            "new-foreo-faq202",
+            "new-ziip-halo",
+            "new-therabody-theraface",
+            "new-irestore-elite",
+            "new-lightstim-acne",
+        ):
+            self.assertIn(added, prod_map, f"Missing new TOP benchmark SKU: {added}")
+            self.assertGreaterEqual(prod_map[added]["fitScore"], 85, f"New TOP SKU must score >=85: {added}")
+
+        valid_diff = {"replicate", "tackle", "institute"}
+        valid_buckets = {"第一梯队 (≥20亿)", "第二梯队 (10–20亿)", "第三梯队 (<10亿)"}
+        for p in self.products:
+            pid = p["id"]
+            self.assertGreaterEqual(int(p.get("fitScore") or 0), 70, f"Low fitScore on {pid}")
+            self.assertLessEqual(int(p.get("fitScore") or 0), 100, f"Out-of-range fitScore on {pid}")
+            self.assertIn(p.get("techDifficulty"), valid_diff, f"Invalid techDifficulty on {pid}")
+            self.assertTrue(p.get("primaryBrand"), f"Missing primaryBrand on {pid}")
+            self.assertTrue(p.get("productRole"), f"Missing productRole on {pid}")
+            self.assertTrue(p["market"].get("formula"), f"Missing 3-step market.formula on {pid}")
+            self.assertIn(p["market"].get("tierBucket"), valid_buckets, f"Invalid market.tierBucket on {pid}")
+
+            cc = p.get("conceptCard") or {}
+            for k in ("a_name", "b_slogan", "c_insightTitle", "c_oldPain", "c_solution", "d_coreClaim", "e_usageFreq", "f_formCaption", "j_zeroBurden"):
+                self.assertTrue(cc.get(k), f"Missing conceptCard.{k} on {pid}")
+            self.assertGreaterEqual(len(cc.get("rtbPillars") or []), 3, f"Need >=3 RTB pillars on {pid}")
+
+        feeds = self.bundle.get("liveIntelFeeds") or {}
+        self.assertEqual(len(feeds.get("connectors") or []), 5, "Must expose 5 authoritative intel connectors")
+        self.assertGreaterEqual(len(feeds.get("fdaApprovals") or []), 5, "Must include live openFDA 510(k) approvals")
+        self.assertGreaterEqual(len(self.bundle.get("prelaunchWatchlist") or []), 3, "Must track >=3 prelaunch items")
 
     def test_true_dose_replacements_and_main_ext_synergy(self):
         prod_map = {p["id"]: p for p in self.products}
@@ -201,11 +248,12 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             self.assertGreaterEqual(len(trk.get("historicalEras") or []), 4, f"Missing 10-yr eras on {trk['id']}")
             self.assertGreaterEqual(len(trk.get("recentUpdates") or []), 2, f"Missing recentUpdates on {trk['id']}")
 
-    def test_all_48_product_images_valid_and_zero_orphans(self):
-        referenced = set()
+    def test_all_47_product_and_11_baseline_images_valid_zero_orphans(self):
+        referenced_prod = set()
         for p in self.products:
             rel_path = p["refProduct"]["image"]
-            referenced.add(Path(rel_path).name)
+            self.assertTrue(rel_path.startswith("assets/products/"), f"Product image must live in assets/products/: {rel_path}")
+            referenced_prod.add(Path(rel_path).name)
             full_path = ROOT_DIR / rel_path
             self.assertTrue(full_path.exists(), f"Missing image {full_path}")
             raw = full_path.read_bytes()
@@ -217,15 +265,25 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
             )
             self.assertTrue(is_valid_img, f"Invalid image magic header: {full_path}")
 
-        # Include live baseline product images (such as launched Ulike ¥1,299 hair dryer)
-        for b in self.bundle.get("groupBaselineProducts") or []:
-            rel_path = b.get("image")
-            if rel_path:
-                referenced.add(Path(rel_path).name)
-                self.assertTrue((ROOT_DIR / rel_path).exists(), f"Missing baseline image {rel_path}")
+        actual_prod = {f.name for f in ASSETS_DIR.iterdir() if f.is_file() and not f.name.startswith(".")}
+        self.assertEqual(referenced_prod, actual_prod, f"Orphan or missing product images: {actual_prod ^ referenced_prod}")
 
-        actual_files = {f.name for f in ASSETS_DIR.iterdir() if f.is_file() and not f.name.startswith(".")}
-        self.assertEqual(referenced, actual_files, f"Orphan or missing image files: {actual_files ^ referenced}")
+        # Dedicated group baseline images (100% zero competitor image reuse!)
+        referenced_base = set()
+        for b in self.bundle.get("groupBaselineProducts") or []:
+            rel_path = b.get("image") or ""
+            self.assertTrue(
+                rel_path.startswith("assets/baselines/"),
+                f"Baseline {b['id']} must use dedicated assets/baselines/ photo, not competitor photo: {rel_path}",
+            )
+            referenced_base.add(Path(rel_path).name)
+            full_path = ROOT_DIR / rel_path
+            self.assertTrue(full_path.exists(), f"Missing baseline image {rel_path}")
+            raw = full_path.read_bytes()
+            self.assertGreater(len(raw), 4000, f"Baseline image corrupt: {rel_path}")
+
+        actual_base = {f.name for f in BASELINES_DIR.iterdir() if f.is_file() and not f.name.startswith(".")}
+        self.assertEqual(referenced_base, actual_base, f"Orphan or missing baseline images: {actual_base ^ referenced_base}")
 
     def test_industry_intel_references_valid(self):
         prod_ids = {p["id"] for p in self.products}

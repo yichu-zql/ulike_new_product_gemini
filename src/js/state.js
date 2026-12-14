@@ -109,14 +109,21 @@
     stickyMatrixExpanded: false,
     macroExpanded: false,
 
-    // Primary Catalog Viewing Axis
+    // Primary Catalog Viewing Axis (v5.0: Default to calm v1.0-inspired Smooth List Drill-Down!)
     catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
     roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
-    viewMode: 'grid',              // 'grid' | 'table'
+    viewMode: 'drill_list',        // 'drill_list' (default v1.0 smooth list + inline Concept Card) | 'grid' | 'table'
+    expandedDrillId: null,         // Inline expanded concept card row in drill_list mode
+    activeZone: 'ALL',             // 'ALL' | 'shuyuan' | 'new_track'
+    onlyHighFit: false,            // Filter fitScore >= 85
+    hideIntentItems: false,        // Blind review filter: exclude items already in intent pool
+    techDiffFilter: 'ALL',         // 'ALL' | 'replicate' | 'tackle' | 'institute'
+    tierBucketFilter: 'ALL',       // 'ALL' | '第一梯队 (≥20亿)' | '第二梯队 (10–20亿)' | '第三梯队 (<10亿)'
+    catalogSort: 'fit_desc',       // 'fit_desc' | 'market_desc' | 'price_asc' | 'default'
     tableColPreset: 'full',        // 'full' | 'compact'
     tableSortKey: 'default',       // 'default' | 'market' | 'price'
     tableSortDir: 'desc',          // 'desc' | 'asc'
-    spotlightExpanded: true,       // Default-state Top-3 Editorial Spotlight strip
+    spotlightExpanded: true,       // Default-state Top-3 Editorial Spotlight strip in grid mode
 
     // Scalable Opportunity Track Directory Sub-State
     oppTrackCamp: 'ALL',           // 'ALL' | 'new_month' | 'independent' | 'existing'
@@ -138,16 +145,18 @@
     onlySignalUpgrade: false,
     search: '',
 
-    // Intent Deepening Workbench State (v4.4: Master-Detail Focus Workbench + Compact Summary Table)
-    intentViewMode: 'focus',       // 'focus' (Left Queue + Right Single-SKU Deepening) | 'table' (Compact 5-Col Overview)
+    // Intent Deepening Workbench State (v5.0: Master-Detail + PPT a~j Standard Concept Card)
+    intentViewMode: 'focus',       // 'focus' (Left Queue + Right PPT Concept Card) | 'table' (Compact Overview)
+    intentSubTab: 'concept',       // 'concept' (PPT a~j) | 'hammer' (Marketing Visualization) | 'competitor' (TOP Teardown)
     intentBrandFilter: 'ALL',
     intentSelectedId: null,
     intentSearch: '',
     editingPrdId: null,
 
-    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Product Map -> Step 2 Persona 24H Swimlanes -> Step 3 Photo Quadrant)
+    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Single-Brand Roadmap -> Step 2 Persona 24H Swimlanes -> Step 3 9-Grid Priority Matrix)
     stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble'
-    mapAxisMode: 'brand',          // 'brand' (5 Brand Camps x 4 Price Bands, zero scroll) | 'track' (9 Tracks x 4 Price Bands)
+    mapAxisMode: 'single_brand',   // 'single_brand' (default per 12/14 meeting) | 'brand' (5 camps) | 'track' (9 tracks)
+    roadmapBrand: 'Ulike',         // 'Ulike' | '极萌' | '金茉' | '术原' | '新赛道孵化'
     stratPeriod: 'ALL',
     stratBrand: 'ALL',
     stratCategory: 'ALL',
@@ -250,6 +259,22 @@
     if (state.marketLevel !== 'ALL') {
       crumbs.push({ key: 'marketLevel', label: `口径: ${state.marketLevel}` });
     }
+    if (state.activeZone && state.activeZone !== 'ALL') {
+      crumbs.push({ key: 'activeZone', label: `专区: ${state.activeZone === 'shuyuan' ? '术原·超导护肤' : '跨界消费医疗新赛道'}` });
+    }
+    if (state.onlyHighFit) {
+      crumbs.push({ key: 'onlyHighFit', label: '🎯 高匹配≥85分' });
+    }
+    if (state.hideIntentItems) {
+      crumbs.push({ key: 'hideIntentItems', label: '🙈 盲审未入意向' });
+    }
+    if (state.techDiffFilter && state.techDiffFilter !== 'ALL') {
+      const tdLbl = { replicate: '产线直复', tackle: '局部攻坚', institute: '研究院预研' }[state.techDiffFilter] || state.techDiffFilter;
+      crumbs.push({ key: 'techDiffFilter', label: `技术难度: ${tdLbl}` });
+    }
+    if (state.tierBucketFilter && state.tierBucketFilter !== 'ALL') {
+      crumbs.push({ key: 'tierBucketFilter', label: `机会盘: ${state.tierBucketFilter}` });
+    }
     if (state.onlySignalUpgrade) {
       crumbs.push({ key: 'onlySignalUpgrade', label: '🔥 仅信号升级' });
     }
@@ -261,6 +286,8 @@
 
   function clearSingleFilter(key) {
     if (key === 'onlySignalUpgrade') state.onlySignalUpgrade = false;
+    else if (key === 'onlyHighFit') state.onlyHighFit = false;
+    else if (key === 'hideIntentItems') state.hideIntentItems = false;
     else if (key === 'search') state.search = '';
     else if (Object.prototype.hasOwnProperty.call(state, key)) state[key] = 'ALL';
   }
@@ -275,6 +302,11 @@
     state.track = 'ALL';
     state.marketLevel = 'ALL';
     state.onlySignalUpgrade = false;
+    state.activeZone = 'ALL';
+    state.onlyHighFit = false;
+    state.hideIntentItems = false;
+    state.techDiffFilter = 'ALL';
+    state.tierBucketFilter = 'ALL';
     state.search = '';
     state.selectedOppTrackId = 'ALL';
     state.oppTrackCamp = 'ALL';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v4.4</title>
+  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v5.0</title>
   <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 左对齐紧凑筛选控制台、四大业务分类整合、集团赛道×价格带产品地图、产品场景三维矩阵、十年长周期历史演进雷达与飞书周一09:10双栏零截断早报引擎" />
   <script>
     (function () {
@@ -16,9 +16,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="src/styles/tokens.css?v=4.4.0" />
-  <link rel="stylesheet" href="src/styles/layout.css?v=4.4.0" />
-  <link rel="stylesheet" href="src/styles/components.css?v=4.4.0" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=5.0.0" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=5.0.0" />
+  <link rel="stylesheet" href="src/styles/components.css?v=5.0.0" />
 </head>
 <body>
   <!-- Sticky Global Topbar -->
@@ -29,7 +29,7 @@
         <div>
           <div class="brand-title">
             <span>由莱集团 · 机会新品决策引擎</span>
-            <span class="batch-pill">v4.4 · 12月13日 第3周</span>
+            <span class="batch-pill">v5.0 · 12月14日 第3周</span>
           </div>
           <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 新赛道跨界孵化</div>
         </div>
@@ -142,18 +142,32 @@
     </div>
   </div>
 
+  <!-- Pre-Launch Frontier Watchlist Modal (Inspired by v1.0 未上市专区) -->
+  <div class="modal-backdrop" id="prelaunch-modal-backdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="prelaunch-modal-title" style="max-width:880px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h3 id="prelaunch-modal-title" style="font-size:17px;font-weight:800;">🔭 未上市前沿追踪专区（每周核查上市进度）</h3>
+          <p style="font-size:12px;color:var(--fg-muted);margin-top:2px;">已收录尚未正式开售的前沿消费医疗物种，标明预计上市时间、信息来源与每周核查状态</p>
+        </div>
+        <button type="button" class="btn-outline" id="prelaunch-modal-close">✕ 关闭</button>
+      </div>
+      <div id="prelaunch-modal-mount"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Local Bundled Dataset & Modular Application Scripts (Zero External CDN Dependency) -->
-  <script src="data/processed/hub_bundle_v3.js?v=4.4.0"></script>
-  <script src="src/js/state.js?v=4.4.0"></script>
-  <script src="src/js/render-catalog.js?v=4.4.0"></script>
-  <script src="src/js/render-intent.js?v=4.4.0"></script>
-  <script src="src/js/render-strategy.js?v=4.4.0"></script>
-  <script src="src/js/render-intel.js?v=4.4.0"></script>
-  <script src="src/js/render-drawer.js?v=4.4.0"></script>
-  <script src="src/js/render-feishu.js?v=4.4.0"></script>
-  <script src="src/js/main.js?v=4.4.0"></script>
+  <script src="data/processed/hub_bundle_v3.js?v=5.0.0"></script>
+  <script src="src/js/state.js?v=5.0.0"></script>
+  <script src="src/js/render-catalog.js?v=5.0.0"></script>
+  <script src="src/js/render-intent.js?v=5.0.0"></script>
+  <script src="src/js/render-strategy.js?v=5.0.0"></script>
+  <script src="src/js/render-intel.js?v=5.0.0"></script>
+  <script src="src/js/render-drawer.js?v=5.0.0"></script>
+  <script src="src/js/render-feishu.js?v=5.0.0"></script>
+  <script src="src/js/main.js?v=5.0.0"></script>
 </body>
 </html>

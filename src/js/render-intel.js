@@ -275,6 +275,93 @@
     `;
   }
 
+  function renderLiveAuthorityFeedsPanel() {
+    const feeds = BUNDLE.liveIntelFeeds || { connectors: [], fdaApprovals: [], rssHighlights: [] };
+    const connectors = feeds.connectors || [];
+    const fdaList = feeds.fdaApprovals || [];
+    const rssList = feeds.rssHighlights || [];
+    if (!connectors.length && !fdaList.length) return '';
+
+    const statusBadge = (st, cnt) => {
+      if (st === 'connected') return `<span class="rec-pill rec-重点推荐" style="background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border);">● 已直连 (${cnt}条)</span>`;
+      if (st === 'cached_fallback') return `<span class="rec-pill rec-协同推荐">● 缓存兜底 (${cnt}条)</span>`;
+      return `<span class="plat-pill">⚙ 开源桥接就绪 · 填URL即开</span>`;
+    };
+
+    return `
+      <section class="panel-card" style="margin-bottom:14px;border-left:4px solid var(--ok);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:14.5px;color:var(--fg);">📡 权威行业情报源 API 与开源桥接看板（openFDA 官方实时直连 + 青眼/聚美丽/雪球/头豹接口）</strong>
+            <div style="font-size:11.5px;color:var(--fg-muted);margin-top:2px;">同步时间：${esc((feeds.syncedAt || '2026-12-14').replace('T', ' ').replace('Z', ' UTC'))} ｜ 零封号合规方案：公开 API 直连 + GitHub 开源 WeWe-RSS / RSSHub 私有化桥接</div>
+          </div>
+        </div>
+
+        <div class="feed-conn-grid">
+          ${connectors.map((c) => `
+            <div class="feed-conn-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:12px;color:var(--fg);">${esc(c.name)}</strong>
+                ${statusBadge(c.status, c.fetchedCount)}
+              </div>
+              <div style="font-size:11px;color:var(--fg-secondary);line-height:1.45;margin-top:4px;">${esc(c.notes)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;color:var(--fg-muted);">
+                <span>频率：${esc(c.cadence)}</span>
+                ${c.githubProject ? `<a href="${esc(c.githubProject)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">GitHub 开源项目 ↗</a>` : '<span>官方开放接口</span>'}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${fdaList.length ? `
+          <details open style="margin-top:11px;border-top:1px solid var(--border);padding-top:10px;">
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--fg);margin-bottom:8px;">
+              🇺🇸 openFDA 510(k) 实时抓取 · 最新全球家用激光 / LED / 生发光疗仪过审榜单（${fdaList.length} 条一手监管动态）
+            </summary>
+            <div style="overflow-x:auto;">
+              <table class="lc-ms-table">
+                <thead>
+                  <tr>
+                    <th style="width:100px;">获批日期</th>
+                    <th style="width:92px;">510(k) K号</th>
+                    <th style="width:230px;">申请企业（含竞品预警）</th>
+                    <th>获批设备名称（点击直达 FDA 官网核验）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${fdaList.map((r) => `
+                    <tr>
+                      <td style="font-family:var(--font-mono);font-weight:700;white-space:nowrap;">${esc(r.decisionDate)}</td>
+                      <td><a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link" style="font-family:var(--font-mono);">${esc(r.kNumber)} ↗</a></td>
+                      <td style="font-weight:700;color:var(--fg);">${esc(r.applicant)}</td>
+                      <td style="color:var(--fg-secondary);">${esc(r.deviceName)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        ` : ''}
+
+        ${rssList.length ? `
+          <details style="margin-top:9px;border-top:1px dashed var(--border);padding-top:8px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">
+              📰 海外公开医疗器械 RSS 实时抓取快讯（MedTech Dive 等 · ${rssList.length} 条）
+            </summary>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:7px;">
+              ${rssList.map((it) => `
+                <div style="font-size:12px;display:flex;justify-content:space-between;gap:10px;">
+                  <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">${esc(it.title)} ↗</a>
+                  <span style="font-size:11px;color:var(--fg-muted);white-space:nowrap;">${esc(it.sourceName || 'RSS')}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        ` : ''}
+      </section>
+    `;
+  }
+
   function renderIntelWorkspace() {
     const activeEl = document.activeElement;
     const wasRadarSearch = activeEl && activeEl.getAttribute && activeEl.getAttribute('data-radar-search') === '1';
@@ -415,6 +502,7 @@
       <div class="intel-layout">
         <aside>${periodTreeHtml}</aside>
         <div>
+          ${renderLiveAuthorityFeedsPanel()}
           ${renderPeriodKeyInfoOverview(intel)}
           ${typeFilterBar}
           ${catPills}

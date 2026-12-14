@@ -945,8 +945,8 @@
       "ulikeImplication": "极萌可快速跟进内置胜肽喷雾的头面筋膜电梳；Ulike以负离子声波洗头梳做百元拉新，向上承接2499元二类激光育发发箍。",
       "relatedProductIds": [
         "new-panasonic-vitalift-brush",
-        "new-refa-ion-scalp-brush",
-        "salonia-current-pointer"
+        "salonia-current-pointer",
+        "new-irestore-elite"
       ],
       "sourceName": "魔镜洞察 / 日经Trendy",
       "sourceUrl": "https://prtimes.jp/",
@@ -1022,8 +1022,8 @@
       "ulikeImplication": "Ulike头皮线短期主推二类械字号「90秒拨发导光激光育发箍」快速破亿，研发实验室同步立项预研「光电+生物电干细胞」下一代双模技术。",
       "relatedProductIds": [
         "new-hairmax-laserband",
-        "new-niostem-bioelectric",
-        "new-breo-scalp-infuser"
+        "new-breo-scalp-infuser",
+        "new-irestore-elite"
       ],
       "sourceName": "HairMax / Niostem Clinical",
       "sourceUrl": "https://niostem.com/",
@@ -1334,12 +1334,18 @@
       "name": "Ulike 头皮光养吹风机（2026年12月10日已上市 · 汝窑粉/星辉紫）",
       "shortName": "Ulike 头皮光养吹风机",
       "roleNote": "12/10已上市现有品 · 红光护发基线",
-      "image": "assets/products/new-loreal-airlight-dryer.webp",
+      "image": "assets/baselines/base-ulike-hairdryer.jpg",
       "opportunityTrackId": "trk-daily-opto",
       "priceBand": "band_mass",
       "priceRMB": 1299,
       "status": "in_market",
-      "scaleNote": "2026年12月10日正式全渠道开售（¥1,299），独家头皮光养专利+中科院技术转化+创新跑道风道，验证集团“高频刚需×光科技”首战落地"
+      "scaleNote": "2026年12月10日正式全渠道开售（¥1,299），独家头皮光养专利+中科院技术转化+创新跑道风道，验证集团“高频刚需×光科技”首战落地",
+      "brandProductLine": "头皮与护发光学线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": [
+        "nt-redlight-straightener",
+        "new-irestore-elite"
+      ]
     },
     {
       "id": "base-ulike-air10",
@@ -1347,12 +1353,15 @@
       "name": "Ulike Air3 / Air10 蓝宝石冰点脱毛仪",
       "shortName": "Ulike Air10 冰点脱毛仪",
       "roleNote": "全球脱毛第一百亿现金牛",
-      "image": "assets/products/tria-smoothbeauty.webp",
+      "image": "assets/baselines/base-ulike-air10.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_core",
       "priceRMB": 1899,
       "status": "in_market",
-      "scaleNote": "全球脱毛仪市占率第一，集团核心现金牛与蓝宝石冰点心智锚点"
+      "scaleNote": "全球脱毛仪市占率第一，集团核心现金牛与蓝宝石冰点心智锚点",
+      "brandProductLine": "光学脱毛线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": []
     },
     {
       "id": "base-ulike-queen-led",
@@ -1360,12 +1369,17 @@
       "name": "Ulike 白皇后美容大排灯",
       "shortName": "Ulike 白皇后大排灯",
       "roleNote": "全身光学美肤老客基本盘",
-      "image": "assets/products/new-jovs-4d-laser-mask.png",
+      "image": "assets/baselines/base-ulike-queen-led.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_luxury",
       "priceRMB": 3299,
       "status": "in_market",
-      "scaleNote": "已建立高客单光学美容心智，为眼周/精华耗材提供现成老客流量池"
+      "scaleNote": "已建立高客单光学美容心智，为眼周/精华耗材提供现成老客流量池",
+      "brandProductLine": "面部光学抗衰线",
+      "productRole": "▲ 形象现有品",
+      "iterationNextIds": [
+        "tria-smoothbeauty"
+      ]
     },
     {
       "id": "base-ulike-clearpro",
@@ -1373,12 +1387,17 @@
       "name": "Ulike 超光炮光子嫩肤仪",
       "shortName": "Ulike 超光炮光子嫩肤",
       "roleNote": "院线黑金DPL家用化标杆",
-      "image": "assets/products/new-nira-pro-laser.webp",
+      "image": "assets/baselines/base-ulike-clearpro.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_luxury",
       "priceRMB": 3499,
       "status": "in_market",
-      "scaleNote": "院线黑金DPL强脉冲光家用化标杆，承接熟龄抗衰高净值客群"
+      "scaleNote": "院线黑金DPL强脉冲光家用化标杆，承接熟龄抗衰高净值客群",
+      "brandProductLine": "面部光学抗衰线",
+      "productRole": "▲ 形象现有品",
+      "iterationNextIds": [
+        "tria-smoothbeauty"
+      ]
     },
     {
       "id": "base-jmoon-iron",
@@ -1386,12 +1405,18 @@
       "name": "极萌大熨斗 / 胶原炮射频美容仪",
       "shortName": "极萌 大熨斗 / 胶原炮",
       "roleNote": "抖音极速大导头抗衰主力",
-      "image": "assets/products/new-medicube-ultratune.jpg",
+      "image": "assets/baselines/base-jmoon-iron.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_core",
       "priceRMB": 1999,
       "status": "in_market",
-      "scaleNote": "极速大导头抗衰主力，三类射频清退期急需免凝胶微电流接棒"
+      "scaleNote": "极速大导头抗衰主力，三类射频清退期急需免凝胶微电流接棒",
+      "brandProductLine": "轮廓紧致抗衰线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": [
+        "new-medicube-ultratune",
+        "new-ziip-halo"
+      ]
     },
     {
       "id": "base-jmoon-led",
@@ -1399,12 +1424,17 @@
       "name": "极萌折叠大排灯 / 透皮胶原光美容仪",
       "shortName": "极萌 折叠大排灯",
       "roleNote": "抖音年增+57%高爆光学线",
-      "image": "assets/products/new-solawave-eye-pro.webp",
+      "image": "assets/baselines/base-jmoon-led.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_core",
       "priceRMB": 2399,
       "status": "in_market",
-      "scaleNote": "抖音光学美容仪爆发主力（同比+57%），可顺势连带美眼盾与光敏精华"
+      "scaleNote": "抖音光学美容仪爆发主力（同比+57%），可顺势连带美眼盾与光敏精华",
+      "brandProductLine": "极速光疗与眼周线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": [
+        "new-solawave-eye-pro"
+      ]
     },
     {
       "id": "base-jmoon-hair",
@@ -1412,12 +1442,17 @@
       "name": "极萌小羊脱毛仪",
       "shortName": "极萌 小羊脱毛仪",
       "roleNote": "年轻客群亲民入门入口",
-      "image": "assets/products/new-pmd-clean-body.jpg",
+      "image": "assets/baselines/base-jmoon-hair.jpg",
       "opportunityTrackId": "trk-body-pore",
       "priceBand": "band_mass",
       "priceRMB": 1199,
       "status": "in_market",
-      "scaleNote": "年轻消费群体入门亲民线，与身体刷/净痘仪客群高度重合"
+      "scaleNote": "年轻消费群体入门亲民线，与身体刷/净痘仪客群高度重合",
+      "brandProductLine": "身体塑形与脱毛线",
+      "productRole": "● 引流现有品",
+      "iterationNextIds": [
+        "bear2body"
+      ]
     },
     {
       "id": "base-gemo-4r",
@@ -1425,12 +1460,17 @@
       "name": "金茉 4R 胶原机 / 奢金光疗面罩",
       "shortName": "金茉 4R胶原机 / 奢金罩",
       "roleNote": "瑞士高奢高净值抗衰旗舰",
-      "image": "assets/products/new-yaman-medilift-vface.webp",
+      "image": "assets/baselines/base-gemo-4r.jpg",
       "opportunityTrackId": "trk-rf-alt-antiaging",
       "priceBand": "band_luxury",
       "priceRMB": 4299,
       "status": "in_market",
-      "scaleNote": "定位瑞士高奢抗衰，客单价锚定 ¥3,500–¥5,000+ 院线级阵地"
+      "scaleNote": "定位瑞士高奢抗衰，客单价锚定 ¥3,500–¥5,000+ 院线级阵地",
+      "brandProductLine": "高奢院线抗衰线",
+      "productRole": "▲ 形象现有品",
+      "iterationNextIds": [
+        "new-nira-pro-laser"
+      ]
     },
     {
       "id": "base-gemo-eye",
@@ -1438,12 +1478,17 @@
       "name": "金茉高奢眼部抗衰套组",
       "shortName": "金茉 高奢眼部抗衰套组",
       "roleNote": "高奢眼周精细抗衰基线",
-      "image": "assets/products/new-yaman-medilift-eye.webp",
+      "image": "assets/baselines/base-gemo-eye.jpg",
       "opportunityTrackId": "trk-eye-lip-precision",
       "priceBand": "band_core",
       "priceRMB": 2199,
       "status": "in_market",
-      "scaleNote": "高净值人群眼周精细抗衰，需补充抚纹精修笔与高奢激光笔"
+      "scaleNote": "高净值人群眼周精细抗衰，需补充抚纹精修笔与高奢激光笔",
+      "brandProductLine": "高奢眼唇与微雾精护线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": [
+        "new-yaman-medilift-eye"
+      ]
     },
     {
       "id": "base-shuyuan-hydro",
@@ -1451,12 +1496,18 @@
       "name": "术原无创水光超导仪 + 专研次抛精华",
       "shortName": "术原 水光超导仪+次抛",
       "roleNote": "医美水光维持期种子基本盘",
-      "image": "assets/products/sy-hydra-pen.webp",
+      "image": "assets/baselines/base-shuyuan-hydro.jpg",
       "opportunityTrackId": "trk-transdermal-consumable",
       "priceBand": "band_core",
       "priceRMB": 1899,
       "status": "in_market",
-      "scaleNote": "切入医美水光术后维持期，卡匣导入笔与微雾仪将加速耗材复购闭环"
+      "scaleNote": "切入医美水光术后维持期，卡匣导入笔与微雾仪将加速耗材复购闭环",
+      "brandProductLine": "无创水光超导线",
+      "productRole": "★ 主销现有品",
+      "iterationNextIds": [
+        "sy-hydra-pen",
+        "new-droplette-mist"
+      ]
     },
     {
       "id": "base-shuyuan-mask",
@@ -1464,12 +1515,17 @@
       "name": "术原医用械字号术后修护敷料 / 精华",
       "shortName": "术原 械字号修护次抛敷料",
       "roleNote": "高频耗材引流与复购底座",
-      "image": "assets/products/sy-light-serum.webp",
+      "image": "assets/baselines/base-shuyuan-mask.jpg",
       "opportunityTrackId": "trk-transdermal-consumable",
       "priceBand": "band_entry",
       "priceRMB": 299,
       "status": "in_market",
-      "scaleNote": "耗材引流与复购底座，可与微晶印章及光疗伴侣精华共享供应链"
+      "scaleNote": "耗材引流与复购底座，可与微晶印章及光疗伴侣精华共享供应链",
+      "brandProductLine": "院线修护与耗材线",
+      "productRole": "◆ 耗材现有品",
+      "iterationNextIds": [
+        "co2lift-carboxy"
+      ]
     }
   ],
   "scenarioMatrix": [
@@ -1646,10 +1702,10 @@
             "base-ulike-air10"
           ],
           "oppIds": [
-            "new-refa-ion-scalp-brush"
+            "new-therabody-theraface"
           ],
           "blankHint": "",
-          "story": "现有品 Air10 脱毛仪获客 → 沐浴连带 ¥499 负离子头皮洗发梳，解决出油扁塌。"
+          "story": "现有品 Air10 脱毛仪获客 → 连带 ¥1,899 多头光疗筋膜美容仪，洗后 6 分钟拨筋解压+提拉。"
         },
         "vanity_night": {
           "liveIds": [
@@ -1820,6 +1876,135 @@
           "story": "睡前胸口放置 ¥1,299 迷走神经声波减压石 10 分钟，主动降皮质醇进入深睡状态。"
         }
       }
+    }
+  ],
+  "brandProductLines": {
+    "Ulike": [
+      {
+        "id": "ul-hair",
+        "name": "光学脱毛线",
+        "sub": "核心现金牛 · 蓝宝石冰点"
+      },
+      {
+        "id": "ul-face",
+        "name": "面部光学抗衰线",
+        "sub": "大排灯 / 超光炮 / 点阵激光"
+      },
+      {
+        "id": "ul-scalp",
+        "name": "头皮与护发光学线",
+        "sub": "已上市¥1299吹风机 / 激光育发"
+      },
+      {
+        "id": "ul-med",
+        "name": "居家消费医疗线",
+        "sub": "无侵入盆底 / 无烟艾灸 / 轻康复"
+      }
+    ],
+    "极萌": [
+      {
+        "id": "jm-lift",
+        "name": "轮廓紧致抗衰线",
+        "sub": "免凝胶微电流 / 纳米双波 / 拨筋"
+      },
+      {
+        "id": "jm-led",
+        "name": "极速光疗与眼周线",
+        "sub": "折叠大排灯 / 美眼盾 / 穿戴面罩"
+      },
+      {
+        "id": "jm-body",
+        "name": "身体塑形与脱毛线",
+        "sub": "小羊脱毛 / 防水身体仪 / 洁肤"
+      }
+    ],
+    "金茉": [
+      {
+        "id": "gm-anti",
+        "name": "高奢院线抗衰线",
+        "sub": "4R胶原机 / 1450nm无痛除皱激光"
+      },
+      {
+        "id": "gm-led",
+        "name": "高奢光疗抗衰线",
+        "sub": "4D微透镜面罩 / 8波段硅胶 / 颈胸罩"
+      },
+      {
+        "id": "gm-eye",
+        "name": "高奢眼唇与微雾精护线",
+        "sub": "眼部套组 / 水光蒸脸舱 / 抚纹笔"
+      }
+    ],
+    "术原": [
+      {
+        "id": "sy-hydro",
+        "name": "无创水光超导线",
+        "sub": "卡匣水光笔 / 超音速微雾 / 口红水光棒"
+      },
+      {
+        "id": "sy-mask",
+        "name": "院线修护与耗材线",
+        "sub": "械字号敷料 / 碳氧焕肤 / 微晶微针"
+      },
+      {
+        "id": "sy-spot",
+        "name": "局部精护与引流线",
+        "sub": "蓝红双光祛痘笔 / 精华导药梳"
+      }
+    ],
+    "新赛道孵化": [
+      {
+        "id": "nt-oral",
+        "name": "口腔牙周光电新赛道",
+        "sub": "贴龈光疗牙托 / 光电护龈冲牙器"
+      },
+      {
+        "id": "nt-pelvic",
+        "name": "女性经期盆腔轻医疗",
+        "sub": "850nm近红外+TENS隐形痛经带"
+      },
+      {
+        "id": "nt-sleep",
+        "name": "节律助眠与情绪神经",
+        "sub": "670nm日落助眠 / 迷走神经 / 无感监测"
+      },
+      {
+        "id": "nt-rehab",
+        "name": "居家激光轻康复",
+        "sub": "808nm模块化关节激光康复豆"
+      }
+    ]
+  },
+  "prelaunchWatchlist": [
+    {
+      "id": "pre-selfpowered-ion-mask",
+      "name": "自供电微电流离子导入生物面膜",
+      "expectedLaunch": "2027 Q1（海外众筹样机阶段）",
+      "verifyStatus": "待上市 · 每周核查量产进度",
+      "lastChecked": "2026-12-14",
+      "sourceName": "CES Beauty Tech 前瞻与专利公报",
+      "sourceUrl": "https://www.ces.tech/",
+      "reason": "免主机免充电，撕开即靠水合微电池触发离子促渗，是术原次抛面膜耗材的终极形态。"
+    },
+    {
+      "id": "pre-needlefree-jet-serum",
+      "name": "掌心高压微射流无针水光导入仪",
+      "expectedLaunch": "2027 Q2（韩国院线微型化试产）",
+      "verifyStatus": "待上市 · 跟踪喷嘴防堵与泵体成本",
+      "lastChecked": "2026-12-14",
+      "sourceName": "K-Beauty Tech 供应链月报",
+      "sourceUrl": "https://www.personalcareinsights.com/",
+      "reason": "比电穿孔更接近院线真皮注射体感，但完全无针零出血，已列入术原前沿预研雷达。"
+    },
+    {
+      "id": "pre-multiwave-vcsel-patch",
+      "name": "超薄创可贴式 850nm VCSEL 激光抗皱眼贴",
+      "expectedLaunch": "2027 Q2（临床验证中）",
+      "verifyStatus": "待上市 · 关注柔性芯片良率",
+      "lastChecked": "2026-12-14",
+      "sourceName": "openFDA 预研与光学期刊追踪",
+      "sourceUrl": "https://open.fda.gov/",
+      "reason": "把激光源做成创可贴大小贴敷鱼尾纹/法令纹，真正做到“贴上即走、零存在感”的穿戴激光。"
     }
   ]
 }

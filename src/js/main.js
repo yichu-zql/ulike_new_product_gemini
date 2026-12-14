@@ -214,6 +214,56 @@
         return;
       }
 
+      // 2b. Jump directly to Intent Workbench PPT Concept Card for a given SKU
+      const jumpIntentBtn = target.closest('[data-jump-intent-concept]');
+      if (jumpIntentBtn) {
+        e.stopPropagation();
+        const pid = jumpIntentBtn.getAttribute('data-jump-intent-concept');
+        if (!App.isInIntentPool(pid)) {
+          App.setStage(pid, 'intent');
+        }
+        App.closeDrawer();
+        state.intentSelectedId = pid;
+        state.intentViewMode = 'focus';
+        state.intentSubTab = 'concept';
+        state.workspace = 'intent';
+        renderActiveWorkspace();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        App.showToast('已打开该品的 PPT「崔斯」标准产品概念卡 (a~j)');
+        return;
+      }
+
+      // 2c. v5.0 Strategic Zones, Prelaunch Modal, High-Fit, Blind Review & Export
+      const zoneBtn = target.closest('[data-zone-filter]');
+      if (zoneBtn) {
+        const z = zoneBtn.getAttribute('data-zone-filter');
+        state.activeZone = state.activeZone === z ? 'ALL' : z;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-open-prelaunch]')) {
+        if (App.openPrelaunchModal) App.openPrelaunchModal();
+        return;
+      }
+      if (target.closest('#prelaunch-modal-close') || target.id === 'prelaunch-modal-backdrop') {
+        if (App.closePrelaunchModal) App.closePrelaunchModal();
+        return;
+      }
+      if (target.closest('[data-toggle-highfit]')) {
+        state.onlyHighFit = !state.onlyHighFit;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-toggle-hide-intent]')) {
+        state.hideIntentItems = !state.hideIntentItems;
+        renderActiveWorkspace();
+        return;
+      }
+      if (target.closest('[data-export-blind-review]')) {
+        if (App.exportBlindReviewCSV) App.exportBlindReviewCSV();
+        return;
+      }
+
       // 3. Toggle Online PRD / Visual Hammer Editing in Intent Workbench
       const editPrdBtn = target.closest('[data-toggle-prd-edit]');
       if (editPrdBtn) {
@@ -311,6 +361,7 @@
         state.tier = (state.tier === v && v !== 'ALL') ? 'ALL' : v;
         if (tierBtn.getAttribute('data-clear-period-if-all') === '1') {
           state.period = 'ALL';
+          state.activeZone = 'ALL';
         }
         renderActiveWorkspace();
         return;
@@ -416,10 +467,18 @@
         return;
       }
 
-      // 11. Open Detail Drawer
+      // 11. Open Detail Drawer & v5.0 Drill-Down Row Toggle
       const detailTrigger = target.closest('[data-open-detail]');
       if (detailTrigger) {
+        e.stopPropagation();
         App.openDrawer(detailTrigger.getAttribute('data-open-detail'));
+        return;
+      }
+      const drillTrigger = target.closest('[data-toggle-drill]');
+      if (drillTrigger) {
+        const pid = drillTrigger.getAttribute('data-toggle-drill');
+        state.expandedDrillId = state.expandedDrillId === pid ? null : pid;
+        App.renderCatalogSearchResultsOnly();
         return;
       }
 
@@ -473,6 +532,12 @@
       const intentViewBtn = target.closest('[data-intent-view]');
       if (intentViewBtn) {
         state.intentViewMode = intentViewBtn.getAttribute('data-intent-view');
+        App.renderIntentWorkspace();
+        return;
+      }
+      const intentSubTabBtn = target.closest('[data-intent-subtab]');
+      if (intentSubTabBtn) {
+        state.intentSubTab = intentSubTabBtn.getAttribute('data-intent-subtab');
         App.renderIntentWorkspace();
         return;
       }
@@ -546,6 +611,13 @@
       const mapAxisBtn = target.closest('[data-map-axis]');
       if (mapAxisBtn) {
         state.mapAxisMode = mapAxisBtn.getAttribute('data-map-axis');
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const roadmapBrandBtn = target.closest('[data-roadmap-brand]');
+      if (roadmapBrandBtn) {
+        state.roadmapBrand = roadmapBrandBtn.getAttribute('data-roadmap-brand');
+        state.mapAxisMode = 'single_brand';
         App.renderStrategyWorkspace();
         return;
       }
@@ -784,6 +856,21 @@
         renderActiveWorkspace();
         return;
       }
+      if (t.matches('[data-techdiff-select]')) {
+        state.techDiffFilter = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-bucket-select]')) {
+        state.tierBucketFilter = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-catalog-sort]')) {
+        state.catalogSort = t.value;
+        renderActiveWorkspace();
+        return;
+      }
 
       // Strategy Panorama Dropdowns
       if (t.matches('[data-strat-period]')) {
@@ -854,9 +941,11 @@
       }
 
       if (e.key === 'Escape') {
+        const prelaunchOpen = document.getElementById('prelaunch-modal-backdrop')?.classList.contains('open');
         const feishuOpen = document.getElementById('feishu-modal-backdrop')?.classList.contains('open');
         const pkOpen = document.getElementById('pk-modal-backdrop')?.classList.contains('open');
-        if (feishuOpen) App.closeFeishuModal();
+        if (prelaunchOpen && App.closePrelaunchModal) App.closePrelaunchModal();
+        else if (feishuOpen) App.closeFeishuModal();
         else if (pkOpen) document.getElementById('pk-modal-backdrop').classList.remove('open');
         else if (state.activeDrawerId) App.closeDrawer();
         else if (state.stickyMatrixExpanded) {

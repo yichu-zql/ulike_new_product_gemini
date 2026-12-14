@@ -4,6 +4,35 @@
 
 ---
 
+## [v5.0.0] - 2026-12-14
+
+### 调整时间
+- `2026-12-14 23:10 (Asia/Shanghai)`
+
+### 变更内容
+1. **新品推荐质量系统性跃迁 + 100% 根治集团基线「图文不符」**：
+   - 淘汰 6 款越界/弱标杆单品（`new-kegg-pelvic-fertility`, `new-refa-ion-scalp-brush`, `new-pmd-kiss-lip`, `new-pmd-wave-spatula`, `new-niostem-bioelectric`, `new-pmd-clean-body`），替换为 6 款欧美 TOP 级验证单品（`CurrentBody 颈胸红光膜`、`FOREO FAQ 202 8色近红外硅胶面罩`、`ZIIP HALO 纳米微电流仪`、`Therabody TheraFace PRO 多合一冷热微电流光疗仪`、`iRestore Elite 500灯激光生发头盔`、`LightStim 蓝红光祛痘仪`），保留全部 17 款初始意向基线（总库 **47 款未上市真机会新品**）。
+   - 为全库 47 款产品补齐 **5 维战略匹配分 (`fitScore` 均值 88.1)**、**3 步透明市场测算口径 (`market.formula` + `tierBucket`)**、**3 档技术实现难度 (`replicate / tackle / institute`)** 与单一清晰主品牌归属 (`primaryBrand`)，修复 5 处品牌归属冲突。
+   - 新增 11 张集团在售基线专属棚拍产品图（`assets/baselines/base-*.jpg`），彻底终结 12/14 会议纪要指出的“图文不符”问题。
+2. **工作台 1 (`机会新品总库`) 融合 v1.0 极简暖白画布、三大战略专区与平滑下探列表**：
+   - 白天版画布升级为暖米白低噪色调（`#F6F5F2`），顶部新增 3 张战略专区快速入口卡（`术原·超导促渗护肤专区`、`跨界消费医疗新赛道专区`、`🔭 未上市前沿概念追踪清单` 弹窗）。
+   - 默认切换为 **6 列极简下探列表 (`drill_list`)**：点击任意行平滑展开 PPT 消费者概念卡摘要 (`a~d`) + 3 步市场测算口径 + 5 维匹配分拆解；支持一键切换 `卡片视角` / `11维全表`，新增 **`🎯 高匹配≥85`**、**`🙈 仅看未入意向` 盲审模式** 与 **`📋 导出盲审表` CSV**（自动剔除已入选意向池的新品）。
+3. **工作台 2 (`★ 意向深化库`) 1:1 落地 PPT「崔斯项目」消费者产品定义概念卡 (`a~j`)**：
+   - 重构右栏聚焦工作台为三子页签（`📋 标准产品定义概念卡 (a~j)` | `🎬 营销可视化画板` | `⚔️ TOP 竞品痛点拆解`），完整呈现 `a~j` 十要素、3 组定量红字 RTB 证据与零负担承诺，全库 47 款概念卡零截断，支持在线微调与离线 PPT HTML 一页纸导出。
+4. **工作台 3 (`战略全景与产品地图`) 落地 12/14 会议三大重构要求**：
+   - Step 1 升级为 **单品牌独立产品线 × 价格带规划图**（`Ulike / 极萌 / 金茉 / 术原 / 新赛道孵化`，支持单元格纵向迭代箭头与产品角色图标），一键切换全集团 5 阵营总览。
+   - Step 3 重构为 **技术实现难度 3 档 × 市场潜力 3 档「九宫格优先级矩阵」**，每个胶囊直接显示实拍图与具体品名，右上角高亮锁定 `🏆 第一优先级（P0 必打立项）`（9 款）。
+5. **工作台 4 (`📰 行业资讯与长周期`) 接入权威一手情报 API 与 GitHub 开源桥接配置**：
+   - 新增 `configs/intel_sources.json` 与 `src/pipeline/fetch_intel_feeds.py`，实测直连 **`openFDA 510(k)` 医美光电器械获批 JSON API（10 条实时获批记录，含竞品 INIA / 左点 Zdeer 激光生发头盔获批预警）** 与 **MedTech Dive 医疗科技 RSS**，并预置 **`cooderl/wewe-rss`（公众号）** 与 **`DIYgod/RSSHub`（雪球/头豹）** 开源桥接器。
+
+### 影响范围
+- 新增情报抓取管道与基线资产（`configs/intel_sources.json`, `configs/.env.example`, `src/pipeline/fetch_intel_feeds.py`, `data/raw/live_intel_feed_cache.json`, `assets/baselines/base-*.jpg`, `assets/products/new-*.jpg`）
+- 源数据与编译/飞书管道（`data/raw/products_source.json`, `data/raw/industry_intel_source.json`, `src/pipeline/build_dataset.py`, `data/processed/hub_bundle_v3.*`, `outputs/*_20261214_v5.0.0.*`）
+- 前端入口、样式与核心模块（`index.html`, `src/styles/tokens.css`, `src/styles/components.css`, `src/js/state.js`, `src/js/render-catalog.js`, `src/js/render-intent.js`, `src/js/render-strategy.js`, `src/js/render-intel.js`, `src/js/render-drawer.js`, `src/js/main.js`）
+- 自动化测试与工程文档（`tests/test_data_integrity.py`, `tests/test_frontend_logic.js`, `README.md`, `CHANGELOG.md`, `docs/prd_v3.0.md`, `docs/architecture_design.md`）
+
+---
+
 ## [v4.4.0] - 2026-12-13
 
 ### 调整时间

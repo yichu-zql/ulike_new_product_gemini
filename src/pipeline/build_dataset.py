@@ -21,9 +21,10 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[2]
 RAW_PRODUCTS_PATH = ROOT_DIR / "data" / "raw" / "products_source.json"
 RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
+LIVE_FEEDS_CACHE_PATH = ROOT_DIR / "data" / "raw" / "live_intel_feed_cache.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261213_v4.4.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261214_v5.0.0.json"
 
 VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
 VALID_TECH_TYPES = (
@@ -254,7 +255,18 @@ def compile_bundle():
         if not item.get("synergyAnchor"):
             raise ValueError(f"Missing synergyAnchor on {pid}")
         if not item.get("shortName") or not item.get("roleNote") or not item.get("recommendReason") or not item.get("recommendReasonTag"):
-            raise ValueError(f"Missing v4.4 editorial fields (shortName/roleNote/recommendReason/recommendReasonTag) on {pid}")
+            raise ValueError(f"Missing v5.0 editorial fields (shortName/roleNote/recommendReason/recommendReasonTag) on {pid}")
+        if not item.get("primaryBrand") or not item.get("brandProductLine") or not item.get("productRole"):
+            raise ValueError(f"Missing v5.0 brand roadmap fields on {pid}")
+        if item.get("techDifficulty") not in ("replicate", "tackle", "institute"):
+            raise ValueError(f"Invalid techDifficulty {item.get('techDifficulty')} on {pid}")
+        if not (50 <= int(item.get("fitScore") or 0) <= 100):
+            raise ValueError(f"Invalid fitScore on {pid}")
+        if not item.get("market", {}).get("formula") or not item.get("market", {}).get("tierBucket"):
+            raise ValueError(f"Missing v5.0 market.formula or market.tierBucket on {pid}")
+        cc = item.get("conceptCard") or {}
+        if not (cc.get("a_name") and cc.get("b_slogan") and cc.get("d_coreClaim") and len(cc.get("rtbPillars") or []) == 3 and cc.get("j_zeroBurden")):
+            raise ValueError(f"Incomplete v5.0 PPT conceptCard (a~j) on {pid}")
         if not (item.get("refProduct", {}).get("productUrl") or "").startswith("http"):
             raise ValueError(f"Missing clickable refProduct.productUrl on {pid}")
         if not isinstance(item.get("drawerQA"), dict) or len(item["drawerQA"]) < 5:
@@ -374,9 +386,15 @@ def compile_bundle():
                 if oid not in seen_ids:
                     raise ValueError(f"Broken opportunity ID {oid} in persona lane {lane['id']}.{ts_id}")
 
+    live_feeds = (
+        json.loads(LIVE_FEEDS_CACHE_PATH.read_text(encoding="utf-8"))
+        if LIVE_FEEDS_CACHE_PATH.exists()
+        else {"connectors": [], "fdaApprovals": [], "rssHighlights": []}
+    )
+
     bundle = {
-        "version": "4.4.0",
-        "updatedAt": "2026-12-13",
+        "version": "5.0.0",
+        "updatedAt": "2026-12-14",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
         "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期双栏一页纸早报",
@@ -389,6 +407,7 @@ def compile_bundle():
             "channelTracks": [{"name": k, "count": v} for k, v in track_counts.most_common()],
             "opportunityTracks": opportunity_tracks_meta,
             "brandProfiles": brand_profiles_meta,
+            "brandProductLines": intel_data.get("brandProductLines", {}),
             "monthlyTrackQuota": intel_data.get("monthlyTrackQuota", {}),
             "periods": intel_data["periods"],
         },
@@ -401,11 +420,15 @@ def compile_bundle():
             "priceBands": dict(price_band_counts),
             "periods": dict(period_counts),
             "initialIntent": initial_intent_count,
+            "p0Priority": sum(1 for p in products if p.get("isP0Priority")),
+            "avgFitScore": round(sum(int(p.get("fitScore") or 0) for p in products) / max(1, len(products)), 1),
         },
         "groupBaselineProducts": intel_data.get("groupBaselineProducts", []),
         "scenarioMatrix": intel_data.get("scenarioMatrix", []),
         "timeSpaces24h": intel_data.get("timeSpaces24h", []),
         "persona24hLanes": intel_data.get("persona24hLanes", []),
+        "prelaunchWatchlist": intel_data.get("prelaunchWatchlist", []),
+        "liveIntelFeeds": live_feeds,
         "products": products,
         "industryIntel": intel_data,
         "feishuDigests": feishu_digests,
@@ -427,8 +450,9 @@ def compile_bundle():
     )
 
     print(
-        f"[OK] Compiled v4.4.0 bundle: {len(products)} products ({dict(tier_counts)}), "
-        f"{len(intel_data.get('groupBaselineProducts', []))} baselines, "
+        f"[OK] Compiled v5.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"{len(intel_data.get('groupBaselineProducts', []))} dedicated baselines, "
+        f"{len(live_feeds.get('fdaApprovals', []))} live openFDA 510(k) approvals, "
         f"{len(intel_data.get('persona24hLanes', []))} persona 24H lanes, "
         f"{len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items."
     )

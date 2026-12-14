@@ -28,9 +28,18 @@
     const tMeta = TIER_META[item.tier] || TIER_META.MAIN;
     const mem = item.visualHammer?.memoryAnchor || {};
     const qa = item.drawerQA || {};
+    const cc = item.conceptCard || {};
     const sibling = item.siblingProductId ? PRODUCT_MAP.get(item.siblingProductId) : null;
     const reasonMeta = state.intentReasons[id] || {};
     const refUrl = item.refProduct?.productUrl || (item.refProduct?.links?.[0]?.url) || '';
+    const fitScore = Number(item.fitScore || 85);
+    const fitCls = fitScore >= 90 ? 'is-s' : fitScore >= 85 ? 'is-a' : 'is-b';
+    const techDiffMap = {
+      replicate: '🟢 现有产线直接复刻',
+      tackle: '🟡 需局部技术攻坚',
+      institute: '🔴 需新建研究院长期研发'
+    };
+    const techDiffLbl = techDiffMap[item.techDifficulty] || '🟡 需局部技术攻坚';
 
     const brandTags = item.tier === 'NEW_TRACK'
       ? `<span class="b-tag b-新赛道孵化">${esc(item.recommendedBrandLine || '新赛道孵化')}</span>`
@@ -62,9 +71,11 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="tier-badge ${tMeta.cls}">${esc(tMeta.label)}</span>
             <span class="period-chip">${esc(item.periodLabel)}</span>
+            <span class="fit-score-pill ${fitCls}">战略匹配 ${fitScore}分</span>
+            ${item.isP0Priority ? '<span class="rec-pill rec-重点推荐">🏆 P0 立项优推</span>' : ''}
             ${brandTags}
             <span class="tech-pill">${esc(item.primaryTechType)}</span>
-            <span class="tech-pill">${esc(item.opportunityTrackName)}</span>
+            <span class="tech-pill">${esc(techDiffLbl)}</span>
           </div>
           <h2 style="font-size:20px;font-weight:900;line-height:1.3;color:var(--fg);">
             ${esc(item.shortName || item.name)}
@@ -80,11 +91,45 @@
                 : esc(item.refProduct.brandModel)}
               ｜ <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(item.refProduct.priceDisplay)}</strong>
             </div>
-            <div><strong>市场规模（${esc(item.market.level)}）：</strong>${marketLevelBadge(item.market.level)} <strong>${esc(item.market.headline)}</strong> · ${esc(item.market.growthShort || item.market.growth)}</div>
+            <div><strong>市场规模（${esc(item.market.level)}）：</strong>${marketLevelBadge(item.market.level)} <strong>${esc(item.market.headline)}</strong> · ${esc(item.market.tierBucket || '')} · ${esc(item.market.growthShort || item.market.growth)}</div>
+            ${item.market.formula ? `<div style="font-size:11.8px;color:var(--fg-secondary);"><strong>3步测算口径：</strong>${esc(item.market.formula)}</div>` : ''}
             <div><strong>推荐理由（${esc(item.recommendReasonTag || '核心胜率')}）：</strong><span style="color:var(--fg);font-weight:600;">${esc(item.recommendReason || item.crispPitch)}</span></div>
           </div>
         </div>
       </section>
+
+      <!-- Consumer-Grade PPT Concept Card Preview (a~j Quick View) -->
+      ${cc.b_slogan ? `
+      <section class="mod-section" style="border-color:var(--primary-border);">
+        <div class="mod-head" style="background:var(--primary-soft);">
+          <strong style="font-size:14px;color:var(--primary);">📋 消费者产品概念卡速览（PPT「崔斯」a~j 标准）</strong>
+          <button type="button" class="btn-primary" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;">
+            ★ 打开完整 PPT 概念卡工作台 →
+          </button>
+        </div>
+        <div class="mod-body" style="padding:12px 16px;">
+          <div style="font-size:15px;font-weight:900;color:var(--fg);margin-bottom:4px;">${esc(cc.a_name || item.shortName)}</div>
+          <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;">「${esc(cc.b_slogan)}」</div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="info-tile">
+              <h5>c. 核心洞察 · ${esc(cc.c_insightTitle || '直击老方案痛点')}</h5>
+              <div style="font-size:12px;line-height:1.5;">
+                <div style="color:var(--danger);margin-bottom:4px;">✕ 旧痛点：${esc(cc.c_oldPain)}</div>
+                <div style="color:var(--ok);">✓ 新方案：${esc(cc.c_solution)}</div>
+              </div>
+            </div>
+            <div class="info-tile">
+              <h5>d/e/j. 核心宣称 · 频率与零负担承诺</h5>
+              <div style="font-size:12px;line-height:1.5;">
+                <div><strong>主宣称：</strong>${esc(cc.d_coreClaim)}</div>
+                <div style="margin-top:3px;color:var(--fg-secondary);"><strong>使用频率：</strong>${esc(cc.e_usageFreq)}</div>
+                <div style="margin-top:3px;color:var(--ok);font-weight:700;">🛡️ ${esc(cc.j_zeroBurden)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      ` : ''}
 
       <!-- Core 1-Minute Zero-Repetition 5-QA Table (All key decision facts upfront, zero accordion hiding!) -->
       <section class="mod-section">

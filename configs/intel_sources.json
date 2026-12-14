@@ -1,0 +1,85 @@
+{
+  "version": "5.0.0",
+  "updatedAt": "2026-12-14",
+  "description": "由莱集团机会新品引擎 v5.0 三层权威行业资讯与法规 API 数据源配置（支持开放官方直连 + WeWe-RSS 微信公众号 + RSSHub 雪球/研报桥接）",
+  "sources": [
+    {
+      "id": "openfda-510k-beauty",
+      "name": "美国 FDA openFDA 510(k) 官方医疗器械过审 API",
+      "layer": "L1_OFFICIAL_API",
+      "status": "active",
+      "authRequired": false,
+      "type": "openfda_510k",
+      "endpoint": "https://api.fda.gov/device/510k.json",
+      "query": "(device_name:laser OR device_name:LED OR device_name:phototherapy) AND (device_name:skin OR device_name:hair OR device_name:facial)",
+      "limit": 10,
+      "category": "regulation",
+      "cadence": "每日增量 / 周度汇总",
+      "notes": "官方免费开放 JSON 接口，实时监测全球竞品（如 INIA、左点、CurrentBody 等）家用激光/LED/生发光疗仪 FDA 510(k) 过审动态。"
+    },
+    {
+      "id": "medtech-dive-rss",
+      "name": "MedTech Dive 医疗器械权威媒体 RSS",
+      "layer": "L1_PUBLIC_RSS",
+      "status": "active",
+      "authRequired": false,
+      "type": "rss",
+      "endpoint": "https://www.medtechdive.com/feeds/news/",
+      "keywords": ["FDA", "laser", "home", "wearable", "dermatology", "aesthetic", "pelvic", "sleep", "phototherapy", "device"],
+      "limit": 5,
+      "category": "regulation",
+      "cadence": "每周一 08:30 自动拉取",
+      "notes": "海外权威医疗器械公开标准 RSS，零反爬风险。"
+    },
+    {
+      "id": "wechat-qingyan-wewerss",
+      "name": "青眼 / 聚美丽 / 美业颜究院（微信公众号 · WeWe-RSS）",
+      "layer": "L2_GITHUB_BRIDGE",
+      "status": "ready_to_configure",
+      "authRequired": true,
+      "type": "wewe_rss",
+      "githubProject": "https://github.com/cooderl/wewe-rss",
+      "envBaseUrl": "WEWE_RSS_BASE_URL",
+      "feedPaths": [
+        "/feeds/qingyan.atom",
+        "/feeds/jumeili.atom",
+        "/feeds/meiyeyanjiuyuan.atom"
+      ],
+      "category": "market_shift",
+      "cadence": "配置公司内网 WeWe-RSS Docker 后每 6 小时同步",
+      "notes": "通过开源 WeWe-RSS 扫码绑定微信读书，将青眼/聚美丽/美业颜究院公众号转为标准 Atom/JSON 订阅源，填入 configs/.env 的 WEWE_RSS_BASE_URL 即自动激活。"
+    },
+    {
+      "id": "xueqiu-beauty-rsshub",
+      "name": "雪球医美/光电龙头个股与热帖（RSSHub 桥接）",
+      "layer": "L2_GITHUB_BRIDGE",
+      "status": "ready_to_configure",
+      "authRequired": true,
+      "type": "rsshub",
+      "githubProject": "https://github.com/DIYgod/RSSHub",
+      "envBaseUrl": "RSSHUB_BASE_URL",
+      "feedPaths": [
+        "/xueqiu/stock_info/HK02367",
+        "/xueqiu/stock_info/SZ300896",
+        "/xueqiu/stock_info/BJ832982"
+      ],
+      "category": "exec_ma",
+      "cadence": "配置自建 RSSHub + Cookie 后每日同步",
+      "notes": "追踪巨子生物 (02367.HK)、爱美客 (300896)、锦波生物 (832982) 等龙头公告、高管变动与行业研报观点。"
+    },
+    {
+      "id": "leadleo-reports-index",
+      "name": "头豹研究院 / 艾瑞公开研报快讯索引",
+      "layer": "L2_REPORT_INDEX",
+      "status": "ready_to_configure",
+      "authRequired": false,
+      "type": "rsshub",
+      "githubProject": "https://github.com/DIYgod/RSSHub",
+      "envBaseUrl": "REPORT_INDEX_FEED_URL",
+      "feedPaths": [],
+      "category": "market_shift",
+      "cadence": "周度更新公开研报标题与核心数据摘要",
+      "notes": "严格尊重付费研报版权（不绕过付费墙），仅聚合公开免费快讯、白皮书标题及跳转链接。"
+    }
+  ]
+}
