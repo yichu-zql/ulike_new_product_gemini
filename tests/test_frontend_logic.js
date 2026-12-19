@@ -80,19 +80,21 @@
   }
 
   function runTestsInEnv(loadBundleAndModules) {
-    // 1. Core v5.0 State, 4 Consolidated Tiers (47 unlaunched), 17 Initial Intent Items & High-Fit Scoring
+    // 1. Core v6.0 State, 4 Consolidated Tiers (65 SKUs, Week 4 = 25), 17 Initial Intent Items & High-Fit Scoring
     var env1 = loadBundleAndModules(false);
     var App = env1.UlikeApp;
-    assertEq(App.BUNDLE.version, '5.0.0', 'Expected v5.0.0 bundle');
-    assertEq(App.PRODUCTS.length, 47, 'Expected 47 unlaunched opportunity products in v5.0 bundle');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length >= 16, '>=16 MAIN flagship items');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length >= 12, '>=12 EXT traffic/consumable items');
-    assertEq(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length, 6, '6 NEW_TRACK incubation items');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length >= 5, '>=5 RESERVE items');
+    assertEq(App.BUNDLE.version, '6.0.0', 'Expected v6.0.0 bundle');
+    assertEq(App.PRODUCTS.length, 65, 'Expected 65 unlaunched opportunity products in v6.0 bundle');
+    assertEq(App.PRODUCTS.filter(function (p) { return p.periodId === '2026-12-19-w4'; }).length, 25, 'Exact 25 Week 4 SKUs');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length >= 25, '>=25 MAIN flagship items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length >= 15, '>=15 EXT traffic/consumable items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length >= 9, '>=9 NEW_TRACK incubation items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length >= 6, '>=6 RESERVE items');
     assertEq(App.getIntentPoolCount(), 17, 'Expected 17 initial intent items');
-    assertEq(App.state.viewMode, 'drill_list', 'Default catalog viewMode is v1.0-fused drill_list');
-    assertOk(App.PRODUCT_MAP.has('new-irestore-elite') && App.PRODUCT_MAP.has('new-foreo-faq202'), 'New TOP benchmark SKUs present');
-    assertOk(!App.PRODUCT_MAP.has('new-kegg-pelvic-fertility') && !App.PRODUCT_MAP.has('new-pmd-kiss-lip'), 'Retired low-fit SKUs removed');
+    assertEq(App.state.viewMode, 'drill_list', 'Default catalog viewMode is v6.0 compact drill_list');
+    assertOk(App.PRODUCT_MAP.has('w4-ulike-cfj10-pro') && App.PRODUCT_MAP.has('w4-shuyuan-electropen'), 'New Week 4 SKUs present');
+    assertEq(App.PRODUCT_MAP.get('cold-lipolysis-belt').primaryBrand, '极萌', 'Fixed cold-lipolysis-belt brand -> 极萌');
+    assertEq(App.PRODUCT_MAP.get('withings-sleep').primaryBrand, '新赛道孵化', 'Fixed withings-sleep brand -> 新赛道孵化');
 
     var nonIntentProd = App.PRODUCTS.filter(function (p) { return !p.initialIntent; })[0];
     assertEq(App.toggleIntentQuick(nonIntentProd.id), true, 'Toggle add intent');
@@ -112,10 +114,14 @@
     assertOk(App.filterCatalogProducts().length >= 5, 'L1 + L2 subcategory matches >=5 items');
     assertEq(App.getActiveFilterBreadcrumbs().length, 2, '2 active breadcrumbs for L1 + L2');
     App.resetAllCatalogFilters();
-    assertEq(App.filterCatalogProducts().length, 47, 'Reset restores all 47 items');
+    assertEq(App.filterCatalogProducts().length, 65, 'Reset restores all 65 items');
+
+    App.state.track = '已有品代际迭代';
+    assertEq(App.filterCatalogProducts().length, 8, '6th sourcing track 已有品代际迭代 matches 8 iteration SKUs');
+    App.state.track = 'ALL';
 
     App.state.hideIntentItems = true;
-    assertEq(App.filterCatalogProducts().length, 30, 'Blind-review filter excludes 17 intent items -> 30 candidates');
+    assertEq(App.filterCatalogProducts().length, 48, 'Blind-review filter excludes 17 intent items -> 48 candidates');
     App.state.hideIntentItems = false;
     App.state.onlyHighFit = true;
     assertOk(App.filterCatalogProducts().every(function (p) { return p.fitScore >= 85; }), 'High-fit filter keeps only >=85');
@@ -158,24 +164,32 @@
     App3.state.search = '';
     var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
     var combHtml = App3.renderProductCard(combProd);
-    assertOk(combHtml.indexOf('🔗') !== -1 && combHtml.indexOf('引流') !== -1, 'EXT card renders main-product traffic synergy anchor');
-    assertOk(combHtml.indexOf('ref-link-bar') !== -1 && combHtml.indexOf('target="_blank"') !== -1, 'Card renders clickable external benchmark product link');
-    assertOk(combHtml.indexOf('推荐理由') !== -1 && combHtml.indexOf('比原来省哪一步') === -1, 'Card renders multi-dimension 推荐理由');
+    assertOk(combHtml.indexOf('flip-card-wrap') !== -1 && combHtml.indexOf('flip-card-back') !== -1, 'Card renders smooth 3D front/back flip concept card');
+    assertOk(combHtml.indexOf('target="_blank"') !== -1, 'Card renders clickable external benchmark product link');
+    assertOk(combHtml.indexOf('翻转看概念卡') !== -1, 'Card provides 3D flip toggle to compact concept card');
     assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product cards');
 
-    // 6. Workspace 1, 2, 3, 4 & Two-Column Feishu Renderers Smoke & v5.0 Feature Checks
+    // 6. Workspace 1, 2, 3 (incl. Step 4 Iteration Tree + Custom Simulator), 4 & Wide Newspaper Checks
     App3.renderCatalogWorkspace();
     var catHtml = env3.document._mounts['catalog-workspace-root'].innerHTML;
-    assertOk(catHtml.indexOf('zones-v5-grid') !== -1, 'Catalog renders calm 3 strategic zone cards');
-    assertOk(catHtml.indexOf('drill-table') !== -1, 'Catalog defaults to v1.0-fused drill-down list');
+    assertOk(catHtml.indexOf('uf-v6-bar') !== -1 && catHtml.indexOf('zones-v5-grid') === -1, 'Catalog renders clean 1-row filter bar with top zone cards removed');
+    assertOk(catHtml.indexOf('已有品代际迭代') !== -1, 'Catalog 1-row filter exposes 已有品代际迭代 sourcing track');
+    assertOk(catHtml.indexOf('drill-v6-table') !== -1, 'Catalog defaults to 58px compact drill-down list');
     App3.state.expandedDrillId = 'sy-hydra-pen';
     App3.renderCatalogSearchResultsOnly();
-    assertOk(env3.document._mounts['catalog-results-mount'].innerHTML.indexOf('drill-box') !== -1, 'Inline drill-down expands Concept Card & 3-step formula');
+    assertOk(env3.document._mounts['catalog-results-mount'].innerHTML.indexOf('drill-box') !== -1, 'Inline drill-down expands Concept Card & exploded diagram');
 
     App3.renderIntentWorkspace();
     var intentHtml = env3.document._mounts['intent-mount'].innerHTML;
-    assertOk(intentHtml.indexOf('ppt-sheet') !== -1, 'Intent workspace renders PPT a~j consumer Concept Card');
+    assertOk(intentHtml.indexOf('ppt-sheet') !== -1 && intentHtml.indexOf('ppt-twin-visual') !== -1, 'Intent workspace renders PPT a~j Concept Card with twin real photo + exploded diagram');
     assertOk(intentHtml.indexOf('ppt-zero-bar') !== -1, 'Intent Concept Card renders j. zero-burden commitment bar');
+
+    App3.state.stratSubView = 'iteration';
+    App3.renderStrategyWorkspace();
+    var iterHtml = env3.document._mounts['strategy-mount'].innerHTML;
+    assertOk(iterHtml.indexOf('iter-v6-canvas') !== -1 && iterHtml.indexOf('查看 PPT 概念卡') !== -1, 'Strategy step 4 renders 2-tier visual iteration tree with Concept Card CTA');
+    var sim = App3.generateCustomIterationSuggestion(App3.BUNDLE.iterationTrees[0], '加入微距头皮检测镜头自动匹配光养模式');
+    assertOk(sim && sim.suggestedName && sim.mapped.length === 3, 'Custom upgrade simulator generates structured suggestion');
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
@@ -200,27 +214,27 @@
     App3.state.intelMode = 'weekly';
     App3.renderIntelWorkspace();
     var intelHtml = env3.document._mounts['intel-mount'].innerHTML;
-    assertOk(intelHtml.indexOf('feed-conn-grid') !== -1 && intelHtml.indexOf('openFDA') !== -1, 'Intel workspace renders live openFDA 510(k) & authoritative source connectors');
-    assertOk(intelHtml.indexOf('本期关键信息精要汇总') !== -1 || intelHtml.indexOf('最新期关键信息精要汇总') !== -1, 'Intel weekly renders numbered key info digest');
+    assertOk(intelHtml.indexOf('intel-v6-grid4') !== -1 && intelHtml.indexOf('openFDA') !== -1, 'Intel workspace renders fixed 4 standing columns & collapsible openFDA feed');
+    assertOk(intelHtml.indexOf('本期关键信息精要汇总') !== -1, 'Intel weekly renders numbered key info digest');
 
     App3.state.intelMode = 'longcycle';
     App3.renderIntelWorkspace();
     assertOk(env3.document._mounts['intel-mount'].innerHTML.indexOf('历史发展演变大事件脉络') !== -1, 'Intel longcycle renders 10-year historical big events');
 
-    // 7. Feishu Two-Column 6/6 Quality Audit & Zero-Ellipsis Verification Across All 3 Periods
+    // 7. Wide Equal-Height Zero-Clip Newspaper Briefing & 6/6 Quality Audit Across All 4 Periods
     var periods = App3.BUNDLE.industryIntel.periods;
     periods.forEach(function (pr) {
       App3.state.feishuPeriod = pr.id;
       App3.renderFeishuModalContent();
       var modalHtml = env3.document._mounts['feishu-modal-mount'].innerHTML;
-      assertOk(modalHtml.indexOf('feishu-two-col-body') !== -1, 'Feishu modal uses left-right two-column layout for ' + pr.id);
+      assertOk(modalHtml.indexOf('news-v6-paper') !== -1 && modalHtml.indexOf('news-v6-rright-top') !== -1, 'Newspaper renders wide right-aligned pain+concept card row for ' + pr.id);
 
       var digest = App3.BUNDLE.feishuDigests[pr.id];
       var pProds = App3.PRODUCTS.filter(function (p) { return p.periodId === pr.id; });
       var pIntel = App3.BUNDLE.industryIntel.items.filter(function (i) { return i.periodId === pr.id; });
       var audit = App3.computeDigestAudit(digest, pProds, pIntel, 17);
       assertEq(audit.checks.length, 6, '6 quality & completeness checks');
-      assertEq(audit.allPassed, true, 'All 6 Feishu audit checks passed for ' + pr.id);
+      assertEq(audit.allPassed, true, 'All 6 Newspaper audit checks passed for ' + pr.id);
     });
 
     // 8. Standalone Offline Base64 HTML Export Verification
@@ -246,9 +260,9 @@
         };
       }
     };
-    App3.buildStandaloneFeishuHtml(fakeCard, '2026-12-08-w3').then(function (htmlOut) {
+    App3.buildStandaloneFeishuHtml(fakeCard, '2026-12-19-w4').then(function (htmlOut) {
       assertOk(htmlOut.indexOf('src="data:image/webp;base64,') !== -1, 'Exported standalone HTML embeds Base64 image data URI');
-      assertOk(htmlOut.indexOf('.feishu-two-col-body') !== -1, 'Exported standalone HTML includes two-column CSS');
+      assertOk(htmlOut.indexOf('.news-v6-body') !== -1, 'Exported standalone HTML includes wide newspaper CSS');
       assertEq(htmlOut.indexOf('src="assets/products/'), -1, 'Zero broken relative image URLs remain in exported HTML');
     });
   }

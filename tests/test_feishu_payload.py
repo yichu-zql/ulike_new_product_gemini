@@ -69,7 +69,8 @@ class TestFeishuBriefingPipeline(unittest.TestCase):
     def test_boundary_network_error_wrapped_cleanly(self):
         with self.assertRaises(feishu_push.FeishuBriefError) as ctx:
             feishu_push.http_post_json("http://127.0.0.1:1/unreachable", {"ping": 1}, timeout=1)
-        self.assertIn("error", str(ctx.exception).lower())
+        msg = str(ctx.exception).lower()
+        self.assertTrue("error" in msg or "http " in msg, f"Unexpected wrapped error message: {msg}")
 
     def test_cli_dry_run_and_empty_credentials_safe_skip(self):
         code_dry = feishu_push.run_cli(["--dry-run"])

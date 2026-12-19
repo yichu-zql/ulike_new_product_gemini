@@ -98,19 +98,39 @@
         </div>
       </section>
 
-      <!-- Consumer-Grade PPT Concept Card Preview (a~j Quick View) -->
-      ${cc.b_slogan ? `
+      <!-- Consumer-Grade PPT Concept Card Preview (a~j + Twin Real Photo & Exploded Structural Diagram) -->
+      ${cc.b_slogan ? (() => {
+        const exp = item.explodedDiagram || {};
+        const expCallouts = (exp.callouts || []).slice(0, 4);
+        const pillars = (cc.rtbPillars || []).slice(0, 3);
+        return `
       <section class="mod-section" style="border-color:var(--primary-border);">
         <div class="mod-head" style="background:var(--primary-soft);">
-          <strong style="font-size:14px;color:var(--primary);">📋 消费者产品概念卡速览（PPT「崔斯」a~j 标准）</strong>
+          <strong style="font-size:14px;color:var(--primary);">📋 标准产品定义概念卡（PPT「崔斯」a~j · 含工业结构拆解图）</strong>
           <button type="button" class="btn-primary" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;">
-            ★ 打开完整 PPT 概念卡工作台 →
+            ★ 进入意向台在线编辑 / 导出 PPT →
           </button>
         </div>
         <div class="mod-body" style="padding:12px 16px;">
-          <div style="font-size:15px;font-weight:900;color:var(--fg);margin-bottom:4px;">${esc(cc.a_name || item.shortName)}</div>
-          <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;">「${esc(cc.b_slogan)}」</div>
-          <div class="grid-2" style="gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:16px;font-weight:900;color:var(--fg);">${esc(cc.a_name || item.shortName)}</strong>
+            <span style="font-size:13px;font-weight:800;color:var(--primary);">「${esc(cc.b_slogan)}」</span>
+          </div>
+          <div class="ppt-twin-visual" style="margin-bottom:10px;">
+            <div class="ppt-vis-card">
+              <div style="font-size:11px;font-weight:800;color:var(--fg-muted);">f1 · 产品实拍形态（${esc(item.primaryBrand)}）</div>
+              <img src="${esc(item.refProduct.image)}" alt="${esc(cc.a_name || item.shortName)}" />
+              <div style="font-size:11.5px;font-weight:700;color:var(--fg);">${esc(cc.f_formCaption)}</div>
+            </div>
+            <div class="ppt-vis-card">
+              <div style="font-size:11px;font-weight:800;color:var(--primary);">f2 · ${esc(exp.title || '工业结构拆解图')}</div>
+              <img src="${esc(exp.image || item.refProduct.image)}" alt="工业结构拆解图" />
+              <div class="ppt-exploded-legend">
+                ${expCallouts.map((c) => `<span><b>${esc(c.num)}</b> ${esc(c.part)}：${esc(c.spec)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px;margin-bottom:8px;">
             <div class="info-tile">
               <h5>c. 核心洞察 · ${esc(cc.c_insightTitle || '直击老方案痛点')}</h5>
               <div style="font-size:12px;line-height:1.5;">
@@ -127,9 +147,24 @@
               </div>
             </div>
           </div>
+          <div class="grid-3" style="gap:8px;">
+            ${pillars.map((pl) => `
+              <div class="info-tile" style="border-top:2.5px solid var(--primary);">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:4px;">
+                  <strong style="font-size:12px;color:var(--fg);">${esc(pl.title)}</strong>
+                  <strong style="font-size:14px;color:var(--primary);font-family:var(--font-mono);white-space:nowrap;">${esc(pl.statBig)}</strong>
+                </div>
+                <div style="font-size:11.5px;color:var(--fg-secondary);margin-top:4px;line-height:1.45;">${esc(pl.desc)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="ppt-selfcheck-bar">
+            <span><strong style="color:var(--ok);">✅ 12/19 品牌定位契合自检：</strong>${esc(item.brandFitSelfCheck || item.brandReason)}</span>
+            <span style="font-size:11px;color:var(--fg-muted);">寻源：${esc(item.channelTrack)}</span>
+          </div>
         </div>
       </section>
-      ` : ''}
+      `; })() : ''}
 
       <!-- Core 1-Minute Zero-Repetition 5-QA Table (All key decision facts upfront, zero accordion hiding!) -->
       <section class="mod-section">

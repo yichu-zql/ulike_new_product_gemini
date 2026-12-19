@@ -103,8 +103,8 @@
       if (['catalog', 'intent', 'strategy', 'intel'].includes(ws)) {
         state.workspace = ws;
       }
-    } else if (h.startsWith('#product=')) {
-      const pid = decodeURIComponent(h.replace('#product=', '').trim());
+    } else if (h.startsWith('#product=') || h.startsWith('#concept=')) {
+      const pid = decodeURIComponent(h.replace(/^#(product|concept)=/, '').trim());
       if (PRODUCT_MAP.has(pid)) {
         setTimeout(() => App.openDrawer(pid), 120);
       }
@@ -154,6 +154,10 @@
       if (t.matches('[data-intent-search]')) {
         state.intentSearch = t.value;
         App.renderIntentWorkspace();
+        return;
+      }
+      if (t.matches('[data-custom-iter-input]')) {
+        state.customIterInput = t.value;
         return;
       }
       if (t.matches('[data-sample-bom]')) {
@@ -230,6 +234,72 @@
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         App.showToast('已打开该品的 PPT「崔斯」标准产品概念卡 (a~j)');
+        return;
+      }
+
+      // v6.0 1-Row Filter More Popover, 3D Card Flip, Product Iteration Tree & Custom Simulator
+      if (target.closest('[data-toggle-more-filters]')) {
+        state.moreFiltersOpen = !state.moreFiltersOpen;
+        renderActiveWorkspace();
+        return;
+      }
+      const flipBtn = target.closest('[data-flip-card]');
+      if (flipBtn) {
+        e.stopPropagation();
+        const cid = flipBtn.getAttribute('data-flip-card');
+        state.flippedCardIds[cid] = !state.flippedCardIds[cid];
+        const wrap = document.querySelector(`.flip-card-wrap[data-card-id="${cid}"]`);
+        if (wrap) wrap.classList.toggle('is-flipped', Boolean(state.flippedCardIds[cid]));
+        else App.renderCatalogSearchResultsOnly();
+        return;
+      }
+      const iterBrandBtn = target.closest('[data-iter-brand]');
+      if (iterBrandBtn) {
+        state.iterBrand = iterBrandBtn.getAttribute('data-iter-brand');
+        const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+        const firstForBrand = trees.find((x) => x.brand === state.iterBrand);
+        if (firstForBrand) state.iterTreeId = firstForBrand.id;
+        state.customIterResult = null;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const iterTreeBtn = target.closest('[data-iter-tree]');
+      if (iterTreeBtn) {
+        state.iterTreeId = iterTreeBtn.getAttribute('data-iter-tree');
+        state.customIterResult = null;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const fillCustomBtn = target.closest('[data-fill-custom-iter]');
+      if (fillCustomBtn) {
+        state.customIterInput = fillCustomBtn.getAttribute('data-fill-custom-iter') || '';
+        const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+        const activeTree = trees.find((x) => x.id === state.iterTreeId) || trees[0];
+        if (activeTree && App.generateCustomIterationSuggestion) {
+          state.customIterResult = { treeId: activeTree.id, data: App.generateCustomIterationSuggestion(activeTree, state.customIterInput) };
+        }
+        App.renderStrategyWorkspace();
+        return;
+      }
+      if (target.closest('[data-run-custom-iter]')) {
+        const inp = document.querySelector('[data-custom-iter-input="1"]');
+        const val = (inp ? inp.value : state.customIterInput || '').trim();
+        state.customIterInput = val;
+        if (!val) {
+          App.showToast('请先输入自定义升级方向构想，或点击右侧“填入示例构想”');
+          return;
+        }
+        const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+        const activeTree = trees.find((x) => x.id === state.iterTreeId) || trees[0];
+        if (activeTree && App.generateCustomIterationSuggestion) {
+          state.customIterResult = { treeId: activeTree.id, data: App.generateCustomIterationSuggestion(activeTree, val) };
+          App.renderStrategyWorkspace();
+          App.showToast('已生成自定义升级方向参考方案');
+        }
+        return;
+      }
+      if (target.closest('[data-open-feishu-modal]')) {
+        App.openFeishuModal();
         return;
       }
 
@@ -821,27 +891,47 @@
       const t = e.target;
       if (!t || !t.matches) return;
 
-      if (t.matches('[data-period-select]')) {
+      if (t.matches('[data-period-select], [data-select-period]')) {
         state.period = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-brand-select]')) {
+      if (t.matches('[data-brand-select], [data-select-brand]')) {
         state.brand = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-opptrack-select]')) {
+      if (t.matches('[data-select-tier]')) {
+        state.tier = t.value;
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-select-category-combo]')) {
+        const val = t.value;
+        if (val === 'ALL') {
+          state.categoryGroup = 'ALL';
+          state.subCategory = 'ALL';
+        } else if (val.startsWith('grp:')) {
+          state.categoryGroup = val.slice(4);
+          state.subCategory = 'ALL';
+        } else if (val.startsWith('sub:')) {
+          state.categoryGroup = 'ALL';
+          state.subCategory = val.slice(4);
+        }
+        renderActiveWorkspace();
+        return;
+      }
+      if (t.matches('[data-opptrack-select], [data-select-opptrack-dd]')) {
         state.selectedOppTrackId = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-tech-select]')) {
+      if (t.matches('[data-tech-select], [data-select-tech]')) {
         state.techType = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-track-select]')) {
+      if (t.matches('[data-track-select], [data-select-track]')) {
         state.track = t.value;
         renderActiveWorkspace();
         return;
@@ -856,17 +946,17 @@
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-techdiff-select]')) {
+      if (t.matches('[data-techdiff-select], [data-select-techdiff]')) {
         state.techDiffFilter = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-bucket-select]')) {
+      if (t.matches('[data-bucket-select], [data-select-tierbucket]')) {
         state.tierBucketFilter = t.value;
         renderActiveWorkspace();
         return;
       }
-      if (t.matches('[data-catalog-sort]')) {
+      if (t.matches('[data-catalog-sort], [data-select-sort]')) {
         state.catalogSort = t.value;
         renderActiveWorkspace();
         return;

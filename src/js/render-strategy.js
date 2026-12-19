@@ -34,12 +34,13 @@
 
   function renderThreeStepStepper() {
     const steps = [
-      { id: 'product_map', num: '1', title: '第一步 · 单品牌品线产品规划图', desc: '单品牌品线 × 价格带 · 现有品与规划款同格纵向迭代' },
-      { id: 'scenario_map', num: '2', title: '第二步 · 人群 × 24H 生活时空地图', desc: '横向联通人群泳道：现有品、机会品与空白点（待人群研讨校准）' },
-      { id: 'bubble', num: '3', title: '第三步 · 技术与潜力九宫格矩阵', desc: '市场潜力 × 三档技术难度 · 点位直显品名 · 标注第一优先级' }
+      { id: 'product_map', num: '1', title: '第一步 · 单品牌产品规划图', desc: '单品牌品线 × 价格带 · 现有品与规划款同格迭代' },
+      { id: 'scenario_map', num: '2', title: '第二步 · 人群 × 24H 时空地图', desc: '横向联通人群泳道：现有品、机会品与空白点' },
+      { id: 'bubble', num: '3', title: '第三步 · 潜力 × 难度九宫格', desc: '市场潜力 × 三档技术难度 · 直显品名与 P0' },
+      { id: 'iteration', num: '4', title: '第四步 · 现有品迭代演化图解', desc: '品牌×产品 3 方向纯图解 + 自定义方向推演' }
     ];
     return `
-      <nav class="story-stepper" aria-label="战略全景三步看盘导航">
+      <nav class="story-stepper-v6" aria-label="战略全景四步看盘导航">
         ${steps.map((s) => `
           <button type="button" class="story-step ${state.stratSubView === s.id ? 'active' : ''}" data-strat-subview="${s.id}">
             <span class="story-step-num">${s.num}</span>
@@ -516,6 +517,249 @@
     `;
   }
 
+  /* --------------------------------------------------------------------------
+     STEP 4: Visual 3-Direction Product Iteration Tree + Custom Upgrade Simulator
+     Simplified 2-Row Selector (Brand -> Product), zero table, SVG Bezier branches
+     -------------------------------------------------------------------------- */
+  function generateCustomIterationSuggestion(tree, rawIdea) {
+    const idea = String(rawIdea || '').trim();
+    if (!idea) return null;
+    const baseNum = parseInt(String(tree.currentPrice || '1299').replace(/[^\d]/g, ''), 10) || 1299;
+    const isAi = /ai|检测|镜头|传感|测肤|识别|自动|智能/i.test(idea);
+    const isConsumable = /精华|耗材|卡匣|微雾|凝胶|替换|面膜|胶囊/i.test(idea);
+    const isLight = /轻|便携|折叠|迷你|青春|引流|学生|出差/i.test(idea);
+    const isSpectrum = /光|波段|蓝光|红光|激光|红外|等离子|冷/i.test(idea);
+
+    const delta = isLight ? -300 : (isAi || isConsumable ? 500 : 400);
+    const estPrice = Math.max(499, Math.round((baseNum + delta) / 100) * 100 - 1);
+    const suffix = isAi ? 'AI 智感定制版' : (isConsumable ? '精研耗材闭环 Ultra' : (isLight ? 'Air 轻享便携版' : (isSpectrum ? '多光谱进阶 Pro' : '二代创新升级版')));
+    const cleanBase = String(tree.currentName || '').replace(/（.*?）/g, '').trim();
+    const suggestedName = `${cleanBase} · ${suffix}`;
+
+    const bench = isAi
+      ? '爱茉莉 MakeON / 欧莱雅 AI 光学传感硬件（$450–$799）'
+      : (isConsumable ? '兰蔻 484 硅晶促渗仪 / 资生堂 Micro-Click（主机+高频次抛复购）'
+        : (isLight ? 'Dyson / FOREO Mini 轻量化差旅入门线'
+          : '海外高端多光谱消费医疗设备（$399–$699）'));
+
+    const pts = (tree.currentPoints || []).slice(0, 3);
+    const mapped = [
+      { old: `卖点 1（${pts[0]?.title || '核心功效'}）`, next: `保留原核心能力，并叠加「${idea.slice(0, 18)}」建立明显体验代差` },
+      { old: `卖点 2（${pts[1]?.title || '使用体验'}）`, next: isAi ? '自动识别状态精准匹配档位，降低用户决策成本' : (isConsumable ? '把分散步骤合一并绑定次抛耗材复购' : '强化即时可见/可摸出的前后对比爽感') },
+      { old: `卖点 3（${pts[2]?.title || '人群延展'}）`, next: `高度对齐 ${tree.brand}「${tree.brandTag}」定位，形成清晰阶梯价位差` }
+    ];
+
+    const riskNote = isAi
+      ? '研发与合规提示：需重点评估传感器防污防雾寿命、算法在多肤质/多发质下的一致性，以及实测数据口径合规留档。'
+      : (isConsumable ? '研发与合规提示：需重点攻克防滴漏密封结构与耗材长期储存稳定性，单机与耗材联合测试结论不可混归单机宣称。'
+        : '研发与合规提示：新增光学波段或能量形态需提前完成光生物安全 IEC62471 及人体微谱/临床功效立项核验。');
+
+    return {
+      idea,
+      suggestedName,
+      estPrice: `¥${estPrice.toLocaleString()}`,
+      bench,
+      mapped,
+      riskNote,
+      fallbackConceptId: (tree.directions && tree.directions[0] && tree.directions[0].conceptProductId) || 'w4-ulike-cfj10-pro'
+    };
+  }
+
+  function renderProductIterationTree() {
+    const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+    if (!trees.length) {
+      return '<div class="panel-card" style="padding:36px;text-align:center;color:var(--fg-muted);">暂无现有产品迭代演化数据</div>';
+    }
+    const iterBrands = ['Ulike', '极萌', '金茉', '术原'];
+    const curBrand = iterBrands.includes(state.iterBrand) ? state.iterBrand : iterBrands[0];
+    const brandTrees = trees.filter((t) => t.brand === curBrand);
+    let activeTree = brandTrees.find((t) => t.id === state.iterTreeId) || brandTrees[0] || trees[0];
+    state.iterTreeId = activeTree.id;
+
+    const dirs = activeTree.directions || [];
+    const customRes = state.customIterResult && state.customIterResult.treeId === activeTree.id
+      ? state.customIterResult.data
+      : null;
+
+    const examplePrompt = curBrand === 'Ulike'
+      ? '把头皮微距检测镜头集成进吹风机手柄，吹前 3 秒识别出油/脱发等级并自动匹配光养模式'
+      : (curBrand === '极萌' ? '在机身中加入 3 分钟语音+灯光倒计时环，叠涂日常精华免洗凝胶直接提拉'
+        : (curBrand === '金茉' ? '通过 3 秒光学测肤自动生成早晚抗衰处方，联动颈胸一体化轻穿戴'
+          : '把次抛 PDRN 安瓶做成按压微振一体管，不脏手零清洗锁定高频复购'));
+
+    return `
+      <!-- Simplified 2-Row Selector: Brand -> Product (Zero deep nesting!) -->
+      <section class="iter-v6-selector" aria-label="现有产品迭代选择器">
+        <div class="iter-v6-srow">
+          <span class="iter-v6-slabel">选择品牌</span>
+          ${iterBrands.map((b) => {
+            const cnt = trees.filter((t) => t.brand === b).length;
+            return `<button type="button" class="iter-v6-pill ${curBrand === b ? 'active' : ''}" data-iter-brand="${esc(b)}">${esc(b)} (${cnt})</button>`;
+          }).join('')}
+        </div>
+        <div class="iter-v6-srow">
+          <span class="iter-v6-slabel">选择产品</span>
+          ${brandTrees.map((t) => `
+            <button type="button" class="iter-v6-pill ${activeTree.id === t.id ? 'active' : ''}" data-iter-tree="${esc(t.id)}">
+              ${esc(t.lineLabel)}
+            </button>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- Visual Tree Diagram: Left Current Product Anchor -> Center 3-Color SVG Bezier -> Right 3 Directions -->
+      <section class="iter-v6-canvas" aria-label="现有产品三方向迭代演化树">
+        <aside class="iter-v6-anchor">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="tier-badge tier-MAIN" style="background:var(--fg);color:var(--surface);">${esc(activeTree.statusTag)}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--fg-muted);">${esc(activeTree.brand)} · ${esc(activeTree.brandTag)}</span>
+          </div>
+
+          <div class="iter-v6-anchor-img">
+            <img src="${esc(activeTree.image)}" alt="${esc(activeTree.currentName)}" />
+          </div>
+
+          <div>
+            <h3 style="font-size:16px;font-weight:900;color:var(--fg);line-height:1.3;">${esc(activeTree.currentName)}</h3>
+          </div>
+
+          <div class="iter-v6-pricebox">
+            <span style="font-size:11.5px;font-weight:700;color:var(--fg-secondary);">当前主力价位</span>
+            <strong style="font-size:18px;font-weight:900;color:var(--primary);font-family:var(--font-mono);">${esc(activeTree.currentPrice)}</strong>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;padding:6px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);">
+            ${(activeTree.currentPoints || []).map((pt) => `
+              <div class="iter-v6-pt">
+                <span class="iter-v6-pt-num">${esc(pt.num)}</span>
+                <div>
+                  <strong style="color:var(--fg);">${esc(pt.title)}</strong>
+                  <div style="font-size:11px;color:var(--fg-muted);margin-top:1px;">${esc(pt.desc)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="background:var(--surface-subtle);border-radius:9px;padding:9px 11px;font-size:11.5px;color:var(--fg-secondary);line-height:1.5;margin-top:auto;">
+            <strong style="color:var(--fg);">核心破局命题：</strong>${esc(activeTree.breakthroughNote)}
+          </div>
+        </aside>
+
+        <div class="iter-v6-svgcol" aria-hidden="true">
+          <svg viewBox="0 0 64 540" width="64" height="100%" preserveAspectRatio="none" style="overflow:visible;">
+            <path d="M 0 270 C 30 270, 32 90, 64 90" fill="none" stroke="#9E1B5E" stroke-width="2.4" />
+            <circle cx="61" cy="90" r="3.5" fill="#9E1B5E" />
+            <path d="M 0 270 L 64 270" fill="none" stroke="#0F766E" stroke-width="2.4" />
+            <circle cx="61" cy="270" r="3.5" fill="#0F766E" />
+            <path d="M 0 270 C 30 270, 32 450, 64 450" fill="none" stroke="#4F46E5" stroke-width="2.4" />
+            <circle cx="61" cy="450" r="3.5" fill="#4F46E5" />
+          </svg>
+        </div>
+
+        <div class="iter-v6-branches">
+          ${dirs.map((d) => {
+            const acc = d.accent || 'burgundy';
+            const accColor = acc === 'teal' ? '#0F766E' : (acc === 'indigo' ? '#4F46E5' : '#9E1B5E');
+            const conceptProd = d.conceptProductId ? PRODUCT_MAP.get(d.conceptProductId) : null;
+            return `
+              <article class="iter-v6-dir acc-${esc(acc)}">
+                <div>
+                  <span style="display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--surface-subtle);color:${accColor};border:1px solid var(--border);">
+                    ${esc(d.tag)}
+                  </span>
+                  <div class="iter-v6-pathbox">
+                    <div style="color:var(--fg-muted);">${esc(d.pathFrom)} ──▶</div>
+                    <strong style="color:${accColor};">${esc(d.pathTo)}</strong>
+                  </div>
+                  <div style="font-size:11.8px;color:var(--fg-secondary);line-height:1.5;margin-top:8px;">
+                    <strong>升级思路：</strong>${esc(d.logic)}
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
+                    <div>
+                      <div style="font-size:15px;font-weight:900;color:var(--fg);">${esc(d.nextName)}</div>
+                      <div style="font-size:11.5px;color:var(--fg-muted);margin-top:2px;">主打人群：${esc(d.targetCrowd)}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div style="text-align:right;">
+                        <strong style="font-size:16px;font-weight:900;color:${accColor};font-family:var(--font-mono);">${esc(d.nextPrice)}</strong>
+                        <div style="font-size:10.5px;color:var(--fg-muted);">${esc(d.priceNote)}</div>
+                      </div>
+                      ${conceptProd ? `
+                        <button type="button" class="btn-primary" data-open-detail="${esc(conceptProd.id)}" style="padding:5px 11px;font-size:11.5px;white-space:nowrap;">
+                          查看 PPT 概念卡 →
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+
+                  <div class="iter-v6-mapgrid">
+                    ${(d.pointMapping || []).map((pm) => `
+                      <div class="iter-v6-mapcell">
+                        <div style="font-size:10.5px;font-weight:800;color:${accColor};">${esc(pm.old)}</div>
+                        <div style="font-size:12px;font-weight:800;color:var(--fg);margin-top:3px;">${esc(pm.new)}</div>
+                        <div style="font-size:11px;color:var(--fg-muted);margin-top:3px;line-height:1.4;">${esc(pm.explain)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <!-- Interactive Custom Upgrade Direction Simulator -->
+      <section class="iter-v6-custom" aria-label="自定义升级方向推演">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:13.5px;color:var(--primary);">＋ 自定义升级方向推演（基于「${esc(activeTree.currentName)}」实时推演参考方案）</strong>
+            <span style="font-size:11.5px;color:var(--fg-muted);margin-left:8px;">输入任意技术、形态或人群升级构想，即时输出命名、定价、卖点映射与合规提示</span>
+          </div>
+          <button type="button" class="uf-v6-btn" data-fill-custom-iter="${esc(examplePrompt)}" style="height:26px;font-size:11px;">✨ 填入示例构想</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" class="uf-v6-sel" data-custom-iter-input="1" value="${esc(state.customIterInput || '')}"
+            placeholder="例如：${esc(examplePrompt)}"
+            style="flex:1;max-width:none;height:36px;padding:0 12px;cursor:text;font-weight:500;" />
+          <button type="button" class="btn-primary" data-run-custom-iter="1" style="height:36px;padding:0 16px;font-size:12.5px;">
+            生成升级参考 →
+          </button>
+        </div>
+
+        ${customRes ? `
+          <div class="iter-v6-custom-out">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <div>
+                <span class="tier-badge tier-MAIN" style="margin-right:6px;">自定义推演参考</span>
+                <strong style="font-size:15px;color:var(--fg);">${esc(customRes.suggestedName)}</strong>
+                <strong style="font-size:15px;color:var(--primary);font-family:var(--font-mono);margin-left:8px;">建议规划价 ${esc(customRes.estPrice)}</strong>
+              </div>
+              <button type="button" class="btn-outline" data-open-detail="${esc(customRes.fallbackConceptId)}" style="font-size:11.5px;padding:4px 10px;color:var(--primary);border-color:var(--primary-border);">
+                参照同类标杆概念卡 →
+              </button>
+            </div>
+            <div style="font-size:12px;color:var(--fg-secondary);margin-bottom:8px;">
+              <strong>输入构想：</strong>${esc(customRes.idea)} ｜ <strong>对标参考：</strong>${esc(customRes.bench)}
+            </div>
+            <div class="iter-v6-mapgrid">
+              ${customRes.mapped.map((m) => `
+                <div class="iter-v6-mapcell" style="background:var(--surface);">
+                  <div style="font-size:11px;font-weight:800;color:var(--primary);">${esc(m.old)}</div>
+                  <div style="font-size:11.8px;color:var(--fg);margin-top:3px;">${esc(m.next)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div style="font-size:11.5px;color:var(--fg-muted);margin-top:8px;">⚠️ ${esc(customRes.riskNote)}</div>
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
   function renderStrategyWorkspace() {
     const filtered = getFilteredStrategyProducts();
     let bodyHtml = '';
@@ -523,6 +767,8 @@
       bodyHtml = renderVisualProductMap();
     } else if (state.stratSubView === 'scenario_map') {
       bodyHtml = renderPersonaScenarioStoryboards(filtered);
+    } else if (state.stratSubView === 'iteration') {
+      bodyHtml = renderProductIterationTree();
     } else {
       bodyHtml = renderPhotoAvatarQuadrant(filtered);
     }
@@ -534,5 +780,6 @@
   }
 
   App.getFilteredStrategyProducts = getFilteredStrategyProducts;
+  App.generateCustomIterationSuggestion = generateCustomIterationSuggestion;
   App.renderStrategyWorkspace = renderStrategyWorkspace;
 })(typeof window !== 'undefined' ? window : globalThis);

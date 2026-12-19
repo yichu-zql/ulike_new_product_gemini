@@ -1,10 +1,25 @@
 {
   "periods": [
     {
+      "id": "2026-12-19-w4",
+      "label": "2026年12月19日（第4周）",
+      "shortLabel": "12月19日 第4周",
+      "date": "2026-12-19",
+      "weekNumber": 4,
+      "isLatest": true,
+      "editorHeadline": "全面对齐 12/19 四品牌最新定位与 CFJ10 吹风机演进，重点推出 25 款高契合新品（含 8 款在售爆品迭代）+ 4 固定专栏 14 条一手行业情报。",
+      "keyInfoSummary": [
+        "监管合规提速：NMPA 三类射频清退进入尾声（70% 贴牌退场释放 30 亿+ 换机盘），同时 openFDA 本周双批国内竞品 655nm 激光头盔 510(k)，合规替代与出海抢滩窗口同步开启。",
+        "国际大牌全面押注「器械 ID + 高浓活性料体」：兰蔻 484 硅晶促渗仪 ($249) 与资生堂 18 点微压笔 ($296) 在欧美热销，验证术原无针水光笔与智能电子包材的正向爆发曲线。",
+        "三大底层技术跨入商用元年：常压冷等离子体 (CAP) 小型化解决敏痘肌 0 热损促渗空白；双光谱头皮光养突破单红光同质化；MIT 40Hz 声光神经节律切入无药助眠大盘。",
+        "消费风向彻底转向「零吃灰与掌控感」：韩国电子微振眼霜管增速 +180%，将光学护理融入刷牙/吹发日常动作与机身进度屏显成为 2026 最高复购密码。"
+      ]
+    },
+    {
       "id": "2026-12-08-w3",
       "label": "2026年12月08日（第3周）",
       "shortLabel": "12-08 第3周",
-      "isLatest": true,
+      "isLatest": false,
       "editorHeadline": "Ulike 头皮光养吹风机于12月10日正式以¥1,299上市打响个护光电第一枪；本周重点看三种把耗材与光疗藏进日常动作的新做法——吹风机Pro磁吸精华风嘴、真空笔身水光笔与0距离贴龈光疗牙托。",
       "keyInfoSummary": [
         "由莱集团 Ulike 头皮光养吹风机（¥1,299，专利红光头皮光疗+跑道风道）已于12月10日正式上市并归入集团「现有品基线」，毛发线机会新品聚焦承接其晨起造型引流的红光蓬松造型梳与头皮防脱矩阵。",
@@ -781,6 +796,292 @@
   ],
   "items": [
     {
+      "id": "w4-intel-reg-1",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "reg",
+      "category": "regulation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 监管与竞品预警",
+      "impactLevel": "高危预警",
+      "title": "INIA、左点本周双双获批 655nm 激光生发头盔 FDA 510(k)",
+      "briefFact": "国内良同行借助 FDA 510(k) 加速出海抢滩欧美高客单激光防脱市场。",
+      "summary": "openFDA 本周实时记录显示，国内竞品密集拿下 655nm 激光生发帽/头盔 510(k) 准入，借跨境独立站切入 $800–$1,999 高毛利带。",
+      "ulikeImplication": "Ulike 具备光学量产与出海渠道先发优势，建议加速激光生发线与 CFJ10 双光谱吹风机协同卡位家庭毛发护理师。",
+      "sourceName": "openFDA 510(k)",
+      "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm",
+      "relatedProductIds": [
+        "new-irestore-elite",
+        "w4-ulike-cfj10-pro"
+      ],
+      "linkLabel": "Ulike 生发/吹风"
+    },
+    {
+      "id": "w4-intel-reg-2",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "reg",
+      "category": "regulation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 合规替代观察",
+      "impactLevel": "战略拐点",
+      "title": "NMPA 三类射频清退进入尾声，70% 贴牌退场释放 30 亿+ 换机盘",
+      "briefFact": "国内释出 30 亿+ 射频换机真空，免凝胶多频微电流承接率已达 64%。",
+      "summary": "三类射频医疗器械临床注册高门槛出清大量白牌与中小贴牌商，免凝胶微电流、超脉冲光热与光学面罩成为电商平台核心承接主力。",
+      "ulikeImplication": "极萌应立即以「免凝胶胶原大熨斗 2.0」直切合规换机大盘，同步用机身进度直显巩固高转化。",
+      "sourceName": "NMPA / 行业监测",
+      "sourceUrl": "https://www.nmpa.gov.cn/",
+      "relatedProductIds": [
+        "w4-jmoon-iron-v2"
+      ],
+      "linkLabel": "极萌大熨斗2.0"
+    },
+    {
+      "id": "w4-intel-reg-3",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "reg",
+      "category": "regulation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 出海支付红利",
+      "impactLevel": "利好窗口",
+      "title": "北美放宽家用冷等离子体与鼻炎光疗 OTC 路径，FSA/HSA 清单扩容",
+      "briefFact": "低风险物理光疗持续进入北美非处方医保 FSA/HSA 税前抵扣清单。",
+      "summary": "欧美消费医疗支付体系正向家用光疗祛痘、冷等离子修护与鼻腔过敏光疗敞开大门，大幅降低 $150–$600 客单决策阻力。",
+      "ulikeImplication": "术原家用冷等离子体修护仪与新赛道 660/940nm 鼻腔过敏仪天然契合欧美 OTC 支付红利。",
+      "sourceName": "FDA OTC / MedTech Dive",
+      "sourceUrl": "https://www.medtechdive.com/",
+      "relatedProductIds": [
+        "w4-shuyuan-cap-plasma",
+        "w4-nt-rhinitis-light"
+      ],
+      "linkLabel": "术原冷等离子"
+    },
+    {
+      "id": "w4-intel-reg-4",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "reg",
+      "category": "regulation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 欧盟准入门槛",
+      "impactLevel": "合规规范",
+      "title": "欧盟 MDR 2026 强化家用光学面罩眼安全检测标准",
+      "briefFact": "全封闭防漏光硅胶贴合设计成为欧洲高端面罩与激光罩准入硬门槛。",
+      "summary": "欧盟针对家用高能激光与多波段 LED 面罩收紧光生物眼安全认证，要求配备物理遮光眼环与贴肤感应防误射。",
+      "ulikeImplication": "金茉奢金 4D 微透镜激光面罩与 Ulike 白皇后升级款应直接标配磁吸全封闭护眼环与贴肤感应。",
+      "sourceName": "EU MDR 公报",
+      "sourceUrl": "https://health.ec.europa.eu/",
+      "relatedProductIds": [
+        "new-jovs-4d-laser-mask"
+      ],
+      "linkLabel": "金茉激光面罩"
+    },
+    {
+      "id": "w4-intel-giant-1",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "giant",
+      "category": "new_entrants",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 巨头新品动向",
+      "impactLevel": "重磅趋势",
+      "title": "兰蔻 484 硅晶促渗仪 ($249) 北美热卖，验证微器械锁客闭环",
+      "briefFact": "484 纳米微突绑定三管精华，欧莱雅正式将护肤品推入微器械时代。",
+      "summary": "欧莱雅集团在 CES 发布后迅速量产兰蔻 Rénergie Nano-Resurfacer 484，借无创微通道促渗头拉高自家高浓抗老精华吸收与复购率。",
+      "ulikeImplication": "直接印证术原「超导护肤 × 器械 ID 创新」赛道正确性，应加速无针电穿孔储液水光笔卡位。",
+      "sourceName": "欧莱雅 / Lancôme 官网",
+      "sourceUrl": "https://www.lancome-usa.com/",
+      "relatedProductIds": [
+        "w4-shuyuan-electropen"
+      ],
+      "linkLabel": "术原储液笔"
+    },
+    {
+      "id": "w4-intel-giant-2",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "giant",
+      "category": "new_entrants",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 日系大牌入局",
+      "impactLevel": "品类验证",
+      "title": "资生堂 Micro-Click 精密微压笔 ($296) 热销，主打局部定点促渗",
+      "briefFact": "18 枚微点按压专攻法令纹与眼尾深纹，大幅拉高高客单定点超导心智。",
+      "summary": "资生堂将烟酰胺浓缩安瓶与 18 点精密微压结构合体，解决女性全脸大头推不到法令纹死角的痛点，单支售价近 ¥2,150 仍供不应求。",
+      "ulikeImplication": "术原卡匣水光笔与金茉非剥脱无痛点阵除皱笔可针对法令纹/眼尾深纹打精准局部高溢价。",
+      "sourceName": "资生堂官方",
+      "sourceUrl": "https://www.shiseido.com/",
+      "relatedProductIds": [
+        "sy-hydra-pen",
+        "new-nira-pro-laser"
+      ],
+      "linkLabel": "术原水光/点阵笔"
+    },
+    {
+      "id": "w4-intel-giant-3",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "giant",
+      "category": "exec_ma",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 高奢AI风向",
+      "impactLevel": "战略同频",
+      "title": "爱茉莉 MakeON 与欧莱雅集体押注光学测肤硬件，切入高定私护",
+      "briefFact": "3 秒测肤自动匹配抗衰处方，成为 $600+ 超高端美容仪全新标配。",
+      "summary": "日韩及欧美超高端美妆集团纷纷在旗舰美容仪内嵌入实时光学/阻抗测肤传感器，从卖参数全面转向「AI 读懂今日肤况私人开方」。",
+      "ulikeImplication": "与金茉 12/19「精致内敛的 AI 私人抗衰护理」定位完全同频，加速推进 4R AI 2.0 落地。",
+      "sourceName": "CES / 行业快讯",
+      "sourceUrl": "https://www.ces.tech/",
+      "relatedProductIds": [
+        "w4-gemo-4r-ai"
+      ],
+      "linkLabel": "金茉4R AI"
+    },
+    {
+      "id": "w4-intel-tech-1",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "tech",
+      "category": "tech_ingredient",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 底层技术突破",
+      "impactLevel": "技术元年",
+      "title": "PLUNA ($899) 验证常压冷等离子体 (CAP) 家用小型化，0 热损开通道",
+      "briefFact": "低温陶瓷放电抑菌 + 瞬开 TDDS 超导通道，精准填补油痘敏肌空白。",
+      "summary": "院线皮肤科冷等离子技术通过微孔氧化铝陶瓷模组实现掌心化，彻底打破油痘敏肌不敢使用发热美容仪与微针的行业死穴。",
+      "ulikeImplication": "术原同步切入家用冷等离子体超导修护仪，并绑定 PDRN + 重组 III 型胶原次抛修护精华。",
+      "sourceName": "MedTech Dive / 皮肤科前沿",
+      "sourceUrl": "https://www.medtechdive.com/",
+      "relatedProductIds": [
+        "w4-shuyuan-cap-plasma"
+      ],
+      "linkLabel": "术原冷等离子"
+    },
+    {
+      "id": "w4-intel-tech-2",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "tech",
+      "category": "tech_ingredient",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 多光谱护发演进",
+      "impactLevel": "防御升级",
+      "title": "415nm 控油蓝光 + 590nm 护色光切入护发吹风，破局单红光同质化",
+      "briefFact": "单一红光吹风预计 2027 竞品扎堆，多光谱分肤控油与护色成溢价分水岭。",
+      "summary": "随着头皮光养吹风机概念起势，行业研发正从单红光防脱向油头控油微生态调节及染后固色恒温光护延伸（具体功效须经人体微谱临床核验）。",
+      "ulikeImplication": "紧扣 CFJ10 项目背景，提前预研 Ulike 双光谱吹风机 Pro 与微雾精华风嘴 Ultra 构筑代差。",
+      "sourceName": "光学皮肤学 / 内部研判",
+      "sourceUrl": "https://www.ulike.com/",
+      "relatedProductIds": [
+        "w4-ulike-cfj10-pro",
+        "w4-ulike-cfj10-ultra"
+      ],
+      "linkLabel": "Ulike吹风机Pro"
+    },
+    {
+      "id": "w4-intel-tech-3",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "tech",
+      "category": "tech_ingredient",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 跨界神经光疗",
+      "impactLevel": "前沿商业化",
+      "title": "MIT 40Hz Gamma 声光神经节律硬件商业化，无药切入失眠轻医疗",
+      "briefFact": "非侵入 40Hz 声光节律配合零蓝光落日光谱，替代耐受性高的褪黑素。",
+      "summary": "基于 MIT 神经节律研究的消费级床头声光设备开始放量，零穿戴压迫感与无药物副作用显著提升复购与礼赠转化。",
+      "ulikeImplication": "新赛道孵化可借集团光学调光能力推出 40Hz 声光深度助眠鹅卵石，联动无感睡眠监测带。",
+      "sourceName": "MIT News / Wellness Tech",
+      "sourceUrl": "https://news.mit.edu/",
+      "relatedProductIds": [
+        "w4-nt-40hz-sleep"
+      ],
+      "linkLabel": "40Hz助眠仪"
+    },
+    {
+      "id": "w4-intel-trend-1",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "trend",
+      "category": "product_innovation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 韩国爆品监测",
+      "impactLevel": "爆量信号",
+      "title": "韩国 Olive Young 电子微振眼霜管增速 +180%，智能包材成拉新黑马",
+      "briefFact": "VT 等品牌将冷感微振头长在眼霜管口，不脏美甲零吃灰、抖音极易爆量。",
+      "summary": "售价 ¥150–¥260 的轻单价智能包材把促渗结构无缝融合进日常挤管眼霜，0 开关 0 充电学习成本，彻底打破美容仪转化门槛。",
+      "ulikeImplication": "术原立即立项「触肤微振眼霜一体管（¥249+¥139换芯）」，作为低费拉新爆品为水光笔蓄客。",
+      "sourceName": "Olive Young 2026 榜单",
+      "sourceUrl": "https://global.oliveyoung.com/",
+      "relatedProductIds": [
+        "w4-shuyuan-eye-tube"
+      ],
+      "linkLabel": "术原眼霜管"
+    },
+    {
+      "id": "w4-intel-trend-2",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "trend",
+      "category": "market_shift",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 北美高复购耗材",
+      "impactLevel": "高复购验证",
+      "title": "水合自发电微电流双层面膜北美复购破 48%，免主机促渗大热",
+      "briefFact": "Franz 免主机倒精华即发电促渗，兼顾美容仪效果与贴片面膜零门槛。",
+      "summary": "消费者越来越抗拒“再买一台占柜子的充电主机”，能用完即抛、直播间又能探针亮灯直观演示的柔性自发电面膜迅速占领高阶急救心智。",
+      "ulikeImplication": "术原同步推进「水合自发电微电流双层面膜（¥199/5片）」，完善仪器+纯耗材双轮驱动。",
+      "sourceName": "TikTok / 北美美妆监测",
+      "sourceUrl": "https://franzskincareusa.com/",
+      "relatedProductIds": [
+        "w4-shuyuan-selfgen-mask"
+      ],
+      "linkLabel": "术原自发电膜"
+    },
+    {
+      "id": "w4-intel-trend-3",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "trend",
+      "category": "market_shift",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 留存率洞察",
+      "impactLevel": "心智规律",
+      "title": "“刷牙/吹发融入光电护理”90 天留存率高出纯美容仪 3 倍",
+      "briefFact": "借道早晚高频刚需动作无缝嵌入红光护龈与头皮光养，根治吃灰魔咒。",
+      "summary": "消费调研证实：凡是需要额外腾出 15 分钟的独立仪器 90 天留存不足 28%，而寄生在刷牙、吹头发动作里的光电护理留存率超 84%。",
+      "ulikeImplication": "坚定推进 Ulike「660nm 红光护龈光牙刷」与 CFJ10 吹风机家族，夯实家庭护理师高频心智。",
+      "sourceName": "消费者行为监测",
+      "sourceUrl": "https://www.trysnow.com/",
+      "relatedProductIds": [
+        "w4-ulike-light-toothbrush",
+        "w4-ulike-cfj10-pro"
+      ],
+      "linkLabel": "Ulike光牙刷"
+    },
+    {
+      "id": "w4-intel-trend-4",
+      "periodId": "2026-12-19-w4",
+      "periodLabel": "2026年12月19日（第4周）",
+      "standingCol": "trend",
+      "category": "product_innovation",
+      "intelType": "observation",
+      "intelTypeLabel": "🔎 交互体验趋势",
+      "impactLevel": "转化利器",
+      "title": "机身屏幕直显倒计时与分区进度成为 2026 抗衰仪口碑分水岭",
+      "briefFact": "年轻客群反感盲照与繁琐连 APP，极简可视掌控感直接拉升转化。",
+      "summary": "社媒差评分析显示「不知道还剩几分钟、必须连蓝牙 APP 才能调模式」位居年轻消费者劝退榜前三，机身一体化进度屏显正成爆款标配。",
+      "ulikeImplication": "极萌大熨斗 2.0、折叠大排灯 Pro 进度版与 EMS 塑腰腹仪全面标配机身可视化进度指示。",
+      "sourceName": "小红书 / 抖音口碑洞察",
+      "sourceUrl": "https://www.jmoonbeauty.com/",
+      "relatedProductIds": [
+        "w4-jmoon-led-pro",
+        "w4-jmoon-ems-waist"
+      ],
+      "linkLabel": "极萌大排灯Pro"
+    },
+    {
       "id": "intel-w3-01",
       "periodId": "2026-12-08-w3",
       "periodLabel": "2026年12月08日（第3周）",
@@ -798,7 +1099,8 @@
       "sourceName": "国家药监局 / 奥维云网",
       "sourceUrl": "https://www.nmpa.gov.cn/",
       "intelType": "news",
-      "intelTypeLabel": "📰 客观行业新闻"
+      "intelTypeLabel": "📰 客观行业新闻",
+      "standingCol": "reg"
     },
     {
       "id": "intel-w3-02",
@@ -818,7 +1120,8 @@
       "sourceName": "Personal Care Insights / CES Beauty Tech",
       "sourceUrl": "https://www.personalcareinsights.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "trend"
     },
     {
       "id": "intel-w3-03",
@@ -838,7 +1141,8 @@
       "sourceName": "Beauty Independent / 行业新品追踪",
       "sourceUrl": "https://www.beautyindependent.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "giant"
     },
     {
       "id": "intel-w3-04",
@@ -857,7 +1161,8 @@
       "sourceName": "L'Oréal Finance / 华丽志",
       "sourceUrl": "https://www.loreal-finance.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "giant"
     },
     {
       "id": "intel-w3-05",
@@ -877,7 +1182,8 @@
       "sourceName": "什么值得买行业数据 / DTC品牌追踪",
       "sourceUrl": "https://post.smzdm.com/p/ak8l2pq9/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "trend"
     },
     {
       "id": "intel-w3-06",
@@ -896,7 +1202,8 @@
       "sourceName": "Kineon Clinical / 医疗光生物调节前沿",
       "sourceUrl": "https://kineon.io/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察"
+      "intelTypeLabel": "🔎 编辑选品观察",
+      "standingCol": "tech"
     },
     {
       "id": "intel-w2-01",
@@ -912,7 +1219,8 @@
       "sourceName": "资生堂全球公告 / WWD",
       "sourceUrl": "https://corp.shiseido.com/",
       "intelType": "news",
-      "intelTypeLabel": "📰 客观行业新闻"
+      "intelTypeLabel": "📰 客观行业新闻",
+      "standingCol": "giant"
     },
     {
       "id": "intel-w2-02",
@@ -931,7 +1239,8 @@
       "sourceName": "沙利文医美白皮书 / Olive Young榜单",
       "sourceUrl": "https://www.oliveyoung.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "tech"
     },
     {
       "id": "intel-w2-03",
@@ -951,7 +1260,8 @@
       "sourceName": "魔镜洞察 / 日经Trendy",
       "sourceUrl": "https://prtimes.jp/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "trend"
     },
     {
       "id": "intel-w2-04",
@@ -970,7 +1280,8 @@
       "sourceName": "全球光电新品监测",
       "sourceUrl": "https://jovs.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察"
+      "intelTypeLabel": "🔎 编辑选品观察",
+      "standingCol": "trend"
     },
     {
       "id": "intel-w2-05",
@@ -989,7 +1300,8 @@
       "sourceName": "Glossy / TikTok Shop美妆季报",
       "sourceUrl": "https://www.glossy.co/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察"
+      "intelTypeLabel": "🔎 编辑选品观察",
+      "standingCol": "giant"
     },
     {
       "id": "intel-w1-01",
@@ -1008,7 +1320,8 @@
       "sourceName": "AestheticMedGuide FDA数据库",
       "sourceUrl": "https://aestheticmedguide.com/blog/at-home-aesthetic-devices-fda-clearances",
       "intelType": "news",
-      "intelTypeLabel": "📰 客观行业新闻"
+      "intelTypeLabel": "📰 客观行业新闻",
+      "standingCol": "reg"
     },
     {
       "id": "intel-w1-02",
@@ -1028,7 +1341,8 @@
       "sourceName": "HairMax / Niostem Clinical",
       "sourceUrl": "https://niostem.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "tech"
     },
     {
       "id": "intel-w1-03",
@@ -1048,7 +1362,8 @@
       "sourceName": "FemTech Insider / AASM",
       "sourceUrl": "https://femtechinsider.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品"
+      "intelTypeLabel": "🔎 编辑选品观察 · 顺着新做法找产品",
+      "standingCol": "giant"
     },
     {
       "id": "intel-w1-04",
@@ -1067,7 +1382,8 @@
       "sourceName": "Apollo Neuroscience",
       "sourceUrl": "https://apolloneuro.com/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察"
+      "intelTypeLabel": "🔎 编辑选品观察",
+      "standingCol": "trend"
     },
     {
       "id": "intel-w1-05",
@@ -1087,7 +1403,8 @@
       "sourceName": "日本@cosme / 富士经济报告",
       "sourceUrl": "https://panasonic.jp/face/",
       "intelType": "observation",
-      "intelTypeLabel": "🔎 编辑选品观察"
+      "intelTypeLabel": "🔎 编辑选品观察",
+      "standingCol": "trend"
     }
   ],
   "radarCategories": [
@@ -1251,32 +1568,36 @@
       "name": "Ulike",
       "camp": "existing",
       "campLabel": "现有四大品牌",
-      "positioning": "全球光学毛发/美肤与家庭消费医疗领导品牌（冰点脱毛/红外护发吹风+造型梳引流/激光焕肤/女性轻医疗）",
-      "opportunityLogic": "依托全球第一的21项FDA光学器械获批背书，打爆近红外护发吹风机（配红光造型梳前端引流）、蓝宝石点阵激光焕肤、90秒拨发激光育发箍及免置入外贴盆底修复仪。"
+      "positioning": "家庭护理师（光学全家庭护理）",
+      "opportunityLogic": "依托全球第一的21项FDA光学器械获批背书，打爆近红外护发吹风机（配红光造型梳前端引流）、蓝宝石点阵激光焕肤、90秒拨发激光育发箍及免置入外贴盆底修复仪。",
+      "coreAdvantage": "覆盖毛发/头皮/口腔/居家轻护理，全家高频刚需不吃灰"
     },
     {
       "id": "极萌",
       "name": "极萌",
       "camp": "existing",
       "campLabel": "现有四大品牌",
-      "positioning": "极速大能量抗衰与强视觉奇观爆款先锋（免凝胶多模紧致/穿戴EMS/浴室身体与毛孔净澈）",
-      "opportunityLogic": "在抖音核心场域发挥“大导头、快见效、强实验奇观”优势，主推免凝胶声波微电流紧致旗舰、穿戴V脸面罩与IPX7四极身体塑形仪，辅以美眼盾、刮痧板与超声铲皮仪引流连带。"
+      "positioning": "自己生活的掌控者（极速高效）",
+      "opportunityLogic": "在抖音核心场域发挥“大导头、快见效、强实验奇观”优势，主推免凝胶声波微电流紧致旗舰、穿戴V脸面罩与IPX7四极身体塑形仪，辅以美眼盾、刮痧板与超声铲皮仪引流连带。",
+      "coreAdvantage": "操作极简、进度可视、效率立现，覆盖美丽/身材/健康管理"
     },
     {
       "id": "金茉",
       "name": "金茉",
       "camp": "existing",
       "campLabel": "现有四大品牌",
-      "positioning": "AI智能+院线级多模高奢居家抗衰领导品牌（¥3,000+高净值抗衰旗舰与高定礼赠）",
-      "opportunityLogic": "锁定一线及高消费抗衰人群（年美容预算1W+），布局1450nm眼周无痛胶原激光、1064nm面阵窄谱激光面罩、桌面纳米双温水光舱与眼唇精修配件，拉升集团毛利天花板。"
+      "positioning": "精致内敛的 AI 私人抗衰护理",
+      "opportunityLogic": "锁定一线及高消费抗衰人群（年美容预算1W+），布局1450nm眼周无痛胶原激光、1064nm面阵窄谱激光面罩、桌面纳米双温水光舱与眼唇精修配件，拉升集团毛利天花板。",
+      "coreAdvantage": "高奢精密工艺 + 3秒光学测肤AI私定，讲究不张扬"
     },
     {
       "id": "术原",
       "name": "术原",
       "camp": "existing",
       "campLabel": "现有四大品牌",
-      "positioning": "院线级无创透皮超导器械 × 专研活性耗材复购专家（仪料物理绑定商业飞轮）",
-      "opportunityLogic": "专注“硬件开通道+卡匣/胶囊锁死PDRN与外泌体耗材复购”：主推卡匣无针电穿孔水光笔、压电超音速微雾仪与CO2碳氧凝胶膜，以口红级随身水光棒低门槛拉新共享耗材池。"
+      "positioning": "超导护肤 × 器械 ID 创新",
+      "opportunityLogic": "专注“硬件开通道+卡匣/胶囊锁死PDRN与外泌体耗材复购”：主推卡匣无针电穿孔水光笔、压电超音速微雾仪与CO2碳氧凝胶膜，以口红级随身水光棒低门槛拉新共享耗材池。",
+      "coreAdvantage": "用微型器械结构重构护肤吸收，打通高毛利次抛耗材复购"
     },
     {
       "id": "光学口腔与生活个护新赛道",
@@ -1526,6 +1847,21 @@
       "iterationNextIds": [
         "co2lift-carboxy"
       ]
+    },
+    {
+      "id": "base-jmoon-waterlight",
+      "brand": "极萌",
+      "brandProductLine": "极速光疗与眼周线",
+      "name": "极萌 无创水光美容仪（一代 → 水光 Pro）",
+      "shortName": "极萌 水光仪 Pro",
+      "productRole": "● 现有品 · 一代→Pro迭代",
+      "roleNote": "家用透皮水光爆品，一代负压→Pro双频透皮升级",
+      "priceRMB": 1899,
+      "priceBand": "band_core",
+      "opportunityTrackId": "trk-transdermal-consumable",
+      "status": "in_market",
+      "image": "assets/baselines/base-jmoon-waterlight.jpg",
+      "scaleNote": "极萌水光品类同比高增 79%+；已从一代基础负压促渗迭代至水光 Pro，下一步可向储液卡匣免脏手与冷等离子敏感版演进。"
     }
   ],
   "scenarioMatrix": [
@@ -2005,6 +2341,1336 @@
       "sourceName": "openFDA 预研与光学期刊追踪",
       "sourceUrl": "https://open.fda.gov/",
       "reason": "把激光源做成创可贴大小贴敷鱼尾纹/法令纹，真正做到“贴上即走、零存在感”的穿戴激光。"
+    }
+  ],
+  "standingColumns": [
+    {
+      "id": "reg",
+      "num": "01",
+      "title": "监管法规与合规风向",
+      "tag": "openFDA / NMPA / EU MDR",
+      "desc": "每周跟踪三类械清退、FDA 510(k) 竞品获批与出海准入门槛"
+    },
+    {
+      "id": "giant",
+      "num": "02",
+      "title": "大牌与竞品动态",
+      "tag": "欧莱雅 / 资生堂 / FOREO / 极萌竞品",
+      "desc": "监测全球巨头技术押注、新品路线与高管/资本动向"
+    },
+    {
+      "id": "tech",
+      "num": "03",
+      "title": "核心技术与成分突破",
+      "tag": "MedTech Dive / 院线皮肤科",
+      "desc": "追踪冷等离子、多光谱光学、神经声光与次抛活性成分拐点"
+    },
+    {
+      "id": "trend",
+      "num": "04",
+      "title": "消费趋势与爆品监测",
+      "tag": "Olive Young / TikTok / 抖音",
+      "desc": "捕捉日韩欧美高增速爆品、智能包材与消费动机迁移"
+    }
+  ],
+  "iterationTrees": [
+    {
+      "id": "iter-ulike-cfj10",
+      "brand": "Ulike",
+      "brandTag": "家庭护理师",
+      "lineLabel": "头皮光养吹风机 CFJ10",
+      "statusTag": "现售一代 · 12/10首销",
+      "baselineId": "base-ulike-hairdryer",
+      "image": "assets/baselines/base-ulike-hairdryer.jpg",
+      "currentName": "Ulike 头皮光养吹风机 CFJ10",
+      "currentPrice": "¥1,299",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "防脱固发",
+          "desc": "UPBM 红光及近红外光顺便养头皮"
+        },
+        {
+          "num": "2",
+          "title": "控油蓬松",
+          "desc": "环形增压风道发根支撑，吹后蓬松"
+        },
+        {
+          "num": "3",
+          "title": "柔顺速干",
+          "desc": "高速恒温吹干、基础护发体验"
+        }
+      ],
+      "breakthroughNote": "防 2027 竞品跟进单红光同质化；强化吹完即显的视觉/触顺差别；打通洗护精华复购并守住下盘价格带。",
+      "directions": [
+        {
+          "tag": "方向 1 · 光谱升维（多波段精准处方）",
+          "accent": "burgundy",
+          "pathFrom": "单红光养头皮",
+          "pathTo": "红光 + 415nm 净油蓝光 / 590nm 固色琥珀光（规划待核验）",
+          "logic": "狙击 2027 竞品跟进单红光同质化，切入 5,900 万大油头扁塌与高频烫染褪色高溢价人群，从单光泛养升维到分肤分需求双光谱。",
+          "nextName": "Ulike 双光谱头皮光养吹风机 Pro",
+          "nextPrice": "¥1,699",
+          "priceNote": "较一代 +¥400 溢价",
+          "targetCrowd": "大油头扁塌 / 频繁烫染易掉色受损的 24–40 岁精致女性",
+          "conceptProductId": "w4-ulike-cfj10-pro",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 防脱固发 → 强韧深养",
+              "new": "高密度红光+近红外双波聚焦毛囊",
+              "explain": "深化一代固发心智，建立高于普通红光竞品的专业光学代差。"
+            },
+            {
+              "old": "卖点 2 升级 · 控油蓬松 → 净油抑塌",
+              "new": "规划 415nm 蓝光调节头皮油脂微生态",
+              "explain": "从风道吹蓬进阶到根源减油，直击次日扁塌痛点（待临床核验）。"
+            },
+            {
+              "old": "卖点 3 升级 · 柔顺 → 烫染固色光护",
+              "new": "规划 590nm 琥珀护色光 + 恒温锁色",
+              "explain": "解决染后高温吹发掉色毛躁，吹完即显发色光泽顺滑。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 体验×耗材闭环（吹养雾化一体）",
+          "accent": "teal",
+          "pathFrom": "单机 + 手滴分离精华",
+          "pathTo": "磁吸微雾精华风嘴 + NFC 次抛弹 + 光能助渗",
+          "logic": "一代套装精华需单独手滴涂抹（脏手粘发难坚持）。把防脱/控油/角蛋白精华做进磁吸雾化风嘴，边吹边微雾喷洒+红光助渗，打通耗材持续复购。",
+          "nextName": "Ulike 光雾双养吹风机 Ultra",
+          "nextPrice": "¥1,999",
+          "priceNote": "精华弹 ¥129/盒复购",
+          "targetCrowd": "愿为吹完即是丝滑+省事防脱买单的高客单护肤老客与礼赠客",
+          "conceptProductId": "w4-ulike-cfj10-ultra",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 防脱固发 → 光雾促渗",
+              "new": "防脱微雾直达发根 + 红光温感助渗",
+              "explain": "彻底告别手滴精华流进眼睛、粘发难坚持，留存率倍增。"
+            },
+            {
+              "old": "卖点 2 升级 · 控油蓬松 → 干雾空气感",
+              "new": "微米级干雾控油不浸湿、不压塌发根",
+              "explain": "解决传统护发精油一涂就贴头皮的矛盾，吹完轻盈蓬松。"
+            },
+            {
+              "old": "卖点 3 升级 · 柔顺 → 即时丝滑体感",
+              "new": "角蛋白微雾即时闭合毛鳞片",
+              "explain": "强力解决一代吹后即时转化体感，一吹就摸出丝滑反光。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 轻量化价格防守 + 前端造型引流",
+          "accent": "indigo",
+          "pathFrom": "¥1,299 全尺寸主机",
+          "pathTo": "320g 折叠青春版防守 + 晨起红光造型梳引流",
+          "logic": "呼应 11/24 会议防竞品价格战与长发吹干手酸/差旅断档痛点：向下做 ¥899 超轻青春版守盘，前端做 ¥599 红光蓬松造型梳低费拉新反哺吹风机。",
+          "nextName": "Ulike 光养 Air 青春版 + 红光蓬松造型梳",
+          "nextPrice": "¥899 / ¥599",
+          "priceNote": "价格防守 + 低费引流",
+          "targetCrowd": "预算敏感年轻首购群体、长发嫌重手酸党、高频差旅/早起扁塌通勤族",
+          "conceptProductId": "nt-redlight-straightener",
+          "pointMapping": [
+            {
+              "old": "卖点 1 承接 · 防脱固发 → 轻盈不断档",
+              "new": "保留核心红光光养 · 320g 折叠随身带",
+              "explain": "消除出差/手酸中断使用痛点，让头皮光养真正天天坚持。"
+            },
+            {
+              "old": "卖点 2 强化 · 控油蓬松 → 3分钟颅顶蓬",
+              "new": "红光造型梳贴头皮一梳即蓬，拯救细软塌",
+              "explain": "直击早八通勤不洗头快速拱蓬高频刚需，为吹风机低费引流。"
+            },
+            {
+              "old": "卖点 3 普及 · 柔顺 → 国民价无痛换机",
+              "new": "双亿负离子抚平毛躁 · 狙击竞品价格带",
+              "explain": "以 ¥899/¥599 门槛将泛大众洗进 Ulike 家庭头皮护理师生态。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-ulike-ipl",
+      "brand": "Ulike",
+      "brandTag": "家庭护理师",
+      "lineLabel": "脱毛仪 Air10 / Pro",
+      "statusTag": "已历多代演进 · 绝对现金牛",
+      "baselineId": "base-ulike-air10",
+      "image": "assets/baselines/base-ulike-air10.jpg",
+      "currentName": "Ulike 蓝宝石冰点脱毛仪 Air10",
+      "currentPrice": "¥1,999",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "蓝宝石无痛",
+          "desc": "平面冰点接触冷却，冰凉脱毛不刺痛"
+        },
+        {
+          "num": "2",
+          "title": "双灯管高能",
+          "desc": "两周明显抑制毛发生长，连闪速度快"
+        },
+        {
+          "num": "3",
+          "title": "多部位适用",
+          "desc": "全身四肢/唇周/腋下均可居家操作"
+        }
+      ],
+      "breakthroughNote": "存量老客换机动能不足、暗沉敏感部位手动调档怕烫伤、秋冬季节闲置吃灰率高。",
+      "directions": [
+        {
+          "tag": "方向 1 · 智能识肤无脑化 + 全年嫩肤双栖",
+          "accent": "burgundy",
+          "pathFrom": "手动查表调档 + 纯春夏脱毛",
+          "pathTo": "80次/秒实时光学识肤自动调能 + 磁吸嫩肤头",
+          "logic": "彻底消除腋下/比基尼区怕烫黑心理门槛，并用秋冬身体嫩肤滤光头把季节性仪器变成365天常用护理师。",
+          "nextName": "Ulike Air11 肤色传感冰点脱毛嫩肤仪",
+          "nextPrice": "¥2,399",
+          "priceNote": "百万老客换机锚点",
+          "targetCrowd": "20–38岁敏感肌、暗沉部位怕烫用户及存量Air3/Air10换机老客",
+          "conceptProductId": "w4-ulike-air11-sensor",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 蓝宝石无痛 → 零思考防误烫",
+              "new": "每秒80次识肤自动降能护敏",
+              "explain": "滑到腋下与比基尼暗沉处自动温柔输出，闭眼用也不发烫。"
+            },
+            {
+              "old": "卖点 2 升级 · 双灯管高能 → 高能+嫩肤双波",
+              "new": "磁吸嫩肤头改善鸡皮肤与关节暗沉",
+              "explain": "把夏天用2个月的仪器延长为全年365天身体光滑护理师。"
+            },
+            {
+              "old": "卖点 3 升级 · 多部位适用 → 机身减重15%",
+              "new": "更轻重心设计，单手滑完全身不累腕",
+              "explain": "显著改善老代长时间连闪举手酸痛的口碑槽点。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 院线级粗硬毛发 & 全家庭共享 Pro",
+          "accent": "teal",
+          "pathFrom": "女性个人私用单窗",
+          "pathTo": "磁吸分人卫生滤光窗 + 粗硬毛发超能脉冲",
+          "logic": "落地「家庭护理师」：解决伴侣/家人共用嫌不卫生痛点，以可拆换个人磁吸窗+超能蓝宝石冰点拿下高客单家庭装。",
+          "nextName": "Ulike Pro Max 家庭共享双窗冰点脱毛仪",
+          "nextPrice": "¥2,999",
+          "priceNote": "家庭礼盒高客单",
+          "targetCrowd": "注重卫生共享的新婚/家庭群体及欧美高毛发密度客群",
+          "conceptProductId": "w4-ulike-air11-sensor",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 冰点无痛 → 极速深冷护表皮",
+              "new": "大面积蓝宝石持续连闪不升温",
+              "explain": "支持家庭多人连续使用30分钟冰面依然保持冰凉体感。"
+            },
+            {
+              "old": "卖点 2 升级 · 高能 → 攻坚粗硬胡须/腿毛",
+              "new": "双脉冲叠加热聚焦毛囊深层",
+              "explain": "扩大至全家庭成员与欧美$450+高端出海市场。"
+            },
+            {
+              "old": "卖点 3 升级 · 多部位 → 分人磁吸卫生窗",
+              "new": "标配3枚独立磁吸窗口，一换即专属",
+              "explain": "彻底解除家庭共用心理洁癖，拉升礼盒溢价。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · Me 轻享便携款下沉校园/首购",
+          "accent": "indigo",
+          "pathFrom": "¥1,499+ 标准主机",
+          "pathTo": "掌心口红级超轻便携 + ¥799 校园入门防守",
+          "logic": "用极致小巧的差旅/宿舍首购款拦截下沉市场白牌脱毛仪，把大学生第一台脱毛仪牢牢留在Ulike品牌池。",
+          "nextName": "Ulike Me Mini 掌心冰点脱毛仪",
+          "nextPrice": "¥799",
+          "priceNote": "校园首购流量防守",
+          "targetCrowd": "18–24岁大学生与职场新人第一台冰点脱毛仪",
+          "conceptProductId": "w4-ulike-air11-sensor",
+          "pointMapping": [
+            {
+              "old": "卖点 1 承接 · 冰点无痛 → 标配蓝宝石冷窗",
+              "new": "下放核心蓝宝石冰点技术击穿白牌热痛",
+              "explain": "在¥799价位实现降维打击，树立绝对安全口碑。"
+            },
+            {
+              "old": "卖点 2 强化 · 便携 → 仅重160g掌心随身",
+              "new": "塞进宿舍小抽屉与旅行化妆包",
+              "explain": "解决大主机带出门占地笨重的场景痛点。"
+            },
+            {
+              "old": "卖点 3 普及 · 局部精准 → 主打唇毛与腋下",
+              "new": "精准小窗口零漏闪，新手3分钟上手",
+              "explain": "低门槛蓄客，毕业后顺理成章升级Air/Pro系列。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-ulike-dpl",
+      "brand": "Ulike",
+      "brandTag": "家庭护理师",
+      "lineLabel": "超光炮 / 白皇后",
+      "statusTag": "黑金超光炮 + 3D白皇后面罩",
+      "baselineId": "base-ulike-clearpro",
+      "image": "assets/baselines/base-ulike-clearpro.jpg",
+      "currentName": "Ulike 超光炮 DPL/NIR 光子仪",
+      "currentPrice": "¥3,499",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "院线窄谱DPL",
+          "desc": "靶向改善泛红血丝与痘印暗沉"
+        },
+        {
+          "num": "2",
+          "title": "NIR牛奶光",
+          "desc": "近红外温润提亮肤色细腻毛孔"
+        },
+        {
+          "num": "3",
+          "title": "蓝宝石护表皮",
+          "desc": "高能出光同时维持表皮舒适不灼痛"
+        }
+      ],
+      "breakthroughNote": "手持打光易漏打重复打、非剥脱激光除皱更高阶抗衰需求尚未覆盖。",
+      "directions": [
+        {
+          "tag": "方向 1 · 冰点非剥脱点阵激光（更高阶抗衰）",
+          "accent": "burgundy",
+          "pathFrom": "宽谱 DPL/NIR 嫩肤祛红",
+          "pathTo": "1450nm 非剥脱点阵激光 + 6℃蓝宝石冰点护表",
+          "logic": "将 Ulike 看家蓝宝石冷却移植到高客单家用点阵除皱激光，攻克海外原版剧痛红肿3天死穴，切入真性皱纹与粗大毛孔。",
+          "nextName": "Ulike 冰点点阵激光抗衰仪",
+          "nextPrice": "¥3,299",
+          "priceNote": "欧美高客单+合规壁垒",
+          "targetCrowd": "28–45岁有真性干纹、痘坑粗毛孔的进阶光电护肤人群",
+          "conceptProductId": "tria-smoothbeauty",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升维 · 嫩肤祛红 → 深层胶原重塑",
+              "new": "1450nm非剥脱点阵直达真皮层",
+              "explain": "从表浅匀亮升级到真性细纹与粗大毛孔改善。"
+            },
+            {
+              "old": "卖点 2 强化 · 蓝宝石冰点 → 痛感压降70%",
+              "new": "环形6℃蓝宝石冷却+防重打位移传感",
+              "explain": "彻底解决Tria原版剧痛结痂痛点，次日照常上妆。"
+            },
+            {
+              "old": "卖点 3 闭环 · 单机 → 黄金10分钟修护冻干",
+              "new": "绑定光后褪红修护耗材锁死复购",
+              "explain": "建立“光疗+修护次抛”完整家庭轻医美闭环。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 超光炮 2.0（位移传感防重打+身体嫩肤）",
+          "accent": "teal",
+          "pathFrom": "手动估算打光位置",
+          "pathTo": "光学位移传感防重打 + 颈部/手背大光窗",
+          "logic": "解决新手自己打超光炮担心「同一个地方打两次灼伤、有些地方漏打」的心理焦虑，拓展至颈部与全身匀亮。",
+          "nextName": "Ulike 超光炮 Pro 智感防重打版",
+          "nextPrice": "¥3,699",
+          "priceNote": "精准光疗体验升级",
+          "targetCrowd": "想在家安全替代千元光子嫩肤的轻医美常客",
+          "conceptProductId": "tria-smoothbeauty",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 院线DPL → 防重打自动触发",
+              "new": "内置光学位移传感器，移动即出光",
+              "explain": "杜绝同一位置叠加灼伤，新手也能打出医生级均匀度。"
+            },
+            {
+              "old": "卖点 2 升级 · NIR → 拓展颈部/胸口嫩肤",
+              "new": "4.5cm²超大蓝宝石窗口5分钟打完面颈",
+              "explain": "承接千万脱毛老客向全身匀亮嫩肤的自然升单。"
+            },
+            {
+              "old": "卖点 3 升级 · 冰点 → 肤色/泛红自动配能",
+              "new": "智能识别红区重点温柔褪红",
+              "explain": "无需记复杂能量参数，贴脸自动给处方。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 白皇后轻薄液态硅胶 2.0",
+          "accent": "indigo",
+          "pathFrom": "硬壳面罩压鼻梁占地",
+          "pathTo": "169g 透光液态硅胶 + 4D 微透镜聚焦",
+          "logic": "解决硬壳面罩闷痘压鼻梁、无法折叠带出差痛点，用超轻透光硅胶提升日常睡前佩戴率。",
+          "nextName": "Ulike 白皇后 Air 轻薄硅胶光疗罩",
+          "nextPrice": "¥2,699",
+          "priceNote": "舒适佩戴高频不吃灰",
+          "targetCrowd": "爱躺着刷手机敷光的熬夜党与出差党",
+          "conceptProductId": "new-foreo-faq202",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · LED面罩 → 169g无感贴脸",
+              "new": "食品级透明硅胶零压迫鼻梁",
+              "explain": "佩戴舒适度翻倍，真正实现天天睡前戴10分钟。"
+            },
+            {
+              "old": "卖点 2 升级 · 泛照 → 聚焦法令纹/眼周",
+              "new": "分区加强光珠密度精准抗暗沉",
+              "explain": "避免能量浪费在发际线，功效集中见效快。"
+            },
+            {
+              "old": "卖点 3 升级 · 收纳 → 软卷即带出差",
+              "new": "无线续航14天，卷起装进洗漱包",
+              "explain": "打通差旅护肤断档场景。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-ulike-toothbrush",
+      "brand": "Ulike",
+      "brandTag": "家庭护理师",
+      "lineLabel": "光牙刷（规划）",
+      "statusTag": "12/19 战略新规划品线",
+      "baselineId": "base-ulike-hairdryer",
+      "image": "assets/products/w4-ulike-light-toothbrush.jpg",
+      "currentName": "Ulike 660nm 红光护龈声波光牙刷",
+      "currentPrice": "¥699（规划）",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "660nm 红光护龈",
+          "desc": "导光刷头把护龈红光送进牙龈沟"
+        },
+        {
+          "num": "2",
+          "title": "柔压声波净齿",
+          "desc": "38,000次/分微泡洁净、过压降频"
+        },
+        {
+          "num": "3",
+          "title": "早晚零吃灰",
+          "desc": "无缝融入每天2次刷牙铁律动作"
+        }
+      ],
+      "breakthroughNote": "以¥699高频刚需把Ulike推向全家庭全性别，后续可围绕「光牙刷+贴龈牙托+冲牙器」建全套光学口腔护城河。",
+      "directions": [
+        {
+          "tag": "方向 1 · 双波护龈+冷光亮白 Pro",
+          "accent": "burgundy",
+          "pathFrom": "单660nm护龈刷牙",
+          "pathTo": "660nm红光护龈 + 405nm冷光亮齿 + 刷头压力传感",
+          "logic": "兼顾「牙龈不出血」与「咖啡茶渍亮白」两大高溢价需求，拉升至¥999家庭旗舰价位带。",
+          "nextName": "Ulike 双光护龈亮白声波牙刷 Pro",
+          "nextPrice": "¥999",
+          "priceNote": "护龈+亮白双刚需",
+          "targetCrowd": "爱喝咖啡茶饮且牙龈敏感的25–45岁都市白领家庭",
+          "conceptProductId": "w4-ulike-light-toothbrush",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 红光护龈 → 双光同驱",
+              "new": "红光护龈+405nm冷光淡化外源茶渍",
+              "explain": "2周肉眼提亮牙色同时不酸牙。"
+            },
+            {
+              "old": "卖点 2 升级 · 声波净齿 → 智能盲区提醒",
+              "new": "机身6区微光环提醒漏刷牙面",
+              "explain": "无需看手机APP即可把每颗后槽牙刷净。"
+            },
+            {
+              "old": "卖点 3 升级 · 耗材 → 专研光感亮白牙膏",
+              "new": "导光刷头+光敏微泡牙膏双复购",
+              "explain": "撬动洗漱台长期快消耗材现金流。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 场景延伸：光电护龈冲牙器（牙缝清洁）",
+          "accent": "teal",
+          "pathFrom": "牙面刷洗护龈",
+          "pathTo": "脉冲水流洁牙缝 + 660nm 透光喷嘴护龈",
+          "logic": "正畸党、种牙人群与塞牙中老年单靠牙刷洗不净牙缝，用透光喷嘴把红光冲牙器做成洗漱台第二台标配。",
+          "nextName": "Ulike 光电护龈便携冲牙器",
+          "nextPrice": "¥499",
+          "priceNote": "洗漱台黄金连带件",
+          "targetCrowd": "正畸戴牙套人群、牙缝塞牙党与牙龈脆弱家庭用户",
+          "conceptProductId": "nt-gum-redlight-flosser",
+          "pointMapping": [
+            {
+              "old": "卖点 1 延伸 · 红光护龈 → 水光同步护龈",
+              "new": "水流冲净牙缝残渣同时红光安抚牙龈",
+              "explain": "改善普通冲牙器冲完牙龈出血痛点。"
+            },
+            {
+              "old": "卖点 2 延伸 · 柔压 → 渐强温柔水压",
+              "new": "3秒渐强不吓人，新手零呛水",
+              "explain": "大幅降低初次使用冲牙器的心理门槛。"
+            },
+            {
+              "old": "卖点 3 协同 · 套装 → 牙刷+冲牙器家庭礼盒",
+              "new": "一盒¥1,099切入婚庆/乔迁家庭礼赠",
+              "explain": "放大单客客单价并深化家庭口腔护理师心智。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 进阶消费医疗：660/810nm 贴龈光疗牙托",
+          "accent": "indigo",
+          "pathFrom": "日常2分钟刷牙保健",
+          "pathTo": "医用硅胶0距离贴龈双波光疗牙托",
+          "logic": "针对牙龈萎缩、种牙术后与重度敏感人群，提供每天5分钟0距离高剂量贴龈深层养护。",
+          "nextName": "Ulike 贴龈0距离 660/810nm 牙周光疗牙托",
+          "nextPrice": "¥1,299",
+          "priceNote": "口腔消费医疗高毛利",
+          "targetCrowd": "30–55岁牙龈萎缩、牙周敏感及种植牙/正畸人群",
+          "conceptProductId": "nt-periodontal-gum-tray",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升维 · 表层红光 → 660+810nm深层近红外",
+              "new": "0距离紧贴牙龈缘穿透牙周组织",
+              "explain": "真有效光学剂量，突破市面纯蓝光智商税牙托。"
+            },
+            {
+              "old": "卖点 2 升级 · 刷牙2分钟 → 睡前免手持5分钟",
+              "new": "轻咬即照不流口水，边看手机边护龈",
+              "explain": "与早晚光牙刷形成日常+深层护理闭环。"
+            },
+            {
+              "old": "卖点 3 合规 → 医疗级硅胶+口腔专研凝胶",
+              "new": "配套护龈舒缓凝胶锁死长期复购",
+              "explain": "卡位消费医疗级口腔抗衰新蓝海。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-jmoon-waterlight",
+      "brand": "极萌",
+      "brandTag": "自己生活的掌控者",
+      "lineLabel": "水光仪 Pro",
+      "statusTag": "已升级一代→Pro · 增速79%+",
+      "baselineId": "base-jmoon-waterlight",
+      "image": "assets/baselines/base-jmoon-waterlight.jpg",
+      "currentName": "极萌 家用水光美容仪 Pro",
+      "currentPrice": "¥1,899",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "无创透皮促渗",
+          "desc": "Pro升级双频微通道打开角质层，免破皮见血"
+        },
+        {
+          "num": "2",
+          "title": "高效大面导入",
+          "desc": "相比一代提速导入效率，缩短晚间护肤时长"
+        },
+        {
+          "num": "3",
+          "title": "居家平替院线",
+          "desc": "主打无恢复期透亮水光肌，性价比突出"
+        }
+      ],
+      "breakthroughNote": "基于一代→Pro的已演进底座，下一步重点攻克「手涂精华粘腻不均、用完清洗麻烦、敏痘肌不敢用、及缺少进度可视掌控感」四大瓶颈。",
+      "directions": [
+        {
+          "tag": "方向 1 · 储液卡匣一体免脏手（彻底终结涂导分离）",
+          "accent": "burgundy",
+          "pathFrom": "Pro 手涂精华再推导入",
+          "pathTo": "直插式定量吐液精华卡匣 + 拔匣零清洗",
+          "logic": "承接一代→Pro的促渗底座，解决老客最烦的「边涂精华边干、导头黏腻洗半天」痛点，并用专属次抛卡匣打通50%+耗材复购。",
+          "nextName": "极萌 储液卡匣无针水光仪 Ultra",
+          "nextPrice": "¥2,199",
+          "priceNote": "卡匣复购+不脏手升级",
+          "targetCrowd": "想天天在家打水光但嫌涂抹清洗麻烦的25–38岁效率党",
+          "conceptProductId": "w4-shuyuan-electropen",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 无创促渗 → 边吐液边电穿孔",
+              "new": "新鲜高浓精华随走随吐，0风干浪费",
+              "explain": "促渗效率较涂导分离再提一档，全程手不沾一滴精华。"
+            },
+            {
+              "old": "卖点 2 升级 · 高效导入 → 机身进度条直显",
+              "new": "5分钟倒计时光环+换区轻震掌控进度",
+              "explain": "深度对齐极萌「自己生活的掌控者」极简交互体验。"
+            },
+            {
+              "old": "卖点 3 升级 · 平替院线 → 拔匣即净免洗导头",
+              "new": "一次性无菌卡匣用完即拔，彻底消灭吃灰",
+              "explain": "同时为品牌建立高毛利次抛安瓶持续现金流。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 敏痘肌专享：水光 + 冰感/冷离子修护版",
+          "accent": "teal",
+          "pathFrom": "普适健康肌水光提亮",
+          "pathTo": "水光超导 + 瞬时8℃冰敷锁水 / 0热损冷离子",
+          "logic": "大量油痘敏肌想打水光补水却怕发红刺痛，加入冷感舒缓/冷等离子先退红再导水光，吃下40%敏痘增量人群。",
+          "nextName": "极萌 冰感舒缓水光超导仪 Pro+",
+          "nextPrice": "¥2,299",
+          "priceNote": "扩圈油痘敏感肌蓝海",
+          "targetCrowd": "外油内干、换季泛红与刷酸/光电术后想安全补水人群",
+          "conceptProductId": "w4-shuyuan-cap-plasma",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 透皮促渗 → 0刺激舒缓促渗",
+              "new": "先冷感镇静/冷离子净化再温和导液",
+              "explain": "彻底解除敏感肌用完水光仪泛红紧绷顾虑。"
+            },
+            {
+              "old": "卖点 2 升级 · 提亮 → 导完即冰锁收毛孔",
+              "new": "一键翻面8℃冰敷把水分牢牢锁在肌底",
+              "explain": "立现毛孔细腻与透亮水光双重即时爽感。"
+            },
+            {
+              "old": "卖点 3 升级 · 耗材 → 专研B5/PDRN修护次抛",
+              "new": "主打褪红修护组合，大幅提升敏感客群复购",
+              "explain": "避开纯补水红海，卡位高溢价修护水光心智。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 便携随身口红水光棒（轻门槛拉新引流）",
+          "accent": "indigo",
+          "pathFrom": "¥1,899 桌面标准水光 Pro",
+          "pathTo": "¥599 口红级随身急救水光棒（早八/差旅）",
+          "logic": "在一代/Pro下方补齐¥599爆量引流件，主打妆前3分钟反卡粉急救与出差随身塞包，源源不断为Pro/Ultra输血新客。",
+          "nextName": "极萌 随身口红水光急救棒 Mini",
+          "nextPrice": "¥599",
+          "priceNote": "低费拉新+差旅补盲",
+          "targetCrowd": "18–28岁怕上妆卡粉的年轻首购客与出差党",
+          "conceptProductId": "new-medicube-booster-mini",
+          "pointMapping": [
+            {
+              "old": "卖点 1 承接 · 无创促渗 → 精华级轻透皮",
+              "new": "保留核心微电促渗，3分钟拯救底妆起皮",
+              "explain": "用¥599轻体验让年轻人第一次感受水光仪的即时服帖感。"
+            },
+            {
+              "old": "卖点 2 强化 · 便携 → 口红大小仅重70g",
+              "new": "塞进随身化妆包，高铁飞机随时急救",
+              "explain": "补齐标准水光仪带不出门的差旅空白。"
+            },
+            {
+              "old": "卖点 3 协同 · 导流 → 0门槛入坑极萌水光",
+              "new": "极简一键操作，拉新后自然向Pro/Ultra升单",
+              "explain": "大幅压低水光线整体获客投放成本。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-jmoon-iron",
+      "brand": "极萌",
+      "brandTag": "自己生活的掌控者",
+      "lineLabel": "大熨斗 / 胶原炮",
+      "statusTag": "超级爆品 · 射频清退合规换代",
+      "baselineId": "base-jmoon-iron",
+      "image": "assets/baselines/base-jmoon-iron.jpg",
+      "currentName": "极萌 大熨斗 / 胶原炮美容仪",
+      "currentPrice": "¥2,599",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "特大导头极速",
+          "desc": "大面积电极覆盖，提拉速度远超传统小圆头"
+        },
+        {
+          "num": "2",
+          "title": "分区专头模式",
+          "desc": "眼周、法令纹、全脸独立能量方案"
+        },
+        {
+          "num": "3",
+          "title": "即时提拉感强",
+          "desc": "半边脸对比视觉冲击力极强，转化率高"
+        }
+      ],
+      "breakthroughNote": "三类射频清退带来严峻合规考题，同时“涂凝胶再二次洗脸”是老客吃灰最大元凶。",
+      "directions": [
+        {
+          "tag": "方向 1 · 免凝胶干打合规替代（直切30亿换机盘）",
+          "accent": "burgundy",
+          "pathFrom": "三类射频 + 必须厚涂洗凝胶",
+          "pathTo": "免凝胶阻抗自适应多频微电流 + 手柄进度灯带",
+          "logic": "彻底绕开三类射频清退红线，叠涂日常面霜直接5分钟提拉免洗脸，直吞行业70%贴牌退场留下的30亿真空。",
+          "nextName": "极萌 免凝胶胶原大熨斗 2.0",
+          "nextPrice": "¥2,399",
+          "priceNote": "合规换代绝对主力",
+          "targetCrowd": "24–38岁早八消肿、受够洗凝胶的职场抗衰女性",
+          "conceptProductId": "w4-jmoon-iron-v2",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 特大导头 → 免凝胶丝滑干打",
+              "new": "直接叠涂自有面霜/精华提拉，省掉二次洗脸",
+              "explain": "根治行业90%吃灰死穴，周使用频次翻3倍。"
+            },
+            {
+              "old": "卖点 2 升级 · 分区模式 → 机身5格进度灯带",
+              "new": "不连APP低头一眼看清左右脸进度",
+              "explain": "极致放大极萌「自己生活的掌控者」极简掌控体验。"
+            },
+            {
+              "old": "卖点 3 合规 · 射频替代 → 免三类械合规快跑",
+              "new": "多频微电流+超脉冲光热合规直发",
+              "explain": "稳稳承接三类射频退市后的百万换机大盘。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 身材管理跨界延伸（从脸部延伸到腰腹/身体）",
+          "accent": "teal",
+          "pathFrom": "纯面部下颌线提拉",
+          "pathTo": "屏显进度 EMS 塑腰腹仪 + IPX7 防水身体紧致仪",
+          "logic": "兑现12/19极萌「美丽管理 → 身材管理」扩容：把极萌拿手的大能量微电流/EMS延伸至小肚腩与大臂大腿紧致。",
+          "nextName": "极萌 屏显进度 EMS 塑腰腹仪",
+          "nextPrice": "¥1,499",
+          "priceNote": "身材管理第二增长线",
+          "targetCrowd": "24–38岁久坐小肚腩与产后居家轻塑形女性",
+          "conceptProductId": "w4-jmoon-ems-waist",
+          "pointMapping": [
+            {
+              "old": "卖点 1 迁移 · 大导头高效 → 喷水银纤维0凝胶贴",
+              "new": "免买一次性黏腻贴片，腰带直接水洗",
+              "explain": "把免凝胶省事爽感完整复制到腰腹塑形赛道。"
+            },
+            {
+              "old": "卖点 2 强化 · 掌控感 → OLED大屏直显力度倒计时",
+              "new": "追剧办公低头一眼掌控15:00训练进度",
+              "explain": "告别老式EMS盲按恐惧，体验断层领先。"
+            },
+            {
+              "old": "卖点 3 协同 · 组合 → 面部大熨斗+身体塑腰套装",
+              "new": "拉升老客二次复购，做透单客LTV",
+              "explain": "建立“脸部提拉+身材紧致”双轮矩阵。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 随身局部微电点按笔（前端低费拉新）",
+          "accent": "indigo",
+          "pathFrom": "¥2,399 全脸大主机",
+          "pathTo": "¥599–¥699 随身微电流点按笔 / 一键收孔仪",
+          "logic": "用¥599极简零门槛爆品在抖音低费拉新，解决年轻客群首次买2000+美容仪决策门槛高的问题。",
+          "nextName": "极萌 一键微晶净澈收孔仪 / 随身点按笔",
+          "nextPrice": "¥599",
+          "priceNote": "低费拉新洗入主力线",
+          "targetCrowd": "18–28岁年轻首购党、早八眼肿急救党",
+          "conceptProductId": "w4-jmoon-pore-clean",
+          "pointMapping": [
+            {
+              "old": "卖点 1 下放 · 极速效率 → 3档极简零门槛",
+              "new": "1分钟快速消肿或净澈收孔不翻车",
+              "explain": "短视频视觉转化率极高，低成本积累品牌首购人群。"
+            },
+            {
+              "old": "卖点 2 强化 · 冰敷收孔 → 吸完翻面立刻降温",
+              "new": "彻底消除年轻群体怕伤毛孔的顾虑",
+              "explain": "与低质百元白牌形成鲜明品质区隔。"
+            },
+            {
+              "old": "卖点 3 协同 · 升单 → 90天老客转化大熨斗2.0",
+              "new": "建立清晰¥599→¥2,399品牌阶梯",
+              "explain": "降低主力机型纯靠大投流的获客压力。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-jmoon-led",
+      "brand": "极萌",
+      "brandTag": "自己生活的掌控者",
+      "lineLabel": "折叠大排灯 M8",
+      "statusTag": "爆款星夜黑 M8 折叠大排灯",
+      "baselineId": "base-jmoon-led",
+      "image": "assets/baselines/base-jmoon-led.jpg",
+      "currentName": "极萌 折叠屏大排灯 M8",
+      "currentPrice": "¥2,399",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "多叶折叠收纳",
+          "desc": "展开环抱照全脸、折起薄如书本不占地"
+        },
+        {
+          "num": "2",
+          "title": "高密度大能量",
+          "desc": "四色光波覆盖美白嫩肤/祛痘/修红"
+        },
+        {
+          "num": "3",
+          "title": "免手持躺照",
+          "desc": "睡前躺照解放双手，零学习成本"
+        }
+      ],
+      "breakthroughNote": "用户闭眼照灯不知剩余时间焦虑感强、混合肌无法分区同步照不同光、眼周因戴护目镜存在照光盲区。",
+      "directions": [
+        {
+          "tag": "方向 1 · 进度灯环可视化 + 混合肌分区双光 Pro",
+          "accent": "burgundy",
+          "pathFrom": "全脸单色盲照",
+          "pathTo": "中轴倒计时进度环 + T区蓝光/两颊红光同照",
+          "logic": "直击大排灯头号差评“闭眼不知道剩几分钟”与“混合肌要分两次照太耗时”，把极萌掌控感做透。",
+          "nextName": "极萌 折叠大排灯 Pro 进度版",
+          "nextPrice": "¥2,599",
+          "priceNote": "口碑痛点精准爆破",
+          "targetCrowd": "22–38岁混合痘肌、敏感泛红与熬夜暗沉人群",
+          "conceptProductId": "w4-jmoon-led-pro",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 四色全脸 → T区/两颊分区双光",
+              "new": "一次10分钟同时净痘控油+两颊抗老修红",
+              "explain": "耗时直降50%，精准击中中国最多见的混合肌人群。"
+            },
+            {
+              "old": "卖点 2 升级 · 免手持 → 中轴进度环+语音报时",
+              "new": "闭眼躺照听柔和进度提示告别盲等焦虑",
+              "explain": "完美呼应极萌“自己生活的掌控者”品牌基因。"
+            },
+            {
+              "old": "卖点 3 升级 · 能量 → 聚光微透镜贴脸均匀照",
+              "new": "侧脸下颌线零衰减吃满有效光能",
+              "explain": "进一步夯实大排灯品类专业第一壁垒。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 眼周盲区连带补位：3分钟免手持美眼盾",
+          "accent": "teal",
+          "pathFrom": "照大排灯戴黑护目镜漏照眼周",
+          "pathTo": "墨镜式3分钟免手持光疗美眼盾（精准连带）",
+          "logic": "大排灯因为必须戴遮光墨镜，反而把最显老的黑眼圈/鱼尾纹遮住了！用¥699免手持美眼盾做绝佳连带补盲件。",
+          "nextName": "极萌 3分钟免手持光疗美眼盾",
+          "nextPrice": "¥699",
+          "priceNote": "大排灯老客黄金连带",
+          "targetCrowd": "已买大排灯但眼周暗沉细纹无解的熬夜党",
+          "conceptProductId": "new-solawave-eye-pro",
+          "pointMapping": [
+            {
+              "old": "卖点 1 补盲 · 全脸遮眼 → 专攻眼下/鱼尾纹",
+              "new": "红光+微温直照护目镜挡住的眼周盲区",
+              "explain": "与大排灯100%互补零冲突，老客加购理由极强。"
+            },
+            {
+              "old": "卖点 2 继承 · 解放双手 → 3分钟墨镜式轻戴",
+              "new": "刷牙/吹头顺手戴3分钟，极简零负担",
+              "explain": "契合极萌效率美学，绝不增加复杂流程。"
+            },
+            {
+              "old": "卖点 3 协同 · 套装 → 排灯+美眼盾全脸无死角",
+              "new": "直播间一键组CP拉高客单价¥500+",
+              "explain": "零额外投放费直接消化大排灯存量老客。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 超轻穿戴光疗面罩（补齐移动场景）",
+          "accent": "indigo",
+          "pathFrom": "必须坐/躺在桌前固定照灯",
+          "pathTo": "无线轻穿戴光疗面罩（走动做家务/带娃可照）",
+          "logic": "针对晚上没空躺着不动10分钟的宝妈与追剧党，推出轻量化无线面罩补齐极萌LED移动穿戴拼图。",
+          "nextName": "极萌 无线极速光疗面罩 Air",
+          "nextPrice": "¥1,899",
+          "priceNote": "补齐移动穿戴场景",
+          "targetCrowd": "没时间乖乖躺10分钟的忙碌职场女性与新手宝妈",
+          "conceptProductId": "new-yaman-medilift-vface",
+          "pointMapping": [
+            {
+              "old": "卖点 1 延伸 · 桌面躺照 → 无线自由走动照",
+              "new": "中空透视眼窗边照光边看剧陪娃",
+              "explain": "把10分钟护肤彻底融入碎片生活时间。"
+            },
+            {
+              "old": "卖点 2 强化 · 极速 → 5分钟高密度快充光",
+              "new": "拉高近距离贴肤光密度，时间减半",
+              "explain": "延续极萌“极速高效”核心产品标签。"
+            },
+            {
+              "old": "卖点 3 协同 · 矩阵 → 桌面大排灯+移动面罩双杀",
+              "new": "全面封堵竞品在穿戴光疗带的切入",
+              "explain": "守牢极萌家用光学美容仪领先份额。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-gemo-4r",
+      "brand": "金茉",
+      "brandTag": "精致内敛的 AI 私人抗衰护理",
+      "lineLabel": "4R 胶原机",
+      "statusTag": "瑞士高奢旗舰 · 已历 G20→4R 演进",
+      "baselineId": "base-gemo-4r",
+      "image": "assets/baselines/base-gemo-4r.jpg",
+      "currentName": "金茉 4R 胶原机",
+      "currentPrice": "¥4,999",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "4通路胶原重组",
+          "desc": "眼面颈全维胶原填充，兼顾表皮与深层轮廓"
+        },
+        {
+          "num": "2",
+          "title": "蓝宝石冰护温控",
+          "desc": "瑞士院线级表皮冷却，高能抗衰无刺痛"
+        },
+        {
+          "num": "3",
+          "title": "高奢礼赠质感",
+          "desc": "精密金属棱线美学 + 专研胶原冻套组"
+        }
+      ],
+      "breakthroughNote": "12/19 定位明确升级为「精致内敛的 AI 私人抗衰护理」，需从“固定模式高价机器”进化为“懂我今日肤况的 AI 私定抗衰师”。",
+      "directions": [
+        {
+          "tag": "方向 1 · 3秒光学测肤 AI 私人开方（核心兑现新定位）",
+          "accent": "burgundy",
+          "pathFrom": "用户手动切换固定抗衰模式",
+          "pathTo": "蓝宝石导头贴肤3秒AI测肤 + 每日私定光热处方",
+          "logic": "彻底兑现 12/19 金茉「AI私人抗衰护理」战略！每天肤况（熬夜/换季敏红/干燥）不同，3秒静默光学传感自动配能，让高客群真切感受到尊贵私定。",
+          "nextName": "金茉 4R AI 肤况私定胶原机 2.0",
+          "nextPrice": "¥5,999",
+          "priceNote": "高奢AI私定新图腾",
+          "targetCrowd": "30–50岁高净值优雅女性（家庭年入60W+），反感参数内卷追求懂我私护",
+          "conceptProductId": "w4-gemo-4r-ai",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 4通路胶原 → AI千人千面开方",
+              "new": "3秒测出今日含水/敏红/松弛度自动配能",
+              "explain": "告别固定档位，敏感天柔和修护、状态好深层促胶原。"
+            },
+            {
+              "old": "卖点 2 升级 · 冰护温控 → 动态闭环恒温",
+              "new": "毫秒级追踪表皮温升，静奢舒润零灼热",
+              "explain": "让医美后脆弱期也能安心延续胶原养护。"
+            },
+            {
+              "old": "卖点 3 升级 · 高奢质感 → 瑞士腕表钛金微光语",
+              "new": "去花哨屏显、用内敛呼吸光语沟通",
+              "explain": "精准契合“精致内敛、讲究不张扬”的高阶审美。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 非剥脱无痛点阵激光笔（精准狙击深纹）",
+          "accent": "teal",
+          "pathFrom": "全脸广域胶原促生",
+          "pathTo": "1450nm 非剥脱无痛点阵激光专攻法令纹/鱼尾纹",
+          "logic": "对标北美FDA认证爆款NIRA Pro ($649)，用纯光学无痛非剥脱点阵精准击破35+女性最介意的深层法令纹与眉间纹。",
+          "nextName": "金茉 非剥脱无痛点阵除皱笔",
+          "nextPrice": "¥3,699",
+          "priceNote": "精准深纹高毛利补位",
+          "targetCrowd": "32–50岁法令纹/鱼尾纹明显但拒绝打针微创的高客单人群",
+          "conceptProductId": "new-nira-pro-laser",
+          "pointMapping": [
+            {
+              "old": "卖点 1 聚焦 · 全脸抗衰 → 毫米级深纹定点爆破",
+              "new": "1450nm激光直达真皮深层刺激定点胶原",
+              "explain": "与4R全脸提拉互补，专打最难消的局部顽固深纹。"
+            },
+            {
+              "old": "卖点 2 强化 · 无痛 → 0结痂0红肿次日体面上妆",
+              "new": "精准控在痛阈以下，居家每天2分钟点按",
+              "explain": "守住高端职场女性绝不耽误次日社交的底线。"
+            },
+            {
+              "old": "卖点 3 协同 · 礼盒 → 4R胶原机+点阵笔高定套组",
+              "new": "进军万元级高端院线居家全案礼赠",
+              "explain": "持续拉高金茉品牌天花板与专柜形象。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 高定光疗延展：奢金 4D 激光面罩 + 颈胸光罩",
+          "accent": "indigo",
+          "pathFrom": "手持护理8分钟",
+          "pathTo": "奢金 4D 微透镜激光面罩 + 颈胸一体化光罩",
+          "logic": "高净值客群高度在意“脸很年轻但脖子出卖年龄”，用航空级奢金面罩+颈胸光罩切入高客单免手持礼赠盘。",
+          "nextName": "金茉 奢金 4D 微透镜激光面罩 / 颈胸光罩",
+          "nextPrice": "¥4,299 / ¥2,499",
+          "priceNote": "面部+颈胸高定礼赠",
+          "targetCrowd": "注重仪态颈纹与梳妆台高定美学的30–50岁精英女性",
+          "conceptProductId": "new-jovs-4d-laser-mask",
+          "pointMapping": [
+            {
+              "old": "卖点 1 延伸 · 手持抗衰 → 10分钟免手持激光穿戴",
+              "new": "4D微透镜直击法令纹与颧骨胶原区",
+              "explain": "睡前敷光同时听播客，极致松弛感抗衰。"
+            },
+            {
+              "old": "卖点 2 补盲 · 仅护脸 → 颈胸一体消除颈纹色差",
+              "new": "航空级液态硅胶轻贴颈胸，消除隐形衰老",
+              "explain": "高客群极易在母亲节/周年礼赠场景下单。"
+            },
+            {
+              "old": "卖点 3 升级 · 眼安全 → 磁吸全封闭护眼环",
+              "new": "直接达标欧盟MDR 2026最新光生物严规",
+              "explain": "打通全球高端免税与欧洲专柜出海通路。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-gemo-eye",
+      "brand": "金茉",
+      "brandTag": "精致内敛的 AI 私人抗衰护理",
+      "lineLabel": "美眼仪",
+      "statusTag": "高奢精细部位专研线",
+      "baselineId": "base-gemo-eye",
+      "image": "assets/baselines/base-gemo-eye.jpg",
+      "currentName": "金茉 高奢眼部抗衰仪",
+      "currentPrice": "¥2,199",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "专攻薄脆眼周",
+          "desc": "精细小导头贴合内眼角与眼尾鱼尾纹"
+        },
+        {
+          "num": "2",
+          "title": "贵妇眼霜提效",
+          "desc": "微电流帮助千元眼霜更好吸收不搓泥"
+        },
+        {
+          "num": "3",
+          "title": "轻巧随身质感",
+          "desc": "差旅化妆包便携，早晚皆可用"
+        }
+      ],
+      "breakthroughNote": "一代恒温固定档位对极薄敏感眼皮仍有过热风险，且缺少早起冰感去浮肿与AI眼周肤况感知。",
+      "directions": [
+        {
+          "tag": "方向 1 · AI 眼周温控传感 + 早冰晚温双态 2.0",
+          "accent": "burgundy",
+          "pathFrom": "单一恒温发热美眼棒",
+          "pathTo": "AI动态安全温控(38–40℃) + 60秒早起冰感褪泡",
+          "logic": "精准呼应12/19金茉“精致内敛 AI 私人抗衰”：早起冰镇60秒去泡、晚间AI温控抚纹，把千元眼霜吃进细纹且0拉扯。",
+          "nextName": "金茉 AI 眼周热冷微电精雕仪 2.0",
+          "nextPrice": "¥2,399",
+          "priceNote": "4R老客头号连带升级",
+          "targetCrowd": "30–48岁重度贵妇眼霜用户与泡泡眼/泪沟困扰女性",
+          "conceptProductId": "w4-gemo-eye-ai",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 眼周导头 → 仿无名指蓝宝石曲面",
+              "new": "0拉扯贴合泪沟与唇周木偶纹",
+              "explain": "滑过娇嫩花瓣零折痕，保护薄如蝉翼的眼皮。"
+            },
+            {
+              "old": "卖点 2 升级 · 单一发热 → 早冰褪泡 + 晚AI温抚纹",
+              "new": "60秒冰感消肿 + 38–40℃智能防过热曲线",
+              "explain": "一机覆盖早晚全场景，使用频次翻倍。"
+            },
+            {
+              "old": "卖点 3 协同 · 单售 → 4R老客私享礼遇加购",
+              "new": "打造金茉「面+眼全维私定抗衰」标准套组",
+              "explain": "用极低获客成本收割高毛利二次转化。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 穿戴式免手持高奢 AI 眼罩",
+          "accent": "teal",
+          "pathFrom": "手持滑动3分钟",
+          "pathTo": "无线穿戴眼袋/黑眼圈微电光疗眼罩",
+          "logic": "针对睡前太累不想动手的精英客群，戴上即可同步实现微电提拉眼袋+红光淡化黑眼圈。",
+          "nextName": "金茉 穿戴式 EMS 光疗眼袋修护罩",
+          "nextPrice": "¥2,699",
+          "priceNote": "解放双手高客单穿戴",
+          "targetCrowd": "高频熬夜飞行的职场高管女性",
+          "conceptProductId": "new-yaman-medilift-eye",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 手持 → 100%免手持贴合穿戴",
+              "new": "精准覆盖眼轮匝肌与下眼睑膨出区",
+              "explain": "边敷眼膜边处理邮件，高效不占手。"
+            },
+            {
+              "old": "卖点 2 升级 · 仅促渗 → 眼轮匝肌深层提拉",
+              "new": "温和EMS训练承托眼袋防松弛",
+              "explain": "直击35+最棘手的下眼睑松垂与泪沟阴影。"
+            },
+            {
+              "old": "卖点 3 升级 · 质感 → 航空硅胶+丝绒收纳盒",
+              "new": "头等舱级优雅穿戴仪态",
+              "explain": "完全匹配金茉静奢高阶品味。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 铂金眼唇双效微电抚纹笔（轻奢礼赠入口）",
+          "accent": "indigo",
+          "pathFrom": "¥2,199 眼部单品",
+          "pathTo": "¥1,599 铂金随身眼唇精修笔（口红级高定）",
+          "logic": "用更易下手的¥1,599高定礼赠价位切入闺蜜/节日送礼，把新客优雅引入金茉高奢世界。",
+          "nextName": "金茉 铂金眼唇抚纹精修笔",
+          "nextPrice": "¥1,599",
+          "priceNote": "轻奢入门与礼赠锚点",
+          "targetCrowd": "26–38岁初抗老精致白领及高端节礼采购客",
+          "conceptProductId": "new-nuface-fix-wand",
+          "pointMapping": [
+            {
+              "old": "卖点 1 承接 · 精细部位 → 眼尾+法令纹+唇纹三用",
+              "new": "3分钟精准柔焦干纹，妆前不卡粉",
+              "explain": "体积如高定钢笔，随时随地优雅补救细纹。"
+            },
+            {
+              "old": "卖点 2 强化 · 质感 → 铂金镀层双球微电头",
+              "new": "开箱仪式感拉满，极佳情人节/生日礼",
+              "explain": "成为金茉品牌破圈拉新的精致第一支。"
+            },
+            {
+              "old": "卖点 3 协同 · 导流 → 会员积分置换升级4R AI",
+              "new": "沉淀高潜客群向¥5,999主旗舰转化",
+              "explain": "完善金茉从¥1,599到¥5,999的梯度漏斗。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-shuyuan-hydro",
+      "brand": "术原",
+      "brandTag": "超导护肤 × 器械 ID 创新",
+      "lineLabel": "无创水光超导仪",
+      "statusTag": "器械开通道 + 次抛耗材锁客",
+      "baselineId": "base-shuyuan-hydro",
+      "image": "assets/baselines/base-shuyuan-hydro.jpg",
+      "currentName": "术原 无创水光超导仪",
+      "currentPrice": "¥1,199",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "无创微晶促渗",
+          "desc": "温和打开角质吸收通道，无破皮恢复期"
+        },
+        {
+          "num": "2",
+          "title": "专研次抛精华",
+          "desc": "配套医研级成分直补，切入高复购耗材"
+        },
+        {
+          "num": "3",
+          "title": "临床极简定位",
+          "desc": "皮肤学专业背书，成分党信任度高"
+        }
+      ],
+      "breakthroughNote": "对标兰蔻484、资生堂微压笔与PLUNA冷等离子，术原必须用颠覆性「器械ID创新」彻底消除涂导分离、攻克敏痘肌空白并做爆高频耗材。",
+      "directions": [
+        {
+          "tag": "方向 1 · 储液卡匣直插同步吐液（重构水光笔 ID）",
+          "accent": "burgundy",
+          "pathFrom": "先手涂精华 + 再拿仪器导入清洗",
+          "pathTo": "无菌次抛卡匣咔哒直插 + 边滑边吐液 + 拔匣免洗",
+          "logic": "直击涂导分离与清洗吃灰死穴！把兰蔻484的促渗心智与自动储液卡匣合体，单手5分钟不脏手且物理锁死50%+卡匣复购。",
+          "nextName": "术原 无针电穿孔储液水光笔",
+          "nextPrice": "¥1,299",
+          "priceNote": "卡匣 ¥199/盒高复购",
+          "targetCrowd": "25–40岁高端精华成分党与轻医美水光老客",
+          "conceptProductId": "w4-shuyuan-electropen",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升级 · 微晶促渗 → 无针电穿孔+同步吐液",
+              "new": "走到哪定量出液到哪，0风干0脏手",
+              "explain": "彻底终结“涂完左边右边已干”的传统导入痛点。"
+            },
+            {
+              "old": "卖点 2 升级 · 专研精华 → NFC智能识别卡匣",
+              "new": "插入PDRN/胶原/传明酸卡匣自动配波形",
+              "explain": "物理接口天然绑定专研耗材，复购率拉升至50%+。"
+            },
+            {
+              "old": "卖点 3 升级 · 体验 → 拔匣即净零清洗负担",
+              "new": "彻底消除导头缝隙粘腻发霉，周使用率翻倍",
+              "explain": "真正让超导水光像用钢笔一样顺手优雅。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 院线级冷等离子体 CAP（通吃40%油痘敏肌）",
+          "accent": "teal",
+          "pathFrom": "健康肌日常补水抗老",
+          "pathTo": "常温0热损冷等离子抑菌褪红 + 瞬开TDDS超导窗",
+          "logic": "对标北美爆卖$899的PLUNA！填补油痘肌、玫瑰肌与医美术后不敢用任何发热/微针仪器的巨量空白市场。",
+          "nextName": "术原 家用冷等离子体超导修护仪",
+          "nextPrice": "¥2,499",
+          "priceNote": "皮肤学高壁垒主旗舰",
+          "targetCrowd": "20–38岁油痘反复、敏感烂脸与光电术后屏障受损人群",
+          "conceptProductId": "w4-shuyuan-cap-plasma",
+          "pointMapping": [
+            {
+              "old": "卖点 1 破界 · 温和微晶 → 常温0热损冷等离子",
+              "new": "干脸轻扫3分钟物理抑菌褪红，绝不升温刺激",
+              "explain": "让敏痘肌烂脸期第一次拥有敢安心用的超导仪。"
+            },
+            {
+              "old": "卖点 2 升级 · 促渗 → 瞬开TDDS5分钟黄金窗",
+              "new": "随后轻拍B5/PDRN修护精华秒吸不闷痘",
+              "explain": "强力带动术原医用修护次抛与敷料高频复购。"
+            },
+            {
+              "old": "卖点 3 升维 · 品牌力 → 树立术原皮肤科专业天花板",
+              "new": "直接对标$899院线级设备，跳出低价内卷",
+              "explain": "构建极高技术门槛与医生KOL背书护城河。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 90秒热冷声波敷膜舱（切入450亿国民面膜盘）",
+          "accent": "indigo",
+          "pathFrom": "水光单品切精华盘",
+          "pathTo": "90秒热开+声波+冰锁敷膜舱（强绑专研超导小圆膜）",
+          "logic": "把冬天冰脸、耗时20分钟的传统贴片面膜重构成90秒暖呼呼的超导SPA，借国民最高频的敷面膜习惯放大耗材盘。",
+          "nextName": "术原 90秒热冷声波超导敷膜舱",
+          "nextPrice": "¥1,199",
+          "priceNote": "小圆膜 ¥99/20片超高频",
+          "targetCrowd": "22–38岁早八妆前急救与冬天怕冷贴片面膜重度用户",
+          "conceptProductId": "w4-shuyuan-mask-pod",
+          "pointMapping": [
+            {
+              "old": "卖点 1 破界 · 水光笔 → 掌心热冷声波敷膜飞碟",
+              "new": "前60秒42℃热开促渗 + 后30秒冰感锁水",
+              "explain": "90秒顶20分钟传统面膜，开辟早八妆前反卡粉新刚需。"
+            },
+            {
+              "old": "卖点 2 强化 · 耗材 → 专研浓缩超导小圆膜片",
+              "new": "¥4.9/片天天敷不心疼，还能叠加普通贴片面膜",
+              "explain": "既锁死专属膜片复购又兼容用户已有存货。"
+            },
+            {
+              "old": "卖点 3 协同 · 矩阵 → 日常90秒敷膜 + 周度水光笔",
+              "new": "全面霸占用户早晚超导护肤全流程",
+              "explain": "把术原打造成真正的超导护肤第一生态品牌。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iter-shuyuan-pack",
+      "brand": "术原",
+      "brandTag": "超导护肤 × 器械 ID 创新",
+      "lineLabel": "医美修护与智能包材",
+      "statusTag": "轻单价爆量拉新 + 超高频复购",
+      "baselineId": "base-shuyuan-mask",
+      "image": "assets/baselines/base-shuyuan-mask.jpg",
+      "currentName": "术原 医用修护敷料与促渗包材",
+      "currentPrice": "¥149–¥249",
+      "currentPoints": [
+        {
+          "num": "1",
+          "title": "临床安全修护",
+          "desc": "精简无添加配方，光电术后与敏肌放心用"
+        },
+        {
+          "num": "2",
+          "title": "高频快消复购",
+          "desc": "低门槛易下单，承接全集团仪器老客耗材"
+        },
+        {
+          "num": "3",
+          "title": "高转化拉新",
+          "desc": "百元价位决策快，天然适合抖音种草蓄客"
+        }
+      ],
+      "breakthroughNote": "纯普通贴片敷料已卷成价格红海，必须用「把促渗机构直接长在包材/膜布上」的器械ID创新打出3倍溢价与直播间奇观。",
+      "directions": [
+        {
+          "tag": "方向 1 · 触肤微振眼霜一体管（韩国+180%智能包材）",
+          "accent": "burgundy",
+          "pathFrom": "普通挤管护肤品 + 手指涂抹",
+          "pathTo": "管口集成12,000次/分触肤冷感微振头 + 可换管芯",
+          "logic": "紧跟韩国 Olive Young 增速+180%爆款风向：不脏美甲、0开关贴肤即振、¥249抖音极易爆量拉新并靠¥139管芯锁复购。",
+          "nextName": "术原 触肤微振冷感眼霜一体管",
+          "nextPrice": "¥249",
+          "priceNote": "替换管芯 ¥139 高复购",
+          "targetCrowd": "20–38岁美甲党、熬夜黑眼圈与泛护肤拉新人群",
+          "conceptProductId": "w4-shuyuan-eye-tube",
+          "pointMapping": [
+            {
+              "old": "卖点 1 破界 · 被动涂抹 → 管口触肤自启微振促渗",
+              "new": "手指搭环贴眼即震动，离肤即停0开关",
+              "explain": "彻底根治找美容仪吃灰的懒惰人性。"
+            },
+            {
+              "old": "卖点 2 升级 · 体验 → 镀铬冷感头早起30秒褪泡",
+              "new": "不脏长美甲、不拉扯眼皮出干纹",
+              "explain": "短视频痛点画面极强，投流ROI远超传统仪器。"
+            },
+            {
+              "old": "卖点 3 闭环 · 复购 → 导头复用只换替换管芯",
+              "new": "用完拧上新管芯环保省钱，锁定长期留存",
+              "explain": "海量蓄客后顺畅向¥1,299水光笔升单。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 2 · 水合自发电微电流双层面膜（免主机超导膜）",
+          "accent": "teal",
+          "pathFrom": "普通被动湿敷贴片面膜",
+          "pathTo": "柔性微电路膜布遇精华液自发电主动离子推渗",
+          "logic": "对标北美复购48%爆款 Franz Skincare！免主机免电池，直播间用探针贴膜点亮LED小灯珠炸裂演示，把贴片面膜升级成超导科技物种。",
+          "nextName": "术原 水合自发电微电流双层面膜",
+          "nextPrice": "¥199/5片",
+          "priceNote": "零硬件门槛超高复购",
+          "targetCrowd": "24–40岁高端急救面膜客群与新娘/重要场合急救党",
+          "conceptProductId": "w4-shuyuan-selfgen-mask",
+          "pointMapping": [
+            {
+              "old": "卖点 1 破界 · 被动敷膜 → 遇液自发电主动推渗",
+              "new": "不用买几千块主机，一张膜布自带柔和微电流",
+              "explain": "把大分子PDRN与重组胶原真正主动送进肌底。"
+            },
+            {
+              "old": "卖点 2 视觉 · 直播奇观 → 现场贴膜点亮LED灯珠",
+              "new": "10秒实证真微电流，极易引爆抖音转化",
+              "explain": "彻底跳出普通医用敷料9.9元/片的价格血海。"
+            },
+            {
+              "old": "卖点 3 场景 · 差旅急救 → 撕开即用零清洗",
+              "new": "出差飞行塞两片，15分钟敷出嘭弹水光脸",
+              "explain": "打造术原最具自传播力的现金牛耗材。"
+            }
+          ]
+        },
+        {
+          "tag": "方向 3 · 温感碳氧焕肤双仓套组（医美术后居家续命）",
+          "accent": "indigo",
+          "pathFrom": "基础补水镇静敷料",
+          "pathTo": "双剂混合瞬时CO2微泡波尔效应居家院线焕肤",
+          "logic": "把北美院线$100/次的CO2Lift碳氧凝胶焕肤做成术原双仓按压次抛套组，承接医美老客术后空窗期高客单复购。",
+          "nextName": "术原 温感碳氧焕肤次抛套组",
+          "nextPrice": "¥599",
+          "priceNote": "院线级高毛利次抛",
+          "targetCrowd": "26–42岁轻医美常客与追求暗沉急救提亮人群",
+          "conceptProductId": "co2lift-carboxy",
+          "pointMapping": [
+            {
+              "old": "卖点 1 升维 · 简单补水 → CO2波尔效应注氧提亮",
+              "new": "微气泡轻柔促微循环，一次肉眼透亮退黄",
+              "explain": "把院线高客单项目搬进居家浴室。"
+            },
+            {
+              "old": "卖点 2 升级 · 包装 → 双仓一键按压鲜活混泡",
+              "new": "免碗免勺不脏手，30秒涂全脸成膜整张撕",
+              "explain": "用巧妙包材ID大幅降低海外原版调配繁琐度。"
+            },
+            {
+              "old": "卖点 3 协同 · 矩阵 → 覆盖百元到六百元全耗材带",
+              "new": "完善术原从引流到高客单的耗材金字塔",
+              "explain": "持续推高术原复购占比与整体净利率。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

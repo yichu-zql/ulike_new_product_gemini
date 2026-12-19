@@ -24,9 +24,17 @@ RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
 LIVE_FEEDS_CACHE_PATH = ROOT_DIR / "data" / "raw" / "live_intel_feed_cache.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261214_v5.0.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261219_v6.0.0.json"
 
 VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
+VALID_SOURCING_TRACKS = (
+    "已有品代际迭代",
+    "海外爆品本土二创",
+    "切院线/生美盘",
+    "切高价化妆品盘",
+    "切外用药品/轻医疗盘",
+    "我方强能力跨界迁移",
+)
 VALID_TECH_TYPES = (
     "光电与激光科技",
     "电脉冲与生物电",
@@ -98,18 +106,16 @@ def build_feishu_card_payload(period_obj, period_products, period_intel, monitor
     dashboard_url = "https://yichu-zql.github.io/ulike_new_product_gemini/"
 
     def fmt_prod(prefix, p, include_synergy=False):
-        brand_str = p.get("recommendedBrandLine") or "/".join(p.get("brands") or [])
-        price_short = p["refProduct"]["priceDisplay"].split("·")[0].strip()
-        mem_sym = p.get("visualHammer", {}).get("memoryAnchor", {}).get("symbol", "")
-        syn_str = f" ｜ 协同：**{p.get('synergyAnchor', '')}**" if include_synergy and p.get("synergyAnchor") else ""
+        brand_str = p.get("primaryBrand") or p.get("recommendedBrandLine") or "/".join(p.get("brands") or [])
+        pain_tag = p.get("painPointTag") or p.get("recommendReasonTag") or "核心痛点"
+        brief_why = p.get("briefReason") or p.get("recommendReason") or p.get("crispPitch") or ""
         short_nm = p.get("shortName") or p["name"]
-        rec_price = p.get("recommendedPriceRMB", "")
-        pitch = p.get("recommendReason") or p.get("crispPitch") or p["categoryBreakthrough"]["newSpecies"]
-        deep_link = f"{dashboard_url}#product={p['id']}"
+        iter_tag = " · 已有迭代" if p.get("isIteration") else ""
+        syn_str = f" ｜ 协同：{p.get('synergyAnchor', '')}" if include_synergy and p.get("synergyAnchor") else ""
+        deep_link = f"{dashboard_url}#concept={p['id']}"
         return (
-            f"{prefix}[**{short_nm}**]({deep_link})（{brand_str} · 规划价 `¥{rec_price}`{syn_str}）\n"
-            f"• 对标：{p['refProduct']['brandModel']} `{price_short}` ｜ 规模：**{p['market']['headline']}**\n"
-            f"• 推荐理由：{pitch} ｜ 记忆点：{mem_sym}"
+            f"{prefix}[**{short_nm}**]({deep_link})（{brand_str}{iter_tag} · `{pain_tag}`）\n"
+            f"• 推荐理由：{brief_why}{syn_str} ｜ [直达概念卡]({deep_link})"
         )
 
     main_md = "\n\n".join(fmt_prod("【战略主推】", p) for p in main_picks) or "本期重点围绕存量旗舰做引流与跨界孵化。"
@@ -240,6 +246,13 @@ def compile_bundle():
 
         if item["tier"] not in VALID_TIERS:
             raise ValueError(f"Invalid tier {item['tier']} on {pid}")
+        if item.get("channelTrack") not in VALID_SOURCING_TRACKS:
+            raise ValueError(f"Invalid channelTrack {item.get('channelTrack')} on {pid}")
+        if not item.get("painPointTag") or not item.get("briefReason"):
+            raise ValueError(f"Missing v6.0 painPointTag/briefReason on {pid}")
+        exp = item.get("explodedDiagram") or {}
+        if not exp.get("image") or not (ROOT_DIR / exp["image"]).exists():
+            raise FileNotFoundError(f"Missing v6.0 explodedDiagram image on {pid}: {exp.get('image')}")
         if item["primaryTechType"] not in VALID_TECH_TYPES:
             raise ValueError(f"Invalid primaryTechType {item['primaryTechType']} on {pid}")
         if item["market"]["level"] not in VALID_MARKET_LEVELS:
@@ -393,13 +406,14 @@ def compile_bundle():
     )
 
     bundle = {
-        "version": "5.0.0",
-        "updatedAt": "2026-12-14",
+        "version": "6.0.0",
+        "updatedAt": "2026-12-19",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
-        "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期双栏一页纸早报",
+        "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期宽幅等高选品周报",
         "taxonomy": {
             "tiers": list(VALID_TIERS),
+            "sourcingTracks": list(VALID_SOURCING_TRACKS),
             "techTypes": list(VALID_TECH_TYPES),
             "priceBands": intel_data.get("priceBands", []),
             "categoryGroups": category_groups_meta,
@@ -420,10 +434,13 @@ def compile_bundle():
             "priceBands": dict(price_band_counts),
             "periods": dict(period_counts),
             "initialIntent": initial_intent_count,
+            "iterationCount": sum(1 for p in products if p.get("isIteration")),
             "p0Priority": sum(1 for p in products if p.get("isP0Priority")),
             "avgFitScore": round(sum(int(p.get("fitScore") or 0) for p in products) / max(1, len(products)), 1),
         },
         "groupBaselineProducts": intel_data.get("groupBaselineProducts", []),
+        "iterationTrees": intel_data.get("iterationTrees", []),
+        "standingColumns": intel_data.get("standingColumns", []),
         "scenarioMatrix": intel_data.get("scenarioMatrix", []),
         "timeSpaces24h": intel_data.get("timeSpaces24h", []),
         "persona24hLanes": intel_data.get("persona24hLanes", []),
@@ -450,8 +467,9 @@ def compile_bundle():
     )
 
     print(
-        f"[OK] Compiled v5.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"[OK] Compiled v6.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
         f"{len(intel_data.get('groupBaselineProducts', []))} dedicated baselines, "
+        f"{len(intel_data.get('iterationTrees', []))} product iteration trees, "
         f"{len(live_feeds.get('fdaApprovals', []))} live openFDA 510(k) approvals, "
         f"{len(intel_data.get('persona24hLanes', []))} persona 24H lanes, "
         f"{len(opportunity_tracks_meta)} opportunity tracks, {len(intel_data['items'])} intel items."

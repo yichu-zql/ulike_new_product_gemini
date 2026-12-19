@@ -108,8 +108,10 @@
     filterLayout: detectInitialFilterLayout(),
     stickyMatrixExpanded: false,
     macroExpanded: false,
+    moreFiltersOpen: false,
+    flippedCardIds: {},
 
-    // Primary Catalog Viewing Axis (v5.0: Default to calm v1.0-inspired Smooth List Drill-Down!)
+    // Primary Catalog Viewing Axis (v6.0: Calm 1-Row Filter + 58px Compact Drill-Down + 3D Flip Cards)
     catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
     roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
     viewMode: 'drill_list',        // 'drill_list' (default v1.0 smooth list + inline Concept Card) | 'grid' | 'table'
@@ -153,8 +155,12 @@
     intentSearch: '',
     editingPrdId: null,
 
-    // Strategy Panorama: 3-Step Visual Narrative (Step 1 Single-Brand Roadmap -> Step 2 Persona 24H Swimlanes -> Step 3 9-Grid Priority Matrix)
-    stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble'
+    // Strategy Panorama: 4-Step Visual Narrative (Step 1 Roadmap -> Step 2 24H Swimlanes -> Step 3 9-Grid -> Step 4 Product Iteration Tree)
+    stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble' | 'iteration'
+    iterBrand: 'Ulike',
+    iterTreeId: 'iter-ulike-cfj10',
+    customIterInput: '',
+    customIterResult: null,
     mapAxisMode: 'single_brand',   // 'single_brand' (default per 12/14 meeting) | 'brand' (5 camps) | 'track' (9 tracks)
     roadmapBrand: 'Ulike',         // 'Ulike' | '极萌' | '金茉' | '术原' | '新赛道孵化'
     stratPeriod: 'ALL',
@@ -172,7 +178,8 @@
 
     // Industry Intel & 10-Year Historical Long-Cycle Radar Filters
     intelMode: 'weekly',           // 'weekly' | 'longcycle'
-    intelPeriod: 'ALL',
+    intelPeriod: (BUNDLE.industryIntel?.periods?.[0]?.id) || '2026-12-19-w4',
+    intelStandingCol: 'ALL',       // 'ALL' | 'reg' | 'giant' | 'tech' | 'trend'
     intelCategory: 'ALL',
     intelTypeFilter: 'ALL',        // 'ALL' | 'observation' | 'news'
     radarCategory: 'ALL',          // 'ALL' | 'regulation' | 'tech_ingredient' | 'scene_mindset' | 'giant_landscape'
@@ -181,7 +188,7 @@
     selectedRadarPointPeriodId: null,
 
     // Feishu Preview Period
-    feishuPeriod: (BUNDLE.industryIntel?.periods?.[0]?.id) || '2026-12-08-w3',
+    feishuPeriod: (BUNDLE.industryIntel?.periods?.[0]?.id) || '2026-12-19-w4',
 
     // Persisted Collaborative Data
     pipeline: loadPipeline(),

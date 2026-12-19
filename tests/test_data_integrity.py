@@ -18,16 +18,38 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.products = cls.bundle["products"]
         cls.intel = cls.bundle["industryIntel"]
 
-    def test_v5_consolidated_four_tiers_and_counts(self):
-        self.assertEqual(self.bundle["version"], "5.0.0")
-        self.assertEqual(len(self.products), 47, "Total unlaunched opportunity products must be 47")
+    def test_v6_consolidated_four_tiers_and_counts(self):
+        self.assertEqual(self.bundle["version"], "6.0.0")
+        self.assertEqual(len(self.products), 65, "Total unlaunched opportunity products must be 65 in v6.0.0")
         tiers = Counter(p["tier"] for p in self.products)
         self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
         self.assertEqual(set(tiers.keys()), {"MAIN", "EXT", "NEW_TRACK", "RESERVE"})
-        self.assertGreaterEqual(tiers["MAIN"], 16)
-        self.assertGreaterEqual(tiers["EXT"], 12)
-        self.assertEqual(tiers["NEW_TRACK"], 6)
-        self.assertGreaterEqual(tiers["RESERVE"], 5)
+        self.assertGreaterEqual(tiers["MAIN"], 25)
+        self.assertGreaterEqual(tiers["EXT"], 15)
+        self.assertGreaterEqual(tiers["NEW_TRACK"], 9)
+        self.assertGreaterEqual(tiers["RESERVE"], 6)
+
+        # Week 4 full 25-SKU roster: 5 per camp
+        w4 = [p for p in self.products if p["periodId"] == "2026-12-19-w4"]
+        self.assertEqual(len(w4), 25, "Week 4 must contain exact 25 SKUs")
+        w4_brands = Counter(p["primaryBrand"] for p in w4)
+        for br in ("Ulike", "极萌", "金茉", "术原", "新赛道孵化"):
+            self.assertEqual(w4_brands[br], 5, f"Week 4 must have 5 SKUs for {br}")
+
+        # 6 canonical sourcing tracks
+        sourcing_set = {p["channelTrack"] for p in self.products}
+        self.assertEqual(
+            sourcing_set,
+            {"已有品代际迭代", "海外爆品本土二创", "切院线/生美盘", "切高价化妆品盘", "切外用药品/轻医疗盘", "我方强能力跨界迁移"},
+        )
+        self.assertGreaterEqual(sum(1 for p in self.products if p.get("isIteration")), 8)
+
+        # Product iteration trees & 4 standing intel columns
+        trees = self.bundle.get("iterationTrees") or []
+        self.assertGreaterEqual(len(trees), 10, "Must provide >=10 product iteration trees")
+        for t in trees:
+            self.assertEqual(len(t.get("directions") or []), 3, f"Each iteration tree needs 3 upgrade directions: {t['id']}")
+        self.assertEqual(len(self.bundle.get("standingColumns") or []), 4, "Must expose exact 4 permanent standing intel columns")
 
     def test_v5_quality_elevation_replacements_and_concept_cards(self):
         prod_map = {p["id"]: p for p in self.products}
@@ -104,13 +126,15 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         for sp in spots:
             self.assertTrue(sp.get("spotlightAngle") or sp.get("editorAngle"))
 
-        # Verify single-source-of-truth v4.4 editorial fields & clickable productUrl across all 47 products
+        # Verify single-source-of-truth v6.0 editorial fields, exploded diagrams & clickable productUrl across all products
         prod_ids = set(prod_map.keys())
         for p in self.products:
-            self.assertTrue(p.get("shortName") and len(p["shortName"]) <= 16, f"Bad shortName on {p['id']}")
+            self.assertTrue(p.get("shortName") and len(p["shortName"]) <= 18, f"Bad shortName on {p['id']}")
             self.assertTrue(p.get("roleNote"), f"Missing roleNote on {p['id']}")
             self.assertTrue(p.get("recommendReason"), f"Missing recommendReason on {p['id']}")
-            self.assertTrue(p.get("recommendReasonTag"), f"Missing recommendReasonTag on {p['id']}")
+            self.assertTrue(p.get("painPointTag") and p.get("briefReason"), f"Missing v6.0 painPointTag/briefReason on {p['id']}")
+            self.assertTrue(p.get("explodedDiagram", {}).get("image"), f"Missing explodedDiagram on {p['id']}")
+            self.assertTrue((ROOT_DIR / p["explodedDiagram"]["image"]).exists(), f"Missing exploded image on {p['id']}")
             self.assertTrue(
                 (p.get("refProduct", {}).get("productUrl") or "").startswith("http"),
                 f"Missing clickable refProduct.productUrl on {p['id']}",
@@ -229,7 +253,7 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
     def test_period_key_info_summaries_and_10yr_historical_eras(self):
         tax = self.bundle["taxonomy"]
         self.assertEqual(len(tax["categoryGroups"]), 4)
-        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 47)
+        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 65)
         self.assertGreaterEqual(len(tax["opportunityTracks"]), 9)
 
         for pr in self.intel["periods"]:

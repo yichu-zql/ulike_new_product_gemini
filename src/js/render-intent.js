@@ -42,6 +42,8 @@
     const edit = state.prdEdits[item.id] || {};
     const mem = item.visualHammer?.memoryAnchor || {};
     const imgDataUri = await fetchImageAsBase64(item.refProduct?.image || '');
+    const expDataUri = await fetchImageAsBase64(item.explodedDiagram?.image || item.refProduct?.image || '');
+    const expCallouts = (item.explodedDiagram?.callouts || []).slice(0, 4);
     const refUrl = getRefUrl(item);
 
     const aName = edit.a_name || cc.a_name || item.shortName || item.name;
@@ -88,7 +90,14 @@
         <div class="claim">${esc(dClaim)}</div>
         <div class="bot">
           <div class="usage">${esc(cc.e_usageFreq)}</div>
-          <div class="form"><img src="${imgDataUri}" alt="${esc(aName)}" /><div style="font-size:12px;font-weight:700;margin-top:6px;text-decoration:underline;">${esc(cc.f_formCaption)}</div></div>
+          <div class="form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;">
+              <div><img src="${imgDataUri}" alt="${esc(aName)}" style="width:110px;height:110px;object-fit:contain;" /><div style="font-size:11px;color:#64748B;">产品实拍图</div></div>
+              <div><img src="${expDataUri}" alt="结构拆解图" style="width:128px;height:110px;object-fit:contain;" /><div style="font-size:11px;color:#9E1B5E;font-weight:700;">结构拆解图</div></div>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;margin-top:6px;text-decoration:underline;">${esc(cc.f_formCaption)}</div>
+            <div style="font-size:10.5px;color:#475569;text-align:left;margin-top:5px;">${expCallouts.map((c) => `<b>${esc(c.num)}</b> ${esc(c.part)}`).join(' ｜ ')}</div>
+          </div>
         </div>
       </div>
       <div class="rtb">
@@ -110,13 +119,15 @@
 
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8;' }));
-    a.download = `ulike_concept_card_${item.id}_v5.0.html`;
+    a.download = `ulike_concept_card_${item.id}_v6.0.html`;
     a.click();
     App.showToast(`已导出 PPT 标准一页纸概念卡：${aName}`);
   }
 
   function renderPptConceptCard(item, isEditing) {
     const cc = item.conceptCard || {};
+    const exp = item.explodedDiagram || {};
+    const callouts = (exp.callouts || []).slice(0, 4);
     const edit = state.prdEdits[item.id] || {};
     const aName = edit.a_name || cc.a_name || item.shortName || item.name;
     const bSlogan = edit.b_slogan || cc.b_slogan || '';
@@ -126,7 +137,7 @@
 
     return `
       <section class="ppt-sheet" aria-label="崔斯标准产品定义概念卡">
-        <!-- Left Column: a / b / c / d / e / f -->
+        <!-- Left Column: a / b / c / d / e / Twin Visual f (Product Photo + Exploded Structural Diagram) -->
         <div class="ppt-left">
           <div style="width:100%;">
             <span class="ppt-idx">a</span>
@@ -155,14 +166,27 @@
               : esc(dClaim)}
           </div>
 
-          <div class="ppt-bottom-row">
-            <div class="ppt-usage">
-              <div style="font-size:11px;color:var(--fg-muted);margin-bottom:4px;"><span class="ppt-idx">e</span>使用方式与频次</div>
-              <div style="white-space:pre-line;">${esc(cc.e_usageFreq)}</div>
-            </div>
-            <div class="ppt-form">
+          <!-- Twin Visual Block: f1 Real Product Photo + f2 Industrial Exploded Structural Diagram -->
+          <div class="ppt-twin-visual">
+            <div class="ppt-vis-card">
+              <div style="font-size:10.5px;font-weight:800;color:var(--fg-muted);display:flex;justify-content:space-between;">
+                <span><span class="ppt-idx">f1</span>产品实拍形态</span>
+                <span>${esc(item.primaryBrand)}</span>
+              </div>
               <img src="${esc(item.refProduct.image)}" alt="${esc(aName)}" data-open-detail="${esc(item.id)}" style="cursor:pointer;" />
-              <div class="ppt-form-cap"><span class="ppt-idx">f</span>${esc(cc.f_formCaption)}</div>
+              <div style="font-size:11px;font-weight:700;color:var(--fg);line-height:1.35;">${esc(cc.f_formCaption)}</div>
+              <div style="font-size:10.5px;color:var(--fg-muted);border-top:1px dashed var(--border);padding-top:4px;white-space:pre-line;"><span class="ppt-idx">e</span>${esc(cc.e_usageFreq)}</div>
+            </div>
+
+            <div class="ppt-vis-card">
+              <div style="font-size:10.5px;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;">
+                <span><span class="ppt-idx">f2</span>工业结构拆解图</span>
+                <span>核心架构</span>
+              </div>
+              <img src="${esc(exp.image || item.refProduct.image)}" alt="${esc(exp.title || '结构拆解图')}" />
+              <div class="ppt-exploded-legend">
+                ${callouts.map((c) => `<span><b>${esc(c.num)}</b> ${esc(c.part)}</span>`).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -190,6 +214,10 @@
           </div>
         </div>
       </section>
+      <div class="ppt-selfcheck-bar">
+        <span><strong style="color:var(--ok);">✅ 12/19 品牌定位契合自检：</strong>${esc(item.brandFitSelfCheck || item.brandReason)}</span>
+        <span style="font-size:11px;color:var(--fg-muted);">寻源：<strong>${esc(item.channelTrack)}</strong></span>
+      </div>
     `;
   }
 
