@@ -5349,3 +5349,22 @@ mark.kw-hit {
   .uf-v6-search { max-width: 100%; flex: 1 1 100%; }
   .drill-v6-table { min-width: 820px; table-layout: auto; }
 }
+
+/* Sticky Bar Scroll-to-Top Button (High-Contrast Light & Dark) */
+.sticky-top-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--fg);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sticky-top-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
