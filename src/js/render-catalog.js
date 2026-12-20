@@ -37,10 +37,16 @@
     const mode = state.catalogSort || 'fit_desc';
     if (mode === 'fit_desc') {
       copy.sort((a, b) => (Number(b.fitScore || 0) - Number(a.fitScore || 0)) || (Number(b.market?.numericRMB || 0) - Number(a.market?.numericRMB || 0)));
+    } else if (mode === 'fit_asc') {
+      copy.sort((a, b) => (Number(a.fitScore || 0) - Number(b.fitScore || 0)) || (Number(a.recommendedPriceRMB || 0) - Number(b.recommendedPriceRMB || 0)));
     } else if (mode === 'market_desc') {
       copy.sort((a, b) => (Number(b.market?.numericRMB || 0) - Number(a.market?.numericRMB || 0)) || (Number(b.fitScore || 0) - Number(a.fitScore || 0)));
+    } else if (mode === 'market_asc') {
+      copy.sort((a, b) => (Number(a.market?.numericRMB || 0) - Number(b.market?.numericRMB || 0)) || (Number(b.fitScore || 0) - Number(a.fitScore || 0)));
     } else if (mode === 'price_asc') {
       copy.sort((a, b) => (Number(a.recommendedPriceRMB || 0) - Number(b.recommendedPriceRMB || 0)));
+    } else if (mode === 'price_desc') {
+      copy.sort((a, b) => (Number(b.recommendedPriceRMB || 0) - Number(a.recommendedPriceRMB || 0)));
     }
     return copy;
   }
@@ -304,19 +310,29 @@
   function renderGlobalStickyBar(filtered) {
     const el = document.getElementById('global-sticky-bar');
     if (!el) return;
-    const crumbs = App.getActiveFilterBreadcrumbs();
-    const crumbsHtml = crumbs.length
-      ? crumbs.map((c) => `<span class="sticky-crumb">${esc(c.label)}<button type="button" data-clear-single="${esc(c.key)}" title="移除该筛选">✕</button></span>`).join('')
-        + '<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:22px;font-size:11px;">清空</button>'
-      : `<span style="font-size:11.5px;color:var(--fg-muted);">全部 ${PRODUCTS.length} 款机会新品</span>`;
+    const periods = BUNDLE.taxonomy?.periods || [];
+    const sourcingTracks = BUNDLE.taxonomy?.sourcingTracks || [];
+    const catGroups = BUNDLE.taxonomy?.categoryGroups || [];
+    const catValue = state.subCategory !== 'ALL'
+      ? `sub:${state.subCategory}`
+      : (state.categoryGroup !== 'ALL' ? `grp:${state.categoryGroup}` : 'ALL');
+    const moreActiveCnt = [
+      state.selectedOppTrackId !== 'ALL',
+      state.techType !== 'ALL',
+      state.techDiffFilter !== 'ALL',
+      state.tierBucketFilter !== 'ALL',
+      state.onlyHighFit,
+      state.hideIntentItems
+    ].filter(Boolean).length;
 
     let gridMiniNav = '';
-    if (state.viewMode === 'grid' && filtered.length > 1) {
+    if (state.viewMode === 'grid' && filtered.length > 0) {
       const idx = Math.max(0, filtered.findIndex((p) => p.id === state.activeCardId));
       const prevId = filtered[(idx - 1 + filtered.length) % filtered.length].id;
       const nextId = filtered[(idx + 1) % filtered.length].id;
       gridMiniNav = `
         <div class="sticky-sku-mini" aria-label="快捷切款">
+          <button type="button" data-back-to-list="1" title="返回精简列表">←列表</button>
           <button type="button" data-pick-card-id="${esc(prevId)}" title="上一款 (←)">←</button>
           <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--primary);padding:0 2px;">${idx + 1}/${filtered.length}</span>
           <button type="button" data-pick-card-id="${esc(nextId)}" title="下一款 (→)">→</button>
@@ -325,17 +341,55 @@
     }
 
     el.innerHTML = `
-      <div class="sticky-inner">
-        <div class="uf-search-pill sticky-search-wrap">
-          <span class="uf-search-icon" style="left:10px;font-size:12px;">⌕</span>
+      <div class="sticky-inner sticky-inner-v64">
+        <div class="uf-v6-search sticky-search-v64">
+          <span class="uf-v6-search-ic">⌕</span>
           <input type="search" data-sticky-search-input="1" value="${esc(state.search)}"
-            placeholder="全局检索品名 / 痛点 / 技术…" aria-label="置顶快捷检索" />
+            placeholder="搜品名 / 痛点…" aria-label="置顶快捷检索" />
         </div>
-        <div class="sticky-crumbs" data-sticky-crumbs="1">${crumbsHtml}</div>
+
+        <div class="sticky-filters-v64" aria-label="置顶简化筛选项">
+          <select class="uf-v6-sel is-sticky-sel ${state.brand !== 'ALL' ? 'is-on' : ''}" data-select-brand="1" aria-label="置顶按品牌筛选">
+            <option value="ALL">品牌：全部</option>
+            ${BRAND_OPTIONS.map((b) => `<option value="${esc(b)}" ${state.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+          </select>
+
+          <select class="uf-v6-sel is-sticky-sel ${state.track !== 'ALL' ? 'is-on' : ''}" data-select-track="1" aria-label="置顶按寻源筛选">
+            <option value="ALL">寻源：全部</option>
+            ${sourcingTracks.map((tr) => `<option value="${esc(tr)}" ${state.track === tr ? 'selected' : ''}>${esc(tr)}</option>`).join('')}
+          </select>
+
+          <select class="uf-v6-sel is-sticky-sel ${catValue !== 'ALL' ? 'is-on' : ''}" data-select-category-combo="1" aria-label="置顶按品类筛选">
+            <option value="ALL">品类：全部</option>
+            ${catGroups.map((cg) => `
+              <optgroup label="${esc(cg.groupName)} (${cg.count})">
+                <option value="grp:${esc(cg.groupName)}" ${catValue === `grp:${cg.groupName}` ? 'selected' : ''}>全部·${esc(cg.groupName)}</option>
+                ${(cg.subCategories || []).map((sc) => `<option value="sub:${esc(sc.name)}" ${catValue === `sub:${sc.name}` ? 'selected' : ''}>└ ${esc(sc.name)} (${sc.count})</option>`).join('')}
+              </optgroup>
+            `).join('')}
+          </select>
+
+          <select class="uf-v6-sel is-sticky-sel ${state.tier !== 'ALL' ? 'is-on' : ''}" data-select-tier="1" aria-label="置顶按定位筛选">
+            <option value="ALL">定位：全部</option>
+            ${TIER_KEYS.map((tk) => `<option value="${tk}" ${state.tier === tk ? 'selected' : ''}>${esc(TIER_META[tk].short)}</option>`).join('')}
+          </select>
+
+          <select class="uf-v6-sel is-sticky-sel ${state.period !== 'ALL' ? 'is-on' : ''}" data-select-period="1" aria-label="置顶按期数筛选">
+            <option value="ALL">期数：全部</option>
+            ${periods.map((pr) => {
+              const cnt = PRODUCTS.filter((p) => p.periodId === pr.id).length;
+              return `<option value="${esc(pr.id)}" ${state.period === pr.id ? 'selected' : ''}>${pr.isLatest ? '🔥 ' : ''}${esc(pr.shortLabel || pr.label)} (${cnt})</option>`;
+            }).join('')}
+          </select>
+
+          ${moreActiveCnt ? `<span class="sticky-more-badge" title="高级筛选已启用 ${moreActiveCnt} 项">+${moreActiveCnt}项</span>` : ''}
+          ${hasAnyActiveFilter() ? '<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:26px;font-size:11px;">↺ 重置</button>' : ''}
+        </div>
+
         <div class="sticky-right">
           ${gridMiniNav}
-          <span style="font-size:12px;color:var(--fg-muted);white-space:nowrap;" data-sticky-hit-count="1">
-            命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款
+          <span style="font-size:11.5px;color:var(--fg-muted);white-space:nowrap;" data-sticky-hit-count="1">
+            命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length}
           </span>
           <div class="uf-seg">
             <button type="button" class="uf-seg-btn ${state.viewMode === 'drill_list' ? 'active' : ''}" data-view="drill_list">精简列表</button>
@@ -411,26 +465,34 @@
       `;
     }).join('');
 
+    const curSort = state.catalogSort || 'fit_desc';
+    const drillSortArrow = (prefix) => {
+      if (curSort === `${prefix}_desc`) return '<span class="drill-sort-ic is-on">↓</span>';
+      if (curSort === `${prefix}_asc`) return '<span class="drill-sort-ic is-on">↑</span>';
+      return '<span class="drill-sort-ic">⇅</span>';
+    };
+
     return `
-      <div class="drill-shell">
-        <table class="drill-table drill-v6-table drill-v63-table">
+      <div class="drill-shell drill-shell-v64">
+        <table class="drill-table drill-v6-table drill-v63-table" id="catalog-drill-table">
           <thead>
             <tr>
               <th style="width:38%;">机会新品 · 痛点切口与一句话理由（点击任意行直达「一屏一品」）</th>
               <th style="width:11%;">品牌与寻源</th>
-              <th style="width:15%;">规划价 / 对标原品</th>
-              <th style="width:13%;">国内机会盘与增速</th>
-              <th style="width:10%;">匹配分 / 难度</th>
+              <th style="width:15%;"><button type="button" class="drill-th-sort" data-drill-sort="price">规划价 / 对标原品 ${drillSortArrow('price')}</button></th>
+              <th style="width:13%;"><button type="button" class="drill-th-sort" data-drill-sort="market">国内机会盘与增速 ${drillSortArrow('market')}</button></th>
+              <th style="width:10%;"><button type="button" class="drill-th-sort" data-drill-sort="fit">匹配分 / 难度 ${drillSortArrow('fit')}</button></th>
               <th style="width:13%;text-align:right;">操作</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
+      <div id="drill-sticky-thead-dock" class="sticky-thead-dock"></div>
     `;
   }
 
-  /* v6.3 True 1-Screen-1-Product Side-by-Side Split: Left 45.5% Business Dossier + Right 54.5% Floating Concept Card */
+  /* v6.4 True 1-Screen-1-Product 55% : 45% Equal-Height Zero-Scroll Split */
   function renderSingleProductDossier(item, filtered, curIdx) {
     const tm = TIER_META[item.tier] || TIER_META.MAIN;
     const inIntent = isInIntentPool(item.id);
@@ -439,7 +501,13 @@
     const cb = item.categoryBreakthrough || {};
     const dc = item.definitionCard || {};
     const qa = item.drawerQA || {};
-    const steps = (dc.steps || []).map((st, i) => `${i + 1}. ${typeof st === 'string' ? st.replace(/^\d+\.\s*/, '') : (st.detail || '')}`).join(' → ');
+    const fmtPts = App.formatStructuredPoints || ((s) => esc(s));
+
+    const rawSteps = (dc.steps && dc.steps.length)
+      ? dc.steps.map((st) => String(typeof st === 'string' ? st : (st.detail || '')).replace(/^\d+[\.、]\s*/, '').trim()).filter(Boolean)
+      : String(qa.howToUse || ls.designAndUsage || '').split(/\s*→\s*/).map((s) => s.replace(/^\d+[\.、]\s*/, '').trim()).filter(Boolean);
+    const stepItems = rawSteps.slice(0, 4);
+
     const linksList = (item.refProduct?.links && item.refProduct.links.length)
       ? item.refProduct.links
       : (refUrl ? [{ title: item.refProduct.productLinkTitle || item.refProduct.brandModel, url: refUrl }] : []);
@@ -475,9 +543,9 @@
     ` : '';
 
     return `
-      <div class="optA-shell optA-shell-v63" id="optA-dossier-top">
-        <!-- Compact 40px SKU Navigator Bar -->
-        <nav class="sku-nav-bar is-compact-v63" aria-label="一屏一品切换导航">
+      <div class="optA-shell optA-shell-v63 optA-shell-v64" id="optA-dossier-top">
+        <!-- Ultra-Compact 34px Sticky-Capable SKU Navigator Bar -->
+        <nav class="sku-nav-bar is-compact-v63 is-compact-v64" aria-label="一屏一品切换导航">
           <div class="sku-nav-left">
             <button type="button" class="btn-outline sku-step-btn" data-back-to-list="1" title="返回精简列表并保持滚动位置">← 返回列表</button>
             <button type="button" class="btn-outline sku-step-btn" data-pick-card-id="${esc(prevId)}" title="上一款 (键盘 ←)">← 上一款</button>
@@ -488,23 +556,23 @@
               ${tocItemsHtml}
             </div>
             <button type="button" class="btn-outline sku-step-btn" data-pick-card-id="${esc(nextId)}" title="下一款 (键盘 →)">下一款 →</button>
-            <span class="sku-kbd-hint">键盘 ← / → 秒切</span>
+            <span class="sku-kbd-hint">← / → 秒切</span>
           </div>
           <div class="sku-nav-right">
-            <button type="button" class="btn-outline" data-open-detail="${esc(item.id)}" style="padding:4px 9px;font-size:11.5px;">侧滑5问速览</button>
-            <button type="button" class="btn-outline" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 9px;font-size:11.5px;">✎ 进意向深化台</button>
-            <button type="button" class="btn-outline" data-export-single-prd="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;color:var(--primary);border-color:var(--primary-border);">⬇ 导出概念卡</button>
-            <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(item.id)}" style="padding:4px 11px;font-size:11.5px;">
+            <button type="button" class="btn-outline" data-open-detail="${esc(item.id)}" style="padding:3px 8px;font-size:11.2px;">侧滑5问速览</button>
+            <button type="button" class="btn-outline" data-jump-intent-concept="${esc(item.id)}" style="padding:3px 8px;font-size:11.2px;">✎ 进意向深化台</button>
+            <button type="button" class="btn-outline" data-export-single-prd="${esc(item.id)}" style="padding:3px 9px;font-size:11.2px;color:var(--primary);border-color:var(--primary-border);">⬇ 导出概念卡</button>
+            <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(item.id)}" style="padding:3px 10px;font-size:11.2px;">
               ${inIntent ? '★ 已在意向库' : '☆ 加入意向库'}
             </button>
           </div>
         </nav>
 
-        <!-- True 1-Screen Zero-Scroll Side-by-Side Equal-Height Split (Left 45.5% Business Dossier | Right 54.5% Floating Concept Card) -->
-        <div class="optA-split-v63">
-          <!-- LEFT: Complete Compact Business Decision Dossier + Compact Visual-Hammer Proof Strip -->
-          <section class="dossier-v61-card optA-left-dossier" aria-label="单品选品决策档案">
-            <header class="optA-hero-v63">
+        <!-- True 1-Screen Zero-Scroll Equal-Height Split: Left 55% Ultra-Compact Structured Dossier | Right 45% Unified Floating Concept Card -->
+        <div class="optA-split-v63 optA-split-v64">
+          <!-- LEFT 55%: Ultra-Compact Structured Business Decision Dossier -->
+          <section class="dossier-v61-card optA-left-dossier is-ultra-v64" aria-label="单品选品决策档案">
+            <header class="optA-hero-v63 is-ultra-v64">
               <button type="button" class="optA-photo-mini"
                 data-lightbox-src="${esc(item.refProduct.image)}"
                 data-lightbox-title="${esc(item.shortName || item.name)} · 产品实拍参考图"
@@ -521,7 +589,7 @@
                   ${renderTechDiffBadge(item.techDifficulty)}
                 </div>
                 <div class="optA-hero-kpis">
-                  <span>规划价 <strong style="color:var(--primary);font-family:var(--font-mono);font-size:13px;">¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</strong></span>
+                  <span>规划价 <strong style="color:var(--primary);font-family:var(--font-mono);font-size:12.5px;">¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</strong></span>
                   <span>·</span>
                   <span>归属 <strong>${esc(item.primaryBrand)}</strong>（${esc(item.brandProductLine || item.subCategory)}${otherBrands.length ? ` / 可延 ${otherBrands.join('/')}` : ''}）</span>
                   <span>·</span>
@@ -531,56 +599,85 @@
                   ${linksList.map((lk) => `
                     <a href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link" data-ref-link="1">🔗 ${esc(lk.title || refShortLbl)} ↗</a>
                   `).join('')}
-                  <span style="color:var(--fg-muted);">标杆价 <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(refShortPrice)}</strong> ｜ ${esc(item.categoryGroup)} / ${esc(item.subCategory)} ｜ ${esc(item.periodLabel)}</span>
+                  <span style="color:var(--fg-muted);">标杆价 <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(refShortPrice)}</strong> · ${esc(item.categoryGroup)}/${esc(item.subCategory)} · ${esc(item.periodLabel)}</span>
                 </div>
               </div>
             </header>
 
-            <table class="dossier-kv-table is-compact-v63">
+            <table class="dossier-kv-table is-compact-v63 is-ultra-v64">
               <tbody>
                 <tr>
                   <th>推荐原因</th>
-                  <td>${highlightMatch(item.recommendReason || item.briefReason || '')}</td>
+                  <td>${fmtPts(item.recommendReason || item.briefReason || '', { highlight: true })}</td>
                 </tr>
                 <tr>
                   <th>人群与痛点</th>
                   <td>
-                    ${esc(item.targetAudience?.persona || ls.targetAudienceShort || '')}
-                    ${painTags.map((t) => `<span class="pain-pill-v6" style="margin-left:4px;">${esc(t)}</span>`).join('')}
+                    <div class="kv-inline-wrap">
+                      <span>${esc(item.targetAudience?.persona || ls.targetAudienceShort || '')}</span>
+                      ${painTags.map((t) => `<span class="pain-pill-v6">${esc(t)}</span>`).join('')}
+                    </div>
                   </td>
                 </tr>
                 <tr>
                   <th>核心卖点</th>
-                  <td>${esc(ls.coreSellingPoints || item.briefReason || '')}</td>
+                  <td>${fmtPts(ls.coreSellingPoints || item.briefReason || '')}</td>
                 </tr>
                 <tr>
                   <th>破界与协同</th>
                   <td>
-                    <strong style="color:var(--primary);">${esc(cb.newSpecies || item.shortName)}</strong>
-                    <span class="tech-pill" style="margin-left:4px;">${esc(item.productRole || '核心形态')} · ${esc(item.synergyAnchor || '主力协同')}</span>
-                    <div style="color:var(--fg-secondary);margin-top:1.5px;">旧边界：${esc(cb.oldBoundary || '')} ｜ 新动机：${esc(cb.newMotive || '')}</div>
+                    <div class="kv-substack">
+                      <div class="kv-inline-wrap">
+                        <strong style="color:var(--primary);">${esc(cb.newSpecies || item.shortName)}</strong>
+                        <span class="tech-pill">${esc(item.productRole || '核心形态')} · ${esc(item.synergyAnchor || '主力协同')}</span>
+                      </div>
+                      <div class="kv-bullet-row"><span class="kv-btag is-old">✕ 旧边界</span><span>${esc(cb.oldBoundary || '')}</span></div>
+                      <div class="kv-bullet-row"><span class="kv-btag is-new">✓ 新动机</span><span>${esc(cb.newMotive || '')}</span></div>
+                    </div>
                   </td>
                 </tr>
                 <tr>
-                  <th>步骤与创新</th>
+                  <th>操作步骤</th>
                   <td>
-                    <div>${steps || esc(qa.howToUse || ls.designAndUsage || '')}</div>
-                    <div style="color:var(--fg-secondary);margin-top:1.5px;"><strong>器械/耗材ID：</strong>${esc(dc.idAndConsumable || qa.ulikePlay || '')}</div>
+                    ${stepItems.length >= 2 ? `
+                      <div class="step-grid-2x2">
+                        ${stepItems.map((st, idx) => `
+                          <div class="step-micro-cell">
+                            <span class="step-micro-num">0${idx + 1}</span>
+                            <span class="step-micro-txt">${esc(st)}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : fmtPts(qa.howToUse || ls.designAndUsage || '')}
                   </td>
                 </tr>
                 <tr>
-                  <th>攻克与渠道</th>
+                  <th>器械与耗材</th>
+                  <td>${fmtPts(dc.idAndConsumable || qa.ulikePlay || '')}</td>
+                </tr>
+                <tr>
+                  <th>工程与渠道</th>
                   <td>
-                    <strong>工程攻克：</strong>${esc(item.techToCrack)} ｜
-                    ${platforms.map((pl) => `<span class="plat-pill" style="margin-right:3px;">${esc(pl)}</span>`).join('')}
-                    <span style="color:var(--fg-muted);font-size:11px;">（${esc(item.primaryTechType)} · ${esc(item.channelTrack)}）</span>
+                    <div class="kv-substack">
+                      <div class="kv-bullet-row"><span class="kv-btag is-neutral">⚙ 工程攻克</span><span>${esc(item.techToCrack)}</span></div>
+                      <div class="kv-bullet-row is-center">
+                        <span class="kv-btag is-neutral">📦 渠道归类</span>
+                        <span class="kv-pill-line">
+                          ${platforms.map((pl) => `<span class="plat-pill">${esc(pl)}</span>`).join('')}
+                          <span class="tech-pill">${esc(item.primaryTechType)}</span>
+                          <span class="tech-pill">${esc(item.channelTrack)}</span>
+                        </span>
+                      </div>
+                    </div>
                   </td>
                 </tr>
                 <tr>
                   <th>测算与契合</th>
                   <td>
-                    ${item.market?.formula ? `<span><strong>口径：</strong>${esc(item.market.formula)} ｜ </span>` : ''}
-                    <strong style="color:var(--ok);">契合判断：</strong>${esc(item.brandFitSelfCheck || item.brandReason || '')}
+                    <div class="kv-substack">
+                      ${item.market?.formula ? `<div class="kv-bullet-row"><span class="kv-btag is-neutral">📊 测算口径</span><span>${esc(item.market.formula)}</span></div>` : ''}
+                      <div class="kv-bullet-row"><span class="kv-btag is-ok">✓ 契合判断</span><span>${esc(item.brandFitSelfCheck || item.brandReason || '')}</span></div>
+                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -591,7 +688,7 @@
             </div>
           </section>
 
-          <!-- RIGHT: Full PPT-Faithful Floating Collectible 《产品概念卡》 Equal-Height Aligned -->
+          <!-- RIGHT 45%: Unified Floating Collectible 《产品概念卡》 Stretched Naturally to Exact Equal Height -->
           <div class="optA-right-concept" id="optA-concept-anchor">
             ${App.renderFloatingConceptCard ? App.renderFloatingConceptCard(item, { sideBySide: true, cornerBadge: '✨ 产品概念卡（纯消费者用研版）' }) : ''}
           </div>
@@ -667,10 +764,10 @@
           </td>
           <td>
             <div style="margin-bottom:3px;"><span class="pain-pill-v6">${esc(it.painPointTag || it.recommendReasonTag)}</span></div>
-            <div>${highlightMatch(it.recommendReason || it.briefReason)}</div>
+            <div>${(App.formatStructuredPoints || highlightMatch)(it.recommendReason || it.briefReason, { highlight: true })}</div>
           </td>
           ${isCompact ? '' : `<td><span class="tech-pill">${esc(it.primaryTechType)}</span><div style="margin-top:3px;font-size:11px;">${esc(it.subCategory)}</div></td>`}
-          ${isCompact ? '' : `<td>${esc(ls.designAndUsage)}</td>`}
+          ${isCompact ? '' : `<td>${(App.formatStructuredPoints || esc)(ls.designAndUsage)}</td>`}
           <td>${esc(ls.targetAudienceShort)}</td>
           <td>
             <div style="font-weight:700;color:var(--primary);">🎬 ${esc(mem.symbol)}</div>
@@ -868,7 +965,7 @@
       el.innerHTML = `命中 <strong style="color:var(--fg);">${filtered.length}</strong> / ${PRODUCTS.length} 款 · 可切盘 <strong style="color:var(--primary);">≈${totalPoolRMB}亿¥</strong>`;
     });
     document.querySelectorAll('[data-sticky-hit-count]').forEach((el) => {
-      el.innerHTML = `命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款`;
+      el.innerHTML = `命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length}`;
     });
     document.querySelectorAll('input[data-global-search-input], input[data-sticky-search-input]').forEach((inp) => {
       if (inp !== activeEl && inp.value !== state.search) inp.value = state.search;

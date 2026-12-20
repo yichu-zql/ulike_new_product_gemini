@@ -19,6 +19,72 @@
   }
 
   /**
+   * Universal structured multi-point formatter:
+   * Detects ①②③④, 1. 2. 3., multi-step → chains, ｜ multi-dimension clauses, or 2+ ； clauses
+   * and renders ultra-compact hanging-indent lines (zero run-on walls of text).
+   */
+  function formatStructuredPoints(rawText, opts) {
+    const options = opts || {};
+    const str = String(rawText || '').trim();
+    if (!str) return '';
+    const renderTxt = (s) => (options.highlight && App.highlightMatch ? App.highlightMatch(s) : esc(s));
+
+    let items = [];
+    if (/[①②③④⑤]/.test(str)) {
+      const parts = str.split(/(?=[①②③④⑤])/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        items = parts.map((p) => {
+          const m = p.match(/^([①②③④⑤])\s*(.*)$/);
+          const body = (m ? m[2] : p).replace(/[；;。]+$/, '').trim();
+          return { badge: m ? m[1] : '·', body };
+        });
+      }
+    }
+    if (!items.length && /(?:^|[\s；;])[1-5][\.、]\s*/.test(str) && str.includes('2')) {
+      const parts = str.split(/(?:^|[\s；;]+)(?=[1-5][\.、]\s*)/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        items = parts.map((p, idx) => {
+          const m = p.match(/^([1-5])[\.、]\s*(.*)$/);
+          const body = (m ? m[2] : p).replace(/\s*→\s*$/, '').replace(/[；;]+$/, '').trim();
+          return { badge: m ? `0${m[1]}` : `0${idx + 1}`, body };
+        });
+      }
+    }
+    if (!items.length && (str.match(/→/g) || []).length >= 2) {
+      const parts = str.split(/\s*→\s*/).map((s) => s.replace(/^\d+[\.、]\s*/, '').trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        items = parts.map((body, idx) => ({ badge: `0${idx + 1}`, body }));
+      }
+    }
+    if (!items.length && /[｜|]/.test(str)) {
+      const parts = str.split(/\s*[｜|]\s*/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        items = parts.map((body) => ({ badge: '•', body }));
+      }
+    }
+    if (!items.length && (str.match(/；/g) || []).length >= 2 && !/[（(][^）)]*；/.test(str)) {
+      const parts = str.split(/\s*；\s*/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2 && parts.every((p) => p.length >= 5)) {
+        items = parts.map((body) => ({ badge: '•', body }));
+      }
+    }
+
+    if (items.length < 2) {
+      return renderTxt(str);
+    }
+    return `
+      <div class="pt-stack ${options.grid2 ? 'is-grid2' : ''}">
+        ${items.map((it) => `
+          <div class="pt-line">
+            <span class="pt-badge ${it.badge === '•' ? 'is-dot' : ''}">${esc(it.badge)}</span>
+            <span class="pt-body">${renderTxt(it.body)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /**
    * Renders the single unified elevated floating collectible 《产品概念卡》.
    * Accepts either a full catalog Product object OR a standalone direction/draft ConceptCard object.
    */
@@ -79,30 +145,29 @@
                 : highlightRedNumbers(dClaim)}
             </div>
 
-            <div class="fc-bottom-split">
-              <div class="fc-usage-box">
-                <div class="fc-usage-h">使用方式与频次</div>
-                <div class="fc-usage-body">${esc(eUsage)}</div>
+            <div class="fc-usage-strip">
+              <strong class="fc-usage-h">使用方式与频次：</strong>
+              <span class="fc-usage-body">${esc(String(eUsage).replace(/\s*\n+\s*/g, ' · '))}</span>
+            </div>
+
+            <div class="fc-vis-box">
+              <div class="fc-vis-pair">
+                <button type="button" class="fc-vis-thumb" data-lightbox-src="${esc(photoSrc)}" data-lightbox-title="${esc(aName)} · 产品实拍形态" data-lightbox-cap="${esc(fCaption)}">
+                  <img src="${esc(photoSrc)}" alt="${esc(aName)}实拍形态" loading="lazy" />
+                </button>
+                <button type="button" class="fc-vis-thumb" data-lightbox-src="${esc(expImg)}" data-lightbox-title="${esc(aName)} · ${esc(exp.title || '工业结构拆解图')}" data-lightbox-cap="${esc(expCallouts.map((c) => `${c.num}${c.part}：${c.spec}`).join(' ｜ '))}">
+                  <img src="${esc(expImg)}" alt="${esc(exp.title || '工业结构拆解图')}" loading="lazy" />
+                </button>
               </div>
-              <div class="fc-vis-box">
-                <div class="fc-vis-pair">
-                  <button type="button" class="fc-vis-thumb" data-lightbox-src="${esc(photoSrc)}" data-lightbox-title="${esc(aName)} · 产品实拍形态" data-lightbox-cap="${esc(fCaption)}">
-                    <img src="${esc(photoSrc)}" alt="${esc(aName)}实拍形态" loading="lazy" />
-                  </button>
-                  <button type="button" class="fc-vis-thumb" data-lightbox-src="${esc(expImg)}" data-lightbox-title="${esc(aName)} · ${esc(exp.title || '工业结构拆解图')}" data-lightbox-cap="${esc(expCallouts.map((c) => `${c.num}${c.part}：${c.spec}`).join(' ｜ '))}">
-                    <img src="${esc(expImg)}" alt="${esc(exp.title || '工业结构拆解图')}" loading="lazy" />
-                  </button>
-                </div>
-                <div class="fc-vis-caps">
-                  <span>产品实拍形态</span>
-                  <span style="color:var(--primary);">工业结构拆解 ⤢</span>
-                </div>
-                ${expCallouts.length ? `
-                  <div class="fc-exp-legend">
-                    ${expCallouts.map((c) => `<span><b>${esc(c.num)}</b> ${esc(c.part)}</span>`).join('')}
-                  </div>
-                ` : ''}
+              <div class="fc-vis-caps">
+                <span>产品实拍形态</span>
+                <span style="color:var(--primary);">工业结构拆解 ⤢</span>
               </div>
+              ${expCallouts.length ? `
+                <div class="fc-exp-legend">
+                  ${expCallouts.map((c) => `<span><b>${esc(c.num)}</b> ${esc(c.part)}</span>`).join('')}
+                </div>
+              ` : ''}
             </div>
           </div>
 
@@ -430,6 +495,7 @@
   bindVisualHammerInteractions();
 
   App.highlightRedNumbers = highlightRedNumbers;
+  App.formatStructuredPoints = formatStructuredPoints;
   App.renderFloatingConceptCard = renderFloatingConceptCard;
   App.renderVisualHammerWidget = renderVisualHammerWidget;
   App.setVisualHammerPosition = setVisualHammerPosition;

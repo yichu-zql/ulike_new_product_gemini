@@ -164,18 +164,23 @@
     App3.state.search = '';
     var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
     var combHtml = App3.renderProductCard(combProd);
-    assertOk(combHtml.indexOf('optA-split-v63') !== -1 && combHtml.indexOf('dossier-v61-card') !== -1 && combHtml.indexOf('fc-float-card') !== -1, '1-Screen-1-Product renders side-by-side left dossier + right floating collectible Product Concept Card');
+    assertOk(combHtml.indexOf('optA-split-v64') !== -1 && combHtml.indexOf('step-grid-2x2') !== -1 && combHtml.indexOf('fc-usage-strip') !== -1, '1-Screen-1-Product v6.4 renders 55:45 split, 2x2 micro-step grid, and unified full-width usage strip');
     assertOk(combHtml.indexOf('vh-v61-card') !== -1 && combHtml.indexOf('vh-mini-strip') !== -1 && combHtml.indexOf('拖拽对比') !== -1, '1-Screen-1-Product embeds compact controlled-proof Visual Hammer thumbnail with modal trigger');
     assertOk(combHtml.indexOf('data-back-to-list="1"') !== -1 && combHtml.indexOf('target="_blank"') !== -1, 'Dossier renders back-to-list nav and clickable external benchmark product link');
     assertEq(combHtml.indexOf('flip-card-wrap'), -1, '3D flip completely removed');
     assertEq(combHtml.indexOf('\u5d14\u65af'), -1, 'Zero legacy concept card label in 1-Screen-1-Product');
     assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product dossiers');
 
+    var fmtOut = App3.formatStructuredPoints('①传统艾灸烟大呛鼻；②初代电子罐厚如保温杯；③升温慢');
+    assertOk(fmtOut.indexOf('pt-stack') !== -1 && fmtOut.indexOf('①') !== -1 && fmtOut.indexOf('③') !== -1, 'formatStructuredPoints splits ①②③ into clean hanging-indent lines');
+
     // 6. Workspace 1, 2, 3 (3-Module Strategy with Iteration First), 4 & Wide Newspaper Checks
     assertEq(App3.state.stratSubView, 'iteration', 'Strategy workspace defaults to Old-Product Iteration first');
     App3.renderCatalogWorkspace();
     var catHtml = env3.document._mounts['catalog-workspace-root'].innerHTML;
+    var stickyHtml = env3.document._mounts['global-sticky-bar'].innerHTML;
     assertOk(catHtml.indexOf('uf-v6-bar') !== -1 && catHtml.indexOf('zones-v5-grid') === -1, 'Catalog renders clean 1-row filter bar with top zone cards removed');
+    assertOk(catHtml.indexOf('data-drill-sort="price"') !== -1 && stickyHtml.indexOf('sticky-filters-v64') !== -1, 'Catalog renders sortable sticky table headers and simplified interactive sticky filter bar');
     assertOk(catHtml.indexOf('已有品代际迭代') !== -1, 'Catalog 1-row filter exposes 已有品代际迭代 sourcing track');
     assertOk(catHtml.indexOf('drill-v63-table') !== -1 && catHtml.indexOf('data-open-optA="sy-hydra-pen"') !== -1 && catHtml.indexOf('<img src="assets/products/') !== -1, 'Catalog photo list retains real product thumbnails and jumps directly to 1-Screen-1-Product on row click');
     assertEq(catHtml.indexOf('drill-expand-row'), -1, 'Half-empty inline drill-expand-row removed in favor of direct 1-Screen-1-Product jump');

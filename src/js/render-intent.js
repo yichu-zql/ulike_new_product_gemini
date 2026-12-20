@@ -212,13 +212,13 @@
                 </div>
               </div>
               <div class="intent-comp-vs2">
-                <div class="ifc-pain" style="padding:7px 9px;font-size:11.6px;line-height:1.42;">
+                <div class="ifc-pain" style="padding:7px 9px;font-size:11.6px;line-height:1.38;">
                   <strong style="display:block;margin-bottom:2px;">✕ 原品短板</strong>
-                  ${esc(ct.competitorPain)}
+                  ${(App.formatStructuredPoints || esc)(ct.competitorPain)}
                 </div>
-                <div class="ifc-gain" style="padding:7px 9px;font-size:11.6px;line-height:1.42;">
+                <div class="ifc-gain" style="padding:7px 9px;font-size:11.6px;line-height:1.38;">
                   <strong style="display:block;margin-bottom:2px;">✓ 我方破局</strong>
-                  ${esc(ct.ourBreakthrough)}
+                  ${(App.formatStructuredPoints || esc)(ct.ourBreakthrough)}
                 </div>
               </div>
               <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:11.2px;color:var(--fg-secondary);line-height:1.4;">
@@ -248,16 +248,16 @@
             <div class="intent-m3-card">
               <strong style="color:var(--fg);font-size:12.5px;">⚙ 买样拆机与评审人记录</strong>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;">
-                <input type="text" class="uf-v6-sel" data-sample-bom="${esc(item.id)}" value="${esc(sm.bom || '')}" placeholder="预估 BOM (如 ¥185)" style="max-width:none;cursor:text;" />
-                <input type="text" class="uf-v6-sel" data-sample-score="${esc(item.id)}" value="${esc(sm.score || '')}" placeholder="真机体测分 (如 9.2)" style="max-width:none;cursor:text;" />
+                <input type="text" class="uf-v6-inp" data-sample-bom="${esc(item.id)}" value="${esc(sm.bom || '')}" placeholder="预估 BOM (如 ¥185)" />
+                <input type="text" class="uf-v6-inp" data-sample-score="${esc(item.id)}" value="${esc(sm.score || '')}" placeholder="真机体测分 (如 9.2)" />
               </div>
-              <input type="text" class="uf-v6-sel" data-intent-recommender="${esc(item.id)}" value="${esc(rm.recommender || '')}" placeholder="推荐人 / 归属业务组…" style="width:100%;max-width:none;margin-top:6px;cursor:text;" />
+              <input type="text" class="uf-v6-inp" data-intent-recommender="${esc(item.id)}" value="${esc(rm.recommender || '')}" placeholder="推荐人 / 归属业务组…" style="width:100%;margin-top:6px;" />
             </div>
             <div class="intent-m3-card">
               <strong style="color:var(--fg);font-size:12.5px;">📎 飞书立项文档与看中理由</strong>
-              <input type="text" class="uf-v6-sel" data-intent-reason="${esc(item.id)}" value="${esc(rm.reason || '')}" placeholder="一句话看中理由 / 评审结论…" style="width:100%;max-width:none;margin-top:7px;cursor:text;" />
+              <input type="text" class="uf-v6-inp" data-intent-reason="${esc(item.id)}" value="${esc(rm.reason || '')}" placeholder="一句话看中理由 / 评审结论…" style="width:100%;margin-top:7px;" />
               <div style="display:flex;gap:6px;margin-top:6px;">
-                <input type="url" class="uf-v6-sel" data-intent-docurl="${esc(item.id)}" value="${esc(rm.docUrl || '')}" placeholder="粘贴飞书 PRD / 评审纪要 URL…" style="flex:1;max-width:none;cursor:text;" />
+                <input type="url" class="uf-v6-inp" data-intent-docurl="${esc(item.id)}" value="${esc(rm.docUrl || '')}" placeholder="粘贴飞书 PRD / 评审纪要 URL…" style="flex:1;" />
                 ${rm.docUrl ? `<a href="${esc(rm.docUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:4px 9px;font-size:11.5px;text-decoration:none;white-space:nowrap;">打开 ↗</a>` : ''}
               </div>
             </div>
@@ -270,9 +270,9 @@
 
   function renderCompactOverviewTable(visible) {
     return `
-      <div class="full-table-shell">
-        <div class="full-table-scroll">
-          <table class="full-table" style="min-width:980px;">
+      <div class="full-table-shell intent-overview-shell">
+        <div class="full-table-scroll intent-overview-scroll">
+          <table class="full-table intent-overview-table" style="min-width:980px;">
             <thead>
               <tr>
                 <th style="width:230px;">意向新品（点击看产品概念卡）</th>

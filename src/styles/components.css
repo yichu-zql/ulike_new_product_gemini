@@ -6878,3 +6878,604 @@ mark.kw-hit {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v6.4.0 Precision Upgrade:
+   1. Full-Site 30px Control Alignment (Horizontal + Vertical Dual Centering on <select>, inputs, badges)
+   2. Universal Structured Multi-Point Hanging-Indent Stack (.pt-stack / .pt-line)
+   3. 1-Screen-1-Product 55% : 45% Equal-Height Ultra-Compact Split (Zero Overflow <= 780px)
+   4. Dual-Layer Sticky Dock (Simplified Interactive Filter Bar + Sticky Sortable Table Header)
+   5. Cross-Workspace Sticky Table Headers & Intent Rail
+   ========================================================================== */
+
+/* 1. Compact Topbar & Unified 30px Dead-Center Controls */
+.topbar,
+.topbar-inner {
+  min-height: 54px !important;
+}
+.topbar-inner {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+.container {
+  padding-top: 7px !important;
+}
+
+.uf-search-icon,
+.uf-v6-search-ic {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.uf-v6-search input {
+  height: 30px !important;
+  line-height: 28px !important;
+  padding: 0 12px 0 26px !important;
+  font-size: 11.8px !important;
+}
+
+select.uf-v6-sel,
+select.uf-select,
+select.f-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px !important;
+  line-height: 28px !important;
+  padding: 0 22px 0 10px !important;
+  border-radius: 8px;
+  font-size: 11.6px !important;
+  font-weight: 600;
+  text-align: center !important;
+  text-align-last: center !important;
+  vertical-align: middle !important;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23526071' d='M1.2.7 5 4.3 8.8.7 9.8 1.7 5 6.1.2 1.7z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 8px center !important;
+  background-size: 9px 5.5px !important;
+}
+select.uf-v6-sel::picker-icon,
+select.uf-select::picker-icon,
+select.f-select::picker-icon {
+  display: none !important;
+}
+select.uf-v6-sel::-ms-expand,
+select.uf-select::-ms-expand,
+select.f-select::-ms-expand {
+  display: none !important;
+}
+select.uf-v6-sel.is-on,
+select.uf-select.is-filtered {
+  background-color: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  font-weight: 700 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239E1B5E' d='M1.2.7 5 4.3 8.8.7 9.8 1.7 5 6.1.2 1.7z'/%3E%3C/svg%3E") !important;
+}
+[data-theme="dark"] select.uf-v6-sel,
+[data-theme="dark"] select.uf-select,
+[data-theme="dark"] select.f-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23CBD5E1' d='M1.2.7 5 4.3 8.8.7 9.8 1.7 5 6.1.2 1.7z'/%3E%3C/svg%3E") !important;
+}
+
+.uf-v6-inp {
+  height: 30px;
+  line-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 11.8px;
+  outline: none;
+  vertical-align: middle;
+}
+.uf-v6-inp:focus {
+  border-color: var(--primary);
+}
+
+.uf-v6-btn {
+  height: 30px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 10px !important;
+  font-size: 11.6px !important;
+  vertical-align: middle !important;
+}
+.uf-seg {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  vertical-align: middle;
+}
+.uf-seg-btn {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 10px;
+}
+
+.tier-badge,
+.iter-pill-v6,
+.pain-pill-v6,
+.fit-score-pill,
+.td-pill,
+.plat-pill,
+.tech-pill,
+.b-tag,
+.rec-pill,
+.intent-btn,
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.15;
+}
+
+/* 2. Universal Structured Multi-Point Hanging-Indent Stack */
+.pt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pt-stack.is-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 8px;
+}
+.pt-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px;
+  align-items: baseline;
+  line-height: 1.26;
+}
+.pt-badge {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 900;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+.pt-badge.is-dot {
+  background: transparent;
+  border: none;
+  padding: 0 1px;
+  font-size: 12px;
+}
+.pt-body {
+  min-width: 0;
+}
+
+/* 3. 1-Screen-1-Product 55% : 45% Equal-Height Ultra-Compact Split (Zero Vertical Scroll!) */
+.uf-v6-bar {
+  padding: 4px 9px !important;
+  margin-bottom: 4px !important;
+}
+.uf-v6-hitstrip {
+  margin-bottom: 4px !important;
+  padding: 0 2px !important;
+  min-height: 22px;
+}
+.optA-shell-v64 {
+  gap: 5px !important;
+}
+.sku-nav-bar.is-compact-v64 {
+  padding: 3.5px 9px !important;
+  border-radius: 9px !important;
+}
+.sku-nav-bar.is-compact-v64 .sku-step-btn,
+.sku-nav-bar.is-compact-v64 .sku-toc-trigger {
+  padding: 3px 8px !important;
+  font-size: 11.3px !important;
+}
+.optA-split-v64 {
+  display: grid;
+  grid-template-columns: 55% minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+
+/* Left 55% Ultra-Compact Structured Business Dossier */
+.optA-left-dossier.is-ultra-v64 {
+  padding: 7px 12px !important;
+  border-radius: 14px !important;
+  gap: 3px !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.optA-hero-v63.is-ultra-v64 {
+  gap: 8px !important;
+  padding-bottom: 4px !important;
+  align-items: center !important;
+}
+.optA-hero-v63.is-ultra-v64 .optA-photo-mini {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 2px !important;
+  border-radius: 7px !important;
+}
+.optA-hero-v63.is-ultra-v64 .optA-hero-meta {
+  gap: 1.5px !important;
+}
+.optA-hero-v63.is-ultra-v64 .optA-hero-titleline h2 {
+  font-size: 14.2px !important;
+  line-height: 1.18 !important;
+}
+.optA-hero-v63.is-ultra-v64 .optA-hero-kpis,
+.optA-hero-v63.is-ultra-v64 .optA-hero-bench {
+  font-size: 10.7px !important;
+  line-height: 1.2 !important;
+  gap: 5px !important;
+}
+
+.dossier-kv-table.is-ultra-v64 {
+  font-size: 11px !important;
+  line-height: 1.23 !important;
+}
+.dossier-kv-table.is-ultra-v64 th {
+  width: 64px !important;
+  padding: 2.2px 6px 2.2px 0 !important;
+  font-size: 10.5px !important;
+  line-height: 1.23 !important;
+}
+.dossier-kv-table.is-ultra-v64 td {
+  padding: 2.2px 0 !important;
+  line-height: 1.23 !important;
+}
+
+.kv-substack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+.kv-inline-wrap,
+.kv-pill-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+}
+.kv-bullet-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px;
+  align-items: baseline;
+  line-height: 1.22;
+}
+.kv-bullet-row.is-center {
+  align-items: center;
+}
+.kv-btag {
+  font-size: 9.8px;
+  font-weight: 800;
+  padding: 0.5px 4.5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.kv-btag.is-old {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+.kv-btag.is-new,
+.kv-btag.is-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid var(--ok-border);
+}
+.kv-btag.is-neutral {
+  background: var(--surface-subtle);
+  color: var(--fg-secondary);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .kv-btag.is-old {
+  background: rgba(220, 38, 38, 0.16);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.step-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5px 6px;
+}
+.step-micro-cell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px;
+  align-items: baseline;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1.5px 6px;
+  font-size: 10.4px;
+  line-height: 1.2;
+}
+.step-micro-num {
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.optA-left-dossier.is-ultra-v64 .optA-vh-dock {
+  margin-top: 2px;
+  padding-top: 2px;
+}
+.optA-left-dossier.is-ultra-v64 .vh-mini-strip {
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  padding: 4px 8px !important;
+  gap: 8px !important;
+}
+.optA-left-dossier.is-ultra-v64 .vh-mini-title {
+  font-size: 11.6px !important;
+}
+.optA-left-dossier.is-ultra-v64 .vh-mini-vs,
+.optA-left-dossier.is-ultra-v64 .vh-mini-desc {
+  font-size: 10.4px !important;
+  line-height: 1.24 !important;
+}
+
+/* Right 45% Unified Floating Concept Card (100% Consistent with Intent Workbench + Equal-Height Natural Stretch!) */
+.fc-usage-strip {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5.5px 9px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+  line-height: 1.3;
+  text-align: left;
+}
+.fc-usage-strip .fc-usage-h {
+  color: var(--fg);
+  font-weight: 800;
+}
+.fc-ppt-left {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+.fc-ppt-left .fc-vis-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fc-ppt-left .fc-vis-pair {
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+.fc-ppt-left .fc-vis-thumb {
+  height: 100%;
+  min-height: 76px;
+}
+.fc-ppt-left .fc-vis-thumb img {
+  height: 100% !important;
+  min-height: 70px;
+  max-height: 120px;
+  object-fit: contain;
+}
+.fc-ppt-right .fc-rtb-row {
+  flex: 1 1 0;
+}
+
+.optA-right-concept .fc-float-card.is-side-split {
+  height: 100% !important;
+  padding: 9px 13px 10px !important;
+  border-radius: 14px !important;
+}
+.fc-float-card.is-side-split .fc-ppt-grid {
+  grid-template-columns: 46% 54%;
+  gap: 11px !important;
+}
+.fc-float-card.is-side-split .fc-ppt-left {
+  padding-right: 10px !important;
+  gap: 5.5px !important;
+}
+.fc-float-card.is-side-split .fc-title {
+  font-size: 15.8px !important;
+}
+.fc-float-card.is-side-split .fc-slogan {
+  font-size: 11.4px !important;
+  margin-top: 2px !important;
+}
+.fc-float-card.is-side-split .fc-insight-box {
+  padding: 5px 8px !important;
+  font-size: 10.8px !important;
+  line-height: 1.3 !important;
+}
+.fc-float-card.is-side-split .fc-claim-box {
+  padding: 5px 8px !important;
+  font-size: 11.2px !important;
+  line-height: 1.28 !important;
+}
+.fc-float-card.is-side-split .fc-usage-strip {
+  padding: 4.5px 8px !important;
+  font-size: 10.3px !important;
+  line-height: 1.24 !important;
+}
+.fc-float-card.is-side-split .fc-vis-thumb {
+  min-height: 66px !important;
+}
+.fc-float-card.is-side-split .fc-vis-thumb img {
+  min-height: 62px !important;
+  max-height: 108px !important;
+}
+.fc-float-card.is-side-split .fc-ppt-right {
+  gap: 5.5px !important;
+}
+.fc-float-card.is-side-split .fc-rtb-row {
+  grid-template-columns: 1fr 82px !important;
+  gap: 7px !important;
+  padding: 6px 8px !important;
+}
+.fc-float-card.is-side-split .fc-rtb-title {
+  font-size: 11.6px !important;
+}
+.fc-float-card.is-side-split .fc-rtb-desc {
+  font-size: 10.5px !important;
+  line-height: 1.28 !important;
+}
+.fc-float-card.is-side-split .fc-stat-tile {
+  height: 50px !important;
+}
+.fc-float-card.is-side-split .fc-stat-tile strong {
+  font-size: 14px !important;
+}
+.fc-float-card.is-side-split .fc-zero-strip {
+  padding: 5px 8px !important;
+  font-size: 10.5px !important;
+  line-height: 1.26 !important;
+}
+
+/* 4. Dual-Layer Sticky Dock (Layer 1: Simplified Interactive Filter Bar | Layer 2: Sticky Sortable Table Header) */
+.sticky-inner-v64 {
+  padding: 5px 20px !important;
+  gap: 7px !important;
+}
+.sticky-search-v64 {
+  flex: 0 1 168px !important;
+  min-width: 125px !important;
+  max-width: 180px !important;
+}
+.sticky-search-v64 input {
+  height: 28px !important;
+  line-height: 26px !important;
+  font-size: 11.4px !important;
+}
+.sticky-filters-v64 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sticky-filters-v64::-webkit-scrollbar {
+  display: none;
+}
+select.uf-v6-sel.is-sticky-sel {
+  height: 28px !important;
+  line-height: 26px !important;
+  font-size: 11.2px !important;
+  padding: 0 20px 0 8px !important;
+  max-width: 116px !important;
+}
+.sticky-more-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.drill-th-sort {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.drill-th-sort:hover {
+  color: var(--primary);
+}
+.drill-sort-ic {
+  font-size: 10.5px;
+  opacity: 0.65;
+}
+.drill-sort-ic.is-on {
+  color: var(--primary);
+  opacity: 1;
+  font-weight: 900;
+}
+
+@media (min-width: 980px) {
+  .drill-shell-v64 {
+    overflow: visible !important;
+  }
+  .drill-v63-table {
+    min-width: 0 !important;
+  }
+  .drill-v63-table thead th {
+    position: sticky !important;
+    top: var(--catalog-thead-top, 54px) !important;
+    z-index: 88 !important;
+    background: var(--surface-subtle) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+  }
+}
+
+/* 5. Cross-Workspace Sticky Headers & Sticky Left Intent Rail */
+@media (min-width: 1120px) {
+  .pmap-scroll {
+    overflow: visible !important;
+  }
+  .vmap-table thead th {
+    position: sticky !important;
+    top: var(--topbar-h, 54px) !important;
+    z-index: 42 !important;
+    background: var(--surface-subtle) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+  }
+  .intent-rail {
+    position: sticky !important;
+    top: calc(var(--topbar-h, 54px) + 10px) !important;
+    max-height: calc(100vh - 76px) !important;
+  }
+  .intent-overview-scroll {
+    overflow: visible !important;
+  }
+  .intent-overview-table thead th {
+    position: sticky !important;
+    top: var(--topbar-h, 54px) !important;
+    z-index: 42 !important;
+    background: var(--surface-subtle) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+  }
+}
+
+@media (max-width: 900px) {
+  .sticky-filters-v64 {
+    display: none;
+  }
+  .step-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}

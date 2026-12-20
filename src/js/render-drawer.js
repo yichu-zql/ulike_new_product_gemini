@@ -130,22 +130,22 @@
           <table class="qa-table">
             <tr>
               <th>怎么用</th>
-              <td>${esc(qa.howToUse || item.listSummary?.designAndUsage)}</td>
+              <td>${(App.formatStructuredPoints || esc)(qa.howToUse || item.listSummary?.designAndUsage)}</td>
             </tr>
             <tr>
               <th>推荐理由<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">${esc(item.recommendReasonTag || '核心破界')}</span></th>
-              <td>${esc(item.recommendReason || qa.whatsNew || item.categoryBreakthrough?.newSpecies)}</td>
+              <td>${(App.formatStructuredPoints || esc)(item.recommendReason || qa.whatsNew || item.categoryBreakthrough?.newSpecies)}</td>
             </tr>
             <tr>
               <th>参考谁<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">原品链接与盘子</span></th>
               <td>
                 ${refUrl ? `<div style="margin-bottom:4px;"><a href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">🔗 打开对标原品商品页：${esc(item.refProduct.productLinkTitle || item.refProduct.brandModel)} ↗</a></div>` : ''}
-                <div>${esc(qa.benchmarkNote || item.refProduct.brandModel)}</div>
+                <div>${(App.formatStructuredPoints || esc)(qa.benchmarkNote || item.refProduct.brandModel)}</div>
               </td>
             </tr>
             <tr>
               <th>由莱怎么做<br/><span style="font-size:10.5px;font-weight:500;color:var(--fg-muted);">定位/耗材/合规</span></th>
-              <td>${esc(qa.ulikePlay || item.definitionCard?.pricingAndChannel)}<div style="margin-top:4px;font-size:12px;color:var(--fg-secondary);"><strong>硬件ID与耗材闭环：</strong>${esc(item.definitionCard?.idAndConsumable)} ｜ <strong>待攻克工程点：</strong>${esc(item.techToCrack)}</div></td>
+              <td>${(App.formatStructuredPoints || esc)(qa.ulikePlay || item.definitionCard?.pricingAndChannel)}<div style="margin-top:4px;font-size:12px;color:var(--fg-secondary);"><strong>硬件ID与耗材闭环：</strong>${esc(item.definitionCard?.idAndConsumable)} ｜ <strong>待攻克工程点：</strong>${esc(item.techToCrack)}</div></td>
             </tr>
             <tr>
               <th style="background:var(--primary-soft);color:var(--primary);">🎬 怎么展示<br/><span style="font-size:10.5px;font-weight:600;">营销可视化</span></th>

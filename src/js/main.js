@@ -44,18 +44,22 @@
 
   function syncTopbarHeightVar() {
     const tb = document.querySelector('.topbar');
+    const stickyEl = document.getElementById('global-sticky-bar');
     if (tb && document.documentElement) {
-      document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+      const tbH = tb.offsetHeight || 58;
+      const stickyVis = Boolean(stickyEl && stickyEl.classList.contains('visible'));
+      const stH = stickyVis ? (stickyEl.offsetHeight || 40) : 0;
+      document.documentElement.style.setProperty('--topbar-h', tbH + 'px');
+      document.documentElement.style.setProperty('--catalog-thead-top', (tbH + stH) + 'px');
     }
   }
 
   function updateStickyBarVisibility() {
-    syncTopbarHeightVar();
     const stickyEl = document.getElementById('global-sticky-bar');
     if (stickyEl) {
       const shouldShow =
         state.workspace === 'catalog' &&
-        (global.scrollY || global.pageYOffset || 0) > 180;
+        (global.scrollY || global.pageYOffset || 0) > 110;
       stickyEl.classList.toggle('visible', shouldShow);
       if (!shouldShow) {
         if (state.stickyMatrixExpanded) {
@@ -63,14 +67,18 @@
         }
         const pop = stickyEl.querySelector('.sticky-matrix-popover');
         if (pop) pop.remove();
-        const expBtn = stickyEl.querySelector('[data-toggle-sticky-matrix]');
-        if (expBtn) {
-          expBtn.classList.remove('open');
-          expBtn.textContent = '筛选抽屉 ▾';
-        }
       }
     }
+    syncTopbarHeightVar();
     if (App.syncListStickyHeader) App.syncListStickyHeader();
+  }
+
+  function resetScrollToTableAnchorIfDeep() {
+    const curY = global.scrollY || global.pageYOffset || 0;
+    if (state.workspace === 'catalog' && curY > 155 && typeof global.scrollTo === 'function') {
+      global.scrollTo({ top: 116, behavior: 'auto' });
+      updateStickyBarVisibility();
+    }
   }
 
   function renderActiveWorkspace() {
@@ -520,6 +528,21 @@
         renderActiveWorkspace();
         return;
       }
+      const drillSortBtn = target.closest('[data-drill-sort]');
+      if (drillSortBtn) {
+        e.stopPropagation();
+        const prefix = drillSortBtn.getAttribute('data-drill-sort');
+        const cur = state.catalogSort || 'fit_desc';
+        if (prefix === 'price') {
+          state.catalogSort = cur === 'price_asc' ? 'price_desc' : 'price_asc';
+        } else if (prefix === 'market') {
+          state.catalogSort = cur === 'market_desc' ? 'market_asc' : 'market_desc';
+        } else {
+          state.catalogSort = cur === 'fit_desc' ? 'fit_asc' : 'fit_desc';
+        }
+        renderActiveWorkspace();
+        return;
+      }
       const sortBtn = target.closest('[data-table-sort]');
       if (sortBtn) {
         const key = sortBtn.getAttribute('data-table-sort');
@@ -911,6 +934,7 @@
       ) {
         App.resetAllCatalogFilters();
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         App.showToast('已重置全部筛选条件');
         return;
       }
@@ -999,16 +1023,19 @@
       if (t.matches('[data-period-select], [data-select-period]')) {
         state.period = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-brand-select], [data-select-brand]')) {
         state.brand = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-select-tier]')) {
         state.tier = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-select-category-combo]')) {
@@ -1024,21 +1051,25 @@
           state.subCategory = val.slice(4);
         }
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-opptrack-select], [data-select-opptrack-dd]')) {
         state.selectedOppTrackId = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-tech-select], [data-select-tech]')) {
         state.techType = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-track-select], [data-select-track]')) {
         state.track = t.value;
         renderActiveWorkspace();
+        resetScrollToTableAnchorIfDeep();
         return;
       }
       if (t.matches('[data-market-select]')) {
