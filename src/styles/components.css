@@ -6135,10 +6135,22 @@ mark.kw-hit {
   background: rgba(15, 23, 42, 0.65) !important;
   backdrop-filter: blur(4px);
 }
+#standalone-concept-backdrop.open,
+#vh-lightbox-backdrop.open {
+  opacity: 1 !important;
+  transition: none !important;
+  z-index: 300 !important;
+}
 #standalone-concept-backdrop .modal-box,
 #vh-lightbox-backdrop .modal-box {
   background: var(--surface) !important;
   opacity: 1 !important;
+}
+.news-v6-frow strong {
+  font-size: 10.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .global-sticky-bar {
   background: var(--surface) !important;
