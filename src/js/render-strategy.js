@@ -169,7 +169,7 @@
             <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1;">
               <img src="${esc(bObj.image)}" alt="${esc(bObj.shortName)}" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--border);padding:3px;flex-shrink:0;" />
               <div style="min-width:0;">
-                <div style="font-size:11.5px;font-weight:800;color:var(--fg-secondary);">● 集团已上市现有品 · ${esc(bObj.brand)} · ${esc(bObj.brandProductLine)}</div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--fg-secondary);">● 集团已上市现有品 · ${esc(bObj.brand)} · ${esc(bObj.brandProductLine)} <span class="tier-badge ${bObj.sourceVerified === false ? 'tier-RESERVE' : 'tier-MAIN'}" style="font-size:9.5px;margin-left:5px;">${esc(bObj.sourceBadge || '官方实拍')}</span></div>
                 <div style="font-size:14.5px;font-weight:800;margin-top:2px;">${esc(bObj.name)} — 官方价 ¥${Number(bObj.priceRMB).toLocaleString()}</div>
                 <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(bObj.scaleNote)}</div>
               </div>
@@ -501,7 +501,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <div>
             <h3 style="font-size:15.5px;font-weight:900;margin-bottom:2px;">${PRODUCTS.length} 款机会新品 · 市场潜力 × 技术实现难度九宫格优先级矩阵</h3>
-            <p style="font-size:12px;color:var(--fg-muted);">每个点位胶囊直接显示产品名称与可切规模，右上格高亮为 🏆 第一优先级必打立项区；点击任意胶囊直达崔斯标准概念卡。</p>
+            <p style="font-size:12px;color:var(--fg-muted);">每个点位胶囊直接显示产品名称与可切规模，右上格高亮为 🏆 第一优先级必打立项区；点击任意胶囊直达标准《产品概念卡》。</p>
           </div>
           <span class="tier-badge tier-MAIN" style="font-size:12px;padding:4px 12px;">🏆 第一优先级立项：${p0Items.length} 款</span>
         </div>
@@ -543,8 +543,9 @@
           : '海外高端多光谱消费医疗设备（$399–$699）'));
 
     const pts = (tree.currentPoints || []).slice(0, 3);
+    const shortIdea = idea.length <= 24 ? idea : idea.split(/[，。；、,]/)[0].trim();
     const mapped = [
-      { old: `卖点 1（${pts[0]?.title || '核心功效'}）`, next: `保留原核心能力，并叠加「${idea.slice(0, 18)}」建立明显体验代差` },
+      { old: `卖点 1（${pts[0]?.title || '核心功效'}）`, next: `保留原核心能力，并叠加「${shortIdea}」建立明显体验代差` },
       { old: `卖点 2（${pts[1]?.title || '使用体验'}）`, next: isAi ? '自动识别状态精准匹配档位，降低用户决策成本' : (isConsumable ? '把分散步骤合一并绑定次抛耗材复购' : '强化即时可见/可摸出的前后对比爽感') },
       { old: `卖点 3（${pts[2]?.title || '人群延展'}）`, next: `高度对齐 ${tree.brand}「${tree.brandTag}」定位，形成清晰阶梯价位差` }
     ];
@@ -554,6 +555,41 @@
       : (isConsumable ? '研发与合规提示：需重点攻克防滴漏密封结构与耗材长期储存稳定性，单机与耗材联合测试结论不可混归单机宣称。'
         : '研发与合规提示：新增光学波段或能量形态需提前完成光生物安全 IEC62471 及人体微谱/临床功效立项核验。');
 
+    const firstDirExp = (tree.directions && tree.directions[0] && tree.directions[0].directionConceptCard && tree.directions[0].directionConceptCard.explodedDiagram) || {
+      image: 'assets/exploded/exploded-rf-microcurrent.jpg',
+      title: '自定义推演架构示意',
+      callouts: [
+        { num: '①', part: '核心升级模组', spec: shortIdea },
+        { num: '②', part: '人机交互与安全温控', spec: '防误触防过热' },
+        { num: '③', part: '主机轻量化结构', spec: '顺手握持不累腕' },
+        { num: '④', part: '高密能量输出腔', spec: '稳定安全见效' }
+      ]
+    };
+
+    const draftConceptCard = {
+      a_name: suggestedName,
+      b_slogan: isAi ? '3秒自动识肤定方案，再也不用盲调档位' : (isConsumable ? '一步直达免手涂脏手，每天顺手把精华送进肌底' : (isLight ? '轻巧随行零负担，差旅早晚 3 分钟不间断护理' : `全新叠加「${shortIdea}」，让效果一眼摸得着`)),
+      c_insightTitle: `为什么在「${cleanBase}」上做这次创新升级？`,
+      c_oldPain: `传统单一代次虽解决了基础需求，但面对用户在「${shortIdea}」上的真实困扰仍不够省心直观。`,
+      c_solution: `保留「${cleanBase}」成熟口碑基因，直接融合「${idea}」，把繁琐步骤压缩成每天愿意顺手坚持的 3 分钟享受！`,
+      d_coreClaim: `${suggestedName}：针对「${shortIdea}」深度升级，不占额外时间，居家轻松感受肉眼可见的进阶体验`,
+      e_usageFreq: '居家早晚顺手使用 · 每次 3–5 分钟\n零学习门槛，开机即享定制级护理体验',
+      f_formCaption: `${tree.brand} 自定义推演升级形态`,
+      image: tree.image,
+      explodedDiagram: firstDirExp,
+      rtbPillars: [
+        { title: `1. ${pts[0]?.title || '核心功效'}全面进阶`, desc: mapped[0].next, statBig: isAi ? '3秒智识' : (isLight ? '轻30%' : '2倍体验'), statLabel: '核心代差升级' },
+        { title: `2. ${pts[1]?.title || '体验省心'}一步到位`, desc: mapped[1].next, statBig: '3分钟', statLabel: '每天顺手坚持' },
+        { title: `3. 承接 ${tree.brand} 品牌心智`, desc: mapped[2].next, statBig: '0门槛', statLabel: '全维安全护航' }
+      ],
+      j_zeroBurden: '0 繁琐设置、0 额外时间负担、全维安全温控/光护监测，买回家绝不吃灰。',
+      brand: tree.brand,
+      directionTag: '自定义推演草稿',
+      priceLabel: `¥${estPrice.toLocaleString()}`,
+      priceNote: '自定义推演建议价',
+      sourceTreeName: tree.currentName
+    };
+
     return {
       idea,
       suggestedName,
@@ -561,7 +597,7 @@
       bench,
       mapped,
       riskNote,
-      fallbackConceptId: (tree.directions && tree.directions[0] && tree.directions[0].conceptProductId) || 'w4-ulike-cfj10-pro'
+      draftConceptCard
     };
   }
 
@@ -657,10 +693,10 @@
         </div>
 
         <div class="iter-v6-branches">
-          ${dirs.map((d) => {
+          ${dirs.map((d, dIdx) => {
             const acc = d.accent || 'burgundy';
             const accColor = acc === 'teal' ? '#0F766E' : (acc === 'indigo' ? '#4F46E5' : '#9E1B5E');
-            const conceptProd = d.conceptProductId ? PRODUCT_MAP.get(d.conceptProductId) : null;
+            const hasDedicated = Boolean(d.directionConceptCard);
             return `
               <article class="iter-v6-dir acc-${esc(acc)}">
                 <div>
@@ -687,9 +723,9 @@
                         <strong style="font-size:16px;font-weight:900;color:${accColor};font-family:var(--font-mono);">${esc(d.nextPrice)}</strong>
                         <div style="font-size:10.5px;color:var(--fg-muted);">${esc(d.priceNote)}</div>
                       </div>
-                      ${conceptProd ? `
-                        <button type="button" class="btn-primary" data-open-detail="${esc(conceptProd.id)}" style="padding:5px 11px;font-size:11.5px;white-space:nowrap;">
-                          查看 PPT 概念卡 →
+                      ${hasDedicated ? `
+                        <button type="button" class="btn-primary" data-open-iter-concept="${esc(activeTree.id)}::${dIdx}" style="padding:5px 11px;font-size:11.5px;white-space:nowrap;">
+                          查看专属产品概念卡 →
                         </button>
                       ` : ''}
                     </div>
@@ -738,9 +774,7 @@
                 <strong style="font-size:15px;color:var(--fg);">${esc(customRes.suggestedName)}</strong>
                 <strong style="font-size:15px;color:var(--primary);font-family:var(--font-mono);margin-left:8px;">建议规划价 ${esc(customRes.estPrice)}</strong>
               </div>
-              <button type="button" class="btn-outline" data-open-detail="${esc(customRes.fallbackConceptId)}" style="font-size:11.5px;padding:4px 10px;color:var(--primary);border-color:var(--primary-border);">
-                参照同类标杆概念卡 →
-              </button>
+              <span class="pain-pill-v6" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border);">✨ 已同步生成专属草稿《产品概念卡》</span>
             </div>
             <div style="font-size:12px;color:var(--fg-secondary);margin-bottom:8px;">
               <strong>输入构想：</strong>${esc(customRes.idea)} ｜ <strong>对标参考：</strong>${esc(customRes.bench)}
@@ -753,7 +787,10 @@
                 </div>
               `).join('')}
             </div>
-            <div style="font-size:11.5px;color:var(--fg-muted);margin-top:8px;">⚠️ ${esc(customRes.riskNote)}</div>
+            <div style="font-size:11.5px;color:var(--fg-muted);margin:8px 0 12px;">⚠️ ${esc(customRes.riskNote)}</div>
+            ${customRes.draftConceptCard && App.renderFloatingConceptCard
+              ? App.renderFloatingConceptCard(customRes.draftConceptCard, { compact: true, cornerBadge: '✨ 自定义推演 · 专属草稿产品概念卡' })
+              : ''}
           </div>
         ` : ''}
       </section>

@@ -233,11 +233,55 @@
         state.workspace = 'intent';
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        App.showToast('已打开该品的 PPT「崔斯」标准产品概念卡 (a~j)');
+        App.showToast('已打开该品的标准《产品概念卡》');
         return;
       }
 
-      // v6.0 1-Row Filter More Popover, 3D Card Flip, Product Iteration Tree & Custom Simulator
+      // v6.1 Option A 1-Screen-1-Product SKU Navigator, TOC & Iteration Dedicated Concept Card
+      if (target.closest('[data-toggle-card-toc]')) {
+        state.cardTocOpen = !state.cardTocOpen;
+        App.renderCatalogSearchResultsOnly();
+        return;
+      }
+      const pickCardBtn = target.closest('[data-pick-card-id]');
+      if (pickCardBtn) {
+        state.activeCardId = pickCardBtn.getAttribute('data-pick-card-id');
+        state.cardTocOpen = false;
+        App.renderCatalogSearchResultsOnly();
+        const topEl = document.getElementById('optA-dossier-top');
+        if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const openOptABtn = target.closest('[data-open-optA]');
+      if (openOptABtn) {
+        e.stopPropagation();
+        state.activeCardId = openOptABtn.getAttribute('data-open-optA');
+        state.viewMode = 'grid';
+        state.cardTocOpen = false;
+        renderActiveWorkspace();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (target.closest('[data-scroll-to-concept]')) {
+        const anc = document.getElementById('optA-concept-anchor');
+        if (anc && anc.scrollIntoView) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const iterConceptBtn = target.closest('[data-open-iter-concept]');
+      if (iterConceptBtn) {
+        const parts = String(iterConceptBtn.getAttribute('data-open-iter-concept') || '').split('::');
+        const treeId = parts[0];
+        const dirIdx = Number(parts[1] || 0);
+        const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+        const tr = trees.find((x) => x.id === treeId);
+        const dir = tr && tr.directions && tr.directions[dirIdx];
+        if (dir && dir.directionConceptCard && App.openStandaloneConceptModal) {
+          App.openStandaloneConceptModal(dir.directionConceptCard);
+        }
+        return;
+      }
+
+      // v6.1 1-Row Filter More Popover, Product Iteration Tree & Custom Simulator
       if (target.closest('[data-toggle-more-filters]')) {
         state.moreFiltersOpen = !state.moreFiltersOpen;
         renderActiveWorkspace();
@@ -1031,14 +1075,21 @@
       }
 
       if (e.key === 'Escape') {
+        const lbOpen = document.getElementById('vh-lightbox-backdrop')?.classList.contains('open');
+        const scOpen = document.getElementById('standalone-concept-backdrop')?.classList.contains('open');
         const prelaunchOpen = document.getElementById('prelaunch-modal-backdrop')?.classList.contains('open');
         const feishuOpen = document.getElementById('feishu-modal-backdrop')?.classList.contains('open');
         const pkOpen = document.getElementById('pk-modal-backdrop')?.classList.contains('open');
-        if (prelaunchOpen && App.closePrelaunchModal) App.closePrelaunchModal();
+        if (lbOpen && App.closeLightboxImage) App.closeLightboxImage();
+        else if (scOpen && App.closeStandaloneConceptModal) App.closeStandaloneConceptModal();
+        else if (prelaunchOpen && App.closePrelaunchModal) App.closePrelaunchModal();
         else if (feishuOpen) App.closeFeishuModal();
         else if (pkOpen) document.getElementById('pk-modal-backdrop').classList.remove('open');
         else if (state.activeDrawerId) App.closeDrawer();
-        else if (state.stickyMatrixExpanded) {
+        else if (state.cardTocOpen) {
+          state.cardTocOpen = false;
+          App.renderCatalogSearchResultsOnly();
+        } else if (state.stickyMatrixExpanded) {
           state.stickyMatrixExpanded = false;
           App.renderCatalogWorkspace();
         }
@@ -1046,6 +1097,15 @@
         App.stepDrawer(-1);
       } else if (state.activeDrawerId && e.key === 'ArrowRight') {
         App.stepDrawer(1);
+      } else if (state.workspace === 'catalog' && state.viewMode === 'grid' && !state.activeDrawerId && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const ids = state.currentFilteredIds || [];
+        if (ids.length > 1) {
+          const cur = Math.max(0, ids.indexOf(state.activeCardId));
+          const delta = e.key === 'ArrowRight' ? 1 : -1;
+          state.activeCardId = ids[(cur + delta + ids.length) % ids.length];
+          state.cardTocOpen = false;
+          App.renderCatalogSearchResultsOnly();
+        }
       }
     });
   }

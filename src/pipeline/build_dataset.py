@@ -24,7 +24,7 @@ RAW_INTEL_PATH = ROOT_DIR / "data" / "raw" / "industry_intel_source.json"
 LIVE_FEEDS_CACHE_PATH = ROOT_DIR / "data" / "raw" / "live_intel_feed_cache.json"
 PROCESSED_JSON_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.json"
 PROCESSED_JS_PATH = ROOT_DIR / "data" / "processed" / "hub_bundle_v3.js"
-OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261219_v6.0.0.json"
+OUTPUT_FEISHU_PREVIEW_PATH = ROOT_DIR / "outputs" / "feishu_weekly_card_preview_20261220_v6.1.0.json"
 
 VALID_TIERS = ("MAIN", "EXT", "NEW_TRACK", "RESERVE")
 VALID_SOURCING_TRACKS = (
@@ -293,6 +293,12 @@ def compile_bundle():
         mem = item.get("visualHammer", {}).get("memoryAnchor", {})
         if not (mem.get("symbol") and mem.get("sellingPoint") and mem.get("vividAnalogy")):
             raise ValueError(f"Incomplete visualHammer.memoryAnchor on {pid}")
+        vh_img = item.get("visualHammer", {}).get("image")
+        if not vh_img or not (ROOT_DIR / vh_img).exists() or (ROOT_DIR / vh_img).stat().st_size < 4000:
+            raise FileNotFoundError(f"Missing or corrupt v6.1 visualHammer image for {pid}: {vh_img}")
+        vh_comp = item.get("visualHammer", {}).get("comparison") or {}
+        if not (vh_comp.get("leftTitle") and vh_comp.get("rightTitle") and len(vh_comp.get("beats") or []) == 3):
+            raise ValueError(f"Incomplete v6.1 visualHammer.comparison on {pid}")
 
         img_path = ROOT_DIR / item["refProduct"]["image"]
         if not img_path.exists() or img_path.stat().st_size < 4000:
@@ -406,8 +412,8 @@ def compile_bundle():
     )
 
     bundle = {
-        "version": "6.0.0",
-        "updatedAt": "2026-12-19",
+        "version": "6.1.0",
+        "updatedAt": "2026-12-20",
         "repoUrl": "https://github.com/yichu-zql/ulike_new_product_gemini",
         "liveUrl": "https://yichu-zql.github.io/ulike_new_product_gemini/",
         "scheduleSpec": "每周一 09:10 (Asia/Shanghai) 自动向飞书群与指定个人推送当期宽幅等高选品周报",
@@ -467,7 +473,7 @@ def compile_bundle():
     )
 
     print(
-        f"[OK] Compiled v6.0.0 bundle: {len(products)} products ({dict(tier_counts)}), "
+        f"[OK] Compiled v6.1.0 bundle: {len(products)} products ({dict(tier_counts)}), "
         f"{len(intel_data.get('groupBaselineProducts', []))} dedicated baselines, "
         f"{len(intel_data.get('iterationTrees', []))} product iteration trees, "
         f"{len(live_feeds.get('fdaApprovals', []))} live openFDA 510(k) approvals, "

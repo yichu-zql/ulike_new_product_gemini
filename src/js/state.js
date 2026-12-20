@@ -111,10 +111,12 @@
     moreFiltersOpen: false,
     flippedCardIds: {},
 
-    // Primary Catalog Viewing Axis (v6.0: Calm 1-Row Filter + 58px Compact Drill-Down + 3D Flip Cards)
+    // Primary Catalog Viewing Axis (v6.1: Calm 1-Row Filter + 58px Compact Drill-Down + Option A 1-Screen-1-Product Dossier)
     catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
     roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
-    viewMode: 'drill_list',        // 'drill_list' (default v1.0 smooth list + inline Concept Card) | 'grid' | 'table'
+    viewMode: 'drill_list',        // 'drill_list' | 'grid' (Option A 1-Screen-1-Product Dossier + Floating Concept Card) | 'table'
+    activeCardId: null,            // Active SKU shown in Option A 1-Screen-1-Product view
+    cardTocOpen: false,            // Searchable quick-jump TOC popover in Option A view
     expandedDrillId: null,         // Inline expanded concept card row in drill_list mode
     activeZone: 'ALL',             // 'ALL' | 'shuyuan' | 'new_track'
     onlyHighFit: false,            // Filter fitScore >= 85

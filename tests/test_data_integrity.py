@@ -19,15 +19,15 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         cls.intel = cls.bundle["industryIntel"]
 
     def test_v6_consolidated_four_tiers_and_counts(self):
-        self.assertEqual(self.bundle["version"], "6.0.0")
-        self.assertEqual(len(self.products), 65, "Total unlaunched opportunity products must be 65 in v6.0.0")
+        self.assertEqual(self.bundle["version"], "6.1.0")
+        self.assertEqual(len(self.products), 51, "Total deduplicated opportunity products must be 51 in v6.1.0")
         tiers = Counter(p["tier"] for p in self.products)
         self.assertLessEqual(len(tiers), 5, "Consolidated business categories must be <= 5")
         self.assertEqual(set(tiers.keys()), {"MAIN", "EXT", "NEW_TRACK", "RESERVE"})
-        self.assertGreaterEqual(tiers["MAIN"], 25)
-        self.assertGreaterEqual(tiers["EXT"], 15)
+        self.assertGreaterEqual(tiers["MAIN"], 20)
+        self.assertGreaterEqual(tiers["EXT"], 14)
         self.assertGreaterEqual(tiers["NEW_TRACK"], 9)
-        self.assertGreaterEqual(tiers["RESERVE"], 6)
+        self.assertGreaterEqual(tiers["RESERVE"], 4)
 
         # Week 4 full 25-SKU roster: 5 per camp
         w4 = [p for p in self.products if p["periodId"] == "2026-12-19-w4"]
@@ -44,12 +44,63 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
         )
         self.assertGreaterEqual(sum(1 for p in self.products if p.get("isIteration")), 8)
 
-        # Product iteration trees & 4 standing intel columns
+        # Product iteration trees (13 x 3 = 39 dedicated directionConceptCards) & 4 standing intel columns
         trees = self.bundle.get("iterationTrees") or []
-        self.assertGreaterEqual(len(trees), 10, "Must provide >=10 product iteration trees")
+        self.assertEqual(len(trees), 13, "Must provide 13 focused product iteration trees")
         for t in trees:
             self.assertEqual(len(t.get("directions") or []), 3, f"Each iteration tree needs 3 upgrade directions: {t['id']}")
+            for d in t["directions"]:
+                dcc = d.get("directionConceptCard") or {}
+                self.assertTrue(dcc.get("a_name") and dcc.get("b_slogan") and len(dcc.get("rtbPillars") or []) == 3,
+                                f"Missing dedicated directionConceptCard on {t['id']} -> {d.get('nextName')}")
         self.assertEqual(len(self.bundle.get("standingColumns") or []), 4, "Must expose exact 4 permanent standing intel columns")
+
+    def test_v61_visual_hammers_exploded_b2b_clean_and_zero_cuisi(self):
+        # 1. All 51 SKUs have unique 1:1 action-contrast visual-hammer photo + 3-beat comparison overlay
+        vh_dir = ROOT_DIR / "assets" / "visual_hammers"
+        referenced_vh = set()
+        used_exploded = set()
+        strict_b2b = ("复购", "清退", "换机盘", "510(k)", "NMPA", "客单", "核心画像", "护城河", "精准卡位", "GMV", "引流", "拉新", "三类证")
+        bpl = self.bundle["taxonomy"]["brandProductLines"]
+        for p in self.products:
+            pid = p["id"]
+            vh_rel = p["visualHammer"].get("image") or ""
+            self.assertEqual(vh_rel, f"assets/visual_hammers/{pid}.jpg", f"Must have 1:1 visual hammer image on {pid}")
+            self.assertTrue((ROOT_DIR / vh_rel).exists() and (ROOT_DIR / vh_rel).stat().st_size > 4000, f"Corrupt visual hammer {vh_rel}")
+            referenced_vh.add(Path(vh_rel).name)
+            comp = p["visualHammer"].get("comparison") or {}
+            self.assertTrue(comp.get("leftTitle") and comp.get("rightTitle") and len(comp.get("beats") or []) == 3)
+
+            exp_img = p["explodedDiagram"]["image"]
+            self.assertTrue((ROOT_DIR / exp_img).exists(), f"Missing exploded diagram {exp_img}")
+            used_exploded.add(Path(exp_img).name)
+
+            # Pure consumer Concept Card check (ZERO B2B jargon!)
+            cc_str = json.dumps(p["conceptCard"], ensure_ascii=False)
+            for bad in strict_b2b:
+                self.assertNotIn(bad, cc_str, f"B2B jargon '{bad}' leaked in {pid} conceptCard")
+
+            # Zero Step-1 Roadmap brandProductLine orphans
+            valid_lines = {x["name"] for x in bpl.get(p["primaryBrand"], [])}
+            self.assertIn(p["brandProductLine"], valid_lines, f"Orphan roadmap line {p['brandProductLine']} on {pid}")
+
+        actual_vh = {f.name for f in vh_dir.iterdir() if f.is_file() and not f.name.startswith(".")}
+        self.assertEqual(referenced_vh, actual_vh, "assets/visual_hammers must match all 51 SKUs 1:1 with 0 orphans")
+        self.assertEqual(len(used_exploded), 8, f"All 8 exploded hardware archetypes must be utilized, got {used_exploded}")
+
+        # 2. All 4 periods have 4 non-empty standing columns & 3 editionGuides
+        for pr in self.intel["periods"]:
+            eg = pr.get("editionGuides") or {}
+            self.assertTrue(eg.get("ed1") and eg.get("ed2") and eg.get("ed3"), f"Missing editionGuides on {pr['id']}")
+            cols_present = {it.get("standingCol") for it in self.intel["items"] if it["periodId"] == pr["id"]}
+            self.assertEqual(cols_present, {"reg", "giant", "tech", "trend"}, f"Missing standing intel column on {pr['id']}: {cols_present}")
+
+        # 3. Zero occurrences of 崔斯 / 萃斯 across src/, index.html, data/
+        for check_path in [ROOT_DIR / "index.html", BUNDLE_PATH] + list((ROOT_DIR / "src").rglob("*")):
+            if check_path.is_file() and check_path.suffix in (".html", ".js", ".css", ".json", ".py"):
+                txt = check_path.read_text(encoding="utf-8", errors="ignore")
+                self.assertNotIn("崔斯", txt, f"Found forbidden '崔斯' in {check_path.relative_to(ROOT_DIR)}")
+                self.assertNotIn("萃斯", txt, f"Found forbidden '萃斯' in {check_path.relative_to(ROOT_DIR)}")
 
     def test_v5_quality_elevation_replacements_and_concept_cards(self):
         prod_map = {p["id"]: p for p in self.products}
@@ -66,9 +117,6 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
 
         for added in (
             "new-currentbody-neck",
-            "new-foreo-faq202",
-            "new-ziip-halo",
-            "new-therabody-theraface",
             "new-irestore-elite",
             "new-lightstim-acne",
         ):
@@ -253,7 +301,7 @@ class TestDataAndRepoIntegrity(unittest.TestCase):
     def test_period_key_info_summaries_and_10yr_historical_eras(self):
         tax = self.bundle["taxonomy"]
         self.assertEqual(len(tax["categoryGroups"]), 4)
-        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 65)
+        self.assertEqual(sum(g["count"] for g in tax["categoryGroups"]), 51)
         self.assertGreaterEqual(len(tax["opportunityTracks"]), 9)
 
         for pr in self.intel["periods"]:

@@ -98,73 +98,24 @@
         </div>
       </section>
 
-      <!-- Consumer-Grade PPT Concept Card Preview (a~j + Twin Real Photo & Exploded Structural Diagram) -->
-      ${cc.b_slogan ? (() => {
-        const exp = item.explodedDiagram || {};
-        const expCallouts = (exp.callouts || []).slice(0, 4);
-        const pillars = (cc.rtbPillars || []).slice(0, 3);
-        return `
+      <!-- Consumer-Grade Floating Collectible Product Concept Card (Shared Component) -->
+      ${cc.b_slogan ? `
       <section class="mod-section" style="border-color:var(--primary-border);">
         <div class="mod-head" style="background:var(--primary-soft);">
-          <strong style="font-size:14px;color:var(--primary);">📋 标准产品定义概念卡（PPT「崔斯」a~j · 含工业结构拆解图）</strong>
+          <strong style="font-size:14px;color:var(--primary);">✦ 标准《产品概念卡》（纯消费者用研版 · 含工业结构拆解图）</strong>
           <button type="button" class="btn-primary" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;">
-            ★ 进入意向台在线编辑 / 导出 PPT →
+            ★ 进入意向深化台编辑 / 导出 →
           </button>
         </div>
-        <div class="mod-body" style="padding:12px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <strong style="font-size:16px;font-weight:900;color:var(--fg);">${esc(cc.a_name || item.shortName)}</strong>
-            <span style="font-size:13px;font-weight:800;color:var(--primary);">「${esc(cc.b_slogan)}」</span>
-          </div>
-          <div class="ppt-twin-visual" style="margin-bottom:10px;">
-            <div class="ppt-vis-card">
-              <div style="font-size:11px;font-weight:800;color:var(--fg-muted);">f1 · 产品实拍形态（${esc(item.primaryBrand)}）</div>
-              <img src="${esc(item.refProduct.image)}" alt="${esc(cc.a_name || item.shortName)}" />
-              <div style="font-size:11.5px;font-weight:700;color:var(--fg);">${esc(cc.f_formCaption)}</div>
-            </div>
-            <div class="ppt-vis-card">
-              <div style="font-size:11px;font-weight:800;color:var(--primary);">f2 · ${esc(exp.title || '工业结构拆解图')}</div>
-              <img src="${esc(exp.image || item.refProduct.image)}" alt="工业结构拆解图" />
-              <div class="ppt-exploded-legend">
-                ${expCallouts.map((c) => `<span><b>${esc(c.num)}</b> ${esc(c.part)}：${esc(c.spec)}</span>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div class="grid-2" style="gap:10px;margin-bottom:8px;">
-            <div class="info-tile">
-              <h5>c. 核心洞察 · ${esc(cc.c_insightTitle || '直击老方案痛点')}</h5>
-              <div style="font-size:12px;line-height:1.5;">
-                <div style="color:var(--danger);margin-bottom:4px;">✕ 旧痛点：${esc(cc.c_oldPain)}</div>
-                <div style="color:var(--ok);">✓ 新方案：${esc(cc.c_solution)}</div>
-              </div>
-            </div>
-            <div class="info-tile">
-              <h5>d/e/j. 核心宣称 · 频率与零负担承诺</h5>
-              <div style="font-size:12px;line-height:1.5;">
-                <div><strong>主宣称：</strong>${esc(cc.d_coreClaim)}</div>
-                <div style="margin-top:3px;color:var(--fg-secondary);"><strong>使用频率：</strong>${esc(cc.e_usageFreq)}</div>
-                <div style="margin-top:3px;color:var(--ok);font-weight:700;">🛡️ ${esc(cc.j_zeroBurden)}</div>
-              </div>
-            </div>
-          </div>
-          <div class="grid-3" style="gap:8px;">
-            ${pillars.map((pl) => `
-              <div class="info-tile" style="border-top:2.5px solid var(--primary);">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:4px;">
-                  <strong style="font-size:12px;color:var(--fg);">${esc(pl.title)}</strong>
-                  <strong style="font-size:14px;color:var(--primary);font-family:var(--font-mono);white-space:nowrap;">${esc(pl.statBig)}</strong>
-                </div>
-                <div style="font-size:11.5px;color:var(--fg-secondary);margin-top:4px;line-height:1.45;">${esc(pl.desc)}</div>
-              </div>
-            `).join('')}
-          </div>
-          <div class="ppt-selfcheck-bar">
+        <div class="mod-body" style="padding:14px 16px;">
+          ${App.renderFloatingConceptCard ? App.renderFloatingConceptCard(item, { compact: true, cornerBadge: '✨ 悬浮收藏级 · 产品概念卡' }) : ''}
+          <div class="ppt-selfcheck-bar" style="margin-top:10px;">
             <span><strong style="color:var(--ok);">✅ 12/19 品牌定位契合自检：</strong>${esc(item.brandFitSelfCheck || item.brandReason)}</span>
             <span style="font-size:11px;color:var(--fg-muted);">寻源：${esc(item.channelTrack)}</span>
           </div>
         </div>
       </section>
-      `; })() : ''}
+      ` : ''}
 
       <!-- Core 1-Minute Zero-Repetition 5-QA Table (All key decision facts upfront, zero accordion hiding!) -->
       <section class="mod-section">
@@ -194,14 +145,9 @@
               <td>${esc(qa.ulikePlay || item.definitionCard?.pricingAndChannel)}<div style="margin-top:4px;font-size:12px;color:var(--fg-secondary);"><strong>硬件ID与耗材闭环：</strong>${esc(item.definitionCard?.idAndConsumable)} ｜ <strong>待攻克工程点：</strong>${esc(item.techToCrack)}</div></td>
             </tr>
             <tr>
-              <th style="background:var(--primary-soft);color:var(--primary);">🎬 怎么展示<br/><span style="font-size:10.5px;font-weight:600;">记忆点视觉锤</span></th>
-              <td style="background:var(--primary-soft);">
-                <div><strong style="color:var(--primary);font-size:13.5px;">${esc(mem.symbol || '')}</strong> <span style="font-size:12px;color:var(--fg-secondary);">（对应卖点：${esc(mem.sellingPoint || '')}）</span></div>
-                <div style="margin-top:4px;">${esc(mem.vividAnalogy || '')}</div>
-                <div style="margin-top:5px;font-size:12px;color:var(--fg-secondary);">
-                  <strong>前3秒痛点钩子：</strong>${esc(item.visualHammer?.threeSecHook)}<br/>
-                  <strong>10秒直播对比实验：</strong>${esc(item.visualHammer?.liveExperiment)}
-                </div>
+              <th style="background:var(--primary-soft);color:var(--primary);">🎬 怎么展示<br/><span style="font-size:10.5px;font-weight:600;">营销可视化</span></th>
+              <td style="padding:10px;">
+                ${App.renderVisualHammerWidget ? App.renderVisualHammerWidget(item, { context: 'drawer', compact: true }) : ''}
               </td>
             </tr>
           </table>

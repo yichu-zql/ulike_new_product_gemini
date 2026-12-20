@@ -80,19 +80,19 @@
   }
 
   function runTestsInEnv(loadBundleAndModules) {
-    // 1. Core v6.0 State, 4 Consolidated Tiers (65 SKUs, Week 4 = 25), 17 Initial Intent Items & High-Fit Scoring
+    // 1. Core v6.1 State, 4 Consolidated Tiers (51 Zero-Duplicate SKUs, Week 4 = 25), 17 Initial Intent Items
     var env1 = loadBundleAndModules(false);
     var App = env1.UlikeApp;
-    assertEq(App.BUNDLE.version, '6.0.0', 'Expected v6.0.0 bundle');
-    assertEq(App.PRODUCTS.length, 65, 'Expected 65 unlaunched opportunity products in v6.0 bundle');
+    assertEq(App.BUNDLE.version, '6.1.0', 'Expected v6.1.0 bundle');
+    assertEq(App.PRODUCTS.length, 51, 'Expected 51 deduplicated opportunity products in v6.1 bundle');
     assertEq(App.PRODUCTS.filter(function (p) { return p.periodId === '2026-12-19-w4'; }).length, 25, 'Exact 25 Week 4 SKUs');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length >= 25, '>=25 MAIN flagship items');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length >= 15, '>=15 EXT traffic/consumable items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'MAIN'; }).length >= 20, '>=20 MAIN flagship items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'EXT'; }).length >= 14, '>=14 EXT traffic/consumable items');
     assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'NEW_TRACK'; }).length >= 9, '>=9 NEW_TRACK incubation items');
-    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length >= 6, '>=6 RESERVE items');
+    assertOk(App.PRODUCTS.filter(function (p) { return p.tier === 'RESERVE'; }).length >= 4, '>=4 RESERVE items');
     assertEq(App.getIntentPoolCount(), 17, 'Expected 17 initial intent items');
-    assertEq(App.state.viewMode, 'drill_list', 'Default catalog viewMode is v6.0 compact drill_list');
-    assertOk(App.PRODUCT_MAP.has('w4-ulike-cfj10-pro') && App.PRODUCT_MAP.has('w4-shuyuan-electropen'), 'New Week 4 SKUs present');
+    assertEq(App.state.viewMode, 'drill_list', 'Default catalog viewMode is compact drill_list');
+    assertOk(App.PRODUCT_MAP.has('w4-ulike-cfj10-pro') && App.PRODUCT_MAP.has('sy-hydra-pen'), 'Core W4 & merged intent SKUs present');
     assertEq(App.PRODUCT_MAP.get('cold-lipolysis-belt').primaryBrand, '极萌', 'Fixed cold-lipolysis-belt brand -> 极萌');
     assertEq(App.PRODUCT_MAP.get('withings-sleep').primaryBrand, '新赛道孵化', 'Fixed withings-sleep brand -> 新赛道孵化');
 
@@ -109,19 +109,19 @@
 
     // 2. Multi-Facet Dropdown, L1/L2 Category, TechDifficulty & Blind-Review Filtering
     App.state.categoryGroup = '面部抗衰与促渗';
-    assertOk(App.filterCatalogProducts().length >= 20, 'L1 category group filter matches facial items');
+    assertOk(App.filterCatalogProducts().length >= 12, 'L1 category group filter matches facial items');
     App.state.subCategory = '无针水光与超导仪';
-    assertOk(App.filterCatalogProducts().length >= 5, 'L1 + L2 subcategory matches >=5 items');
+    assertOk(App.filterCatalogProducts().length >= 3, 'L1 + L2 subcategory matches >=3 deduplicated items');
     assertEq(App.getActiveFilterBreadcrumbs().length, 2, '2 active breadcrumbs for L1 + L2');
     App.resetAllCatalogFilters();
-    assertEq(App.filterCatalogProducts().length, 65, 'Reset restores all 65 items');
+    assertEq(App.filterCatalogProducts().length, 51, 'Reset restores all 51 deduplicated items');
 
     App.state.track = '已有品代际迭代';
     assertEq(App.filterCatalogProducts().length, 8, '6th sourcing track 已有品代际迭代 matches 8 iteration SKUs');
     App.state.track = 'ALL';
 
     App.state.hideIntentItems = true;
-    assertEq(App.filterCatalogProducts().length, 48, 'Blind-review filter excludes 17 intent items -> 48 candidates');
+    assertEq(App.filterCatalogProducts().length, 34, 'Blind-review filter excludes 17 intent items -> 34 candidates');
     App.state.hideIntentItems = false;
     App.state.onlyHighFit = true;
     assertOk(App.filterCatalogProducts().every(function (p) { return p.fitScore >= 85; }), 'High-fit filter keeps only >=85');
@@ -164,10 +164,12 @@
     App3.state.search = '';
     var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
     var combHtml = App3.renderProductCard(combProd);
-    assertOk(combHtml.indexOf('flip-card-wrap') !== -1 && combHtml.indexOf('flip-card-back') !== -1, 'Card renders smooth 3D front/back flip concept card');
-    assertOk(combHtml.indexOf('target="_blank"') !== -1, 'Card renders clickable external benchmark product link');
-    assertOk(combHtml.indexOf('翻转看概念卡') !== -1, 'Card provides 3D flip toggle to compact concept card');
-    assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product cards');
+    assertOk(combHtml.indexOf('dossier-v61-card') !== -1 && combHtml.indexOf('fc-float-card') !== -1, 'Option A Card View renders 1-Screen-1-Product dossier + floating collectible Product Concept Card');
+    assertOk(combHtml.indexOf('vh-v61-card') !== -1 && combHtml.indexOf('拖拽对比') !== -1, 'Option A Dossier embeds interactive Action-Contrast Visual Hammer with draggable curtain');
+    assertOk(combHtml.indexOf('target="_blank"') !== -1, 'Dossier renders clickable external benchmark product link');
+    assertEq(combHtml.indexOf('flip-card-wrap'), -1, '3D flip completely removed in v6.1');
+    assertEq(combHtml.indexOf('崔斯'), -1, 'Zero 崔斯 string in Option A Dossier');
+    assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product dossiers');
 
     // 6. Workspace 1, 2, 3 (incl. Step 4 Iteration Tree + Custom Simulator), 4 & Wide Newspaper Checks
     App3.renderCatalogWorkspace();
@@ -181,15 +183,15 @@
 
     App3.renderIntentWorkspace();
     var intentHtml = env3.document._mounts['intent-mount'].innerHTML;
-    assertOk(intentHtml.indexOf('ppt-sheet') !== -1 && intentHtml.indexOf('ppt-twin-visual') !== -1, 'Intent workspace renders PPT a~j Concept Card with twin real photo + exploded diagram');
-    assertOk(intentHtml.indexOf('ppt-zero-bar') !== -1, 'Intent Concept Card renders j. zero-burden commitment bar');
+    assertOk(intentHtml.indexOf('fc-float-card') !== -1 && intentHtml.indexOf('vh-v61-card') !== -1, 'Intent workspace renders 3-module floating Product Concept Card + Interactive Visual Hammer');
+    assertOk(intentHtml.indexOf('fc-zero-strip') !== -1 && intentHtml.indexOf('崔斯') === -1, 'Intent workspace has zero-burden strip and zero 崔斯 wording');
 
     App3.state.stratSubView = 'iteration';
     App3.renderStrategyWorkspace();
     var iterHtml = env3.document._mounts['strategy-mount'].innerHTML;
-    assertOk(iterHtml.indexOf('iter-v6-canvas') !== -1 && iterHtml.indexOf('查看 PPT 概念卡') !== -1, 'Strategy step 4 renders 2-tier visual iteration tree with Concept Card CTA');
+    assertOk(iterHtml.indexOf('iter-v6-canvas') !== -1 && iterHtml.indexOf('查看专属产品概念卡') !== -1, 'Strategy step 4 renders 2-tier visual iteration tree with dedicated Concept Card CTA');
     var sim = App3.generateCustomIterationSuggestion(App3.BUNDLE.iterationTrees[0], '加入微距头皮检测镜头自动匹配光养模式');
-    assertOk(sim && sim.suggestedName && sim.mapped.length === 3, 'Custom upgrade simulator generates structured suggestion');
+    assertOk(sim && sim.suggestedName && sim.mapped.length === 3 && sim.draftConceptCard && sim.draftConceptCard.rtbPillars.length === 3, 'Custom upgrade simulator generates real standalone draftConceptCard');
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
@@ -227,7 +229,7 @@
       App3.state.feishuPeriod = pr.id;
       App3.renderFeishuModalContent();
       var modalHtml = env3.document._mounts['feishu-modal-mount'].innerHTML;
-      assertOk(modalHtml.indexOf('news-v6-paper') !== -1 && modalHtml.indexOf('news-v6-rright-top') !== -1, 'Newspaper renders wide right-aligned pain+concept card row for ' + pr.id);
+      assertOk(modalHtml.indexOf('news-v6-paper') !== -1 && modalHtml.indexOf('news-v61-guide') !== -1 && modalHtml.indexOf('news-v61-rwhy') !== -1, 'Newspaper renders 3 Edition Quick-Scan Guides & left-aligned 0-wrap rows for ' + pr.id);
 
       var digest = App3.BUNDLE.feishuDigests[pr.id];
       var pProds = App3.PRODUCTS.filter(function (p) { return p.periodId === pr.id; });
@@ -270,6 +272,7 @@
   var MODULES = [
     'data/processed/hub_bundle_v3.js',
     'src/js/state.js',
+    'src/js/render-shared-cards.js',
     'src/js/render-catalog.js',
     'src/js/render-intent.js',
     'src/js/render-strategy.js',
@@ -316,6 +319,7 @@
       g.UlikeApp = {};
       g.document = makeMockDoc();
       load('src/js/state.js');
+      load('src/js/render-shared-cards.js');
       load('src/js/render-intent.js');
       load('src/js/render-catalog.js');
       load('src/js/render-strategy.js');

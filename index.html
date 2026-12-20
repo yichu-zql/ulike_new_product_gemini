@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v6.0</title>
-  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 一行极简筛选、3D翻转概念卡、实拍+结构拆解图、品牌×产品迭代演化树、固定4栏行业情报与零截断宽幅选品周报" />
+  <title>由莱集团 · 机会新品战略选品与破界决策引擎 v6.1</title>
+  <meta name="description" content="美丽与健康共融的全球消费医疗集团 — 一屏一品选品档案、悬浮产品概念卡、51款动作对比营销可视化视觉锤、品牌×产品迭代演化树、固定4栏行业情报与三板块速览导读选品周报" />
   <script>
     (function () {
       try {
@@ -16,9 +16,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="src/styles/tokens.css?v=6.0.0" />
-  <link rel="stylesheet" href="src/styles/layout.css?v=6.0.0" />
-  <link rel="stylesheet" href="src/styles/components.css?v=6.0.0" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=6.1.0" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=6.1.0" />
+  <link rel="stylesheet" href="src/styles/components.css?v=6.1.0" />
 </head>
 <body>
   <!-- Sticky Global Topbar -->
@@ -29,7 +29,7 @@
         <div>
           <div class="brand-title">
             <span>由莱集团 · 机会新品决策引擎</span>
-            <span class="batch-pill">v6.0 · 12月19日 第4周</span>
+            <span class="batch-pill">v6.1 · 12月20日 第4周</span>
           </div>
           <div class="brand-subtitle">美丽与健康共融的全球消费医疗集团 ｜ Ulike · 极萌 · 金茉 · 术原 · 新赛道跨界孵化</div>
         </div>
@@ -39,7 +39,7 @@
       <nav class="main-nav" aria-label="核心工作区导航">
         <button type="button" class="nav-tab active" data-workspace="catalog">
           <span>机会新品总库</span>
-          <span class="nav-count" id="nav-cnt-catalog">65</span>
+          <span class="nav-count" id="nav-cnt-catalog">51</span>
         </button>
         <button type="button" class="nav-tab intent-tab" data-workspace="intent">
           <span>★ 意向深化库</span>
@@ -50,7 +50,7 @@
         </button>
         <button type="button" class="nav-tab" data-workspace="intel">
           <span>📰 行业资讯与长周期</span>
-          <span class="nav-count" id="nav-cnt-intel">30</span>
+          <span class="nav-count" id="nav-cnt-intel">31</span>
         </button>
       </nav>
 
@@ -133,8 +133,8 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="feishu-modal-title" style="max-width:1460px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
         <div style="min-width:0;">
-          <h3 id="feishu-modal-title" style="font-size:17.5px;font-weight:800;">📰 由莱选品周报 · 宽幅等高零截断版（每周一 09:10 飞书推送预览）</h3>
-          <p style="font-size:12px;color:var(--fg-muted);">左栏全量 25 款按品牌聚焦“为什么推”（零截断+右对齐概念卡直达）｜右栏固定 4 栏行业资讯 + 3 栏前沿追踪（当前为本地校验模式，暂不直发外部飞书）</p>
+          <h3 id="feishu-modal-title" style="font-size:17.5px;font-weight:800;">📰 由莱选品周报 · 宽幅等高三板块速览导读版（每周一 09:10 飞书推送预览）</h3>
+          <p style="font-size:12px;color:var(--fg-muted);">每版配备一行速览导读 ｜ 左栏全量 25 款首行品名+标签+右对齐痛点/概念卡、次行左对齐 0 折行 ｜ 右栏固定 4 栏资讯独立大标题行 + 3 栏前沿零留白（本地校验模式）</p>
         </div>
         <button type="button" class="btn-outline" id="feishu-modal-close">✕ 关闭</button>
       </div>
@@ -160,14 +160,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Local Bundled Dataset & Modular Application Scripts (Zero External CDN Dependency) -->
-  <script src="data/processed/hub_bundle_v3.js?v=6.0.0"></script>
-  <script src="src/js/state.js?v=6.0.0"></script>
-  <script src="src/js/render-catalog.js?v=6.0.0"></script>
-  <script src="src/js/render-intent.js?v=6.0.0"></script>
-  <script src="src/js/render-strategy.js?v=6.0.0"></script>
-  <script src="src/js/render-intel.js?v=6.0.0"></script>
-  <script src="src/js/render-drawer.js?v=6.0.0"></script>
-  <script src="src/js/render-feishu.js?v=6.0.0"></script>
-  <script src="src/js/main.js?v=6.0.0"></script>
+  <script src="data/processed/hub_bundle_v3.js?v=6.1.0"></script>
+  <script src="src/js/state.js?v=6.1.0"></script>
+  <script src="src/js/render-shared-cards.js?v=6.1.0"></script>
+  <script src="src/js/render-catalog.js?v=6.1.0"></script>
+  <script src="src/js/render-intent.js?v=6.1.0"></script>
+  <script src="src/js/render-strategy.js?v=6.1.0"></script>
+  <script src="src/js/render-intel.js?v=6.1.0"></script>
+  <script src="src/js/render-drawer.js?v=6.1.0"></script>
+  <script src="src/js/render-feishu.js?v=6.1.0"></script>
+  <script src="src/js/main.js?v=6.1.0"></script>
 </body>
 </html>

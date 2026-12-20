@@ -1,0 +1,104 @@
+{
+  "msg_type": "interactive",
+  "card": {
+    "config": {
+      "wide_screen_mode": true,
+      "enable_forward": true
+    },
+    "header": {
+      "template": "carmine",
+      "title": {
+        "tag": "plain_text",
+        "content": "由莱集团 · 机会新品与行业风向双栏早报 ｜ 2026年12月19日（第4周）"
+      },
+      "subtitle": {
+        "tag": "plain_text",
+        "content": "每周一 09:10 定时推送 · 零截断完整版战略选品与主辅协同内参"
+      }
+    },
+    "elements": [
+      {
+        "tag": "div",
+        "text": {
+          "tag": "lark_md",
+          "content": "**🧭 本期核心风向**：全面对齐 12/19 四品牌最新定位与 CFJ10 吹风机演进，重点推出 25 款高契合新品（含 8 款在售爆品迭代）+ 4 固定专栏 14 条一手行业情报。\n`当期上新 25 款：战略主推 13 · 引流延展 7 · 新赛道孵化 5 · 潜力储备 0 ｜ 总库 51 款 · 在研意向池 17 款`"
+        }
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "column_set",
+        "flex_mode": "bisect",
+        "background_style": "default",
+        "columns": [
+          {
+            "tag": "column",
+            "width": "weighted",
+            "weight": 46,
+            "vertical_align": "top",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "📋 **一、本期关键信息精要汇总**\n**1.** 监管合规提速：NMPA 三类射频清退进入尾声（70% 贴牌退场释放 30 亿+ 换机盘），同时 openFDA 本周双批国内竞品 655nm 激光头盔 510(k)，合规替代与出海抢滩窗口同步开启。\n**2.** 国际大牌全面押注「器械 ID + 高浓活性料体」：兰蔻 484 硅晶促渗仪 ($249) 与资生堂 18 点微压笔 ($296) 在欧美热销，验证术原无针水光笔与智能电子包材的正向爆发曲线。\n**3.** 三大底层技术跨入商用元年：常压冷等离子体 (CAP) 小型化解决敏痘肌 0 热损促渗空白；双光谱头皮光养突破单红光同质化；MIT 40Hz 声光神经节律切入无药助眠大盘。\n**4.** 消费风向彻底转向「零吃灰与掌控感」：韩国电子微振眼霜管增速 +180%，将光学护理融入刷牙/吹发日常动作与机身进度屏显成为 2026 最高复购密码。\n\n📰 **二、重点行业资讯与集团应对启示**\n**1. [高危预警] INIA、左点本周双双获批 655nm 激光生发头盔 FDA 510(k)**\n↳ *集团启示：Ulike 具备光学量产与出海渠道先发优势，建议加速激光生发线与 CFJ10 双光谱吹风机协同卡位家庭毛发护理师。*\n\n**2. [战略拐点] NMPA 三类射频清退进入尾声，70% 贴牌退场释放 30 亿+ 换机盘**\n↳ *集团启示：极萌应立即以「免凝胶胶原大熨斗 2.0」直切合规换机大盘，同步用机身进度直显巩固高转化。*\n\n**3. [利好窗口] 北美放宽家用冷等离子体与鼻炎光疗 OTC 路径，FSA/HSA 清单扩容**\n↳ *集团启示：术原家用冷等离子体修护仪与新赛道 660/940nm 鼻腔过敏仪天然契合欧美 OTC 支付红利。*\n\n🏛 **三、常驻长周期赛道异动提示**\n• 常驻6大战略赛道持续按十年历史坐标跟踪最新拐点。"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "column",
+            "width": "weighted",
+            "weight": 54,
+            "vertical_align": "top",
+            "elements": [
+              {
+                "tag": "div",
+                "text": {
+                  "tag": "lark_md",
+                  "content": "🔥 **四、当期战略主推旗舰精选（重投破亿锚点 · 点击直达详情）**\n【战略主推】[**无针电穿孔储液水光笔**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=sy-hydra-pen)（术原 · 已有迭代 · `涂导分离吃灰`）\n• 推荐理由：次抛卡匣直插自动吐液，不脏手0破皮把PDRN送进肌底 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=sy-hydra-pen)\n\n【战略主推】[**Air11 肤色传感脱毛仪**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-ulike-air11-sensor)（Ulike · 已有迭代 · `怕烫伤难调档`）\n• 推荐理由：迭代Air10，自动识肤精准调能+嫩肤双波，巩固毛发护理师 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-ulike-air11-sensor)\n\n【战略主推】[**双光谱光养吹风机 Pro**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-ulike-cfj10-pro)（Ulike · 已有迭代 · `防红光同质化`）\n• 推荐理由：红光+415nm净油蓝光/590nm固色光，治油头与染发褪色 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-ulike-cfj10-pro)\n\n🔗 **五、主辅协同引流与耗材延展推荐（省品宣费互相带量）**\n【引流延展】[**一键微晶净澈收孔仪**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=foreo-kiwi-derma)（极萌 · `极简零门槛拉新`）\n• 推荐理由：3档吸力+冷敷收孔，不伤屏障极简上手拉新 ｜ 协同：为「极萌面部抗衰主推」做年轻T区清洁前端拉新 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=foreo-kiwi-derma)\n\n【引流延展】[**水合自发电微电流面膜**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-shuyuan-selfgen-mask)（术原 · `零硬件门槛促渗`）\n• 推荐理由：免主机倒精华即发电促渗，彻底消灭吃灰的高频超导耗材 ｜ 协同：术原高频纯耗材现金牛（¥199/盒），零门槛拉新并天然适配术原全线仪器客群。 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=w4-shuyuan-selfgen-mask)\n\n🌟 **六、跨界新赛道真剂量孵化物种**\n【新赛道孵化】[**808nm 激光关节康复豆**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=nt-redlight-rhinitis-clip)（新赛道孵化 · `久坐/运动膝痛`）\n• 推荐理由：模块化穿戴深层近红外康复，对标北美爆款Kineon ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=nt-redlight-rhinitis-clip)\n\n【新赛道孵化】[**850nm 隐形痛经光疗带**](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=nt-pelvic-nir-belt)（新赛道孵化 · `怕药/反感艾味`）\n• 推荐理由：3mm贴身无味穿戴，办公室隐形深度暖护替代止痛药 ｜ [直达概念卡](https://yichu-zql.github.io/ulike_new_product_gemini/#concept=nt-pelvic-nir-belt)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "action",
+        "actions": [
+          {
+            "tag": "button",
+            "text": {
+              "tag": "plain_text",
+              "content": "查看本期 25 款新品"
+            },
+            "type": "primary",
+            "url": "https://yichu-zql.github.io/ulike_new_product_gemini/#period=2026-12-19-w4"
+          },
+          {
+            "tag": "button",
+            "text": {
+              "tag": "plain_text",
+              "content": "查看全库与意向深化台"
+            },
+            "type": "default",
+            "url": "https://yichu-zql.github.io/ulike_new_product_gemini/#workspace=intent"
+          },
+          {
+            "tag": "button",
+            "text": {
+              "tag": "plain_text",
+              "content": "查看实拍产品地图与场景画报"
+            },
+            "type": "default",
+            "url": "https://yichu-zql.github.io/ulike_new_product_gemini/#workspace=strategy"
+          }
+        ]
+      }
+    ]
+  }
+}
