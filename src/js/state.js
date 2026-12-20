@@ -111,13 +111,15 @@
     moreFiltersOpen: false,
     flippedCardIds: {},
 
-    // Primary Catalog Viewing Axis (v6.1: Calm 1-Row Filter + 58px Compact Drill-Down + Option A 1-Screen-1-Product Dossier)
+    // Primary Catalog Viewing Axis (v6.3: Calm 1-Row Filter + 48px Photo List + True 1-Screen Side-by-Side Split)
     catalogLens: 'opp_track',      // 'opp_track' | 'brand_camp' | 'flat'
     roleLens: 'opp_track',         // Back-compat alias kept in sync with catalogLens
-    viewMode: 'drill_list',        // 'drill_list' | 'grid' (Option A 1-Screen-1-Product Dossier + Floating Concept Card) | 'table'
-    activeCardId: null,            // Active SKU shown in Option A 1-Screen-1-Product view
-    cardTocOpen: false,            // Searchable quick-jump TOC popover in Option A view
-    expandedDrillId: null,         // Inline expanded concept card row in drill_list mode
+    viewMode: 'drill_list',        // 'drill_list' | 'grid' (1-Screen Side-by-Side Dossier + Floating Concept Card) | 'table'
+    activeCardId: null,            // Active SKU shown in 1-Screen-1-Product view
+    cardTocOpen: false,            // Searchable quick-jump TOC popover in 1-Screen-1-Product view
+    expandedDrillId: null,         // Legacy inline row state
+    lastListScrollY: 0,            // Saved scroll offset when jumping from list -> 1-Screen-1-Product
+    returnHighlightId: null,       // Highlighted SKU row upon returning to list
     activeZone: 'ALL',             // 'ALL' | 'shuyuan' | 'new_track'
     onlyHighFit: false,            // Filter fitScore >= 85
     hideIntentItems: false,        // Blind review filter: exclude items already in intent pool
@@ -157,8 +159,9 @@
     intentSearch: '',
     editingPrdId: null,
 
-    // Strategy Panorama: 4-Step Visual Narrative (Step 1 Roadmap -> Step 2 24H Swimlanes -> Step 3 9-Grid -> Step 4 Product Iteration Tree)
-    stratSubView: 'product_map',   // 'product_map' | 'scenario_map' | 'bubble' | 'iteration'
+    // Strategy Panorama: 3 High-Density Modules (1. 现有品迭代演化 [Default First] | 2. 品牌价格带与潜力矩阵 | 3. 人群×24H场景布局)
+    stratSubView: 'iteration',     // 'iteration' | 'product_map' | 'bubble' | 'scenario_map'
+    stratMatrixLens: 'price_map',  // 'price_map' (品线×价格带卡位图) | 'nine_grid' (市场潜力×成熟度九宫格)
     iterBrand: 'Ulike',
     iterTreeId: 'iter-ulike-cfj10',
     customIterInput: '',

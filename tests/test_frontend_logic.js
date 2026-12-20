@@ -164,38 +164,38 @@
     App3.state.search = '';
     var combProd = App3.PRODUCT_MAP.get('nt-redlight-straightener');
     var combHtml = App3.renderProductCard(combProd);
-    assertOk(combHtml.indexOf('dossier-v61-card') !== -1 && combHtml.indexOf('fc-float-card') !== -1, 'Option A Card View renders 1-Screen-1-Product dossier + floating collectible Product Concept Card');
-    assertOk(combHtml.indexOf('vh-v61-card') !== -1 && combHtml.indexOf('拖拽对比') !== -1, 'Option A Dossier embeds interactive Action-Contrast Visual Hammer with draggable curtain');
-    assertOk(combHtml.indexOf('target="_blank"') !== -1, 'Dossier renders clickable external benchmark product link');
-    assertEq(combHtml.indexOf('flip-card-wrap'), -1, '3D flip completely removed in v6.1');
-    assertEq(combHtml.indexOf('崔斯'), -1, 'Zero 崔斯 string in Option A Dossier');
+    assertOk(combHtml.indexOf('optA-split-v63') !== -1 && combHtml.indexOf('dossier-v61-card') !== -1 && combHtml.indexOf('fc-float-card') !== -1, '1-Screen-1-Product renders side-by-side left dossier + right floating collectible Product Concept Card');
+    assertOk(combHtml.indexOf('vh-v61-card') !== -1 && combHtml.indexOf('vh-mini-strip') !== -1 && combHtml.indexOf('拖拽对比') !== -1, '1-Screen-1-Product embeds compact controlled-proof Visual Hammer thumbnail with modal trigger');
+    assertOk(combHtml.indexOf('data-back-to-list="1"') !== -1 && combHtml.indexOf('target="_blank"') !== -1, 'Dossier renders back-to-list nav and clickable external benchmark product link');
+    assertEq(combHtml.indexOf('flip-card-wrap'), -1, '3D flip completely removed');
+    assertEq(combHtml.indexOf('\u5d14\u65af'), -1, 'Zero legacy concept card label in 1-Screen-1-Product');
     assertOk(combHtml.indexOf('line-clamp') === -1, 'Zero CSS line-clamp slicing on product dossiers');
 
-    // 6. Workspace 1, 2, 3 (incl. Step 4 Iteration Tree + Custom Simulator), 4 & Wide Newspaper Checks
+    // 6. Workspace 1, 2, 3 (3-Module Strategy with Iteration First), 4 & Wide Newspaper Checks
+    assertEq(App3.state.stratSubView, 'iteration', 'Strategy workspace defaults to Old-Product Iteration first');
     App3.renderCatalogWorkspace();
     var catHtml = env3.document._mounts['catalog-workspace-root'].innerHTML;
     assertOk(catHtml.indexOf('uf-v6-bar') !== -1 && catHtml.indexOf('zones-v5-grid') === -1, 'Catalog renders clean 1-row filter bar with top zone cards removed');
     assertOk(catHtml.indexOf('已有品代际迭代') !== -1, 'Catalog 1-row filter exposes 已有品代际迭代 sourcing track');
-    assertOk(catHtml.indexOf('drill-v6-table') !== -1, 'Catalog defaults to 58px compact drill-down list');
-    App3.state.expandedDrillId = 'sy-hydra-pen';
-    App3.renderCatalogSearchResultsOnly();
-    assertOk(env3.document._mounts['catalog-results-mount'].innerHTML.indexOf('drill-box') !== -1, 'Inline drill-down expands Concept Card & exploded diagram');
+    assertOk(catHtml.indexOf('drill-v63-table') !== -1 && catHtml.indexOf('data-open-optA="sy-hydra-pen"') !== -1 && catHtml.indexOf('<img src="assets/products/') !== -1, 'Catalog photo list retains real product thumbnails and jumps directly to 1-Screen-1-Product on row click');
+    assertEq(catHtml.indexOf('drill-expand-row'), -1, 'Half-empty inline drill-expand-row removed in favor of direct 1-Screen-1-Product jump');
 
     App3.renderIntentWorkspace();
     var intentHtml = env3.document._mounts['intent-mount'].innerHTML;
-    assertOk(intentHtml.indexOf('fc-float-card') !== -1 && intentHtml.indexOf('vh-v61-card') !== -1, 'Intent workspace renders 3-module floating Product Concept Card + Interactive Visual Hammer');
-    assertOk(intentHtml.indexOf('fc-zero-strip') !== -1 && intentHtml.indexOf('崔斯') === -1, 'Intent workspace has zero-burden strip and zero 崔斯 wording');
+    assertOk(intentHtml.indexOf('fc-float-card') !== -1 && intentHtml.indexOf('fc-vis-pair') !== -1 && intentHtml.indexOf('fc-rtb-row') !== -1 && intentHtml.indexOf('vh-mini-strip') !== -1, 'Intent workspace preserves 100% unabbreviated PPT Product Concept Card + compact Visual Hammer');
+    assertOk(intentHtml.indexOf('fc-zero-strip') !== -1 && intentHtml.indexOf('\u5d14\u65af') === -1, 'Intent workspace has zero-burden strip and clean naming');
 
     App3.state.stratSubView = 'iteration';
     App3.renderStrategyWorkspace();
     var iterHtml = env3.document._mounts['strategy-mount'].innerHTML;
-    assertOk(iterHtml.indexOf('iter-v6-canvas') !== -1 && iterHtml.indexOf('查看专属产品概念卡') !== -1, 'Strategy step 4 renders 2-tier visual iteration tree with dedicated Concept Card CTA');
+    assertOk(iterHtml.indexOf('strat-mod3-nav') !== -1 && iterHtml.indexOf('第一步') === -1 && iterHtml.indexOf('第二步') === -1, 'Strategy uses clean 3-module switcher without step numbers');
+    assertOk(iterHtml.indexOf('iter-v6-canvas') !== -1 && iterHtml.indexOf('iter-v6-mapgrid') !== -1 && iterHtml.indexOf('查看专属产品概念卡') !== -1, 'Strategy Module 1 preserves full 3-direction visual iteration tree, 3-column point mappings & dedicated Concept Card CTA');
     var sim = App3.generateCustomIterationSuggestion(App3.BUNDLE.iterationTrees[0], '加入微距头皮检测镜头自动匹配光养模式');
     assertOk(sim && sim.suggestedName && sim.mapped.length === 3 && sim.draftConceptCard && sim.draftConceptCard.rtbPillars.length === 3, 'Custom upgrade simulator generates real standalone draftConceptCard');
 
     App3.state.stratSubView = 'bubble';
     App3.renderStrategyWorkspace();
-    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('g9-matrix') !== -1, 'Strategy step 3 renders 9-Grid Priority Matrix with product names');
+    assertOk(env3.document._mounts['strategy-mount'].innerHTML.indexOf('g9-matrix') !== -1 && env3.document._mounts['strategy-mount'].innerHTML.indexOf('strat-lens-bar') !== -1, 'Strategy Module 2 renders 9-Grid Priority Matrix with inline dual-lens toggle');
 
     App3.state.stratSubView = 'product_map';
     App3.state.mapAxisMode = 'single_brand';

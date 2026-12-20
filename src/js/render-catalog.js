@@ -157,11 +157,11 @@
             <div class="bar-list">${srcBars}</div>
           </div>
           <div class="macro-box">
-            <h4><span>v6.1 质量与迭代概览</span><span>命中 ${filtered.length} 款</span></h4>
+            <h4><span>v6.3 质量与迭代概览</span><span>命中 ${filtered.length} 款</span></h4>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;text-align:center;">
               <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--primary);">${avgFit}</div><div style="font-size:11px;color:var(--fg-muted);">平均匹配分</div></div>
               <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--ok);">${iterCnt}</div><div style="font-size:11px;color:var(--fg-muted);">已有品迭代</div></div>
-              <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--intent-gold);">${p0Cnt}</div><div style="font-size:11px;color:var(--fg-muted);">P0 优先立项</div></div>
+              <div class="info-tile" style="padding:10px 6px;"><div style="font-size:17px;font-weight:800;color:var(--intent-gold);">${p0Cnt}</div><div style="font-size:11px;color:var(--fg-muted);">高潜·产线直复</div></div>
             </div>
             <div style="font-size:11.5px;color:var(--fg-muted);margin-top:9px;line-height:1.5;">
               第 4 周对齐 12/19 四品牌最新定位，全量配齐 <strong>25 款高契合新品</strong>（每品牌 5 款 + 新赛道 5 款，含 8 款在售品迭代）。
@@ -247,7 +247,7 @@
         </button>
 
         <div class="uf-seg" style="margin-left:auto;">
-          <button type="button" class="uf-seg-btn ${state.viewMode === 'drill_list' ? 'active' : ''}" data-view="drill_list">精简下探</button>
+          <button type="button" class="uf-seg-btn ${state.viewMode === 'drill_list' ? 'active' : ''}" data-view="drill_list">精简列表</button>
           <button type="button" class="uf-seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-view="grid">一屏一品</button>
           <button type="button" class="uf-seg-btn ${state.viewMode === 'table' ? 'active' : ''}" data-view="table">11维全表</button>
         </div>
@@ -338,7 +338,7 @@
             命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款
           </span>
           <div class="uf-seg">
-            <button type="button" class="uf-seg-btn ${state.viewMode === 'drill_list' ? 'active' : ''}" data-view="drill_list">精简下探</button>
+            <button type="button" class="uf-seg-btn ${state.viewMode === 'drill_list' ? 'active' : ''}" data-view="drill_list">精简列表</button>
             <button type="button" class="uf-seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-view="grid">一屏一品</button>
             <button type="button" class="uf-seg-btn ${state.viewMode === 'table' ? 'active' : ''}" data-view="table">11维</button>
           </div>
@@ -348,67 +348,22 @@
     `;
   }
 
-  /* Compact 58px Drill-Down List View */
+  /* Compact 48px Photo List View (Balanced 6-Col Density + Click Row -> Jump Directly to 1-Screen-1-Product) */
   function renderDrillListView(filtered) {
     const rowsHtml = filtered.map((p) => {
       const tm = TIER_META[p.tier] || TIER_META.MAIN;
       const inIntent = isInIntentPool(p.id);
-      const isOpen = state.expandedDrillId === p.id;
-      const cc = p.conceptCard || {};
-      const exp = p.explodedDiagram || {};
-
-      const expandedRow = isOpen ? `
-        <tr class="drill-expand-row">
-          <td colspan="6" style="padding:0 !important;">
-            <div class="drill-box">
-              <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;align-items:start;">
-                <div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                    <span class="tier-badge ${tm.cls}">${esc(tm.short)}</span>
-                    <strong style="font-size:14.5px;color:var(--fg);">${esc(cc.a_name || p.shortName)}</strong>
-                    <span style="font-size:12px;font-weight:700;color:var(--primary);">「${esc(cc.b_slogan || '')}」</span>
-                  </div>
-                  <div style="font-size:12.2px;color:var(--fg-secondary);line-height:1.55;margin-bottom:8px;">
-                    <strong style="color:var(--danger);">✕ 旧痛点：</strong>${esc(cc.c_oldPain)}<br/>
-                    <strong style="color:var(--ok);">✓ 新方案：</strong>${esc(cc.c_solution)}
-                  </div>
-                  <div style="font-size:11.8px;color:var(--fg-secondary);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;line-height:1.5;">
-                    <strong>📊 测算公式：</strong>${esc(p.market?.formula)}<br/>
-                    <strong>✅ 品牌契合自检：</strong>${esc(p.brandFitSelfCheck || p.brandReason)}
-                  </div>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;">
-                      <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" style="height:84px;max-width:100%;object-fit:contain;" />
-                      <div style="font-size:10.5px;color:var(--fg-muted);margin-top:3px;">产品实拍图</div>
-                    </div>
-                    <div style="background:#FAF9F7;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;">
-                      <img src="${esc(exp.image || p.refProduct.image)}" alt="结构拆解图" style="height:84px;max-width:100%;object-fit:contain;" />
-                      <div style="font-size:10.5px;color:var(--primary);font-weight:700;margin-top:3px;">工业结构拆解图</div>
-                    </div>
-                  </div>
-                  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-                    <button type="button" class="btn-primary" data-open-optA="${esc(p.id)}" style="padding:5px 12px;font-size:12px;">▤ 一屏一品看全档与概念卡 →</button>
-                    <button type="button" class="btn-outline" data-open-detail="${esc(p.id)}" style="padding:5px 10px;font-size:12px;">侧滑抽屉</button>
-                    <button type="button" class="btn-outline" data-jump-intent-concept="${esc(p.id)}" style="padding:5px 10px;font-size:12px;">★ 进意向台</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </td>
-        </tr>
-      ` : '';
+      const isReturnHl = state.returnHighlightId === p.id;
 
       return `
-        <tr class="drill-row ${isOpen ? 'is-open' : ''}" data-toggle-drill="${esc(p.id)}">
+        <tr class="drill-row ${isReturnHl ? 'is-return-hl' : ''}" data-open-optA="${esc(p.id)}" data-row-pid="${esc(p.id)}" title="点击直达「一屏一品」查看完整选品档案与悬浮产品概念卡">
           <td>
             <div class="drill-v6-prod">
               <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" loading="lazy" />
-              <div style="min-width:0;">
+              <div style="min-width:0;flex:1;">
                 <div class="drill-v6-titleline">
-                  <strong style="font-size:13px;color:var(--fg);">${highlightMatch(p.shortName || p.name)}</strong>
-                  <span class="tier-badge ${tm.cls}" style="font-size:10px;padding:1px 6px;">${esc(tm.short)}</span>
+                  <strong style="font-size:12.8px;color:var(--fg);">${highlightMatch(p.shortName || p.name)}</strong>
+                  <span class="tier-badge ${tm.cls}" style="font-size:9.8px;padding:1px 5.5px;">${esc(tm.short)}</span>
                   ${p.isIteration ? '<span class="iter-pill-v6">已有迭代</span>' : ''}
                   <span class="pain-pill-v6">${esc(p.painPointTag || p.recommendReasonTag)}</span>
                 </div>
@@ -418,11 +373,11 @@
           </td>
           <td style="white-space:nowrap;">
             <strong style="font-size:12px;color:var(--fg);">${esc(p.primaryBrand)}</strong>
-            <div style="font-size:11px;color:var(--fg-muted);margin-top:1px;">${esc(p.channelTrack)}</div>
+            <div style="font-size:10.6px;color:var(--fg-muted);margin-top:1px;">${esc(p.channelTrack)}</div>
           </td>
           <td style="white-space:normal;">
-            <strong style="font-family:var(--font-mono);font-size:12.5px;color:var(--primary);">¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</strong>
-            <div style="font-size:10.8px;color:var(--fg-muted);margin-top:2px;line-height:1.35;word-break:break-word;">
+            <strong style="font-family:var(--font-mono);font-size:12.4px;color:var(--primary);">¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</strong>
+            <div style="font-size:10.6px;color:var(--fg-muted);margin-top:1px;line-height:1.3;word-break:break-word;">
               ${(() => {
                 const rUrl = getRefUrl(p);
                 const lbl = String(p.refProduct?.brandModel || '').split(/[（(/]/)[0].trim();
@@ -433,41 +388,40 @@
             </div>
           </td>
           <td style="white-space:normal;">
-            <strong style="font-size:12px;color:var(--fg);line-height:1.35;display:block;">${esc(p.market?.headline)}</strong>
-            <div style="font-size:10.8px;color:var(--ok);font-weight:700;margin-top:2px;line-height:1.35;">${esc(p.market?.growthShort || '')}</div>
+            <strong style="font-size:11.8px;color:var(--fg);line-height:1.3;display:block;">${esc(p.market?.headline)}</strong>
+            <div style="font-size:10.5px;color:var(--ok);font-weight:700;margin-top:1px;line-height:1.28;">${esc(p.market?.growthShort || '')}</div>
           </td>
           <td style="white-space:nowrap;">
-            <div style="display:flex;align-items:center;gap:5px;">
+            <div style="display:flex;align-items:center;gap:4px;">
               ${renderFitBadge(p.fitScore)}
               ${renderTechDiffBadge(p.techDifficulty)}
             </div>
           </td>
           <td style="white-space:nowrap;text-align:right;">
             <div style="display:inline-flex;gap:5px;align-items:center;">
-              <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(p.id)}" style="padding:3px 8px;font-size:11px;">
+              <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(p.id)}" style="padding:2.5px 7px;font-size:11px;">
                 ${inIntent ? '★ 已选' : '☆ 意向'}
               </button>
-              <button type="button" class="btn-outline" data-open-detail="${esc(p.id)}" style="padding:3px 8px;font-size:11px;color:var(--primary);border-color:var(--primary-border);">
-                概念卡
+              <button type="button" class="btn-outline" data-open-optA="${esc(p.id)}" style="padding:2.5px 7px;font-size:11px;color:var(--primary);border-color:var(--primary-border);">
+                一屏一品→
               </button>
             </div>
           </td>
         </tr>
-        ${expandedRow}
       `;
     }).join('');
 
     return `
       <div class="drill-shell">
-        <table class="drill-table drill-v6-table">
+        <table class="drill-table drill-v6-table drill-v63-table">
           <thead>
             <tr>
-              <th>机会新品 · 痛点切口与一句话理由（点击行展开预览）</th>
-              <th style="width:128px;">品牌与寻源</th>
-              <th style="width:158px;">规划价 / 对标原品</th>
-              <th style="width:150px;">国内机会盘与增速</th>
-              <th style="width:138px;">匹配分 / 难度</th>
-              <th style="width:132px;text-align:right;">操作</th>
+              <th style="width:38%;">机会新品 · 痛点切口与一句话理由（点击任意行直达「一屏一品」）</th>
+              <th style="width:11%;">品牌与寻源</th>
+              <th style="width:15%;">规划价 / 对标原品</th>
+              <th style="width:13%;">国内机会盘与增速</th>
+              <th style="width:10%;">匹配分 / 难度</th>
+              <th style="width:13%;text-align:right;">操作</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -476,7 +430,7 @@
     `;
   }
 
-  /* Option A (v6.1): 1-Screen-1-Product Editorial Dossier (Image 3 Layout) + Floating Collectible Concept Card */
+  /* v6.3 True 1-Screen-1-Product Side-by-Side Split: Left 45.5% Business Dossier + Right 54.5% Floating Concept Card */
   function renderSingleProductDossier(item, filtered, curIdx) {
     const tm = TIER_META[item.tier] || TIER_META.MAIN;
     const inIntent = isInIntentPool(item.id);
@@ -485,16 +439,18 @@
     const cb = item.categoryBreakthrough || {};
     const dc = item.definitionCard || {};
     const qa = item.drawerQA || {};
-    const steps = (dc.steps || []).map((st, i) => `${i + 1}. ${typeof st === 'string' ? st.replace(/^\d+\.\s*/, '') : (st.detail || '')}`).join(' &nbsp;→&nbsp; ');
+    const steps = (dc.steps || []).map((st, i) => `${i + 1}. ${typeof st === 'string' ? st.replace(/^\d+\.\s*/, '') : (st.detail || '')}`).join(' → ');
     const linksList = (item.refProduct?.links && item.refProduct.links.length)
       ? item.refProduct.links
       : (refUrl ? [{ title: item.refProduct.productLinkTitle || item.refProduct.brandModel, url: refUrl }] : []);
     const otherBrands = (item.brands || []).filter((b) => b !== item.primaryBrand);
-    const painTags = Array.from(new Set([item.painPointTag, item.recommendReasonTag, item.channelTrack].filter(Boolean)));
+    const painTags = Array.from(new Set([item.painPointTag, item.recommendReasonTag].filter(Boolean)));
     const platforms = item.platforms || ['天猫旗舰店', '抖音自播'];
     const total = filtered.length;
     const prevId = filtered[(curIdx - 1 + total) % total]?.id || item.id;
     const nextId = filtered[(curIdx + 1) % total]?.id || item.id;
+    const refShortLbl = String(item.refProduct?.brandModel || '').split(/[（(/]/)[0].trim();
+    const refShortPrice = String(item.refProduct?.priceDisplay || '').split('·')[0].trim();
 
     const tocItemsHtml = state.cardTocOpen ? `
       <div class="sku-toc-popover" role="listbox" aria-label="快速跳选目录">
@@ -519,11 +475,11 @@
     ` : '';
 
     return `
-      <div class="optA-shell" id="optA-dossier-top">
-        <!-- Sticky SKU Navigator Bar (Zero Lost Context across 51 SKUs) -->
-        <nav class="sku-nav-bar" aria-label="一屏一品切换导航">
+      <div class="optA-shell optA-shell-v63" id="optA-dossier-top">
+        <!-- Compact 40px SKU Navigator Bar -->
+        <nav class="sku-nav-bar is-compact-v63" aria-label="一屏一品切换导航">
           <div class="sku-nav-left">
-            <span class="tier-badge tier-MAIN" style="border-radius:99px;padding:3px 10px;">一屏一品 · 选品档案</span>
+            <button type="button" class="btn-outline sku-step-btn" data-back-to-list="1" title="返回精简列表并保持滚动位置">← 返回列表</button>
             <button type="button" class="btn-outline sku-step-btn" data-pick-card-id="${esc(prevId)}" title="上一款 (键盘 ←)">← 上一款</button>
             <div style="position:relative;">
               <button type="button" class="btn-outline sku-toc-trigger ${state.cardTocOpen ? 'is-active' : ''}" data-toggle-card-toc="1">
@@ -532,172 +488,113 @@
               ${tocItemsHtml}
             </div>
             <button type="button" class="btn-outline sku-step-btn" data-pick-card-id="${esc(nextId)}" title="下一款 (键盘 →)">下一款 →</button>
-            <span class="sku-kbd-hint">支持键盘 ← / → 秒切</span>
+            <span class="sku-kbd-hint">键盘 ← / → 秒切</span>
           </div>
           <div class="sku-nav-right">
-            <button type="button" class="btn-outline" data-scroll-to-concept="1" style="padding:5px 10px;font-size:12px;">↓ 直达产品概念卡</button>
-            <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(item.id)}" style="padding:5px 12px;font-size:12px;">
-              ${inIntent ? '★ 已在意向深化库' : '☆ 加入意向深化库'}
+            <button type="button" class="btn-outline" data-open-detail="${esc(item.id)}" style="padding:4px 9px;font-size:11.5px;">侧滑5问速览</button>
+            <button type="button" class="btn-outline" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 9px;font-size:11.5px;">✎ 进意向深化台</button>
+            <button type="button" class="btn-outline" data-export-single-prd="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;color:var(--primary);border-color:var(--primary-border);">⬇ 导出概念卡</button>
+            <button type="button" class="intent-btn ${inIntent ? 'active' : ''}" data-toggle-intent="${esc(item.id)}" style="padding:4px 11px;font-size:11.5px;">
+              ${inIntent ? '★ 已在意向库' : '☆ 加入意向库'}
             </button>
           </div>
         </nav>
 
-        <!-- MODULE 01: Clean Image-3-Style Full Decision Dossier -->
-        <div class="v61-mod-hdr">
-          <div class="v61-mod-hdr-l">
-            <span class="v61-mod-num">01</span>
-            <strong class="v61-mod-title">选品决策档案（内部评审口径 · 高清晰规格表）</strong>
-            <span class="v61-mod-summary">把“为什么推、给谁用、卖点、步骤、可视化实景、规模与竞品链接”一次摊开，0 折叠 0 截断。</span>
-          </div>
-          <span class="period-chip">${esc(item.periodLabel)}</span>
-        </div>
-
-        <section class="dossier-v61-card" aria-label="单品选品决策档案">
-          <div class="dossier-v61-grid">
-            <aside class="dossier-photo-col">
-              <button type="button" class="dossier-photo-box"
+        <!-- True 1-Screen Zero-Scroll Side-by-Side Equal-Height Split (Left 45.5% Business Dossier | Right 54.5% Floating Concept Card) -->
+        <div class="optA-split-v63">
+          <!-- LEFT: Complete Compact Business Decision Dossier + Compact Visual-Hammer Proof Strip -->
+          <section class="dossier-v61-card optA-left-dossier" aria-label="单品选品决策档案">
+            <header class="optA-hero-v63">
+              <button type="button" class="optA-photo-mini"
                 data-lightbox-src="${esc(item.refProduct.image)}"
                 data-lightbox-title="${esc(item.shortName || item.name)} · 产品实拍参考图"
                 data-lightbox-cap="对标标杆：${esc(item.refProduct.brandModel)}（${esc(item.refProduct.priceDisplay)}）">
                 <img src="${esc(item.refProduct.image)}" alt="${esc(item.shortName || item.name)}" />
               </button>
-              <div style="font-size:11px;color:var(--fg-muted);font-weight:600;">点击放大参考图 · ${esc(item.subCategory)}</div>
-              <div class="dossier-meta-box">
-                <div><span>我方规划价</span><strong style="color:var(--primary);font-family:var(--font-mono);">¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</strong></div>
-                <div><span>战略匹配分</span><strong style="color:var(--ok);">${esc(item.fitScore)} / 100</strong></div>
-                <div><span>寻源方向</span><strong>${esc(item.channelTrack)}</strong></div>
-                <div><span>技术归类</span><strong>${esc(item.primaryTechType)}</strong></div>
-                <div><span>研发难度</span>${renderTechDiffBadge(item.techDifficulty)}</div>
-              </div>
-              <button type="button" class="btn-outline" data-open-detail="${esc(item.id)}" style="width:100%;justify-content:center;font-size:11.5px;padding:6px 10px;">
-                侧滑速览 / 意向备忘 →
-              </button>
-            </aside>
-
-            <div class="dossier-spec-col">
-              <div class="dossier-spec-head">
-                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                  <h2 style="font-size:20px;font-weight:900;color:var(--fg);line-height:1.25;">${highlightMatch(item.name || item.shortName)}</h2>
-                  <span class="tier-badge ${tm.cls}">${esc(tm.label)}</span>
+              <div class="optA-hero-meta">
+                <div class="optA-hero-titleline">
+                  <h2>${highlightMatch(item.name || item.shortName)}</h2>
+                  <span class="tier-badge ${tm.cls}">${esc(tm.short)}</span>
                   ${item.isIteration ? '<span class="iter-pill-v6">已有迭代</span>' : ''}
-                  ${item.isP0Priority ? '<span class="rec-pill rec-重点推荐">🏆 P0 立项优推</span>' : ''}
-                  <span class="b-tag">${esc(item.primaryBrand)}</span>
-                  <span class="tech-pill">${esc(item.opportunityTrackName || item.categoryGroup)}</span>
+                  ${item.isP0Priority ? '<span class="rec-pill rec-重点推荐">高潜·产线直复</span>' : ''}
+                  ${renderFitBadge(item.fitScore)}
+                  ${renderTechDiffBadge(item.techDifficulty)}
                 </div>
-                <span style="font-size:11.5px;color:var(--fg-muted);white-space:nowrap;">所属类目：${esc(item.categoryGroup)} / ${esc(item.subCategory)}</span>
+                <div class="optA-hero-kpis">
+                  <span>规划价 <strong style="color:var(--primary);font-family:var(--font-mono);font-size:13px;">¥${Number(item.recommendedPriceRMB || 0).toLocaleString()}</strong></span>
+                  <span>·</span>
+                  <span>归属 <strong>${esc(item.primaryBrand)}</strong>（${esc(item.brandProductLine || item.subCategory)}${otherBrands.length ? ` / 可延 ${otherBrands.join('/')}` : ''}）</span>
+                  <span>·</span>
+                  <span>${marketLevelBadge(item.market?.level)} <strong>${esc(item.market?.headline)}</strong> <em style="font-style:normal;color:var(--ok);font-weight:800;">${esc(item.market?.growthShort || '')}</em></span>
+                </div>
+                <div class="optA-hero-bench">
+                  ${linksList.map((lk) => `
+                    <a href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link" data-ref-link="1">🔗 ${esc(lk.title || refShortLbl)} ↗</a>
+                  `).join('')}
+                  <span style="color:var(--fg-muted);">标杆价 <strong style="color:var(--primary);font-family:var(--font-mono);">${esc(refShortPrice)}</strong> ｜ ${esc(item.categoryGroup)} / ${esc(item.subCategory)} ｜ ${esc(item.periodLabel)}</span>
+                </div>
               </div>
+            </header>
 
-              <table class="dossier-kv-table">
-                <tbody>
-                  <tr>
-                    <th>推荐原因</th>
-                    <td>${highlightMatch(item.recommendReason || item.briefReason || '')}</td>
-                  </tr>
-                  <tr>
-                    <th>目标人群</th>
-                    <td>${esc(item.targetAudience?.persona || ls.targetAudienceShort || '')}</td>
-                  </tr>
-                  <tr>
-                    <th>核心卖点</th>
-                    <td>${esc(ls.coreSellingPoints || item.briefReason || '')}</td>
-                  </tr>
-                  <tr>
-                    <th>适配品牌</th>
-                    <td>
-                      <span class="b-tag" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border);">${esc(item.primaryBrand)} · ${esc(item.brandProductLine || '')}</span>
-                      ${otherBrands.length ? `<span style="font-size:11.5px;color:var(--fg-muted);margin-left:6px;">同集团可延伸：${otherBrands.map((b) => esc(b)).join(' / ')}</span>` : ''}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>创新概念</th>
-                    <td>
-                      <div class="dossier-concept-box">
-                        <strong style="color:var(--fg);">${esc(cb.newSpecies || item.shortName)}</strong>
-                        <div style="font-size:12px;color:var(--fg-secondary);margin-top:3px;line-height:1.52;">
-                          <strong>旧边界：</strong>${esc(cb.oldBoundary || '')} ｜ <strong>新动机：</strong>${esc(cb.newMotive || '')}
-                        </div>
-                        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-                          <span class="tier-badge tier-MAIN" style="font-size:10.5px;">${esc(item.productRole || '核心破局形态')}</span>
-                          <span class="tech-pill">${esc(item.synergyAnchor || '主力协同')}</span>
-                          <span class="tech-pill">攻克点：${esc(item.techToCrack)}</span>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>操作使用步骤</th>
-                    <td>${steps || esc(qa.howToUse || ls.designAndUsage || '')}</td>
-                  </tr>
-                  <tr>
-                    <th>产品创新点</th>
-                    <td>${esc(dc.idAndConsumable || qa.ulikePlay || '')}</td>
-                  </tr>
-                  <tr>
-                    <th>解决痛点</th>
-                    <td>${painTags.map((t) => `<span class="pain-pill-v6" style="margin-right:5px;">${esc(t)}</span>`).join('')}</td>
-                  </tr>
-                  <tr>
-                    <th>主销售平台</th>
-                    <td>${platforms.map((pl) => `<span class="plat-pill" style="margin-right:5px;">${esc(pl)}</span>`).join('')}</td>
-                  </tr>
-                  <tr>
-                    <th>宣传可视化方向</th>
-                    <td>
-                      ${App.renderVisualHammerWidget ? App.renderVisualHammerWidget(item, { context: 'dossier', compact: false }) : ''}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>市场规模 & 增速</th>
-                    <td>
-                      ${marketLevelBadge(item.market?.level)} <strong style="color:var(--fg);margin-left:4px;">${esc(item.market?.headline)}</strong>
-                      <span style="color:var(--ok);font-weight:800;margin-left:8px;">${esc(item.market?.growthShort || item.market?.growth || '')}</span>
-                      ${item.market?.formula ? `<div style="font-size:11.5px;color:var(--fg-muted);margin-top:3px;">测算口径：${esc(item.market.formula)}</div>` : ''}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>竞品参考链接</th>
-                    <td>
-                      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-                        ${linksList.map((lk) => `
-                          <a href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link" data-ref-link="1">🔗 ${esc(lk.title || item.refProduct.brandModel)} ↗</a>
-                        `).join('')}
-                        <span style="font-family:var(--font-mono);font-size:12px;color:var(--primary);font-weight:700;">海外/标杆价：${esc(item.refProduct?.priceDisplay || '')}</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>综合推荐理由</th>
-                    <td>
-                      <span class="fit-score-pill ${Number(item.fitScore) >= 90 ? 'is-s' : 'is-a'}" style="margin-right:6px;">${esc(tm.short)} · ${esc(item.fitScore)}分</span>
-                      ${esc(item.brandFitSelfCheck || item.brandReason || item.recommendReason)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <table class="dossier-kv-table is-compact-v63">
+              <tbody>
+                <tr>
+                  <th>推荐原因</th>
+                  <td>${highlightMatch(item.recommendReason || item.briefReason || '')}</td>
+                </tr>
+                <tr>
+                  <th>人群与痛点</th>
+                  <td>
+                    ${esc(item.targetAudience?.persona || ls.targetAudienceShort || '')}
+                    ${painTags.map((t) => `<span class="pain-pill-v6" style="margin-left:4px;">${esc(t)}</span>`).join('')}
+                  </td>
+                </tr>
+                <tr>
+                  <th>核心卖点</th>
+                  <td>${esc(ls.coreSellingPoints || item.briefReason || '')}</td>
+                </tr>
+                <tr>
+                  <th>破界与协同</th>
+                  <td>
+                    <strong style="color:var(--primary);">${esc(cb.newSpecies || item.shortName)}</strong>
+                    <span class="tech-pill" style="margin-left:4px;">${esc(item.productRole || '核心形态')} · ${esc(item.synergyAnchor || '主力协同')}</span>
+                    <div style="color:var(--fg-secondary);margin-top:1.5px;">旧边界：${esc(cb.oldBoundary || '')} ｜ 新动机：${esc(cb.newMotive || '')}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>步骤与创新</th>
+                  <td>
+                    <div>${steps || esc(qa.howToUse || ls.designAndUsage || '')}</div>
+                    <div style="color:var(--fg-secondary);margin-top:1.5px;"><strong>器械/耗材ID：</strong>${esc(dc.idAndConsumable || qa.ulikePlay || '')}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>攻克与渠道</th>
+                  <td>
+                    <strong>工程攻克：</strong>${esc(item.techToCrack)} ｜
+                    ${platforms.map((pl) => `<span class="plat-pill" style="margin-right:3px;">${esc(pl)}</span>`).join('')}
+                    <span style="color:var(--fg-muted);font-size:11px;">（${esc(item.primaryTechType)} · ${esc(item.channelTrack)}）</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>测算与契合</th>
+                  <td>
+                    ${item.market?.formula ? `<span><strong>口径：</strong>${esc(item.market.formula)} ｜ </span>` : ''}
+                    <strong style="color:var(--ok);">契合判断：</strong>${esc(item.brandFitSelfCheck || item.brandReason || '')}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="optA-vh-dock">
+              ${App.renderVisualHammerWidget ? App.renderVisualHammerWidget(item, { context: 'dossier' }) : ''}
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- MODULE 02: Floating Collectible PPT-Faithful Product Concept Card (100% Shared with Workspace 2!) -->
-        <div class="v61-mod-hdr" id="optA-concept-anchor" style="margin-top:18px;">
-          <div class="v61-mod-hdr-l">
-            <span class="v61-mod-num">02</span>
-            <strong class="v61-mod-title">消费者《产品概念卡》（悬浮卡片 · 与意向深化库 100% 同源复用）</strong>
-            <span class="v61-mod-summary">严格对标标准化用研 PPT 格式，100% 纯消费者口吻 + 实拍/结构拆解双图，直接检验能不能卖动用户。</span>
+          <!-- RIGHT: Full PPT-Faithful Floating Collectible 《产品概念卡》 Equal-Height Aligned -->
+          <div class="optA-right-concept" id="optA-concept-anchor">
+            ${App.renderFloatingConceptCard ? App.renderFloatingConceptCard(item, { sideBySide: true, cornerBadge: '✨ 产品概念卡（纯消费者用研版）' }) : ''}
           </div>
-          <div style="display:flex;gap:7px;">
-            <button type="button" class="btn-outline" data-jump-intent-concept="${esc(item.id)}" style="padding:4px 10px;font-size:11.5px;">✎ 进入意向深化台编辑</button>
-            <button type="button" class="btn-primary" data-export-single-prd="${esc(item.id)}" style="padding:4px 11px;font-size:11.5px;">⬇ 导出本品概念卡 HTML</button>
-          </div>
-        </div>
-
-        ${App.renderFloatingConceptCard ? App.renderFloatingConceptCard(item, { cornerBadge: '✨ 悬浮收藏级 · 产品概念卡' }) : ''}
-
-        <!-- Bottom Quick Prev/Next Footer -->
-        <div class="sku-bottom-pager">
-          <button type="button" class="btn-outline" data-pick-card-id="${esc(prevId)}">← 上一款：${esc(filtered[(curIdx - 1 + total) % total]?.shortName || '')}</button>
-          <span style="font-size:12px;color:var(--fg-muted);font-family:var(--font-mono);">${curIdx + 1} / ${total}</span>
-          <button type="button" class="btn-primary" data-pick-card-id="${esc(nextId)}">下一款：${esc(filtered[(curIdx + 1) % total]?.shortName || '')} →</button>
         </div>
       </div>
     `;

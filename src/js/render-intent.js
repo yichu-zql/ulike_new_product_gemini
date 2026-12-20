@@ -185,53 +185,56 @@
           ${App.renderFloatingConceptCard ? App.renderFloatingConceptCard(item, { isEditing, cornerBadge: '✨ 悬浮收藏级 · 产品概念卡' }) : ''}
         </section>
 
-        <!-- MODULE 02: Interactive Action-Contrast Visual Hammer & Competitor Teardown -->
-        <section class="v61-mod-box" aria-label="模块02 营销可视化与头部竞品破局">
+        <!-- MODULE 02: Compact Controlled-Proof Visual Hammer Thumbnail & Competitor Teardown -->
+        <section class="v61-mod-box is-compact-v63" aria-label="模块02 营销可视化与头部竞品破局">
           <div class="v61-mod-hdr">
             <div class="v61-mod-hdr-l">
               <span class="v61-mod-num">02</span>
               <strong class="v61-mod-title">营销可视化与头部竞品破局</strong>
-              <span class="v61-mod-summary">用真人动作对比实景图 + 拖拽幕帘 + 三拍分镜秒懂视觉锤，并明确对照头部标杆竞品的痛点切口。</span>
+              <span class="v61-mod-summary">分品类同条件实证对比小图（点击放大拖拽幕帘 + 三拍分镜），右侧并排对照头部标杆短板与破局点。</span>
             </div>
           </div>
-          <div class="intent-mod2-grid">
-            <div>
-              ${App.renderVisualHammerWidget ? App.renderVisualHammerWidget(item, { context: 'intent', compact: false }) : ''}
+          <div class="intent-mod2-grid intent-mod2-v63">
+            <div style="display:flex;flex-direction:column;">
+              ${App.renderVisualHammerWidget ? App.renderVisualHammerWidget(item, { context: 'intent' }) : ''}
             </div>
-            <div class="intent-comp-panel">
-              <div style="display:flex;gap:11px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);">
-                <img src="${esc(item.refProduct.image)}" alt="${esc(ct.topBrandModel)}" style="width:58px;height:58px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:9px;padding:3px;flex-shrink:0;" />
+            <div class="intent-comp-panel is-compact-v63">
+              <div style="display:flex;gap:10px;align-items:center;padding-bottom:7px;border-bottom:1px solid var(--border);">
+                <img src="${esc(item.refProduct.image)}" alt="${esc(ct.topBrandModel)}" style="width:46px;height:46px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:8px;padding:2px;flex-shrink:0;" />
                 <div style="min-width:0;flex:1;">
-                  <div style="font-size:13.5px;font-weight:900;color:var(--fg);">
-                    ⚔ 头部竞品拆解 · ${refUrl ? `<a href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">${esc(ct.topBrandModel || item.refProduct.brandModel)} ↗</a>` : esc(ct.topBrandModel || item.refProduct.brandModel)}
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:12.8px;font-weight:900;color:var(--fg);">
+                      ⚔ 头部竞品 · ${refUrl ? `<a href="${esc(refUrl)}" target="_blank" rel="noopener noreferrer" class="ref-inline-link">${esc(ct.topBrandModel || item.refProduct.brandModel)} ↗</a>` : esc(ct.topBrandModel || item.refProduct.brandModel)}
+                    </strong>
+                    <span style="font-size:11.8px;font-family:var(--font-mono);color:var(--primary);font-weight:800;">${esc(ct.topPrice || item.refProduct.priceDisplay)}</span>
                   </div>
-                  <div style="font-size:12px;font-family:var(--font-mono);color:var(--primary);font-weight:800;margin-top:2px;">${esc(ct.topPrice || item.refProduct.priceDisplay)}</div>
-                  <div style="font-size:11.5px;color:var(--fg-muted);margin-top:2px;">${esc(ct.proof || item.refProduct.salesOrProof)}</div>
+                  <div style="font-size:11px;color:var(--fg-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(ct.proof || item.refProduct.salesOrProof)}</div>
                 </div>
               </div>
-              <div class="ifc-pain" style="padding:10px 12px;font-size:12.5px;line-height:1.55;">
-                <strong style="display:block;margin-bottom:3px;">✕ 原品致命短板</strong>
-                ${esc(ct.competitorPain)}
+              <div class="intent-comp-vs2">
+                <div class="ifc-pain" style="padding:7px 9px;font-size:11.6px;line-height:1.42;">
+                  <strong style="display:block;margin-bottom:2px;">✕ 原品短板</strong>
+                  ${esc(ct.competitorPain)}
+                </div>
+                <div class="ifc-gain" style="padding:7px 9px;font-size:11.6px;line-height:1.42;">
+                  <strong style="display:block;margin-bottom:2px;">✓ 我方破局</strong>
+                  ${esc(ct.ourBreakthrough)}
+                </div>
               </div>
-              <div class="ifc-gain" style="padding:10px 12px;font-size:12.5px;line-height:1.55;">
-                <strong style="display:block;margin-bottom:3px;">✓ 由莱破局重构</strong>
-                ${esc(ct.ourBreakthrough)}
-              </div>
-              <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:11.8px;color:var(--fg-secondary);line-height:1.5;margin-top:auto;">
-                <strong>📊 市场规模与测算：</strong>${esc(item.market?.headline)}（${esc(item.market?.growthShort || '')}）<br/>
-                <span style="color:var(--fg-muted);">${esc(item.market?.formula)}</span>
+              <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:11.2px;color:var(--fg-secondary);line-height:1.4;">
+                <strong>📊 规模口径：</strong>${esc(item.market?.headline)}（${esc(item.market?.growthShort || '')}） · <span style="color:var(--fg-muted);">${esc(item.market?.formula)}</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- MODULE 03: Isolated Internal Review, Brand Fit & Feishu Doc Mount -->
-        <section class="v61-mod-box" aria-label="模块03 集团品牌契合自检与内部立项留存">
+        <!-- MODULE 03: Isolated Internal Review, Objective Brand Fit & Feishu Doc Mount -->
+        <section class="v61-mod-box is-compact-v63" aria-label="模块03 品牌契合判断与内部立项备忘">
           <div class="v61-mod-hdr">
             <div class="v61-mod-hdr-l">
               <span class="v61-mod-num">03</span>
-              <strong class="v61-mod-title">集团品牌契合自检与内部立项留存</strong>
-              <span class="v61-mod-summary">将商业测算、复购护城河、BOM 预估与飞书立项文档独立归档，与上方消费者概念卡严格物理隔离。</span>
+              <strong class="v61-mod-title">品牌契合判断与内部立项备忘</strong>
+              <span class="v61-mod-summary">商业测算、品牌契合度客观判断、BOM 预估与飞书文档独立归档，与上方消费者概念卡物理隔离。</span>
             </div>
           </div>
           <div class="intent-mod3-grid">
@@ -500,7 +503,7 @@
     ];
     const diffLabels = { replicate: '现有产线直接复刻', tackle: '需局部技术攻坚', institute: '需建研究院长期研发' };
     const rows = items.map((it, idx) => [
-      idx + 1, it.fitScore, diffLabels[it.techDifficulty] || it.techDifficulty, it.isP0Priority ? '🏆 P0第一优先级' : '',
+      idx + 1, it.fitScore, diffLabels[it.techDifficulty] || it.techDifficulty, it.isP0Priority ? '高潜·产线直复' : '',
       it.primaryBrand, it.shortName, it.recommendedPriceRMB, it.refProduct?.brandModel || '', getRefUrl(it),
       it.recommendReason || '', it.market?.headline || '', it.market?.formula || '', '', ''
     ]);

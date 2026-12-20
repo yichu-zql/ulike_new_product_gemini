@@ -6302,3 +6302,579 @@ mark.kw-hit {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   v6.3.0 Holistic High-Density & Controlled-Proof Upgrade Styles
+   1. Compact Controlled-Proof Visual Hammer Thumbnail (.vh-mini-strip)
+   2. Balanced 6-Col 48px Photo List (.drill-v63-table + .is-return-hl)
+   3. True 1-Screen Zero-Scroll Side-by-Side Split (.optA-split-v63)
+   4. Compact WS2 Module 02/03 Rhythm (.intent-mod2-v63 / .intent-comp-vs2)
+   5. WS3 3-Module Switcher & Dual-Lens Matrix Header (.strat-mod3-nav / .strat-lens-bar)
+   6. WS4 Merged Period Insight Header Card (.intel-v63-summary-card)
+   ========================================================================== */
+
+/* 1. Compact Controlled-Proof Visual Hammer Thumbnail Card */
+.vh-mini-strip {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.vh-mini-strip:hover {
+  border-color: var(--primary);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+.vh-mini-strip.is-intent-mini {
+  grid-template-columns: 176px minmax(0, 1fr);
+  padding: 9px 11px;
+  height: 100%;
+  background: var(--surface);
+}
+.vh-mini-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #14181F;
+  flex-shrink: 0;
+}
+.vh-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.22s ease;
+}
+.vh-mini-strip:hover .vh-mini-thumb img {
+  transform: scale(1.03);
+}
+.vh-mini-splitline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.vh-mini-zoom {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  background: rgba(20, 24, 31, 0.84);
+  color: #FFFFFF;
+  font-size: 9.6px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.vh-mini-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  min-width: 0;
+}
+.vh-mini-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vh-mini-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--fg);
+  line-height: 1.25;
+}
+.vh-mini-vs {
+  font-size: 11px;
+  color: var(--fg-secondary);
+  font-weight: 600;
+  line-height: 1.32;
+}
+.vh-mini-vs em {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 10px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 3px;
+}
+.vh-mini-vs strong {
+  color: var(--ok);
+  font-weight: 800;
+}
+.vh-mini-desc {
+  font-size: 11.1px;
+  color: var(--fg-muted);
+  line-height: 1.36;
+}
+
+/* 2. Compact 48px Balanced Photo List (.drill-v63-table) */
+.uf-v6-bar {
+  padding: 5px 10px !important;
+  margin-bottom: 5px !important;
+}
+.uf-v6-hitstrip {
+  margin-bottom: 6px !important;
+  padding: 1px 2px !important;
+  font-size: 11.4px !important;
+}
+.drill-v63-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.drill-v63-table th {
+  padding: 7px 10px !important;
+  font-size: 11.2px !important;
+}
+.drill-v63-table td {
+  padding: 5.5px 10px !important;
+  vertical-align: middle !important;
+}
+.drill-v63-table .drill-v6-prod {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.drill-v63-table .drill-v6-prod img {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.drill-v63-table .drill-v6-titleline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  line-height: 1.24;
+}
+.drill-v63-table .drill-v6-sub {
+  font-size: 11.2px;
+  color: var(--fg-secondary);
+  margin-top: 2px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drill-v63-table tr.drill-row {
+  cursor: pointer;
+}
+.drill-v63-table tr.drill-row.is-return-hl td {
+  background: var(--primary-soft) !important;
+}
+.drill-v63-table tr.drill-row.is-return-hl td:first-child {
+  box-shadow: inset 3.5px 0 0 var(--primary);
+}
+
+/* 3. True 1-Screen Zero-Scroll Side-by-Side Split (.optA-split-v63) */
+.optA-shell-v63 {
+  gap: 6px;
+}
+.sku-nav-bar.is-compact-v63 {
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+.optA-split-v63 {
+  display: grid;
+  grid-template-columns: 45.5% minmax(0, 1fr);
+  gap: 11px;
+  align-items: stretch;
+}
+.optA-left-dossier {
+  padding: 9px 13px !important;
+  border-radius: 14px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+.optA-hero-v63 {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.optA-photo-mini {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+.optA-photo-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.optA-hero-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.optA-hero-titleline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.optA-hero-titleline h2 {
+  font-size: 14.8px;
+  font-weight: 900;
+  color: var(--fg);
+  line-height: 1.22;
+  margin: 0;
+}
+.optA-hero-kpis {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 11.2px;
+  color: var(--fg-secondary);
+  line-height: 1.25;
+}
+.optA-hero-bench {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 10.8px;
+  line-height: 1.25;
+}
+.dossier-kv-table.is-compact-v63 {
+  font-size: 11.3px;
+  line-height: 1.31;
+}
+.dossier-kv-table.is-compact-v63 th {
+  width: 68px;
+  padding: 3px 7px 3px 0;
+  font-size: 10.8px;
+  color: var(--fg-muted);
+}
+.dossier-kv-table.is-compact-v63 td {
+  padding: 3px 0;
+}
+.optA-vh-dock {
+  margin-top: auto;
+  padding-top: 2px;
+}
+.optA-right-concept {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.optA-right-concept .fc-float-card.is-side-split {
+  height: 100%;
+  padding: 9px 14px 10px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+.fc-float-card.is-side-split .fc-top-eyebrow {
+  margin-bottom: 4px;
+}
+.fc-float-card.is-side-split .fc-ppt-grid {
+  flex: 1;
+  gap: 12px;
+}
+.fc-float-card.is-side-split .fc-ppt-left {
+  padding-right: 11px;
+  gap: 5px;
+}
+.fc-float-card.is-side-split .fc-title {
+  font-size: 16.2px;
+}
+.fc-float-card.is-side-split .fc-slogan {
+  font-size: 11.8px;
+  margin-top: 2px;
+}
+.fc-float-card.is-side-split .fc-insight-box {
+  padding: 5px 8px;
+  font-size: 11px;
+  line-height: 1.34;
+}
+.fc-float-card.is-side-split .fc-claim-box {
+  padding: 5px 8px;
+  font-size: 11.5px;
+  line-height: 1.32;
+}
+.fc-float-card.is-side-split .fc-bottom-split {
+  gap: 6px;
+}
+.fc-float-card.is-side-split .fc-usage-box {
+  padding: 5.5px 7px;
+  font-size: 10.5px;
+  line-height: 1.32;
+}
+.fc-float-card.is-side-split .fc-vis-box {
+  padding: 4px;
+  gap: 2px;
+}
+.fc-float-card.is-side-split .fc-vis-thumb img {
+  height: 58px;
+}
+.fc-float-card.is-side-split .fc-exp-legend {
+  font-size: 9px;
+  line-height: 1.22;
+}
+.fc-float-card.is-side-split .fc-ppt-right {
+  gap: 5px;
+}
+.fc-float-card.is-side-split .fc-rtb-row {
+  grid-template-columns: 1fr 90px;
+  gap: 8px;
+  padding: 6px 9px;
+}
+.fc-float-card.is-side-split .fc-rtb-title {
+  font-size: 12px;
+  margin-bottom: 1px;
+}
+.fc-float-card.is-side-split .fc-rtb-desc {
+  font-size: 10.9px;
+  line-height: 1.32;
+}
+.fc-float-card.is-side-split .fc-stat-tile {
+  height: 52px;
+  padding: 3px 5px;
+}
+.fc-float-card.is-side-split .fc-stat-tile strong {
+  font-size: 14.8px;
+}
+.fc-float-card.is-side-split .fc-stat-tile span {
+  font-size: 9px;
+}
+.fc-float-card.is-side-split .fc-zero-strip {
+  padding: 5.5px 9px;
+  font-size: 11px;
+  line-height: 1.32;
+}
+
+/* 4. Workspace 2 Compact Outer Spacing (Keeping Full PPT Concept Card in Module 01!) */
+.intent-focus-v61 {
+  gap: 11px !important;
+  min-width: 0;
+}
+.intent-hero-strip {
+  padding: 9px 14px !important;
+}
+.v61-mod-box {
+  padding: 12px 15px 14px !important;
+  min-width: 0;
+}
+.v61-mod-box.is-compact-v63 {
+  padding: 10px 14px 12px !important;
+}
+.v61-mod-hdr {
+  margin-bottom: 8px !important;
+  padding-bottom: 5px !important;
+}
+.intent-mod2-v63 {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+.intent-mod2-v63 > * {
+  min-width: 0 !important;
+}
+.intent-comp-panel.is-compact-v63 {
+  padding: 9px 11px !important;
+  gap: 6px !important;
+  justify-content: space-between;
+  min-width: 0 !important;
+}
+.intent-comp-vs2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+}
+#feishu-modal-backdrop .modal-box {
+  max-width: 1500px !important;
+  padding: 15px 18px !important;
+}
+.intent-q-item {
+  padding: 7px 9px !important;
+}
+
+/* 5. Workspace 3 Clean 3-Module Switcher & Dual-Lens Header */
+.strat-mod3-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.strat-mod3-tab {
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 9px 13px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.strat-mod3-tab:hover {
+  border-color: var(--primary);
+}
+.strat-mod3-tab.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  box-shadow: 0 3px 10px rgba(158, 27, 94, 0.08);
+}
+.strat-mod3-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.strat-mod3-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+}
+.strat-mod3-tab.active .strat-mod3-badge {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.strat-lens-bar {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 8px 13px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.iter-v6-selector {
+  padding: 9px 12px !important;
+  margin-bottom: 10px !important;
+  gap: 6px !important;
+}
+.iter-v6-pill {
+  padding: 4.5px 11px !important;
+  font-size: 12px !important;
+}
+.iter-v6-anchor {
+  padding: 13px !important;
+  gap: 8px !important;
+}
+.iter-v6-branches {
+  gap: 9px !important;
+}
+.iter-v6-dir {
+  padding: 10px 13px !important;
+  gap: 12px !important;
+}
+.iter-v6-mapgrid {
+  gap: 7px !important;
+  margin-top: 7px !important;
+}
+.iter-v6-mapcell {
+  padding: 6.5px 8px !important;
+  line-height: 1.38 !important;
+}
+
+/* 6. Workspace 4 Merged Period Insight Header Card & Compact 4-Col Grid */
+.intel-v63-summary-card {
+  margin-bottom: 10px !important;
+  padding: 10px 14px !important;
+}
+.intel-v63-pulses {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.intel-pulse-chip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+  font-weight: 600;
+}
+.intel-pulse-chip strong {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 900;
+}
+.intel-pulse-chip.is-ok strong {
+  color: var(--ok);
+}
+.intel-v63-digest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+.intel-v6-grid4 {
+  gap: 10px !important;
+}
+.intel-v6-col {
+  padding: 10px 13px !important;
+  gap: 7px !important;
+}
+.intel-v6-item {
+  padding: 7.5px 10px !important;
+  gap: 3.5px !important;
+}
+
+@media (max-width: 1200px) {
+  .optA-split-v63 {
+    grid-template-columns: 1fr;
+  }
+  .strat-mod3-nav,
+  .intel-v63-digest-grid,
+  .intent-comp-vs2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .vh-mini-strip,
+  .vh-mini-strip.is-intent-mini {
+    grid-template-columns: 1fr;
+  }
+}

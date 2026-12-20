@@ -267,11 +267,28 @@
       const openOptABtn = target.closest('[data-open-optA]');
       if (openOptABtn) {
         e.stopPropagation();
-        state.activeCardId = openOptABtn.getAttribute('data-open-optA');
+        const pid = openOptABtn.getAttribute('data-open-optA');
+        if (state.workspace === 'catalog' && state.viewMode === 'drill_list') {
+          state.lastListScrollY = (global.scrollY || global.pageYOffset || 0);
+          state.returnHighlightId = pid;
+        }
+        if (App.closeDrawer) App.closeDrawer();
+        state.workspace = 'catalog';
+        state.activeCardId = pid;
         state.viewMode = 'grid';
         state.cardTocOpen = false;
         renderActiveWorkspace();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+      if (target.closest('[data-back-to-list]')) {
+        state.viewMode = 'drill_list';
+        state.returnHighlightId = state.activeCardId || state.returnHighlightId;
+        state.cardTocOpen = false;
+        renderActiveWorkspace();
+        const savedY = Number(state.lastListScrollY || 0);
+        window.scrollTo({ top: savedY, behavior: 'auto' });
+        updateStickyBarVisibility();
         return;
       }
       if (target.closest('[data-scroll-to-concept]')) {
@@ -620,7 +637,7 @@
         App.closeFeishuModal();
         const nextWs = feishuJump.getAttribute('data-feishu-jump');
         state.workspace = nextWs;
-        if (nextWs === 'strategy') state.stratSubView = 'product_map';
+        if (nextWs === 'strategy') state.stratSubView = 'iteration';
         if (nextWs === 'intel') state.intelMode = 'longcycle';
         renderActiveWorkspace();
         window.scrollTo({ top: 0, behavior: 'smooth' });

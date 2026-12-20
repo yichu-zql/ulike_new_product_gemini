@@ -17,8 +17,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.46;
   min-height: 100vh;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -211,7 +211,7 @@ a:hover {
 .container {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 18px 24px 88px;
+  padding: 9px 20px 56px;
 }
 
 .workspace-panel {

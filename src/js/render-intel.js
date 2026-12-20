@@ -120,7 +120,7 @@
               <strong style="font-size:12.5px;line-height:1.5;display:block;">${esc(activeTrack.oneLineVerdict || activeTrack.longTermSummary)}</strong>
             </div>
             <div class="info-tile" style="border-left:3px solid var(--primary);background:var(--primary-soft);border-color:var(--primary-border);">
-              <h5 style="color:var(--primary);">由莱定位匹配与应对策略</h5>
+              <h5 style="color:var(--primary);">赛道机会映射与切口判断</h5>
               <strong style="font-size:12.5px;line-height:1.5;display:block;">${esc(activeTrack.ulikeAction)}</strong>
             </div>
           </div>
@@ -130,7 +130,7 @@
             <strong style="font-size:13.5px;font-weight:800;display:block;margin-bottom:7px;">二、最近几期边际变化追踪（共 ${updates.length} 期）</strong>
             <div style="overflow-x:auto;">
               <table class="lc-ms-table">
-                <thead><tr><th style="width:130px;">监测期数</th><th style="width:105px;">维度</th><th>新变化事实</th><th>对由莱选品启示</th></tr></thead>
+                <thead><tr><th style="width:130px;">监测期数</th><th style="width:105px;">维度</th><th>新变化事实</th><th>赛道切口判断</th></tr></thead>
                 <tbody>
                   ${updates.map((m) => `
                     <tr>
@@ -275,39 +275,30 @@
       </div>
     `;
 
-    // Compact 3-KPI Visual Pulse
-    const kpiStrip = `
-      <div class="intel-v6-kpi">
-        <div class="intel-v6-kpicard">
-          <div><div style="font-size:11.5px;color:var(--fg-muted);">当期固定 4 栏情报</div><div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(state.intelPeriod === 'ALL' ? '全部 4 期汇总' : (activePeriodObj?.label || ''))}</div></div>
-          <strong style="font-size:22px;font-weight:900;color:var(--primary);font-family:var(--font-mono);">${itemsInPeriod.length} 条</strong>
+    // Merged Compact Period Insight Header Card (Key Digest + 3 Inline Pulse Chips in 1 Clean Card!)
+    const keyBullets = (activePeriodObj && activePeriodObj.keyInfoSummary) || [];
+    const mergedHeaderCard = `
+      <section class="period-digest-box intel-v63-summary-card" aria-label="本期关键信息精要汇总">
+        <div class="pdb-head" style="margin-bottom:${keyBullets.length ? '7px' : '0'};">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13.5px;font-weight:800;color:var(--fg);">本期关键信息精要汇总（${esc(state.intelPeriod === 'ALL' ? '全部 4 期归档汇总' : (activePeriodObj?.label || ''))}）</strong>
+            <span style="font-size:11px;color:var(--fg-muted);">有洞察有结论 · 零废话速览</span>
+          </div>
+          <div class="intel-v63-pulses">
+            <span class="intel-pulse-chip">固定4栏情报 <strong>${itemsInPeriod.length}</strong> 条</span>
+            <span class="intel-pulse-chip is-ok">直连新品概念卡 <strong>${linkedItemsCnt}</strong> 条</span>
+            <span class="intel-pulse-chip">openFDA 过审 <strong>${(feeds.fdaApprovals || []).length}</strong> 条</span>
+          </div>
         </div>
-        <div class="intel-v6-kpicard">
-          <div><div style="font-size:11.5px;color:var(--fg-muted);">已直连新品概念卡</div><div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">外部变化顺手看机会新品</div></div>
-          <strong style="font-size:22px;font-weight:900;color:var(--ok);font-family:var(--font-mono);">${linkedItemsCnt} 条</strong>
-        </div>
-        <div class="intel-v6-kpicard">
-          <div><div style="font-size:11.5px;color:var(--fg-muted);">openFDA 510(k) 实时直连</div><div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">激光 / LED / 生发过审监测</div></div>
-          <strong style="font-size:22px;font-weight:900;color:var(--fg);font-family:var(--font-mono);">${(feeds.fdaApprovals || []).length} 条</strong>
-        </div>
-      </div>
+        ${keyBullets.length ? `
+          <div class="intel-v63-digest-grid">
+            ${keyBullets.map((b, i) => `<div class="pdb-item" style="font-size:11.9px;line-height:1.42;"><span class="pdb-num">${i + 1}.</span><span>${esc(b)}</span></div>`).join('')}
+          </div>
+        ` : ''}
+      </section>
     `;
 
-    // Compact 1-line Period Key Info Summary
-    const keyBullets = (activePeriodObj && activePeriodObj.keyInfoSummary) || [];
-    const summaryStrip = keyBullets.length ? `
-      <section class="period-digest-box" style="margin-bottom:12px;padding:11px 14px;" aria-label="本期关键信息精要汇总">
-        <div class="pdb-head" style="margin-bottom:7px;">
-          <strong style="font-size:13.5px;font-weight:800;color:var(--fg);">本期关键信息精要汇总（${esc(activePeriodObj.label)}）</strong>
-          <span style="font-size:11px;color:var(--fg-muted);">4 句速览当期核心风向</span>
-        </div>
-        <div class="pdb-list" style="gap:5px;">
-          ${keyBullets.map((b, i) => `<div class="pdb-item" style="font-size:12.2px;"><span class="pdb-num">${i + 1}.</span><span>${esc(b)}</span></div>`).join('')}
-        </div>
-      </section>
-    ` : '';
-
-    // Permanent Fixed 4 Standing Intel Columns (2x2 clean grid)
+    // Permanent Fixed 4 Standing Intel Columns (2x2 clean compact grid)
     const colsGrid = `
       <section class="intel-v6-grid4" aria-label="固定四大常设行业资讯专栏">
         ${standingCols.map((col) => {
@@ -316,8 +307,8 @@
             <div class="intel-v6-col">
               <div class="intel-v6-colhead">
                 <div style="display:flex;align-items:center;gap:7px;">
-                  <span class="tier-badge tier-MAIN" style="font-size:10.5px;">专栏 ${esc(col.num)}</span>
-                  <strong style="font-size:14px;color:var(--fg);">${esc(col.title)}</strong>
+                  <span class="tier-badge tier-MAIN" style="font-size:10px;padding:1.5px 6px;">专栏 ${esc(col.num)}</span>
+                  <strong style="font-size:13.5px;color:var(--fg);">${esc(col.title)}</strong>
                 </div>
                 <span style="font-size:11px;color:var(--fg-muted);">${esc(col.tag)} · ${colItems.length} 条</span>
               </div>
@@ -325,14 +316,14 @@
                 const relProds = (it.relatedProductIds || []).map((pid) => PRODUCT_MAP.get(pid)).filter(Boolean);
                 return `
                   <article class="intel-v6-item">
-                    <div style="font-size:13px;font-weight:800;color:var(--fg);line-height:1.38;">${esc(it.title)}</div>
-                    <div style="font-size:11.8px;color:var(--fg-secondary);line-height:1.48;">${esc(it.briefFact || it.summary)}</div>
-                    <div style="font-size:11.5px;color:var(--primary);font-weight:600;line-height:1.42;">↳ 集团启示：${esc(it.ulikeImplication)}</div>
+                    <div style="font-size:12.6px;font-weight:800;color:var(--fg);line-height:1.34;">${esc(it.title)}</div>
+                    <div style="font-size:11.5px;color:var(--fg-secondary);line-height:1.42;">${esc(it.briefFact || it.summary)}</div>
+                    <div style="font-size:11.4px;color:var(--primary);font-weight:600;line-height:1.38;">↳ 赛道判断：${esc(it.ulikeImplication)}</div>
                     <div class="intel-v6-item-foot">
-                      <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:var(--fg-muted);">${esc(it.sourceName)} ↗</a>
+                      <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:10.8px;color:var(--fg-muted);">${esc(it.sourceName)} ↗</a>
                       <div style="display:flex;gap:5px;flex-wrap:wrap;">
                         ${relProds.slice(0, 2).map((p) => `
-                          <button type="button" class="btn-outline" data-open-detail="${esc(p.id)}" style="padding:2px 8px;font-size:11px;color:var(--primary);border-color:var(--primary-border);">
+                          <button type="button" class="btn-outline" data-open-detail="${esc(p.id)}" style="padding:2px 7px;font-size:10.8px;color:var(--primary);border-color:var(--primary-border);">
                             ${esc(p.shortName || p.name)} 概念卡 →
                           </button>
                         `).join('')}
@@ -340,7 +331,7 @@
                     </div>
                   </article>
                 `;
-              }).join('') : '<div style="font-size:12px;color:var(--fg-muted);padding:16px 0;text-align:center;">该期本专栏暂无更新</div>'}
+              }).join('') : '<div style="font-size:12px;color:var(--fg-muted);padding:14px 0;text-align:center;">该期本专栏暂无更新</div>'}
             </div>
           `;
         }).join('')}
@@ -350,8 +341,7 @@
     document.getElementById('intel-mount').innerHTML = `
       ${modeHeader}
       ${periodPillsHtml}
-      ${kpiStrip}
-      ${summaryStrip}
+      ${mergedHeaderCard}
       ${colsGrid}
       ${renderCollapsibleLiveFeeds()}
     `;

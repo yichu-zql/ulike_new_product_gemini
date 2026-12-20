@@ -49,7 +49,7 @@
     const tagText = options.cornerBadge || '✨ 悬浮收藏级 · 产品概念卡';
 
     return `
-      <article class="fc-float-card ${options.compact ? 'is-compact' : ''}" aria-label="产品概念卡">
+      <article class="fc-float-card ${options.compact ? 'is-compact' : ''} ${options.sideBySide ? 'is-side-split' : ''}" aria-label="产品概念卡">
         <div class="fc-top-eyebrow">
           <span class="fc-eyebrow-brand">${esc(isProduct ? `${source.primaryBrand} · ${source.subCategory || ''}` : `${cc.brand || '由莱'} · ${cc.directionTag || '迭代升级概念'}`)}</span>
           <span class="fc-corner-pill">${esc(tagText)}</span>
@@ -132,60 +132,37 @@
   }
 
   /**
-   * Renders the upgraded 4-Element Action-Contrast Interactive Visual Hammer Showcase:
-   * - Dedicated 16:9 Action-Contrast Photograph (`assets/visual_hammers/<id>.jpg`)
-   * - Crisp Vector HTML/CSS Overlay Callouts (Zero Blurry AI Text)
-   * - Interactive Draggable Before/After Curtain Handle (Pointer/Touch)
-   * - Clickable 3-Beat Storyboard (`0s / 3s / 10s`) linked to region highlight
-   * - Full-screen Lightbox Zoom (STRICTLY ZERO video buttons per v6.1 requirement!)
+   * Renders the full interactive 16:9 Before/After Curtain + 3-Beat Storyboard stage
+   * (used inside the full-screen Visual Hammer Contrast Modal).
    */
-  function renderVisualHammerWidget(item, opts) {
+  function renderVisualHammerInteractiveStage(item, opts) {
     const options = opts || {};
     const vh = item.visualHammer || {};
     const mem = vh.memoryAnchor || {};
     const comp = vh.comparison || {};
     const imgSrc = vh.image || item.refProduct?.image || '';
     const beats = (comp.beats && comp.beats.length === 3) ? comp.beats : [
-      { time: '0s', label: '痛点钩子', focus: 'left', text: vh.threeSecHook || '直击传统方式核心痛点。' },
-      { time: '3s', label: '视觉锤动作', focus: 'center', text: mem.vividAnalogy || '真人动作展示瞬间变化。' },
-      { time: '10s', label: '直播间实证', focus: 'right', text: vh.liveExperiment || '左右极端对比一眼验证功效。' }
+      { time: '0s', label: '痛点对照', focus: 'left', text: vh.threeSecHook || '直观呈现传统方式的痛点与局限。' },
+      { time: '3s', label: '同条件实证', focus: 'center', text: mem.vividAnalogy || '同条件控制变量对比瞬间差异。' },
+      { time: '10s', label: '肉眼反差结论', focus: 'right', text: vh.liveExperiment || '左右对比一眼验证核心功效。' }
     ];
-    const uid = `vh-${item.id}-${options.context || 'main'}`;
+    const uid = `vh-${item.id}-${options.context || 'modal'}`;
     const leftSpot = comp.leftSpot || { x: 28, y: 46 };
     const rightSpot = comp.rightSpot || { x: 72, y: 52 };
 
     return `
-      <div class="vh-v61-card ${options.compact ? 'is-compact' : ''}" data-vh-widget="${esc(uid)}" data-vh-pos="50" data-vh-focus="center">
-        <div class="vh-v61-head">
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="vh-v61-pill">🎬 营销可视化视觉锤</span>
-              <strong class="vh-v61-symbol">${esc(mem.symbol || item.shortName)}</strong>
-            </div>
-            <div class="vh-v61-sub">对应卖点：${esc(mem.sellingPoint || item.briefReason || '')}</div>
-          </div>
-          <button type="button" class="btn-outline vh-zoom-btn"
-            data-lightbox-src="${esc(imgSrc)}"
-            data-lightbox-title="${esc(item.shortName)} · 营销可视化 ${esc(mem.symbol || '')}"
-            data-lightbox-cap="${esc(comp.leftTitle || '')} VS ${esc(comp.rightTitle || '')} ｜ ${esc(mem.vividAnalogy || '')}">
-            ⤢ 全屏看大图
-          </button>
-        </div>
-
+      <div class="vh-v61-card is-modal-stage" data-vh-widget="${esc(uid)}" data-vh-pos="50" data-vh-focus="center">
         <div class="vh-v61-stage" data-vh-stage="1" style="--vh-split:50%;">
-          <img src="${esc(imgSrc)}" alt="${esc(item.shortName)}营销可视化实景对比图" loading="lazy" draggable="false" />
-          <!-- Left/Right Focus Veils that subtly dim non-focused side when dragging or clicking beats -->
+          <img src="${esc(imgSrc)}" alt="${esc(item.shortName)}营销可视化实证对比图" draggable="false" />
           <div class="vh-veil vh-veil-left" aria-hidden="true"></div>
           <div class="vh-veil vh-veil-right" aria-hidden="true"></div>
 
-          <!-- Draggable Before/After Curtain Divider -->
-          <div class="vh-curtain-line" data-vh-handle="1" role="slider" tabindex="0" aria-label="拖拽对比左右痛点与效果" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
+          <div class="vh-curtain-line" data-vh-handle="1" role="slider" tabindex="0" aria-label="拖拽对比左右对照组与实证效果" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50">
             <span class="vh-curtain-knob">◀ 拖拽对比 ▶</span>
           </div>
 
-          <!-- Crisp Vector HTML/CSS Overlay Callouts -->
-          <div class="vh-ov-badge vh-ov-left">${esc(comp.leftTitle || '✕ 传统痛点')}</div>
-          <div class="vh-ov-badge vh-ov-right">${esc(comp.rightTitle || '✓ 由莱破局')}</div>
+          <div class="vh-ov-badge vh-ov-left">${esc(comp.leftTitle || '✕ 传统对照')}</div>
+          <div class="vh-ov-badge vh-ov-right">${esc(comp.rightTitle || '✓ 我方实证')}</div>
 
           <span class="vh-hotspot vh-spot-l" style="left:${leftSpot.x}%;top:${leftSpot.y}%;" aria-hidden="true"></span>
           <span class="vh-hotspot vh-spot-r" style="left:${rightSpot.x}%;top:${rightSpot.y}%;" aria-hidden="true"></span>
@@ -201,6 +178,49 @@
               <span class="vh-beat-text">${esc(b.text)}</span>
             </button>
           `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Compact Thumbnail Card for inline embedding inside 1-Screen-1-Product, Intent Module 02, and Drawer!
+   * Takes minimal space (zero giant half-screen banner!) while 1 click opens the full interactive drag-contrast modal.
+   */
+  function renderVisualHammerWidget(item, opts) {
+    const options = opts || {};
+    if (options.fullStage) {
+      return renderVisualHammerInteractiveStage(item, options);
+    }
+    const vh = item.visualHammer || {};
+    const mem = vh.memoryAnchor || {};
+    const comp = vh.comparison || {};
+    const imgSrc = vh.image || item.refProduct?.image || '';
+    const leftLbl = String(comp.leftTitle || '对照组').replace(/^[✕×]\s*/, '');
+    const rightLbl = String(comp.rightTitle || '实证组').replace(/^[✓✔]\s*/, '');
+    const maxLen = options.context === 'dossier' ? 54 : 86;
+    const rawShort = String(mem.vividAnalogy || vh.threeSecHook || vh.liveExperiment || '').replace(/^【.*?】/, '').trim();
+    const firstClause = rawShort.split(/(?<=[。！？!?；;])/)[0].trim() || rawShort;
+    const conciseProof = firstClause.length <= maxLen ? firstClause : `${rawShort.slice(0, maxLen)}（点击看完整实证与分镜）`;
+    const cleanHook = String(vh.hookTitle || '').replace(/^[「」]+|[「」]+$/g, '').trim();
+    const expText = (cleanHook && !conciseProof.includes(cleanHook) && options.context !== 'dossier')
+      ? `${cleanHook}：${conciseProof}`
+      : conciseProof;
+
+    return `
+      <div class="vh-v61-card vh-mini-strip ${options.context === 'intent' ? 'is-intent-mini' : ''}" data-open-vh-modal="${esc(item.id)}" role="button" tabindex="0" title="点击放大交互式同条件实证对比与3拍分镜">
+        <div class="vh-mini-thumb">
+          <img src="${esc(imgSrc)}" alt="${esc(item.shortName)}同条件实证对比小图" loading="lazy" />
+          <span class="vh-mini-splitline" aria-hidden="true"></span>
+          <span class="vh-mini-zoom">放大拖拽对比 ⤢</span>
+        </div>
+        <div class="vh-mini-info">
+          <div class="vh-mini-top">
+            <span class="vh-v61-pill">🎬 实证视觉锤</span>
+            <strong class="vh-mini-title">${esc(mem.symbol || item.shortName)}</strong>
+          </div>
+          <div class="vh-mini-vs">同条件对照：<span>${esc(leftLbl)}</span> <em>VS</em> <strong>${esc(rightLbl)}</strong></div>
+          <div class="vh-mini-desc">${esc(expText)}</div>
         </div>
       </div>
     `;
@@ -271,6 +291,13 @@
         return;
       }
 
+      const vhModalTrigger = e.target.closest('[data-open-vh-modal]');
+      if (vhModalTrigger) {
+        e.stopPropagation();
+        openVisualHammerModal(vhModalTrigger.getAttribute('data-open-vh-modal'));
+        return;
+      }
+
       const lbTrigger = e.target.closest('[data-lightbox-src]');
       if (lbTrigger) {
         e.stopPropagation();
@@ -306,7 +333,8 @@
             <strong id="vh-lightbox-title" style="font-size:15px;color:var(--fg);"></strong>
             <button type="button" class="btn-outline" id="vh-lightbox-close">✕ 关闭 (Esc)</button>
           </div>
-          <div class="vh-lightbox-imgwrap"><img id="vh-lightbox-img" src="" alt="" /></div>
+          <div class="vh-lightbox-imgwrap" id="vh-lightbox-imgwrap"><img id="vh-lightbox-img" src="" alt="" /></div>
+          <div id="vh-lightbox-interactive-mount" style="display:none;"></div>
           <div id="vh-lightbox-cap" style="font-size:12.5px;color:var(--fg-secondary);margin-top:10px;line-height:1.5;"></div>
         </div>
       `;
@@ -340,9 +368,34 @@
     ensureOverlaysExist();
     const bd = document.getElementById('vh-lightbox-backdrop');
     if (!bd) return;
+    const imgWrap = document.getElementById('vh-lightbox-imgwrap');
+    const interMount = document.getElementById('vh-lightbox-interactive-mount');
+    if (imgWrap) imgWrap.style.display = 'flex';
+    if (interMount) {
+      interMount.style.display = 'none';
+      interMount.innerHTML = '';
+    }
     document.getElementById('vh-lightbox-img').src = src || '';
     document.getElementById('vh-lightbox-title').textContent = title || '高清实景大图';
     document.getElementById('vh-lightbox-cap').textContent = caption || '';
+    bd.classList.add('open');
+  }
+
+  function openVisualHammerModal(productId) {
+    ensureOverlaysExist();
+    const bd = document.getElementById('vh-lightbox-backdrop');
+    const item = App.PRODUCT_MAP && App.PRODUCT_MAP.get(productId);
+    if (!bd || !item) return;
+    const imgWrap = document.getElementById('vh-lightbox-imgwrap');
+    const interMount = document.getElementById('vh-lightbox-interactive-mount');
+    if (imgWrap) imgWrap.style.display = 'none';
+    if (interMount) {
+      interMount.style.display = 'block';
+      interMount.innerHTML = renderVisualHammerInteractiveStage(item, { context: 'modal' });
+    }
+    const mem = item.visualHammer?.memoryAnchor || {};
+    document.getElementById('vh-lightbox-title').textContent = `🎬 ${item.shortName || item.name} · 同条件实证对比视觉锤（${mem.symbol || ''}）`;
+    document.getElementById('vh-lightbox-cap').textContent = item.visualHammer?.liveExperiment || mem.vividAnalogy || '';
     bd.classList.add('open');
   }
 
@@ -361,7 +414,7 @@
     const jumpSlot = document.getElementById('standalone-concept-jump-slot');
     if (jumpSlot) {
       jumpSlot.innerHTML = cardData.linkedCatalogId && App.PRODUCT_MAP && App.PRODUCT_MAP.has(cardData.linkedCatalogId)
-        ? `<button type="button" class="btn-primary" data-open-detail="${esc(cardData.linkedCatalogId)}" onclick="document.getElementById('standalone-concept-backdrop').classList.remove('open')" style="padding:5px 11px;font-size:12px;">打开总库完整档案 →</button>`
+        ? `<button type="button" class="btn-primary" data-open-optA="${esc(cardData.linkedCatalogId)}" onclick="document.getElementById('standalone-concept-backdrop').classList.remove('open')" style="padding:5px 11px;font-size:12px;">打开总库一屏一品 →</button>`
         : '';
     }
     document.getElementById('standalone-concept-mount').innerHTML = renderFloatingConceptCard(cardData, {
@@ -381,6 +434,7 @@
   App.renderVisualHammerWidget = renderVisualHammerWidget;
   App.setVisualHammerPosition = setVisualHammerPosition;
   App.openLightboxImage = openLightboxImage;
+  App.openVisualHammerModal = openVisualHammerModal;
   App.closeLightboxImage = closeLightboxImage;
   App.openStandaloneConceptModal = openStandaloneConceptModal;
   App.closeStandaloneConceptModal = closeStandaloneConceptModal;

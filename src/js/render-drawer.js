@@ -72,10 +72,13 @@
             <span class="tier-badge ${tMeta.cls}">${esc(tMeta.label)}</span>
             <span class="period-chip">${esc(item.periodLabel)}</span>
             <span class="fit-score-pill ${fitCls}">战略匹配 ${fitScore}分</span>
-            ${item.isP0Priority ? '<span class="rec-pill rec-重点推荐">🏆 P0 立项优推</span>' : ''}
+            ${item.isP0Priority ? '<span class="rec-pill rec-重点推荐">高潜·产线直复</span>' : ''}
             ${brandTags}
             <span class="tech-pill">${esc(item.primaryTechType)}</span>
             <span class="tech-pill">${esc(techDiffLbl)}</span>
+            <button type="button" class="btn-outline" data-open-optA="${esc(item.id)}" style="margin-left:auto;padding:3px 9px;font-size:11.5px;color:var(--primary);border-color:var(--primary-border);">
+              ▤ 一屏一品全屏看 →
+            </button>
           </div>
           <h2 style="font-size:20px;font-weight:900;line-height:1.3;color:var(--fg);">
             ${esc(item.shortName || item.name)}

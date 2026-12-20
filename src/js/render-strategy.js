@@ -32,25 +32,61 @@
     });
   }
 
-  function renderThreeStepStepper() {
-    const steps = [
-      { id: 'product_map', num: '1', title: '第一步 · 单品牌产品规划图', desc: '单品牌品线 × 价格带 · 现有品与规划款同格迭代' },
-      { id: 'scenario_map', num: '2', title: '第二步 · 人群 × 24H 时空地图', desc: '横向联通人群泳道：现有品、机会品与空白点' },
-      { id: 'bubble', num: '3', title: '第三步 · 潜力 × 难度九宫格', desc: '市场潜力 × 三档技术难度 · 直显品名与 P0' },
-      { id: 'iteration', num: '4', title: '第四步 · 现有品迭代演化图解', desc: '品牌×产品 3 方向纯图解 + 自定义方向推演' }
+  function renderThreeModuleNav() {
+    const isMatrixActive = state.stratSubView === 'product_map' || state.stratSubView === 'bubble';
+    const mods = [
+      {
+        id: 'iteration',
+        active: state.stratSubView === 'iteration',
+        badge: '核心推演',
+        title: '现有品迭代演化',
+        desc: '在售品官方实拍与3大核心卖点 ──▶ 3方向升级路径、原卖点映射与专属概念卡'
+      },
+      {
+        id: 'product_map',
+        active: isMatrixActive,
+        badge: '矩阵双视图',
+        title: '品牌价格带与潜力矩阵',
+        desc: '品线×价格带卡位图（在售+规划同格演化）与市场潜力×技术难度九宫格同屏切换'
+      },
+      {
+        id: 'scenario_map',
+        active: state.stratSubView === 'scenario_map',
+        badge: '时空触点',
+        title: '人群 × 24H 场景布局',
+        desc: '4大核心人群早中晚生活时空横向泳道：在售基线、机会新品与空白触点'
+      }
     ];
     return `
-      <nav class="story-stepper-v6" aria-label="战略全景四步看盘导航">
-        ${steps.map((s) => `
-          <button type="button" class="story-step ${state.stratSubView === s.id ? 'active' : ''}" data-strat-subview="${s.id}">
-            <span class="story-step-num">${s.num}</span>
-            <div style="min-width:0;">
-              <div style="font-size:13px;font-weight:800;color:var(--fg);">${esc(s.title)}</div>
-              <div style="font-size:11px;color:var(--fg-muted);margin-top:1px;">${esc(s.desc)}</div>
+      <nav class="strat-mod3-nav" aria-label="战略全景与产品地图三大模块">
+        ${mods.map((m) => `
+          <button type="button" class="strat-mod3-tab ${m.active ? 'active' : ''}" data-strat-subview="${m.id}">
+            <div class="strat-mod3-top">
+              <strong style="font-size:13.5px;font-weight:900;color:var(--fg);">${esc(m.title)}</strong>
+              <span class="strat-mod3-badge">${esc(m.badge)}</span>
             </div>
+            <div style="font-size:11px;color:var(--fg-muted);margin-top:2px;line-height:1.35;">${esc(m.desc)}</div>
           </button>
         `).join('')}
       </nav>
+    `;
+  }
+
+  function renderMatrixLensHeaderBar() {
+    const isPriceMap = state.stratSubView !== 'bubble';
+    return `
+      <div class="strat-lens-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:var(--fg);">矩阵展示视角：</strong>
+          <div class="uf-seg">
+            <button type="button" class="uf-seg-btn ${isPriceMap ? 'active' : ''}" data-strat-subview="product_map">▤ 品线 × 价格带卡位图</button>
+            <button type="button" class="uf-seg-btn ${!isPriceMap ? 'active' : ''}" data-strat-subview="bubble">⊞ 市场潜力 × 技术难度九宫格</button>
+          </div>
+        </div>
+        <span style="font-size:11.5px;color:var(--fg-muted);">
+          ${isPriceMap ? '纵向同格 = 在售基线品向新品代际演进；点击任意规划品直达《产品概念卡》' : '按国内可切规模 × 工程落地难度客观分区；点击任意点位查看《产品概念卡》'}
+        </span>
+      </div>
     `;
   }
 
@@ -105,9 +141,11 @@
     function renderPlannedNode(p) {
       const cls = p.tier === 'MAIN' ? 'main' : (p.tier === 'NEW_TRACK' ? 'nt' : 'ext');
       const shortRole = String(p.productRole || '◎ 规划').split(/[·｜|]/)[0].trim();
+      const diffMap = { replicate: '产线直复', tackle: '局部攻坚', institute: '研究院预研' };
+      const diffLbl = diffMap[p.techDifficulty] || '局部攻坚';
       return `
         <button type="button" class="vmap-pnode ${cls}" data-open-detail="${esc(p.id)}"
-          title="【${esc(p.productRole)}】${esc(p.name)}（规划价 ¥${p.recommendedPriceRMB} · 匹配 ${p.fitScore}分）— 点击直达产品概念卡">
+          title="【${esc(p.productRole)}】${esc(p.name)}（规划价 ¥${p.recommendedPriceRMB} · 匹配 ${p.fitScore}分 · ${diffLbl}）— 点击直达产品概念卡">
           <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" loading="lazy" />
           <div class="vp-info">
             <div class="vp-top">
@@ -115,7 +153,7 @@
               <strong style="color:${p.tier === 'NEW_TRACK' ? 'var(--newtrack)' : (p.tier === 'MAIN' ? 'var(--primary)' : 'var(--fg-secondary)')};">¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</strong>
             </div>
             <div class="vp-name">${esc(p.shortName || p.name)}</div>
-            <div class="vp-note">匹配 ${esc(p.fitScore)}分 · ${esc(p.market?.headline)}</div>
+            <div class="vp-note">可切≈${esc(p.market?.numericRMB)}亿 · ${esc(diffLbl)} · ${esc(p.fitScore)}分</div>
           </div>
         </button>
       `;
@@ -190,7 +228,8 @@
     }
 
     return `
-      <div class="panel-card">
+      ${renderMatrixLensHeaderBar()}
+      <div class="panel-card" style="padding:13px 15px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:13.5px;color:var(--fg);">单品牌规划图：</strong>
@@ -400,15 +439,15 @@
     ];
 
     const cellMeta = {
-      'replicate|high': { cls: 'is-p0', label: '🏆 第一优先级（P0 必打立项）', color: 'var(--primary)' },
-      'replicate|mid': { cls: 'is-p1', label: 'P1 · 快速放量区', color: 'var(--ok)' },
-      'replicate|small': { cls: '', label: '快返连带 / 引流区', color: 'var(--fg-muted)' },
-      'tackle|high': { cls: 'is-p1', label: 'P1 · 战略壁垒攻坚区', color: 'var(--ok)' },
-      'tackle|mid': { cls: '', label: 'P2 · 重点攻坚储备', color: 'var(--intent-gold)' },
-      'tackle|small': { cls: '', label: '谨慎评估区', color: 'var(--fg-muted)' },
-      'institute|high': { cls: '', label: '长期护城河预研区', color: 'var(--newtrack)' },
-      'institute|mid': { cls: '', label: '前沿技术预研', color: 'var(--fg-muted)' },
-      'institute|small': { cls: '', label: '雷达观察区', color: 'var(--fg-muted)' }
+      'replicate|high': { cls: 'is-p0', label: '高潜大盘 · 产线直复区（≥20亿）', color: 'var(--primary)' },
+      'replicate|mid': { cls: 'is-p1', label: '中潜成长 · 产线直复区', color: 'var(--ok)' },
+      'replicate|small': { cls: '', label: '快返连带 / 前端引流区', color: 'var(--fg-muted)' },
+      'tackle|high': { cls: 'is-p1', label: '高潜大盘 · 局部技术攻坚区', color: 'var(--ok)' },
+      'tackle|mid': { cls: '', label: '中潜成长 · 局部攻坚区', color: 'var(--intent-gold)' },
+      'tackle|small': { cls: '', label: '细分需求评估区', color: 'var(--fg-muted)' },
+      'institute|high': { cls: '', label: '高潜大盘 · 长期技术预研区', color: 'var(--newtrack)' },
+      'institute|mid': { cls: '', label: '前沿技术储备区', color: 'var(--fg-muted)' },
+      'institute|small': { cls: '', label: '长线前沿观察区', color: 'var(--fg-muted)' }
     };
 
     const p0Items = filtered.filter((p) => p.techDifficulty === 'replicate' && Number(p.market?.numericRMB || 0) >= 20);
@@ -456,7 +495,8 @@
     }).join('');
 
     return `
-      <div class="uf-console uf-console-v43" style="margin-bottom:12px;">
+      ${renderMatrixLensHeaderBar()}
+      <div class="uf-console uf-console-v43" style="margin-bottom:10px;padding:8px 12px;">
         <div class="uf-row" style="align-items:center;">
           <span class="uf-label">九宫格筛选</span>
           <div class="uf-body">
@@ -474,18 +514,18 @@
               ${techs.map((t) => `<option value="${esc(t)}" ${state.stratTech === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
             </select>
             <button type="button" class="uf-reset-link" data-strat-reset="1" style="height:26px;">↺ 重置</button>
-            <span class="uf-right-meta" style="font-size:12px;color:var(--fg-muted);">命中 <strong style="color:var(--fg);">${filtered.length}</strong> 款 · 🏆 第一优先级 <strong style="color:var(--primary);">${p0Items.length}</strong> 款</span>
+            <span class="uf-right-meta" style="font-size:12px;color:var(--fg-muted);">命中 <strong style="color:var(--fg);">${filtered.length}</strong> 款 · 高潜·产线直复 <strong style="color:var(--primary);">${p0Items.length}</strong> 款</span>
           </div>
         </div>
       </div>
 
-      <section class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <section class="panel-card" style="padding:13px 15px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
-            <h3 style="font-size:15.5px;font-weight:900;margin-bottom:2px;">${PRODUCTS.length} 款机会新品 · 市场潜力 × 技术实现难度九宫格优先级矩阵</h3>
-            <p style="font-size:12px;color:var(--fg-muted);">每个点位胶囊直接显示产品名称与可切规模，右上格高亮为 🏆 第一优先级必打立项区；点击任意胶囊直达标准《产品概念卡》。</p>
+            <h3 style="font-size:15px;font-weight:900;margin-bottom:2px;">${PRODUCTS.length} 款机会新品 · 市场潜力 × 技术实现难度九宫格</h3>
+            <p style="font-size:11.8px;color:var(--fg-muted);">每个点位胶囊直接显示品名与国内可切规模，右上格为高潜大盘×现有产线直复区；点击任意胶囊查看《产品概念卡》。</p>
           </div>
-          <span class="tier-badge tier-MAIN" style="font-size:12px;padding:4px 12px;">🏆 第一优先级立项：${p0Items.length} 款</span>
+          <span class="tier-badge tier-MAIN" style="font-size:11.5px;padding:3px 11px;">高潜·产线直复：${p0Items.length} 款</span>
         </div>
 
         <div class="g9-scroll">
@@ -793,7 +833,7 @@
     }
 
     document.getElementById('strategy-mount').innerHTML = `
-      ${renderThreeStepStepper()}
+      ${renderThreeModuleNav()}
       ${bodyHtml}
     `;
   }
