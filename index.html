@@ -16,9 +16,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="src/styles/tokens.css?v=6.1.0" />
-  <link rel="stylesheet" href="src/styles/layout.css?v=6.1.0" />
-  <link rel="stylesheet" href="src/styles/components.css?v=6.1.0" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=6.1.1" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=6.1.1" />
+  <link rel="stylesheet" href="src/styles/components.css?v=6.1.1" />
 </head>
 <body>
   <!-- Sticky Global Topbar -->
@@ -131,12 +131,12 @@
   <!-- Monday 09:10 Two-Column Feishu Newspaper Card Preview & 6-Point Quality Audit Modal -->
   <div class="modal-backdrop" id="feishu-modal-backdrop">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="feishu-modal-title" style="max-width:1460px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
-        <div style="min-width:0;">
-          <h3 id="feishu-modal-title" style="font-size:17.5px;font-weight:800;">📰 由莱选品周报 · 宽幅等高三板块速览导读版（每周一 09:10 飞书推送预览）</h3>
-          <p style="font-size:12px;color:var(--fg-muted);">每版配备一行速览导读 ｜ 左栏全量 25 款首行品名+标签+右对齐痛点/概念卡、次行左对齐 0 折行 ｜ 右栏固定 4 栏资讯独立大标题行 + 3 栏前沿零留白（本地校验模式）</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <div style="min-width:0;flex:1;">
+          <h3 id="feishu-modal-title" style="font-size:17px;font-weight:800;line-height:1.3;">📰 由莱选品周报 · 宽幅等高三板块速览导读版（每周一 09:10 飞书推送预览）</h3>
+          <p style="font-size:12px;color:var(--fg-muted);margin-top:3px;line-height:1.45;">每版配备速览导读 ｜ 左栏全量 25 款左对齐 0 折行 ｜ 右栏固定 4 栏大标题行 + 3 栏前沿零留白（本地校验模式）</p>
         </div>
-        <button type="button" class="btn-outline" id="feishu-modal-close">✕ 关闭</button>
+        <button type="button" class="btn-outline" id="feishu-modal-close" style="flex-shrink:0;">✕ 关闭</button>
       </div>
       <div id="feishu-modal-mount"></div>
     </div>
@@ -160,15 +160,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Local Bundled Dataset & Modular Application Scripts (Zero External CDN Dependency) -->
-  <script src="data/processed/hub_bundle_v3.js?v=6.1.0"></script>
-  <script src="src/js/state.js?v=6.1.0"></script>
-  <script src="src/js/render-shared-cards.js?v=6.1.0"></script>
-  <script src="src/js/render-catalog.js?v=6.1.0"></script>
-  <script src="src/js/render-intent.js?v=6.1.0"></script>
-  <script src="src/js/render-strategy.js?v=6.1.0"></script>
-  <script src="src/js/render-intel.js?v=6.1.0"></script>
-  <script src="src/js/render-drawer.js?v=6.1.0"></script>
-  <script src="src/js/render-feishu.js?v=6.1.0"></script>
-  <script src="src/js/main.js?v=6.1.0"></script>
+  <script src="data/processed/hub_bundle_v3.js?v=6.1.1"></script>
+  <script src="src/js/state.js?v=6.1.1"></script>
+  <script src="src/js/render-shared-cards.js?v=6.1.1"></script>
+  <script src="src/js/render-catalog.js?v=6.1.1"></script>
+  <script src="src/js/render-intent.js?v=6.1.1"></script>
+  <script src="src/js/render-strategy.js?v=6.1.1"></script>
+  <script src="src/js/render-intel.js?v=6.1.1"></script>
+  <script src="src/js/render-drawer.js?v=6.1.1"></script>
+  <script src="src/js/render-feishu.js?v=6.1.1"></script>
+  <script src="src/js/main.js?v=6.1.1"></script>
 </body>
 </html>

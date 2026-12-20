@@ -211,7 +211,7 @@
         </select>
 
         <select class="uf-v6-sel ${state.track !== 'ALL' ? 'is-on' : ''}" data-select-track="1" aria-label="按寻源方向筛选">
-          <option value="ALL">寻源方向：全部 (6类)</option>
+          <option value="ALL">寻源：全部</option>
           ${sourcingTracks.map((tr) => `<option value="${esc(tr)}" ${state.track === tr ? 'selected' : ''}>${esc(tr)}</option>`).join('')}
         </select>
 
@@ -231,7 +231,7 @@
         </select>
 
         <select class="uf-v6-sel ${state.period !== 'ALL' ? 'is-on' : ''}" data-select-period="1" aria-label="按期数筛选">
-          <option value="ALL">期数：全部 (${PRODUCTS.length})</option>
+          <option value="ALL">期数：全部</option>
           ${periods.map((pr) => {
             const cnt = PRODUCTS.filter((p) => p.periodId === pr.id).length;
             return `<option value="${esc(pr.id)}" ${state.period === pr.id ? 'selected' : ''}>${pr.isLatest ? '🔥 ' : ''}${esc(pr.shortLabel || pr.label)} (${cnt})</option>`;
@@ -310,6 +310,20 @@
         + '<button type="button" class="uf-reset-link" id="btn-sticky-reset" style="height:22px;font-size:11px;">清空</button>'
       : `<span style="font-size:11.5px;color:var(--fg-muted);">全部 ${PRODUCTS.length} 款机会新品</span>`;
 
+    let gridMiniNav = '';
+    if (state.viewMode === 'grid' && filtered.length > 1) {
+      const idx = Math.max(0, filtered.findIndex((p) => p.id === state.activeCardId));
+      const prevId = filtered[(idx - 1 + filtered.length) % filtered.length].id;
+      const nextId = filtered[(idx + 1) % filtered.length].id;
+      gridMiniNav = `
+        <div class="sticky-sku-mini" aria-label="快捷切款">
+          <button type="button" data-pick-card-id="${esc(prevId)}" title="上一款 (←)">←</button>
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--primary);padding:0 2px;">${idx + 1}/${filtered.length}</span>
+          <button type="button" data-pick-card-id="${esc(nextId)}" title="下一款 (→)">→</button>
+        </div>
+      `;
+    }
+
     el.innerHTML = `
       <div class="sticky-inner">
         <div class="uf-search-pill sticky-search-wrap">
@@ -319,6 +333,7 @@
         </div>
         <div class="sticky-crumbs" data-sticky-crumbs="1">${crumbsHtml}</div>
         <div class="sticky-right">
+          ${gridMiniNav}
           <span style="font-size:12px;color:var(--fg-muted);white-space:nowrap;" data-sticky-hit-count="1">
             命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款
           </span>
@@ -941,10 +956,15 @@
   function renderCatalogSearchResultsOnly() {
     const filtered = filterCatalogProducts();
     state.currentFilteredIds = filtered.map((p) => p.id);
+    const activeEl = document.activeElement;
+    const isTypingStickySearch = Boolean(activeEl && activeEl.getAttribute && activeEl.getAttribute('data-sticky-search-input') === '1');
     const resultsSlot = document.getElementById('catalog-results-mount');
     if (resultsSlot) {
       resultsSlot.innerHTML = renderResultsBodyHtml(filtered);
       bindTableHorizontalScrollSync();
+    }
+    if (!isTypingStickySearch) {
+      renderGlobalStickyBar(filtered);
     }
     const totalPoolRMB = filtered.reduce((acc, p) => acc + (Number(p.market?.numericRMB) || 0), 0).toFixed(1);
     document.querySelectorAll('[data-catalog-hit-badge]').forEach((el) => {
@@ -953,7 +973,6 @@
     document.querySelectorAll('[data-sticky-hit-count]').forEach((el) => {
       el.innerHTML = `命中 <strong style="color:var(--primary);">${filtered.length}</strong> / ${PRODUCTS.length} 款`;
     });
-    const activeEl = document.activeElement;
     document.querySelectorAll('input[data-global-search-input], input[data-sticky-search-input]').forEach((inp) => {
       if (inp !== activeEl && inp.value !== state.search) inp.value = state.search;
     });

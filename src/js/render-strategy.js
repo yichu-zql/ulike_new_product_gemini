@@ -103,16 +103,15 @@
     }
 
     function renderPlannedNode(p) {
-      const nKey = `prod:${p.id}`;
-      const isSel = state.selectedMapNodeKey === nKey;
       const cls = p.tier === 'MAIN' ? 'main' : (p.tier === 'NEW_TRACK' ? 'nt' : 'ext');
+      const shortRole = String(p.productRole || '◎ 规划').split(/[·｜|]/)[0].trim();
       return `
-        <button type="button" class="vmap-pnode ${cls} ${isSel ? 'selected-node' : ''}" data-select-mapnode="${esc(nKey)}"
-          title="【${esc(p.productRole)}】${esc(p.name)}（规划价 ¥${p.recommendedPriceRMB} · 匹配 ${p.fitScore}分）">
+        <button type="button" class="vmap-pnode ${cls}" data-open-detail="${esc(p.id)}"
+          title="【${esc(p.productRole)}】${esc(p.name)}（规划价 ¥${p.recommendedPriceRMB} · 匹配 ${p.fitScore}分）— 点击直达产品概念卡">
           <img src="${esc(p.refProduct.image)}" alt="${esc(p.shortName)}" loading="lazy" />
           <div class="vp-info">
             <div class="vp-top">
-              <span class="vp-tag">${esc(p.productRole || '◎ 规划')}</span>
+              <span class="vp-tag">${esc(shortRole)}</span>
               <strong style="color:${p.tier === 'NEW_TRACK' ? 'var(--newtrack)' : (p.tier === 'MAIN' ? 'var(--primary)' : 'var(--fg-secondary)')};">¥${Number(p.recommendedPriceRMB || 0).toLocaleString()}</strong>
             </div>
             <div class="vp-name">${esc(p.shortName || p.name)}</div>
@@ -159,48 +158,31 @@
       `;
     }).join('');
 
-    // Bottom Inspector Bar
+    // Pinned Top Inspector Bar (Immediately visible above table when clicking an existing group baseline product!)
+    const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
     let inspectorHtml = '';
     if (state.selectedMapNodeKey && state.selectedMapNodeKey.startsWith('base:')) {
       const bObj = baselines.find((x) => x.id === state.selectedMapNodeKey.slice(5));
       if (bObj) {
+        const cleanShort = String(bObj.shortName || '').replace(/^Ulike\s*|^极萌\s*|^金茉\s*|^术原\s*/i, '').trim();
+        const matchedTree = trees.find((tr) => tr.brand === bObj.brand && (
+          String(tr.currentName || '').includes(cleanShort.slice(0, 3))
+          || String(tr.lineLabel || '').includes(cleanShort.slice(0, 2))
+        )) || trees.find((tr) => tr.brand === bObj.brand);
         inspectorHtml = `
-          <div class="info-tile" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid var(--fg);margin-top:12px;">
+          <div class="info-tile" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid var(--fg);margin-bottom:12px;background:var(--surface-subtle);">
             <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1;">
-              <img src="${esc(bObj.image)}" alt="${esc(bObj.shortName)}" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--border);padding:3px;flex-shrink:0;" />
+              <img src="${esc(bObj.image)}" alt="${esc(bObj.shortName)}" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--border);padding:3px;flex-shrink:0;" />
               <div style="min-width:0;">
                 <div style="font-size:11.5px;font-weight:800;color:var(--fg-secondary);">● 集团已上市现有品 · ${esc(bObj.brand)} · ${esc(bObj.brandProductLine)} <span class="tier-badge ${bObj.sourceVerified === false ? 'tier-RESERVE' : 'tier-MAIN'}" style="font-size:9.5px;margin-left:5px;">${esc(bObj.sourceBadge || '官方实拍')}</span></div>
                 <div style="font-size:14.5px;font-weight:800;margin-top:2px;">${esc(bObj.name)} — 官方价 ¥${Number(bObj.priceRMB).toLocaleString()}</div>
                 <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(bObj.scaleNote)}</div>
               </div>
             </div>
-            <button type="button" class="btn-outline" data-jump-brand="${esc(bObj.brand)}">去总库看 ${esc(bObj.brand)} 机会新品 →</button>
-          </div>
-        `;
-      }
-    } else if (state.selectedMapNodeKey && state.selectedMapNodeKey.startsWith('prod:')) {
-      const pObj = PRODUCT_MAP.get(state.selectedMapNodeKey.slice(5));
-      if (pObj) {
-        inspectorHtml = `
-          <div class="info-tile" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid var(--primary);background:var(--primary-soft);border-color:var(--primary-border);margin-top:12px;">
-            <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1;">
-              <img src="${esc(pObj.refProduct.image)}" alt="${esc(pObj.shortName)}" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--border);padding:3px;flex-shrink:0;" />
-              <div style="min-width:0;">
-                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                  <span class="tier-badge tier-MAIN">${esc(pObj.productRole)}</span>
-                  <span class="b-tag">${esc(pObj.primaryBrand)} · ${esc(pObj.brandProductLine)}</span>
-                  <span class="fit-score-pill">匹配 ${esc(pObj.fitScore)}分</span>
-                  <strong style="font-size:12px;color:var(--primary);">规划价 ¥${Number(pObj.recommendedPriceRMB).toLocaleString()} ｜ ${esc(pObj.market?.headline)}</strong>
-                </div>
-                <div style="font-size:14.5px;font-weight:800;margin-top:3px;">${esc(pObj.shortName)} —— ${esc(pObj.conceptCard?.b_slogan || '')}</div>
-                <div style="font-size:12px;color:var(--fg-secondary);margin-top:2px;">${esc(pObj.recommendReason)}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" class="intent-btn ${isInIntentPool(pObj.id) ? 'active' : ''}" data-toggle-intent="${esc(pObj.id)}">
-                ${isInIntentPool(pObj.id) ? '★ 已在意向库' : '☆ 加入意向库'}
-              </button>
-              <button type="button" class="btn-primary" data-open-detail="${esc(pObj.id)}">查看标准概念卡 →</button>
+            <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+              ${matchedTree ? `<button type="button" class="btn-primary" data-jump-iter-tree="${esc(matchedTree.id)}" style="padding:5px 11px;font-size:12px;">看该品 3 方向迭代演化 →</button>` : ''}
+              <button type="button" class="btn-outline" data-jump-brand="${esc(bObj.brand)}" style="padding:5px 10px;font-size:12px;">去总库看 ${esc(bObj.brand)} 新品</button>
+              <button type="button" class="btn-outline" data-clear-mapnode="1" style="padding:5px 9px;font-size:12px;">✕ 收起</button>
             </div>
           </div>
         `;
@@ -209,7 +191,7 @@
 
     return `
       <div class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:13.5px;color:var(--fg);">单品牌规划图：</strong>
             <div class="uf-seg">
@@ -231,15 +213,17 @@
           </div>
         </div>
 
+        ${inspectorHtml}
+
         <div class="pmap-scroll">
           <table class="vmap-table">
             <thead>
               <tr>
-                <th style="width:136px;">${isAllGroup ? '集团战略价格带' : esc(activeBrand) + ' 价格带'}<div style="font-size:10.5px;font-weight:500;color:var(--fg-muted);margin-top:2px;">同格纵向 = 迭代路径</div></th>
+                <th class="vmap-price-th">${isAllGroup ? '集团价格带' : esc(activeBrand) + ' 价格带'}<div style="font-size:10px;font-weight:500;color:var(--fg-muted);margin-top:2px;">同格纵向=迭代</div></th>
                 ${cols.map((c) => `
                   <th ${c.isNt ? 'style="background:var(--newtrack-soft);color:var(--newtrack);"' : ''}>
                     <div>${esc(c.title)}</div>
-                    <div style="font-size:10.5px;font-weight:500;color:var(--fg-muted);margin-top:2px;">${esc(c.sub)}</div>
+                    <div style="font-size:10px;font-weight:500;color:var(--fg-muted);margin-top:2px;line-height:1.3;">${esc(c.sub)}</div>
                   </th>
                 `).join('')}
               </tr>
@@ -247,8 +231,6 @@
             <tbody>${matrixRowsHtml}</tbody>
           </table>
         </div>
-
-        ${inspectorHtml}
       </div>
     `;
   }

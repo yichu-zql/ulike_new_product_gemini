@@ -55,7 +55,7 @@
     if (stickyEl) {
       const shouldShow =
         state.workspace === 'catalog' &&
-        (global.scrollY || global.pageYOffset || 0) > 140;
+        (global.scrollY || global.pageYOffset || 0) > 180;
       stickyEl.classList.toggle('visible', shouldShow);
       if (!shouldShow) {
         if (state.stickyMatrixExpanded) {
@@ -194,6 +194,16 @@
         return;
       }
 
+      // 0b. Click-outside dismissal for open SKU TOC popover or More Filters drawer
+      if (state.cardTocOpen && !target.closest('[data-toggle-card-toc]') && !target.closest('.sku-toc-popover')) {
+        state.cardTocOpen = false;
+        App.renderCatalogSearchResultsOnly();
+      }
+      if (state.moreFiltersOpen && !target.closest('[data-toggle-more-filters]') && !target.closest('.uf-v6-more-pop')) {
+        state.moreFiltersOpen = false;
+        renderActiveWorkspace();
+      }
+
       // 1. Intent star toggle (intercept BEFORE open-detail!)
       const intentBtn = target.closest('[data-toggle-intent]');
       if (intentBtn) {
@@ -248,8 +258,10 @@
         state.activeCardId = pickCardBtn.getAttribute('data-pick-card-id');
         state.cardTocOpen = false;
         App.renderCatalogSearchResultsOnly();
-        const topEl = document.getElementById('optA-dossier-top');
-        if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof window !== 'undefined' && window.scrollTo) {
+          window.scrollTo(0, 0);
+        }
+        updateStickyBarVisibility();
         return;
       }
       const openOptABtn = target.closest('[data-open-optA]');
@@ -625,8 +637,12 @@
       const wsTab = target.closest('[data-workspace]');
       if (wsTab) {
         state.workspace = wsTab.getAttribute('data-workspace');
+        state.cardTocOpen = false;
+        state.moreFiltersOpen = false;
+        const stickyEl = document.getElementById('global-sticky-bar');
+        if (stickyEl) stickyEl.classList.remove('visible');
+        window.scrollTo(0, 0);
         renderActiveWorkspace();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       const viewBtn = target.closest('[data-view]');
@@ -754,8 +770,29 @@
       }
       const mapNodeBtn = target.closest('[data-select-mapnode]');
       if (mapNodeBtn) {
-        state.selectedMapNodeKey = mapNodeBtn.getAttribute('data-select-mapnode');
+        const key = mapNodeBtn.getAttribute('data-select-mapnode');
+        state.selectedMapNodeKey = state.selectedMapNodeKey === key ? null : key;
         App.renderStrategyWorkspace();
+        return;
+      }
+      if (target.closest('[data-clear-mapnode]')) {
+        state.selectedMapNodeKey = null;
+        App.renderStrategyWorkspace();
+        return;
+      }
+      const jumpIterTreeBtn = target.closest('[data-jump-iter-tree]');
+      if (jumpIterTreeBtn) {
+        const tid = jumpIterTreeBtn.getAttribute('data-jump-iter-tree');
+        const trees = BUNDLE.iterationTrees || BUNDLE.industryIntel?.iterationTrees || [];
+        const tr = trees.find((x) => x.id === tid);
+        if (tr) {
+          state.iterBrand = tr.brand;
+          state.iterTreeId = tr.id;
+          state.customIterResult = null;
+        }
+        state.stratSubView = 'iteration';
+        App.renderStrategyWorkspace();
+        window.scrollTo(0, 0);
         return;
       }
       const scnTrackBtn = target.closest('[data-scn-track]');
@@ -768,10 +805,17 @@
       if (jumpBaseMapBtn) {
         e.stopPropagation();
         const bid = jumpBaseMapBtn.getAttribute('data-jump-base-map');
+        const baselines = BUNDLE.groupBaselineProducts || [];
+        const bObj = baselines.find((x) => x.id === bid);
+        if (bObj && bObj.brand) {
+          state.roadmapBrand = bObj.brand;
+          state.mapAxisMode = 'single_brand';
+        }
         state.stratSubView = 'product_map';
         state.selectedMapNodeKey = `base:${bid}`;
         App.renderStrategyWorkspace();
-        App.showToast('已定位至集团现有品价格带卡位');
+        window.scrollTo(0, 0);
+        App.showToast(`已定位至 ${bObj ? bObj.brand : ''} 现有品价格带卡位`);
         return;
       }
       const personaFilterBtn = target.closest('[data-persona-filter]');

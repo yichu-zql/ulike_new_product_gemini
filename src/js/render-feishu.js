@@ -597,8 +597,8 @@
           <div class="news-v6-left">
             <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
               <div class="news-v6-sec-hd">
-                <strong style="font-size:13.5px;color:#14181F;">第一版 · 本期全量推荐新品（${periodProds.length} 款 · 聚焦“为什么推”）</strong>
-                <span style="font-size:10.6px;color:#9E1B5E;font-weight:700;">首行品名+标签+右对齐痛点/概念卡 · 次行左对齐单行理由 0 折行</span>
+                <strong style="font-size:13.2px;color:#14181F;">第一版 · 本期推荐新品（${periodProds.length} 款）</strong>
+                <span style="font-size:10.4px;color:#9E1B5E;font-weight:700;">品名+右对齐痛点/概念卡 · 次行左对齐 0 折行</span>
               </div>
               <div class="news-v61-guide">
                 <span class="news-v61-gpill">第一版速览</span>
@@ -638,8 +638,8 @@
           <div class="news-v6-right">
             <div class="news-v61-ed2-wrap">
               <div class="news-v6-sec-hd">
-                <strong style="font-size:13.5px;color:#14181F;">第二版 · 本期行业资讯（固定 4 栏 · 共 ${periodIntel.length} 条）</strong>
-                <span style="font-size:10.6px;color:#9E1B5E;font-weight:700;">独立大号标题行 + 换行小字结论 · 关联新品直达</span>
+                <strong style="font-size:13.2px;color:#14181F;">第二版 · 本期行业资讯（固定 4 栏 · 共 ${periodIntel.length} 条）</strong>
+                <span style="font-size:10.4px;color:#9E1B5E;font-weight:700;">大标题独立行 · 关联新品直达</span>
               </div>
               <div class="news-v61-guide">
                 <span class="news-v61-gpill">第二版速览</span>

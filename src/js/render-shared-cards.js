@@ -242,6 +242,7 @@
       if (!stage) return;
       const widget = stage.closest('[data-vh-widget]');
       if (!widget) return;
+      e.preventDefault();
       draggingWidget = widget;
       widget.classList.add('is-dragging');
       updateFromClientX(e.clientX);

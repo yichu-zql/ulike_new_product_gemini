@@ -1344,8 +1344,9 @@ mark.kw-hit {
   color: #0B0E14;
 }
 
-/* Scheme A Global Sticky Shrink Bar on Scroll (Anchored flush below .topbar at all viewport widths) */
+/* Scheme A Global Sticky Shrink Bar on Scroll (Catalog Workspace ONLY, strictly hidden otherwise) */
 .global-sticky-bar {
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
@@ -1354,26 +1355,102 @@ mark.kw-hit {
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 2px solid var(--primary);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-8px);
-  opacity: 0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
   pointer-events: none;
-  transition: transform 0.14s ease, opacity 0.14s ease;
 }
 .global-sticky-bar.visible {
-  transform: translateY(0);
-  opacity: 1;
+  display: block;
   pointer-events: auto;
 }
-.global-sticky-inner {
+.global-sticky-inner,
+.sticky-inner {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 7px 24px;
+  padding: 6px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+.sticky-search-wrap {
+  position: relative;
+  width: 240px;
+  min-width: 170px;
+  flex: 0 1 240px;
+}
+.sticky-search-wrap input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px 0 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--fg);
+  font-size: 12px;
+  outline: none;
+}
+.sticky-search-wrap input:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.sticky-crumbs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.sticky-crumbs::-webkit-scrollbar {
+  display: none;
+}
+.sticky-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.sticky-sku-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  padding: 2px 5px;
+}
+.sticky-sku-mini button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sticky-sku-mini button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .sticky-inner,
+  .global-sticky-inner {
+    flex-wrap: wrap;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+  .sticky-search-wrap {
+    flex: 1 1 180px;
+    width: auto;
+  }
+  .sticky-crumbs {
+    display: none;
+  }
 }
 .sticky-crumb {
   display: inline-flex;
@@ -4315,54 +4392,60 @@ mark.kw-hit {
   line-height: 1.5;
 }
 
-/* 5. Strategy Step 1 — Per-Brand Independent Product Line x Price Band Roadmap */
+/* 5. Strategy Step 1 — Per-Brand Independent Product Line x Price Band Roadmap (Zero Clip at 1180px+) */
 .vmap-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
-  min-width: 780px;
+  min-width: 920px;
 }
 .vmap-table th {
-  padding: 10px 12px;
+  padding: 8px 8px;
   text-align: left;
   font-size: 12px;
   font-weight: 800;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--fg);
+  word-break: break-word;
 }
 .vmap-price-th {
-  width: 118px;
+  width: 112px !important;
+  min-width: 106px !important;
   text-align: center !important;
   font-family: var(--font-mono);
   color: var(--primary) !important;
+  padding: 8px 6px !important;
 }
 .vmap-table td {
   border: 1px solid var(--border);
-  padding: 10px;
+  padding: 6px;
   vertical-align: top;
   background: var(--surface);
 }
 .vmap-cell-stack {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 .vmap-pnode {
   width: 100%;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 9px;
-  border-radius: 9px;
+  gap: 6px;
+  padding: 6px 7px;
+  border-radius: 8px;
   border: 1.5px solid var(--border);
   background: var(--surface-subtle);
   cursor: pointer;
   transition: all 0.14s ease;
+  overflow: hidden;
 }
 .vmap-pnode:hover {
   border-color: var(--primary);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
 }
 .vmap-pnode.is-base {
   background: var(--surface);
@@ -4377,14 +4460,45 @@ mark.kw-hit {
   box-shadow: 0 0 0 2px var(--primary);
 }
 .vmap-pnode img {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   background: #FFFFFF;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   padding: 2px;
   flex-shrink: 0;
+}
+.vmap-pnode .vp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.vmap-pnode .vp-tag {
+  max-width: calc(100% - 46px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+.vmap-pnode .vp-top strong {
+  flex-shrink: 0;
+  font-size: 10.5px;
+}
+.vmap-pnode .vp-name {
+  font-size: 11.2px;
+  line-height: 1.28;
+  word-break: break-word;
+}
+.vmap-pnode .vp-note {
+  font-size: 10px;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .vmap-iter-arrow {
   text-align: center;
@@ -4550,24 +4664,24 @@ mark.kw-hit {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 7px 10px;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-xs);
 }
 .uf-v6-search {
   position: relative;
-  flex: 1 1 190px;
-  min-width: 170px;
-  max-width: 260px;
+  flex: 1 1 160px;
+  min-width: 145px;
+  max-width: 220px;
 }
 .uf-v6-search input {
   width: 100%;
-  height: 32px;
-  padding: 0 26px 0 28px;
+  height: 31px;
+  padding: 0 22px 0 26px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--surface-subtle);
@@ -4590,16 +4704,16 @@ mark.kw-hit {
   pointer-events: none;
 }
 .uf-v6-sel {
-  height: 32px;
-  padding: 0 8px;
+  height: 31px;
+  padding: 0 6px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--fg);
-  font-size: 12px;
+  font-size: 11.8px;
   font-weight: 600;
   cursor: pointer;
-  max-width: 158px;
+  max-width: 132px;
 }
 .uf-v6-sel.is-on {
   border-color: var(--primary);
@@ -6132,19 +6246,27 @@ mark.kw-hit {
 
 /* Solid Opaque Modals, Sticky Bar & Intermediate-Width Drill Header Guard */
 .modal-backdrop.open {
-  background: rgba(15, 23, 42, 0.65) !important;
+  background: rgba(15, 23, 42, 0.68) !important;
   backdrop-filter: blur(4px);
-}
-#standalone-concept-backdrop.open,
-#vh-lightbox-backdrop.open {
   opacity: 1 !important;
   transition: none !important;
   z-index: 300 !important;
 }
-#standalone-concept-backdrop .modal-box,
-#vh-lightbox-backdrop .modal-box {
+.modal-backdrop .modal-box {
   background: var(--surface) !important;
   opacity: 1 !important;
+}
+.news-v6-sec-hd {
+  gap: 8px;
+}
+.news-v6-sec-hd strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.news-v6-sec-hd span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .news-v6-frow strong {
   font-size: 10.2px;
@@ -6152,11 +6274,20 @@ mark.kw-hit {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.global-sticky-bar {
+.global-sticky-bar.visible {
   background: var(--surface) !important;
   backdrop-filter: none !important;
   opacity: 1 !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+#optA-dossier-top,
+#optA-concept-anchor {
+  scroll-margin-top: 124px;
+}
+.vh-v61-stage {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }
 .drill-v6-table {
   min-width: 960px;
